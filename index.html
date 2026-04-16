@@ -6,66 +6,160 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div id="controls">
-  <button onclick="shufflePages()">Shuffle Pages</button>
-  <button onclick="sortByType()">Group by Type</button>
-</div>
-
-<div id="book">
-
+<main id="book">
+<!-- FRONT COVER -->
+  <section class="page" data-id="cover" style="padding: 0;">
+    <img src="images/Cookbook_Cover.png" alt="Backcountry Cookbook Cover" height="100%" width="100%">
+  </section>
+<!-- TABLE OF CONTENTS -->
+<section class="page">
+    <div style="padding: 40px;">
+  <header class="toc-header">
+    <h1 class="toc-title">Ultimate Guide to Backcountry Cooking</h1>
+    <p class="toc-subtitle">Field-tested systems, recipes, and survival nutrition</p>
+  </header>
+  <nav class="toc-nav" aria-label="Table of Contents">
+    <div class="toc-section-label">Foundations</div>
+    <ol class="toc-list">
+      <li class="toc-item">
+        <a class="toc-link" href="#intro-field-philosophy">Introduction: Field Cooking Philosophy</a>
+        <span class="toc-meta">Overview</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#calorie-engineering">Calorie Density & Meal Design</a>
+        <span class="toc-meta">Nutrition</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#gear-systems">Cooking Systems & Gear Selection</a>
+        <span class="toc-meta">Equipment</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#fuel-strategies">Fuel Types & Efficiency Strategies</a>
+        <span class="toc-meta">Logistics</span>
+      </li>
+    </ol>
+    <div class="toc-section-label">Recipes</div>
+    <ol class="toc-list">
+      <li class="toc-item">
+        <a class="toc-link" href="#breakfast">Breakfast Systems (Hot & Cold)</a>
+        <span class="toc-meta">Meals</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#lunch-lightweight">Lightweight Lunch Builds</a>
+        <span class="toc-meta">Meals</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#dinner-dehydrated">Dehydrated Dinner Kits</a>
+        <span class="toc-meta">Meals</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#snacks-energy">High-Energy Trail Snacks</a>
+        <span class="toc-meta">Nutrition</span>
+      </li>
+    </ol>
+    <div class="toc-section-label">Advanced Field Techniques</div>
+    <ol class="toc-list">
+      <li class="toc-item">
+        <a class="toc-link" href="#dehydration-methods">Food Dehydration Methods</a>
+        <span class="toc-meta">Preservation</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#repacking-systems">Repacking & Weight Optimization</a>
+        <span class="toc-meta">Optimization</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#weather-cooking">Cooking in Extreme Weather</a>
+        <span class="toc-meta">Field Ops</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#emergency-food">Emergency Food Systems</a>
+        <span class="toc-meta">Survival</span>
+      </li>
+    </ol>
+    <div class="toc-section-label">Reference</div>
+    <ol class="toc-list">
+      <li class="toc-item">
+        <a class="toc-link" href="#conversion-charts">Measurement Conversions</a>
+        <span class="toc-meta">Reference</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#shelf-life">Shelf Life & Storage Guide</a>
+        <span class="toc-meta">Reference</span>
+      </li>
+      <li class="toc-item">
+        <a class="toc-link" href="#nutrition-table">Macro & Calorie Tables</a>
+        <span class="toc-meta">Reference</span>
+      </li>
+    </ol>
+  </nav>
+  </div>
+</section>
+<!-- CAMPFIRE COOKING CHAPTER -->
+  <section class="page" data-id="cover" style="padding: 0;">
+    <img src="images/Campfire_Cooking_Chapter.png" alt="Campfire Cooking Section" height="100%" width="100%">
+  </section>
   <!-- RECIPE PAGE -->
-  <section class="page recipe" data-type="recipe" data-id="r1">
-    <header>
-      <h1>Venison Stew</h1>
-      <div class="tags">Stove • One-Pot • High Calorie</div>
-    </header>
+<section class="page recipe">
+  <!-- HERO -->
+  <div class="hero">
+    <img src="/images/Campfire_Muffins.jpg" alt="Campfire Muffins">
+    <div class="tag">Vegetarian</div>
+    <div class="title">Campfire Baked Muffins</div>
+  </div>
 
-    <div class="content">
-      <h2>Ingredients</h2>
+  <!-- META -->
+  <div class="meta">
+    <span>Approximate Calories: <strong>1000</strong></span>
+    <span>Packed Weight: <strong>8oz</strong></span>
+    <span>Cooking Time: <strong>~20 Min</strong></span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+
+    <!-- LEFT -->
+    <div class="left">
+      <h3>Cooking Implements</h3>
+      <p>
+        Large Pot with Lid, Smaller Nesting Pot or Mug (A Dutch Oven will also work)
+      </p>
+
+      <h3>Ingredients</h3>
       <ul>
-        <li>Venison</li>
-        <li>Potatoes</li>
+        <li>1 Cup Muffin Mix</li>
+        <li>1 Carnation Essentials</li>
+        <li>4 oz Water</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <ul>
+        <li>Combine muffin mix...</li>
+        <li>Place in nesting pot...</li>
+        <li>Cover with coals...</li>
       </ul>
 
-      <h2>Steps</h2>
-      <ol>
-        <li>Brown meat</li>
-        <li>Simmer</li>
-      </ol>
+      <p class="note">
+        Keep a wind over the batter until cooling...
+      </p>
     </div>
 
-    <footer class="page-number"></footer>
-  </section>
+  </div>
 
-  <!-- TECHNIQUE PAGE -->
-  <section class="page technique" data-type="technique" data-id="t1">
-    <header>
-      <h1>Cold Soaking</h1>
-    </header>
+  <!-- QUOTE -->
+  <div class="quote">
+    Who Doesn't Like Muffins? While They Can Be Tricky If You've Never Tried Baking
+    in the Field, But Are More Than Worth It.
+  </div>
 
-    <div class="content">
-      <p>Cold soaking allows you to prepare meals without fuel.</p>
-    </div>
-
-    <footer class="page-number"></footer>
-  </section>
-
-  <!-- PROJECT PAGE -->
-  <section class="page project" data-type="project" data-id="p1">
-    <header>
-      <h1>DIY Alcohol Stove</h1>
-    </header>
-
-    <div class="content">
-      <p>Build a lightweight stove using a soda can.</p>
-    </div>
-
-    <footer class="page-number"></footer>
-  </section>
-
-</div>
-
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Ultimate Guide to Backcountry Cooking</span>
+    <span class="page-number"></span>
+  </div>
+</section>
+</main>
 <script src="app.js"></script>
 </body>
 </html>
