@@ -1,0 +1,77 @@
+body {
+  background: #ccc;
+  font-family: serif;
+}
+
+/* CONTROL BAR */
+#controls {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+}
+
+/* BOOK LAYOUT */
+#book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+}
+
+/* PAGE */
+.page {
+  width: 816px;   /* ~8.5in @96dpi */
+  height: 1056px; /* ~11in */
+  background: white;
+  margin: 20px 0;
+  padding: 40px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  position: relative;
+  page-break-after: always;
+}
+
+/* TYPES */
+.recipe { border-left: 10px solid #4CAF50; }
+.technique { border-left: 10px solid #2196F3; }
+.project { border-left: 10px solid #FF9800; }
+
+/* HEADER */
+header h1 {
+  margin: 0;
+}
+
+.tags {
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* CONTENT */
+.content {
+  margin-top: 20px;
+}
+
+/* PAGE NUMBER */
+.page-number {
+  position: absolute;
+  bottom: 20px;
+  right: 40px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+/* PRINT MODE */
+@media print {
+  body {
+    background: none;
+  }
+
+  #controls {
+    display: none;
+  }
+
+  .page {
+    margin: 0;
+    box-shadow: none;
+  }
+}

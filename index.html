@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Backcountry Cookbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="controls">
+  <button onclick="shufflePages()">Shuffle Pages</button>
+  <button onclick="sortByType()">Group by Type</button>
+</div>
+
+<div id="book">
+
+  <!-- RECIPE PAGE -->
+  <section class="page recipe" data-type="recipe" data-id="r1">
+    <header>
+      <h1>Venison Stew</h1>
+      <div class="tags">Stove • One-Pot • High Calorie</div>
+    </header>
+
+    <div class="content">
+      <h2>Ingredients</h2>
+      <ul>
+        <li>Venison</li>
+        <li>Potatoes</li>
+      </ul>
+
+      <h2>Steps</h2>
+      <ol>
+        <li>Brown meat</li>
+        <li>Simmer</li>
+      </ol>
+    </div>
+
+    <footer class="page-number"></footer>
+  </section>
+
+  <!-- TECHNIQUE PAGE -->
+  <section class="page technique" data-type="technique" data-id="t1">
+    <header>
+      <h1>Cold Soaking</h1>
+    </header>
+
+    <div class="content">
+      <p>Cold soaking allows you to prepare meals without fuel.</p>
+    </div>
+
+    <footer class="page-number"></footer>
+  </section>
+
+  <!-- PROJECT PAGE -->
+  <section class="page project" data-type="project" data-id="p1">
+    <header>
+      <h1>DIY Alcohol Stove</h1>
+    </header>
+
+    <div class="content">
+      <p>Build a lightweight stove using a soda can.</p>
+    </div>
+
+    <footer class="page-number"></footer>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
