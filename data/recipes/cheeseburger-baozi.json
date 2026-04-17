@@ -1,0 +1,75 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "",
+    "title": "Cheeseburger Baozi"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot",
+        "Oven Bag or Steamer Basket"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Flour"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "Dehydrated Ground Beef"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounce",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounce",
+          "item": "Mozzarella Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "Dehydrated Bell Peppers"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "Dehydrated Onions"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "Adapted For The Field From One Of My Grandmother’s Favorite Recipes, These Are Essentially A Meat And Cheese Meatball Wrapped In A Steamed Bread - What’s Not To Love?",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

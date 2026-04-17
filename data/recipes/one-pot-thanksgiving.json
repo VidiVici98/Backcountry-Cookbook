@@ -1,0 +1,69 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Thanksgiving Turkey"
+    },
+    "tag": "One-Pot",
+    "title": "One-Pot-Thanksgiving"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~15 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 3,
+          "unit": "ounce",
+          "item": "Stuffing Mix"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounce",
+          "item": "Instant Potatoes"
+        },
+        {
+          "quantity": 1,
+          "unit": "packet",
+          "item": "Turkey Gravy Mix"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "Dehydrated Vegetables"
+        },
+        {
+          "quantity": 1,
+          "unit": "Pouch",
+          "item": "Chicken"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Layer Instant Potatoes With Dehydrated Veggies Over Stuffing Mix In A Pot Or Bowl",
+        "Stir Powdered Gravy Mix Into A Pouch Of Chicken Before Spreading Over The Dry Ingredients",
+        "Pour In Boiling Water Without Mixing",
+        "Let Stand For 5 Minutes Or Until Fully Rehydrated"
+      ],
+      "note": "Ensure The Stuffing Is The Bottom Layer For A Moist, But Not Soggy Result"
+    }
+  },
+  "quote": "Spending The Holidays In The Field To Avoid Family, But Missing The Food? A Pot Of Potatoes, Chicken, Stuffing And Gravy Is The Homesick Cure You Need.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

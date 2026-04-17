@@ -1,0 +1,73 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "One-Pot",
+    "title": "Classic Chili Mac"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~15 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Dried Kidney Beans"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounce",
+          "item": "Dehydrated Ground Beef"
+        },
+        {
+          "quantity": 2,
+          "unit": "cup",
+          "item": "Macaroni"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounce",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Chili Powder"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Tomato Paste or Powder"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Pre-Soak Kidney Beans And Ground Beef For About 10 Minutes Before Bringing To Boil",
+        "Stir In Macaroni And Cook Until Al Dente",
+        "Next Add Tomato Paste And Chili Powder, Reduce Heat, And Let Simmer For 10 Minutes, Stirring Regularly"
+      ],
+      "note": "Conserve Your Fuel By Removing Entirely From Heat And Placing In An Insulated Sleeve"
+    }
+  },
+  "quote": "Enhancing Chili By Combining It With A Box Of Macaroni, Chili Mac Is Another Outdoorsman’s Classic.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

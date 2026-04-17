@@ -1,0 +1,68 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "No-Cook",
+    "title": "Cold Soak Smoothie"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~10 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Bottle"
+      ],
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "pouch",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 1,
+          "unit": "scoop",
+          "item": "Strawberry Protien Powder"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Freeze Dried Raspberries"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Freeze Dried Blackberries"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "Sugar"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Crush Freeze Dried Fruit Into A Fine Powder Inside A Plastic Bag",
+        "Pour Into A Bottle Of Cold Water And Shake Well",
+        "Let Sit For At Least 5 Minutes Before Consuming"
+      ],
+      "note": ""
+    }
+  },
+  "quote": "Not Every Meal Needs to be ‘Hearty’, Sometimes A Well Balanced Smoothie Is The Better Choice For Recovery From Long Hikes. And They Are Certainly A Great Addition To Short Hikes As Well.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

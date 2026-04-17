@@ -1,0 +1,64 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "",
+    "title": "Hearty Potato Chowder"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~15"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Instant Potatoes"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Cream-Style Corn"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "Bacon Bits"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounce",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "A Thick Potato Chowder Is The Only Soup I Ever Find Myself Craving. With Potatoes, Corn, Bacon, Ancd Cheese, It's Like A Mashed Loaded Potato In Terms Of Both Consistency and Flavor.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "No-Cook",
+    "title": "Chia Pudding"
+  },
+  "meta": {
+    "calories": 300,
+    "packedWeight": "oz",
+    "cookingTime": "Overnight"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Soak Jar"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Chia Seeds"
+        },
+        {
+          "quantity": 1,
+          "unit": "Package",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "Dried Raspberries"
+        },
+        {
+          "quantity": 1,
+          "unit": "scoop",
+          "item": "Vanilla Protien Powder"
+        },
+        {
+          "quantity": 2,
+          "unit": "Tablespoon",
+          "item": "Sugar"
+        },
+        {
+          "quantity": 16,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Mix And Let Sit Overnight Or Until A Pudding-Like Consistency Is Reached"
+      ],
+      "note": ""
+    }
+  },
+  "quote": "Treat Yourself To A Healthy And Delicious Breakfast With This Easy Overnight Chia Pudding.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "No-Cook",
+    "title": "Powdered Custard"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Soak Jar"
+      ],
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "pouch",
+          "item": "Carnation Esentials"
+        },
+        {
+          "quantity": 1,
+          "unit": "count",
+          "item": "Eggs"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "sugar"
+        },
+        {
+          "quantity": 1,
+          "unit": "pouch",
+          "item": "Vanilla Pudding Mix"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Nutmeg"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

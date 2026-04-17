@@ -1,0 +1,65 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "Vegetarian",
+    "title": "Cinnamon Rolls"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~30 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot",
+        "Oven Bag"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Pancake Mix"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Brown Sugar"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Butter"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "raisins"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Make A Soft Dough By Combining Pancake Mix With Water, Knead Into An Even Consistency And Roll Into A Thin Sheet",
+        "Sprinkle On Brown Sugar And Raisins And Roll Into A Log Before Slicing Into Individual Rounds",
+        "After Placing In A Sealed Oven BAg, Submerge In Boiling Water For 15 Minutes",
+        "Remove From Bag And Let Sit For Atleast 3 Minutes"
+      ],
+      "note": "Due To The Boil-In-Bag Method, These Won't Brown The Way They Would In An Oven. This Is Normal."
+    }
+  },
+  "quote": "Ready To Show Off Your Outdoor Cooking Skills With Delicious And Presentable Baked Goods? Then These Boil-In-The-Bag Cinnamon Rolls Are For You.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

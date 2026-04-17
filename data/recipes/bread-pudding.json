@@ -1,0 +1,74 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "Vegetarian",
+    "title": "Steamed Bread Pudding"
+  },
+  "meta": {
+    "calories": 400,
+    "packedWeight": "",
+    "cookingTime": "~15 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot",
+        "Oven Bag"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Stale Bread"
+        },
+        {
+          "quantity": 1,
+          "unit": "pouch",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "Powdered Eggs"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Baking Powder"
+        },
+        {
+          "quantity": 3,
+          "unit": "teaspoon",
+          "item": "Sugar"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Cinnamon"
+        },
+        {
+          "quantity": 1.5,
+          "unit": "tablespoon",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Tear Bread Into 1 Inch Cubes And Place Into An Oven Bag",
+        "Pour In A Thick Mixture Of Powdered Eggs, Carnation Essentials, Sugar and Water",
+        "Tie Shut And Let Sit An Hour Before Submerging In Boiling Water For 10-15 Minutes"
+      ],
+      "note": ""
+    }
+  },
+  "quote": "Bread Pudding Is One Of Those Great Depression Creations That Never Goes Out Of Style And It’s No Wonder Why.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

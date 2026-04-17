@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "",
+      "src": "../images/blank-placeholder.webp",
       "alt": ""
     },
     "tag": "",

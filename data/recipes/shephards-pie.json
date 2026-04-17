@@ -1,0 +1,64 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "One-Pot",
+    "title": "Simple Shepherd's Pie"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~15 Min "
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 3,
+          "unit": "ounce",
+          "item": "Instant Potatoes"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounce",
+          "item": "Dehydrated Ground Lamb or Beef"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Dehydrated Mixed Vegetables"
+        },
+        {
+          "quantity": 2,
+          "unit": "teaspoon",
+          "item": "Worcestershire Sauce"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Italian Seasonings"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": "Especially On Grueling Winter Hikes, A Shepherd's Pie Is A Great Recovery Meal Back At Camp."
+    }
+  },
+  "quote": "",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}
