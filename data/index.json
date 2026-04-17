@@ -18,48 +18,63 @@
   },
   {
     "type": "chapter-cover",
-    "file": "data/covers/campfire-cooking.json",
-    "title": "Campfire Cooking"
+    "file": "",
+    "title": "Foundations"
   },
   {
-    "type": "recipe",
-    "file": "data/recipes/almost-instant-cheescake.json",
-    "title": "Almost Instant Cheesecake"
+    "type": "content",
+    "file": "data/content/foundations/preface.json",
+    "title": "Preface"
   },
   {
-    "type": "recipe",
-    "file": "data/recipes/bean-burrito.json",
-    "title": "Bean Burrito"
+    "type": "content",
+    "file": "data/content/foundations/how-to-use.json",
+    "title": "How to Use This Book"
   },
   {
-    "type": "recipe",
-    "file": "data/recipes/breakfast-quesadillas.json",
-    "title": "Breakfast Quesadillas"
+    "type": "content",
+    "file": "data/content/foundations/field-philosophy.json",
+    "title": "Field Cooking Philosophy"
+  },  
+  {
+    "type": "content",
+    "file": "data/content/foundations/calories.json",
+    "title": "Calorie Density & Meal Design"
+  },  
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/sourcing-ingredients.json",
+    "title": "Sourcing Ingredients"
   },
   {
-    "type": "recipe",
-    "file": "data/recipes/campfire-muffins.json",
-    "title": "Campfire Baked Muffins"
+    "type": "content",
+    "file": "data/content/foundations/ingredients.json",
+    "title": "Ingredient Sourcing & Storage"
+  },
+  {
+    "type": "content",
+    "file": "data/content/foundations/meal-planning.json",
+    "title": "Backcountry Meal Planning"
+  },
+  {
+    "type": "content",
+    "file": "data/content/foundations/cook-systems.json",
+    "title": "Camp Kitchens"
+  },  
+  {
+    "type": "content",
+    "file": "data/content/foundations/logistics.json",
+    "title": "Fuel, Weight & Efficiency Tradeoffs"
+  },
+  {
+    "type": "content",
+    "file": "data/content/foundations/environmental-considerations.json",
+    "title": "Weather & Altitude Considerations"
   },
   {
     "type": "chapter-cover",
-    "file": "data/covers/backpacking-stoves.json",
-    "title": "Backpacking Stoves"
-  },
-  {
-    "type": "recipe",
-    "file": "data/recipes/garlic-parm-ramen.json",
-    "title": "Garlic Parmesan Ramen"
-  },
-  {
-    "type": "recipe",
-    "file": "data/recipes/jery-noodles.json",
-    "title": "Jerry Noodles"
-  },
-  {
-    "type": "recipe",
-    "file": "data/recipes/meatloaf.json",
-    "title": "Meatloaf"
+    "file": "data/covers/stoveless.json",
+    "title": "Stoveless Cooking"
   },
   {
     "type": "recipe",
@@ -78,23 +93,138 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/almost-instant-cheescake.json",
+    "title": "Almost Instant Cheesecake"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/bean-burrito.json",
+    "title": "Bean Burrito"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/garlic-parm-ramen.json",
+    "title": "Garlic Parmesan Ramen"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/jery-noodles.json",
+    "title": "Jerry Noodles"
+  },
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/backpacking-stoves.json",
+    "title": "Backpacking Stoves"
+  },
+  {
+    "type": "content",
+    "file": "data/backpacking-stoves/backpacking-stoves.json",
+    "title": "Types of Backpacking Stoves"
+  },
+  {
+    "type": "content",
+    "file": "data/backpacking-stoves/boil-only.json",
+    "title": "Boil-Only Cooking"
+  },
+  {
+    "type": "content",
+    "file": "data/backpacking-stoves/simmer.json",
+    "title": "Simmer Cooking Techniques"
+  },
+  {
+    "type": "content",
+    "file": "data/backpacking-stoves/pan-fry.json",
+    "title": "Pan Frying & Searing"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/breakfast-quesadillas.json",
+    "title": "Breakfast Quesadillas"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/meatloaf.json",
+    "title": "Meatloaf"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/red-lentil-sloppy-joes.json",
     "title": "Red Lentil Sloppy Joes"
   },
   {
     "type": "chapter-cover",
-    "file": "data/covers/sourcing-ingredients.json",
-    "title": "Sourcing Ingredients"
+    "file": "data/covers/campfire-cooking.json",
+    "title": "Campfire Cooking"
+  },
+  {
+    "type": "content",
+    "file": "data/fire-cooking/fire-safety.json",
+    "title": "Fire Safety & Ethics"
+  },
+  {
+    "type": "content",
+    "file": "data/fire-cooking/build-fire.json",
+    "title": "Mastering Fire Building"
+  },
+  {
+    "type": "content",
+    "file": "data/fire-cooking/coal-cooking.json",
+    "title": "Cooking Over Coals"
+  },
+  {
+    "type": "content",
+    "file": "data/fire-cooking/duck-ovens.json",
+    "title": "Dutch Ovens & Fire Baking"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/campfire-muffins.json",
+    "title": "Campfire Baked Muffins"
   },
   {
     "type": "chapter-cover",
-    "file": "data/covers/stoveless.json",
-    "title": "Stoveless Cooking"
+    "file": "data/covers/alternative-cooking.json",
+    "title": "Advanced & Alternative Cooking Methods"
+  },
+  {
+    "type": "content",
+    "file": "data/alternative-cooking/solar.json",
+    "title": "Solar Cooking"
+  },
+  {
+    "type": "content",
+    "file": "data/alternative-cooking/smoking-drying.json",
+    "title": "Smoking & Drying"
+  },
+  {
+    "type": "content",
+    "file": "data/alternative-cooking/dehydration.json",
+    "title": "Field Dehydration"
+  },
+  {
+    "type": "content",
+    "file": "data/alternative-cooking/sprouts.json",
+    "title": "Sprouts & Microgreens"
   },
   {
     "type": "chapter-cover",
     "file": "data/covers/water-chapter.json",
     "title": "Water Safety"
+  },
+  {
+    "type": "content",
+    "file": "data/water/water-illness.json",
+    "title": "Understanding Waterborne Illnesses"
+  },
+  {
+    "type": "content",
+    "file": "data/water/water-treatment.json",
+    "title": "Water Treatment Methods"
+  },
+  {
+    "type": "content",
+    "file": "data/water/field-hygiene.json",
+    "title": "Field Hygiene & Sanitation"
   },
   {
     "type": "reference",
