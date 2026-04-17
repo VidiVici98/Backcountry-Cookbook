@@ -1,0 +1,68 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Bean Burrito"
+    },
+    "tag": "Vegetarian",
+    "title": "Bean Burrito"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "None"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Refried Beans"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Black Olives"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Lettuce"
+        },
+        {
+          "quantity": 2,
+          "unit": "count",
+          "item": "Tortillas"
+        },
+        {
+          "quantity": 2,
+          "unit": "teaspoon",
+          "item": "Taco Seasoning"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Heat Pouch Of Refried Beans By Submerging In Boiling Water (Optional)",
+        "Mix Taco Seasoning Into The Bean Mixture And Squees Contents Onto Tortillas",
+        "Layer On Cheese, Olives, Lettuce And Other Toppings Of Choice"
+      ],
+      "note": ""
+    }
+  },
+  "quote": "Simple, Filling And Great Tasting, These Bean Burritos Are Heartier Than Most Other Wraps While Still Not Requiring Any Cooking And Taking Minimum Effort To Throw Together.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

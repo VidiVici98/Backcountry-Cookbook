@@ -1,0 +1,63 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Garlic Ramen"
+    },
+    "tag": "One-Pot",
+    "title": "Garlic Parmesan Ramen"
+  },
+  "meta": {
+    "calories": 390,
+    "packedWeight": "~3oz",
+    "cookingTime": "~5 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot or Soak Jar"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Instant Ramen"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Parmesan Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Olive Oil"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Garlic Powder"
+        },
+        {
+          "quantity": 16,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Remove And Discard Seasoning Packet",
+        "Allow To Rehydrate For 3-5 Minutes",
+        "Drain Excess Water And Mix In Remaining Ingredients"
+      ],
+      "note": "**May Or May Not Repell Vampires**"
+    }
+  },
+  "quote": "Simple, Yet Flavorful, This May Not Be As Glamorous As Some Of The Other Ramen Remixes, But Is A Major Enhancement Over Just Using The Included Seasoning Packet With Your Noodles.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

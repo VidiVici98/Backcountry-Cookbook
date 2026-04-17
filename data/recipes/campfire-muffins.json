@@ -1,0 +1,56 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/muffin-line-art.png",
+      "alt": "Campfire Muffins"
+    },
+    "tag": "Vegetarian",
+    "title": "Campfire Baked Muffins"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "8oz",
+    "cookingTime": "~20 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Large Pot with Lid",
+        "Smaller Nesting Pot or Mug",
+        "Dutch Oven (optional)"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Muffin Mix"
+        },
+        {
+          "quantity": 1,
+          "unit": "packet",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 4,
+          "unit": "oz",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Combine muffin mix, Carnation Essentials, and water.",
+        "Place mixture in nesting pot or mug.",
+        "Set inside larger pot and cover.",
+        "Place coals around and on top to bake evenly."
+      ],
+      "note": "Keep a wind barrier over the batter until cooling to ensure even baking."
+    }
+  },
+  "quote": "Who Doesn't Like Muffins? While They Can Be Tricky If You've Never Tried Baking in the Field, But Are More Than Worth It.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

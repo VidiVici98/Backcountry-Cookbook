@@ -1,0 +1,64 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Jerky Noodles"
+    },
+    "tag": "One-Pot",
+    "title": "Jerky Noodles"
+  },
+  "meta": {
+    "calories": 400,
+    "packedWeight": "~3oz",
+    "cookingTime": "~5 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot or Soak Jar"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Instant Ramen"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "Beef Jerky"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Peanut Butter Powder"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Stroganoff Seasoning Mix"
+        },
+        {
+          "quantity": 16,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Remove And Discard Seasoning Packet",
+        "Add Add Beef Jerky To Ramen And Pour Boiling Water Over It",
+        "Allow To Rehydrate For 3-5 Minutes",
+        "Drain Excess Water And Mix In Remaining Ingredients"
+      ],
+      "note": ""
+    }
+  },
+  "quote": "A Stroganoff Flavored Ramen With Rehydrated Beef Jerky, There’s No Wonder Why Jerky Noodles Are So Popular On The Trail.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

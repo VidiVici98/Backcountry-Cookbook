@@ -1,0 +1,56 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Sloppy Joes"
+    },
+    "tag": "Vegetarian",
+    "title": "Red Lentil Sloppy Joes"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Muffin Mix"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": ""
+        },
+        {
+          "quantity": 4,
+          "unit": "",
+          "item": ""
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

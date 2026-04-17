@@ -1,0 +1,65 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Meatloaf"
+    },
+    "tag": "Make Ahead",
+    "title": "Make Ahead Meatloaf"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~30 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dehydrator",
+        "Frying Pan"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Ground Beef"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": "Tomato Paste"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": "Bell Peppers"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": "Onions"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": "Ketchup"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Chop Vegetables And Saute Until Tender",
+        "Add Ground Beef And Brown Until Fully Cooked",
+        "Add Remaining Ingredients And Simmer For 15 Minutes",
+        "Spread Evenly On Dehydrator Tray And Dry For 10-12 Hours Or Until A Bark-Like Consistency Is Achieved"
+      ],
+      "note": "In The Field Simply Add Boiling Water And Rehydrate For 12-15 Minutes"
+    }
+  },
+  "quote": "Nothing Beats A Slab Of Meatloaf After A Long Day Of Putting In The Miles. Prepare At Home; Enjoy Anywhere.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

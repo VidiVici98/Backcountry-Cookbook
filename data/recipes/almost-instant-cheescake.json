@@ -1,0 +1,64 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Cheesecake"
+    },
+    "tag": "No-Cook",
+    "title": "Almost Instant Cheesecake"
+  },
+  "meta": {
+    "calories": 540,
+    "packedWeight": "",
+    "cookingTime": "~1 Hour"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Bowl or Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Jello Cheesecake Mix"
+        },
+        {
+          "quantity": 2,
+          "unit": "package",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 4,
+          "unit": "packets",
+          "item": "Instant Coffee"
+        },
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Mini Mint Oreos"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "For A Delicious Camp Dessert, You’ve Got To Try This No-Bake, No-Refrigeration Cheesecake. While Not Quite As Firm As A Traditional Cheesecake, These Set In Under An Hour And Taste Too Good For The Trail.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

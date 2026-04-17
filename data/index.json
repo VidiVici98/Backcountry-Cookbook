@@ -1,0 +1,103 @@
+[
+  {
+    "type": "cover",
+    "file": "data/covers/cookbook-front.json",
+    "title": "Backcountry Cookbook"
+  },
+  {
+    "type": "toc",
+    "title": "Table of Contents (Page 1)"
+  },
+  {
+    "type": "toc",
+    "title": "Table of Contents (Page 2)"
+  },
+  {
+    "type": "toc",
+    "title": "Table of Contents (Page 3)"
+  },
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/campfire-cooking.json",
+    "title": "Campfire Cooking"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/almost-instant-cheescake.json",
+    "title": "Almost Instant Cheesecake"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/bean-burrito.json",
+    "title": "Bean Burrito"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/breakfast-quesadillas.json",
+    "title": "Breakfast Quesadillas"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/campfire-muffins.json",
+    "title": "Campfire Baked Muffins"
+  },
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/backpacking-stoves.json",
+    "title": "Backpacking Stoves"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/garlic-parm-ramen.json",
+    "title": "Garlic Parmesan Ramen"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/jery-noodles.json",
+    "title": "Jerry Noodles"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/meatloaf.json",
+    "title": "Meatloaf"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/pina-colada-energy-balls.json",
+    "title": "Pina Colada Energy Balls"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/pizza-wraps.json",
+    "title": "Pizza Wraps"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/ramen-pad-thai.json",
+    "title": "Ramen Pad Thai"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/red-lentil-sloppy-joes.json",
+    "title": "Red Lentil Sloppy Joes"
+  },
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/sourcing-ingredients.json",
+    "title": "Sourcing Ingredients"
+  },
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/stoveless.json",
+    "title": "Stoveless Cooking"
+  },
+  {
+    "type": "chapter-cover",
+    "file": "data/covers/water-chapter.json",
+    "title": "Water Safety"
+  },
+  {
+    "type": "reference",
+    "title": "Reference Guide"
+  }
+]

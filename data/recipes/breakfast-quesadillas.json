@@ -1,0 +1,66 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Breakfast Quesadillas"
+    },
+    "tag": "",
+    "title": "Breakfast Quesadillas"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~10 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Powdered Eggs"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Cured Chorizo"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Onion Powder"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Bell Peppers"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "While Best Enjoyed Hot, These Breakfast Quesadillas Can Be Adapted To Cold Soaking As Well (Provided That The Powdered Eggs Are Pre-Cooked) And Feature Cured Chorizo For Added Protein And A Bold Flavor.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

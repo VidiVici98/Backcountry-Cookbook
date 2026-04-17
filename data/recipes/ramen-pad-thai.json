@@ -1,0 +1,69 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Fancy Ramen"
+    },
+    "tag": "One-Pot",
+    "title": "Ramen Pad Thai"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~5 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot or Soak Jar"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Instant Ramen"
+        },
+        {
+          "quantity": 1,
+          "unit": "pouch",
+          "item": "Chicken"
+        },
+        {
+          "quantity": 4,
+          "unit": "tablespoon",
+          "item": "Peanutbutter Powder"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Dehydrated Vegetables"
+        },        
+        {
+          "quantity": 1,
+          "unit": "splash",
+          "item": "Soy Sauce"
+        },
+        {
+          "quantity": 16,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Remove And Discard Seasoning Packet",
+        "Add Dehydrated Vegetables To Ramen And Pour Boiling Water Over It",
+        "Allow To Rehydrate For 3-5 Minutes",
+        "Drain Excess Water And Mix In Remaining Ingredients"
+      ],
+      "note": "Can Also Be Prepared Via Cold Soaking In ~20 Minutes"
+    }
+  },
+  "quote": "This Was The First Way I Ever Tried Upgrading My Ramen, And Not Only Did It Taste Good, But Was Incredibly Easy To Make.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

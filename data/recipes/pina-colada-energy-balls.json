@@ -1,0 +1,66 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Energy Balls"
+    },
+    "tag": "Make Ahead",
+    "title": "Pina Colada Energy Ballss"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~10 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Food Processor or Blender",
+        "",
+        ""
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Almonds"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Cashews"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Coconut"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Dried Pineapple"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Pitted Dates"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Soften Dates In Boiling Water",
+        "In A Food Processor, Pulse Nutes Until Finely Chopped",
+        "Add Dates And Pineapple And Pulse Until The Mixture Begins To Form Into A Paste",
+        "Shape Into Balls Or Bars And Coat With Finely Chopped Coconut To Prevent Sticking"
+      ],
+      "note": "Makes Approximately 20 One Inch Balls"
+    }
+  },
+  "quote": "These Tropically Inspired Energy Balls Are As Tasty As They Are Easy To Make And Will Give You The Energy You Need To Put In The Miles.",
+  "footer": {
+    "bookTitle": "Ultimate Guide to Backcountry Cooking",
+    "pageNumber": null
+  }
+}

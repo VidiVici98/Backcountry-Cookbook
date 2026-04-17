@@ -77,10 +77,12 @@ header h1 {
 }
 
 .hero img {
-  width: 100%;
+  width: 50%;
   height: 350px;
   object-fit: cover;
   border-bottom: 6px solid #333;
+  left: 50%;
+  transform: translateX(50%);
 }
 
 /* TITLE OVERLAY */
@@ -249,3 +251,317 @@ header h1 {
       text-transform: uppercase;
       color: #6b7280;
     }
+    .ref-header {
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+    }
+
+    .ref-title {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .ref-subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    .ref-section {
+      margin-top: 40px;
+    }
+
+    .ref-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .ref-table th,
+    .ref-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .ref-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      background: #f9fafb;
+    }
+
+    .ref-table tr:hover td {
+      background: #f3f4f6;
+    }
+
+    .ref-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .ref-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .ref-card-title {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .ref-card-value {
+      font-size: 14px;
+      color: #111827;
+    }
+    /* HEADER (simple, no hero replacement nonsense) */
+.variation-header {
+  text-align: center;
+  padding: 20px 40px 10px;
+}
+
+.variation-title {
+  font-size: 28px;
+  font-style: italic;
+}
+
+.variation-subtitle {
+  font-size: 12px;
+  color: #444;
+}
+
+/* VARIATION BLOCK */
+.variation {
+  margin-top: 10px;
+}
+
+/* NAME */
+.variation-name {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+/* TIGHTEN EXISTING GRID SPACING */
+.page.recipe.variations .content {
+  padding: 10px 40px 15px;
+  gap: 15px;
+}
+
+/* SEPARATOR (very subtle, matches your style) */
+.variation:not(:last-child)::after {
+  content: "";
+  display: block;
+  margin: 5px 40px;
+  border-bottom: 1px solid #bbb;
+}
+/* HEADER BAND — echoes your title plate style */
+.variation-header {
+  margin: 20px 40px 10px;
+  border: 3px groove #666;
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.variation-title {
+  font-size: 28px;
+  font-style: italic;
+}
+
+.variation-subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* VARIATION BLOCK */
+.variation {
+  margin-top: 10px;
+}
+
+/* NAME — acts like a section header */
+.variation-name {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 15px 40px 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #444;
+}
+
+/* TIGHTEN GRID */
+.page.recipe.variations .content {
+  padding: 10px 40px 15px;
+  gap: 15px;
+}
+
+/* LEFT SIDE */
+.page.recipe.variations .left ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.page.recipe.variations .left li {
+  margin-bottom: 3px;
+}
+
+/* RIGHT SIDE — reinforce boxed feel */
+.page.recipe.variations .right {
+  border: 1px solid #777;
+  background: rgba(255,255,255,0.6);
+}
+
+/* SEPARATOR — more “book-like” */
+.variation:not(:last-child)::after {
+  content: "✻";
+  display: block;
+  text-align: center;
+  margin: 5px 0;
+  color: #777;
+  font-size: 12px;
+}
+/* HERO-STYLE HEADER */
+.variation-hero {
+  height: 180px;
+  background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+              url('/images/texture_paper_dark.jpg');
+  background-size: cover;
+  background-position: center;
+  border-bottom: 6px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.variation-hero-inner {
+  text-align: center;
+  border: 3px groove #666;
+  padding: 10px 25px;
+  background: rgba(0,0,0,0.75);
+}
+
+.variation-title {
+  color: #fff;
+  font-size: 34px;
+  font-style: italic;
+}
+
+.variation-subtitle {
+  color: #ddd;
+  font-size: 14px;
+}
+
+/* VARIATION FRAME (key visual element) */
+.variation-frame {
+  margin: 20px 40px;
+  border: 2px solid #333;
+  padding: 10px 0 0;
+  background: rgba(255,255,255,0.6);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* NAME STRIP */
+.variation-name {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  background: #333;
+  color: #fff;
+  padding: 5px 0;
+  letter-spacing: 1px;
+}
+
+/* GRID ADJUSTMENT */
+.page.recipe.variations .content {
+  padding: 15px 30px 20px;
+  gap: 20px;
+}
+
+/* LEFT SIDE */
+.page.recipe.variations .left ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.page.recipe.variations .left li {
+  margin-bottom: 4px;
+}
+
+/* RIGHT SIDE */
+.page.recipe.variations .right {
+  border: 1px solid #555;
+  background: rgba(255,255,255,0.8);
+}
+
+/* DECORATIVE SEPARATOR BETWEEN FRAMES */
+.variation-frame:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 10px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ccc,
+    #ccc 5px,
+    #eee 5px,
+    #eee 10px
+  );
+}
+/* INTRO LINE */
+.variation-intro {
+  padding: 20px 40px 5px;
+  font-size: 13px;
+  font-style: italic;
+  color: #333;
+}
+
+/* VARIATION BLOCK */
+.variation {
+  margin-top: 10px;
+}
+
+/* NAME — subtle, not a banner */
+.variation-name {
+  padding: 0 40px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* USE EXISTING GRID, JUST TIGHTEN */
+.page.recipe.variations .content {
+  padding: 10px 40px 15px;
+  gap: 15px;
+}
+
+/* LIGHT SEPARATOR */
+.variation:not(:last-child)::after {
+  content: "";
+  display: block;
+  margin: 5px 40px;
+  border-bottom: 1px solid #ccc;
+}
