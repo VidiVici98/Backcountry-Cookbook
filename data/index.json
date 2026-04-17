@@ -118,22 +118,22 @@
   },
   {
     "type": "content",
-    "file": "data/backpacking-stoves/backpacking-stoves.json",
+    "file": "data/content/backpacking-stoves/backpacking-stoves.json",
     "title": "Types of Backpacking Stoves"
   },
   {
     "type": "content",
-    "file": "data/backpacking-stoves/boil-only.json",
+    "file": "data/content/backpacking-stoves/boil-only.json",
     "title": "Boil-Only Cooking"
   },
   {
     "type": "content",
-    "file": "data/backpacking-stoves/simmer.json",
+    "file": "data/content/backpacking-stoves/simmer.json",
     "title": "Simmer Cooking Techniques"
   },
   {
     "type": "content",
-    "file": "data/backpacking-stoves/pan-fry.json",
+    "file": "data/content/backpacking-stoves/pan-fry.json",
     "title": "Pan Frying & Searing"
   },
   {
@@ -163,17 +163,17 @@
   },
   {
     "type": "content",
-    "file": "data/fire-cooking/build-fire.json",
+    "file": "data/content/fire-cooking/build-fire.json",
     "title": "Mastering Fire Building"
   },
   {
     "type": "content",
-    "file": "data/fire-cooking/coal-cooking.json",
+    "file": "data/content/fire-cooking/coal-cooking.json",
     "title": "Cooking Over Coals"
   },
   {
     "type": "content",
-    "file": "data/fire-cooking/duck-ovens.json",
+    "file": "data/content/fire-cooking/duck-ovens.json",
     "title": "Dutch Ovens & Fire Baking"
   },
   {
@@ -188,12 +188,12 @@
   },
   {
     "type": "content",
-    "file": "data/alternative-cooking/solar.json",
+    "file": "data/content/alternative-cooking/solar.json",
     "title": "Solar Cooking"
   },
   {
     "type": "content",
-    "file": "data/alternative-cooking/smoking-drying.json",
+    "file": "data/content/alternative-cooking/smoking-drying.json",
     "title": "Smoking & Drying"
   },
   {
@@ -203,7 +203,12 @@
   },
   {
     "type": "content",
-    "file": "data/alternative-cooking/sprouts.json",
+    "file": "data/content/alternative-cooking/dehydration.json",
+    "title": "Field Dehydration"
+  },
+  {
+    "type": "content",
+    "file": "data/content/alternative-cooking/sprouts.json",
     "title": "Sprouts & Microgreens"
   },
   {
@@ -213,17 +218,17 @@
   },
   {
     "type": "content",
-    "file": "data/water/water-illness.json",
+    "file": "data/content/water/water-illness.json",
     "title": "Understanding Waterborne Illnesses"
   },
   {
     "type": "content",
-    "file": "data/water/water-treatment.json",
+    "file": "data/content/water/water-treatment.json",
     "title": "Water Treatment Methods"
   },
   {
     "type": "content",
-    "file": "data/water/field-hygiene.json",
+    "file": "data/content/water/field-hygiene.json",
     "title": "Field Hygiene & Sanitation"
   },
   {
