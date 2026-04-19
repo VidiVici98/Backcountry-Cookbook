@@ -1,9 +1,96 @@
 {
-  "id": "calorie-engineering",
+  "type": "page",
   "title": "Calorie Density & Meal Design",
-  "content": "High-calorie ingredients (.50+ calories per gram) support longer trips with less weight. Strategic meal planning maximizes energy availability during high-exertion days.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Nutrition",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "In the backcountry, calories are weight. The more energy you can carry per gram, the longer and harder you can go without resupply. High-calorie meal design is one of the most effective ways to improve efficiency without sacrificing performance."
+    },
+    {
+      "type": "paragraph",
+      "text": "Calorie density becomes critical as trip length and exertion increase. Foods that deliver more than 0.50 calories per gram reduce pack weight while still meeting energy demands, especially during sustained activity or elevation gain."
+    },
+    {
+      "type": "section",
+      "heading": "What High-Calorie Density Means",
+      "content": "Calorie density measures how much energy a food provides relative to its weight. The goal is to maximize usable energy while minimizing bulk and carried load."
+    },
+    {
+      "type": "table",
+      "headers": ["Food Type", "Approx. Calories per Gram", "Notes"],
+      "rows": [
+        ["Fats & Oils", "2.0 – 2.5+", "Highest density, ideal for boosting meals"],
+        ["Nuts & Nut Butters", "1.5 – 2.0", "Balanced, calorie-rich, easy to pack"],
+        ["Dry Carbs (Rice, Pasta)", "1.2 – 1.5", "Efficient base for meals"],
+        ["Dehydrated Meals", "1.0 – 1.5", "Convenient but varies widely"],
+        ["Fresh Foods", "0.2 – 0.8", "Low density, higher weight penalty"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Fats provide more than double the calories per gram compared to carbohydrates or protein, making them the most efficient way to increase calorie density."
+    },
+    {
+      "type": "section",
+      "heading": "Designing Efficient Meals",
+      "content": "Effective meal design combines calorie density with practicality—fuel use, prep time, and ease of cooking all matter in real conditions."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Use a carbohydrate base like rice, pasta, or ramen",
+        "Add fats such as oil, butter powder, or nut butter",
+        "Include protein for recovery and satiety",
+        "Minimize water-heavy ingredients unless necessary",
+        "Balance flavor to avoid menu fatigue over multiple days"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Energy Timing",
+      "content": "When you eat matters almost as much as what you eat. Strategic timing helps maintain steady energy levels and prevents crashes."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "During Activity",
+          "content": "Quick, accessible calories like snacks and simple carbs keep energy levels stable without requiring cooking."
+        },
+        {
+          "type": "section",
+          "heading": "After Activity",
+          "content": "Larger, calorie-dense meals help replenish energy stores and support recovery for the next day."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Low-calorie-density foods may seem appealing but can dramatically increase pack weight without meeting energy needs."
+    },
+    {
+      "type": "section",
+      "heading": "Practical Optimization",
+      "content": "Small adjustments can significantly increase the efficiency of your meals without adding complexity."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Add a tablespoon of oil to hot meals whenever possible",
+        "Choose powdered ingredients over fresh when practical",
+        "Pre-portion meals to avoid overpacking",
+        "Favor ingredients that serve multiple recipes",
+        "Test meals before trips to ensure palatability and performance"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "In the field, food is fuel—but the right fuel makes everything easier."
+    }
+  ]
 }

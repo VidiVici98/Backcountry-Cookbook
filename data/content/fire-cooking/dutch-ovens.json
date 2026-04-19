@@ -1,9 +1,115 @@
 {
-  "id": "baking",
-  "title": "Dutch Oven & Fire Baking",
-  "content": "Dutch ovens and cast iron enable baking and braising over fire. Manage heat from below and above for breads, desserts, and slow-cooked meals.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "type": "content",
+  "title": "Dutch Ovens & Fire Baking",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Dutch ovens and cast iron open up full baking and braising capability in the backcountry. With proper heat management, you can produce bread, desserts, and slow-cooked meals directly over fire."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike stove-based cooking, fire baking relies on managing radiant heat from both above and below. This dual heat environment allows for even baking, crust formation, and slow, consistent cooking in rugged conditions."
+    },
+    {
+      "type": "section",
+      "heading": "Why Dutch Ovens Work",
+      "content": "Cast iron retains and distributes heat evenly, making it ideal for cooking that requires stability over time rather than quick bursts of heat."
+    },
+    {
+      "type": "list",
+      "items": [
+        "High heat retention for steady cooking",
+        "Even heat distribution across thick walls",
+        "Ability to bake, roast, and braise",
+        "Works directly over coals or open fire",
+        "Durable and field-reliable under harsh conditions"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Heat Management Principles",
+      "content": "Successful fire baking depends on controlling heat from both directions. The balance between top and bottom heat determines cooking results."
+    },
+    {
+      "type": "table",
+      "headers": ["Heat Source", "Function", "Effect on Food"],
+      "rows": [
+        ["Bottom Heat", "Coals beneath oven", "Browning, crust formation"],
+        ["Top Heat", "Coals on lid", "Even baking, top crust development"],
+        ["Radiant Heat", "Surrounding fire", "Overall temperature stability"],
+        ["Insulated Heat", "Lid seal and cast iron", "Moisture retention, slow cook"],
+        ["Direct Flame (limited use)", "Brief exposure", "Preheating or rapid adjustments"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "A good rule of thumb: more coals on the lid than under the oven for baking applications like bread or desserts."
+    },
+    {
+      "type": "section",
+      "heading": "Common Dutch Oven Applications",
+      "content": "Dutch ovens are versatile tools that extend far beyond simple baking."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Breads",
+          "content": "Even heat and steam retention produce crusty, evenly baked loaves."
+        },
+        {
+          "type": "section",
+          "heading": "Desserts",
+          "content": "Cakes, cobblers, and sweet bakes benefit from controlled top heat."
+        },
+        {
+          "type": "section",
+          "heading": "Braising",
+          "content": "Slow cooking tough cuts of meat into tender, flavorful meals."
+        },
+        {
+          "type": "section",
+          "heading": "One-Pot Meals",
+          "content": "Stews, chili, and mixed dishes cooked entirely in a single vessel."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Coal Placement Strategy",
+      "content": "Coal placement is the primary control mechanism for temperature regulation in fire baking."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Evenly distribute coals under the base for stable bottom heat",
+        "Place coals on the lid for controlled top-down baking",
+        "Rotate oven periodically for even heat exposure",
+        "Adjust coal quantity based on ambient temperature",
+        "Reposition coals to prevent hot spots"
+      ]
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Cast iron seasoned and preheated",
+        "Coal supply sufficient for full cook duration",
+        "Stable fire base or coal bed prepared",
+        "Lid lifter or safe handling tool available",
+        "Wind conditions assessed and managed"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Uneven coal distribution is the most common cause of burnt bottoms or undercooked centers in Dutch oven cooking."
+    },
+    {
+      "type": "quote",
+      "text": "Fire baking is not about heat—it’s about balance."
+    }
+  ]
 }

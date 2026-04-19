@@ -1,9 +1,81 @@
 {
-  "id": "dehydration",
+  "id": "field-dehydration-systems",
   "title": "Field Dehydration Systems",
-  "content": "Dehydration removes moisture to extend shelf life and reduce weight. Sun drying, open-air drying, and DIY dehydrators create lightweight meal components.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backcountry Food Preservation",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Dehydration is one of the most effective methods for reducing food weight and extending shelf life in the backcountry. By removing moisture, foods become lighter, more compact, and more stable for long-duration trips."
+    },
+    {
+      "type": "section",
+      "heading": "Why Dehydrate Food",
+      "content": "Dehydrated foods reduce pack weight while preserving nutritional density and enabling flexible meal construction in the field."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Reduces overall pack weight significantly",
+        "Extends food shelf life without refrigeration",
+        "Simplifies meal planning and portioning",
+        "Allows pre-prepared, fast-cook ingredients"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Sun Drying",
+      "content": "Sun drying uses natural heat and airflow to slowly remove moisture from food over time."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Requires consistent dry, warm conditions",
+        "Low equipment requirements",
+        "Slow process dependent on weather",
+        "Best suited for herbs, fruits, and thin slices"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Sun drying is highly environment-dependent and unreliable in humid or cold climates."
+    },
+    {
+      "type": "section",
+      "heading": "Open-Air Drying",
+      "content": "Open-air drying uses ambient airflow and controlled spacing to accelerate moisture loss."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Requires good ventilation and low humidity",
+        "Often combined with mesh racks or screens",
+        "Vulnerable to insects and contamination",
+        "Suitable for low-moisture foods"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "DIY Dehydrators",
+      "content": "Improvised dehydrators use heat sources such as stoves, solar setups, or controlled airflow systems to accelerate drying."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Faster and more consistent than passive methods",
+        "Requires careful temperature control",
+        "Can be powered by stove heat or solar exposure",
+        "Better suited for larger batches of food"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Improper dehydration can lead to spoilage, mold growth, or unsafe food storage. Ensure full moisture removal before storage."
+    },
+    {
+      "type": "quote",
+      "text": "In the field, weight is survival. Dehydration converts bulk into mobility."
+    }
+  ]
 }

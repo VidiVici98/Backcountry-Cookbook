@@ -1,9 +1,77 @@
 {
-  "id": "treatment-methods",
+  "id": "water-treatment-methods",
   "title": "Water Treatment Methods",
-  "content": "Boiling, filtration, UV treatment, and chemical purification each offer tradeoffs in speed, reliability, and weight. Choose based on trip context and water quality.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backcountry Safety",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Backcountry water treatment is essential for preventing illness. Different methods offer tradeoffs in speed, weight, reliability, and energy use."
+    },
+    {
+      "type": "section",
+      "heading": "Boiling",
+      "content": "Boiling is one of the most reliable methods for neutralizing pathogens when performed correctly."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Kills bacteria, viruses, and protozoa",
+        "Requires fuel and stove time",
+        "No filtration of sediment or chemicals",
+        "Effective at all elevations (longer boil time at altitude)"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Bring water to a rolling boil; do not rely on brief simmering."
+    },
+    {
+      "type": "section",
+      "heading": "Filtration",
+      "content": "Filters physically remove pathogens and particulates from water using micro-pore membranes."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Fast and convenient for group use",
+        "Effective against bacteria and protozoa",
+        "Does not reliably remove viruses unless advanced system is used",
+        "Requires maintenance and can clog in silty water"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "UV Treatment",
+      "content": "UV devices neutralize microorganisms using ultraviolet light exposure."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Lightweight and fast treatment time",
+        "Requires clear water for effectiveness",
+        "Dependent on batteries or charging",
+        "Less effective in very cold or turbid conditions"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Chemical Purification",
+      "content": "Chemical treatments use oxidizing agents to deactivate pathogens over time."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Lightweight and inexpensive",
+        "Effective against most bacteria and viruses",
+        "Longer wait times required (30–120 minutes typical)",
+        "Can leave taste or require neutralizing additives"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "Use multiple methods in high-risk environments for redundancy, especially in unknown water sources."
+    }
+  ]
 }

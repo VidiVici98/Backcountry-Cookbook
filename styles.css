@@ -1,3 +1,25 @@
+@page {
+  size: letter;
+  margin: 0;
+}
+
+/* PRINT MODE */
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  #controls {
+    display: none;
+  }
+
+  .page {
+    box-shadow: none;
+  }
+}
+
+
 body {
   background: #ccc;
   font-family: serif;
@@ -18,7 +40,6 @@ body {
   height: 1056px; /* ~11in */
   background: white;
   margin: 20px 0;
-  padding: 40px;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
   position: relative;
   page-break-after: always;
@@ -48,22 +69,6 @@ header h1 {
   font-size: 0.9em;
   color: #333;
 }
-
-/* PRINT MODE */
-@media print {
-  body {
-    background: none;
-  }
-
-  #controls {
-    display: none;
-  }
-
-  .page {
-    margin: 0;
-    box-shadow: none;
-  }
-}
 .page.recipe {
   width: 816px;
   min-height: 1056px;
@@ -86,7 +91,10 @@ header h1 {
   left: 50%;
   transform: translateX(50%);
 }
-
+.cover-template img {
+  width: 100%;
+  height: 100%;
+}
 /* TITLE OVERLAY */
 .title {
   position: absolute;

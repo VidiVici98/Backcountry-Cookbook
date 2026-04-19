@@ -1,9 +1,96 @@
 {
-  "id": "field-philosophy",
+  "type": "page",
   "title": "Field Cooking Philosophy",
-  "content": "Successful backcountry cooking balances nutrition, weight, fuel efficiency, and morale. Choose systems and recipes that align with your priorities and terrain.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Foundations",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Backcountry cooking is not about replicating a home kitchen—it is about making deliberate tradeoffs between weight, fuel, time, nutrition, and morale. The goal is not perfection, but consistency and reliability in the field."
+    },
+    {
+      "type": "paragraph",
+      "text": "Every decision—what you carry, how you cook, and what you eat—should support your overall objective for the trip. A weekend hike, a multi-day trek, and a survival scenario all demand different approaches, even if they use similar tools."
+    },
+    {
+      "type": "section",
+      "heading": "The Core Tradeoffs",
+      "content": "Effective field cooking comes down to balancing competing priorities. You cannot maximize everything at once, so you must choose what matters most for your situation."
+    },
+    {
+      "type": "table",
+      "headers": ["Priority", "What It Gains", "What It Costs"],
+      "rows": [
+        ["Lightweight", "Faster movement, less fatigue", "Reduced food variety and comfort"],
+        ["Calorie Density", "Sustained energy output", "Often less fresh or appealing meals"],
+        ["Fuel Efficiency", "Longer cooking capability", "More planning and limited techniques"],
+        ["Speed", "Less downtime, simpler routine", "Less flavor and complexity"],
+        ["Morale", "Better mental state, enjoyment", "Extra weight, fuel, and prep time"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "There is no universally “correct” setup—only what works best for your specific trip, environment, and personal tolerance for discomfort."
+    },
+    {
+      "type": "section",
+      "heading": "Cook System Alignment",
+      "content": "Your stove, cookware, and recipes should all support the same philosophy. Mismatched systems create inefficiency and frustration."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Boil-only systems pair best with dehydrated or instant meals",
+        "Simmer-capable stoves enable sauces and layered cooking",
+        "Frying setups require additional fuel and stable cookware",
+        "Cold meal strategies eliminate fuel but reduce variety",
+        "Hybrid systems allow flexibility but increase complexity"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Efficiency vs. Experience",
+      "content": "Some trips demand strict efficiency, while others benefit from comfort and enjoyment. Understanding when to prioritize each is key."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Efficiency-Focused",
+          "content": "Minimal cooking, fast meals, and strict fuel control. Ideal for long-distance or high-output trips."
+        },
+        {
+          "type": "section",
+          "heading": "Experience-Focused",
+          "content": "Richer meals, more cooking techniques, and higher morale. Ideal for basecamps or shorter trips."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Overcomplicating your food system is one of the fastest ways to waste fuel and time in the field."
+    },
+    {
+      "type": "section",
+      "heading": "Adaptability",
+      "content": "Conditions change. Weather, fatigue, and unexpected delays all impact your ability to cook. Your system should be flexible enough to handle those shifts."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Have at least one no-cook or low-effort meal option",
+        "Plan for reduced fuel efficiency in wind or cold",
+        "Carry backup food that requires minimal preparation",
+        "Adjust portion sizes based on exertion level",
+        "Know when to simplify instead of pushing complexity"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The best field cooking system is the one that keeps you fueled, efficient, and mentally sharp when it matters most."
+    }
+  ]
 }

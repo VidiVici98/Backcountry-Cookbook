@@ -1,9 +1,122 @@
 {
-  "id": "choose-system",
+  "type": "page",
   "title": "Choosing Your Cooking System",
-  "content": "Select a cooking method based on trip length, terrain, group size, fuel access, and meal preferences. Each system offers distinct tradeoffs.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backpacking Stoves",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Your cooking system defines how you eat in the backcountry. It impacts weight, fuel usage, meal complexity, and overall efficiency. The right choice depends on your trip—not on what works best in isolation."
+    },
+    {
+      "type": "paragraph",
+      "text": "No system is universally superior. Each has tradeoffs in speed, control, reliability, and flexibility. Matching your cooking method to your environment, trip length, and food strategy is what creates a reliable setup."
+    },
+    {
+      "type": "section",
+      "heading": "Primary System Options",
+      "content": "Most backcountry cooking approaches fall into a few core systems, each suited to different priorities and conditions."
+    },
+    {
+      "type": "table",
+      "headers": ["System", "Strengths", "Limitations"],
+      "rows": [
+        ["Canister Stove", "Fast, convenient, easy to use", "Reduced cold performance, fuel tracking required"],
+        ["Alcohol Stove", "Lightweight, simple, silent", "Slow boil times, limited control"],
+        ["Liquid Fuel Stove", "Reliable in cold, powerful output", "Heavier, requires maintenance"],
+        ["Integrated Systems", "Efficient, wind-resistant, quick boil", "Less versatile for real cooking"],
+        ["Cold Soak", "No fuel needed, minimal weight", "Limited meal options, no hot food"],
+        ["Campfire", "No carried fuel, natural heat source", "Unreliable, location and regulation dependent"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Your stove is only part of the system—fuel, cookware, and meal design all need to align with it."
+    },
+    {
+      "type": "section",
+      "heading": "Key Decision Factors",
+      "content": "Choosing the right system starts with understanding your constraints and priorities."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Trip length and total fuel requirements",
+        "Terrain and environmental conditions (wind, elevation, temperature)",
+        "Group size and shared cooking needs",
+        "Meal complexity and cooking techniques required",
+        "Fuel availability and resupply options"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "System Tradeoffs",
+      "content": "Each approach emphasizes different aspects of performance. Understanding these tradeoffs helps avoid mismatched setups."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Efficiency & Speed",
+          "content": "Canister and integrated systems excel at fast boiling and simple meal routines."
+        },
+        {
+          "type": "section",
+          "heading": "Control & Versatility",
+          "content": "Liquid fuel and some canister stoves allow simmering, frying, and more complex cooking."
+        },
+        {
+          "type": "section",
+          "heading": "Weight & Simplicity",
+          "content": "Alcohol stoves and cold soak systems minimize carried weight and mechanical complexity."
+        },
+        {
+          "type": "section",
+          "heading": "Independence",
+          "content": "Campfire-based cooking reduces reliance on carried fuel but depends heavily on environment and legality."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Do not rely on a system that depends on conditions you cannot guarantee—especially weather or fire availability."
+    },
+    {
+      "type": "section",
+      "heading": "Matching System to Trip Type",
+      "content": "Different trips benefit from different cooking strategies based on priorities and constraints."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Short trips: prioritize convenience and comfort",
+        "Long-distance hikes: prioritize weight and fuel efficiency",
+        "Cold environments: prioritize reliability and fuel performance",
+        "Group trips: prioritize scalability and shared cooking",
+        "Minimalist trips: prioritize simplicity and no-cook options"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Practical Selection Tips",
+      "content": "A well-chosen system should feel natural to use and hold up under real conditions."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Test your full cooking system before the trip",
+        "Understand your fuel consumption under expected conditions",
+        "Ensure compatibility between stove, pot, and wind protection",
+        "Carry backup ignition or alternative cooking options",
+        "Choose a system you can operate easily when tired or stressed"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The best cooking system is the one that works every time, with the least effort, under the worst conditions you expect to face."
+    }
+  ]
 }

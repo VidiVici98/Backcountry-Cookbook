@@ -1,9 +1,68 @@
 {
-  "id": "water-risks",
+  "id": "waterborne-illness-risks",
   "title": "Waterborne Illness Risks",
-  "content": "Untreated water carries pathogens: giardia, cryptosporidium, bacteria. Understand risks based on water source and filtration or treatment requirements.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backcountry Safety",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Untreated backcountry water can carry harmful pathogens that lead to serious illness. Understanding risks and treatment methods is essential for safe field travel."
+    },
+    {
+      "type": "paragraph",
+      "text": "Even clear, cold, fast-moving water can contain microscopic organisms. Contamination often comes from wildlife, upstream human activity, and environmental runoff."
+    },
+    {
+      "type": "section",
+      "heading": "Common Waterborne Pathogens",
+      "content": "Backcountry water sources may contain protozoa, bacteria, and viruses depending on location and exposure risk."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Giardia (protozoa causing prolonged gastrointestinal illness)",
+        "Cryptosporidium (highly resistant protozoa)",
+        "E. coli (bacterial contamination from fecal matter)",
+        "Norovirus (highly contagious viral illness in some regions)"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Symptoms of Infection",
+      "content": "Symptoms typically appear within hours to days depending on pathogen type and exposure level."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Nausea and vomiting",
+        "Diarrhea (sometimes severe or prolonged)",
+        "Abdominal cramping",
+        "Fatigue and dehydration",
+        "Fever in some bacterial infections"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Even a small amount of contaminated water can cause illness. Always treat water unless you are certain of its safety."
+    },
+    {
+      "type": "section",
+      "heading": "Prevention Methods",
+      "content": "Multiple redundant strategies reduce risk in remote environments."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Filter water using a 0.1–0.2 micron filter",
+        "Boil water for at least 1 minute (longer at high altitude)",
+        "Use chemical treatment (chlorine dioxide or iodine)",
+        "Avoid collecting water downstream from trails or camps",
+        "Source water from moving streams when possible"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The safest water in the backcountry is the water you’ve treated yourself."
+    }
+  ]
 }

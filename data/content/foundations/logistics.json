@@ -1,9 +1,96 @@
 {
-  "id": "fuel-logistics",
+  "type": "content",
   "title": "Fuel, Weight & Efficiency Tradeoffs",
-  "content": "Every cooking system involves tradeoffs between fuel weight, efficiency, meal variety, prep time, and reliability. Understand your priorities before committing to a system.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Every cooking system is a tradeoff between fuel weight, efficiency, meal capability, and reliability. There is no universally optimal setup—only what fits your trip, terrain, and priorities."
+    },
+    {
+      "type": "paragraph",
+      "text": "A system that excels in one area almost always sacrifices another. Ultralight setups reduce carried weight but limit meal complexity. More capable systems expand what you can cook but increase pack weight, fuel demand, and setup time. Understanding these tradeoffs allows you to intentionally choose your constraints instead of discovering them in the field."
+    },
+    {
+      "type": "section",
+      "heading": "Core Tradeoff Categories",
+      "content": "Most decisions fall into a few key categories. Knowing how they interact helps you avoid inefficient or mismatched systems."
+    },
+    {
+      "type": "table",
+      "headers": ["Factor", "Lightweight Focus", "Performance Focus"],
+      "rows": [
+        ["Fuel Weight", "Minimal fuel, highly efficient methods", "Higher fuel usage for cooking flexibility"],
+        ["Meal Variety", "Limited (boil-only, cold soak)", "Wide range (frying, simmering, baking)"],
+        ["Prep Time", "Very fast, minimal steps", "Longer prep and active cooking"],
+        ["Gear Weight", "Minimal gear (pot + stove or less)", "Additional cookware (pan, lid, utensils)"],
+        ["Reliability", "Fewer failure points", "More components = more potential issues"],
+        ["Morale Impact", "Functional but repetitive meals", "Higher morale from varied, hot food"]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Fuel Efficiency vs Capability",
+      "content": "Fuel efficiency improves when heat is controlled and contained. Simple boiling systems waste less fuel than frying or simmering, which require sustained heat and greater attention."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Boil-only systems maximize fuel efficiency and simplicity",
+        "Simmering increases fuel use but enables better flavor development",
+        "Frying consumes the most fuel due to sustained high heat",
+        "Wind exposure can double fuel consumption if unmanaged",
+        "Lids and wind barriers dramatically improve efficiency"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "The fastest way to reduce fuel weight is not a better stove—it’s choosing meals that require less cooking."
+    },
+    {
+      "type": "section",
+      "heading": "System Weight vs Total Carry Weight",
+      "content": "A heavier stove system can sometimes reduce total pack weight if it improves fuel efficiency over a long trip. Conversely, an ultralight setup may require carrying more fuel depending on usage."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Short Trips (1–3 Days)",
+          "content": "Minimize setup and complexity. Fuel weight is low, so simplicity often wins over efficiency."
+        },
+        {
+          "type": "section",
+          "heading": "Long Trips (4+ Days)",
+          "content": "Efficiency becomes more important. Fuel savings compound over time and can outweigh heavier gear."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "When to Prioritize Each Approach",
+      "content": "Choosing the right balance depends on your trip conditions and personal priorities."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Prioritize lightweight systems for fast-paced or high-mileage trips",
+        "Prioritize efficiency for long-duration or fuel-limited routes",
+        "Prioritize capability when cooking is part of the experience",
+        "Adjust based on weather, elevation, and wind exposure",
+        "Match your system to your least forgiving constraint"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem."
+    },
+    {
+      "type": "quote",
+      "text": "You’re not choosing the best system—you’re choosing what you’re willing to give up."
+    }
+  ]
 }

@@ -1,9 +1,115 @@
 {
-  "id": "fire-safety",
+  "type": "content",
   "title": "Campfire Safety & Ethics",
-  "content": "Campfire cooking requires knowledge of fire regulations, Leave No Trace principles, and safety protocols. Understand local restrictions and minimize impact.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Campfire cooking comes with responsibility. Beyond building and cooking skills, you need to understand regulations, environmental impact, and safety practices that protect both people and the land."
+    },
+    {
+      "type": "paragraph",
+      "text": "Not all environments allow campfires, and even where they are permitted, conditions can change quickly due to weather, fire danger levels, or local restrictions. Responsible fire use means knowing when not to light a fire at all."
+    },
+    {
+      "type": "section",
+      "heading": "Fire Regulations & Local Restrictions",
+      "content": "Fire rules vary widely depending on land management, season, and environmental conditions. Always verify current restrictions before planning a fire-based cooking system."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Check local fire bans and seasonal restrictions",
+        "Follow posted regulations in parks and wilderness areas",
+        "Respect wildfire risk levels and red flag warnings",
+        "Understand permit requirements where applicable",
+        "Assume fires may be prohibited during dry or windy conditions"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Ignorance of fire restrictions is not an excuse. Illegal fires can lead to fines, area closures, or serious wildfire consequences."
+    },
+    {
+      "type": "section",
+      "heading": "Leave No Trace Principles",
+      "content": "Ethical campfire use minimizes long-term environmental impact and preserves natural areas for others."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Use established fire rings when available",
+        "Keep fires small and controlled",
+        "Burn only natural, local wood when permitted",
+        "Reduce fire to ash before leaving site",
+        "Ensure all embers are fully extinguished"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Fire Safety Protocols",
+      "content": "A safe campfire is actively managed from ignition to full extinguishment. Negligence at any stage increases risk significantly."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Clear a wide area of flammable material before lighting",
+        "Keep water or extinguishing material nearby at all times",
+        "Never leave a fire unattended",
+        "Monitor wind conditions continuously",
+        "Fully extinguish with water, stir ash, and repeat until cold"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Risk Factor", "Hazard", "Mitigation"],
+      "rows": [
+        ["Wind", "Spreads embers rapidly", "Build windbreaks and monitor conditions"],
+        ["Dry vegetation", "High ignition potential", "Clear wide safety zone"],
+        ["Unattended fire", "Loss of control", "Constant supervision required"],
+        ["Residual heat", "Reignition risk", "Soak and stir ashes thoroughly"],
+        ["Overbuilding fire", "Excess fuel and heat", "Keep fire size minimal for cooking needs"]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Ethical Cooking Mindset",
+      "content": "Good campfire ethics go beyond rules—they reflect respect for land, wildlife, and other users."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Minimize Impact",
+          "content": "Use the smallest effective fire and avoid unnecessary burn scars or resource depletion."
+        },
+        {
+          "type": "section",
+          "heading": "Respect Conditions",
+          "content": "Adapt your cooking system to weather, dryness, and regional fire sensitivity."
+        },
+        {
+          "type": "section",
+          "heading": "Preserve Sites",
+          "content": "Leave fire rings clean, restored, and indistinguishable from natural surroundings."
+        },
+        {
+          "type": "section",
+          "heading": "Protect Others",
+          "content": "Avoid smoke drift into campsites, trails, or shared areas whenever possible."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "The most ethical fire is often the one you decide not to light."
+    },
+    {
+      "type": "quote",
+      "text": "A responsible fire leaves no trace—only memories, not marks."
+    }
+  ]
 }

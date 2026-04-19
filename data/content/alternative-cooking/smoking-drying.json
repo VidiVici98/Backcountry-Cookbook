@@ -1,9 +1,76 @@
 {
-  "id": "smoking-drying",
+  "id": "smoking-and-drying-techniques",
   "title": "Smoking & Drying Techniques",
-  "content": "Preserve fish, game, and plant materials through smoking and drying. Create portable, shelf-stable, calorie-dense provisions for extended trips.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backcountry Food Preservation",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Smoking and drying are traditional preservation methods used to extend the shelf life of fish, game, and plant materials. These techniques reduce moisture content while adding flavor and improving storage stability for extended field use."
+    },
+    {
+      "type": "section",
+      "heading": "Why Smoke and Dry Food",
+      "content": "Combining smoke exposure with dehydration creates calorie-dense, lightweight provisions that are resistant to spoilage and suitable for long-duration travel."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Extends shelf life without refrigeration",
+        "Reduces food weight for transport",
+        "Adds flavor and preserves nutritional density",
+        "Improves food stability in variable field conditions"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Cold Smoking",
+      "content": "Cold smoking exposes food to smoke without cooking it, primarily for preservation and flavor infusion."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Low temperature smoke exposure",
+        "Requires pre-dried or cured food",
+        "Best for fish, jerky, and some plant materials",
+        "Does not fully cook food—requires prior safety preparation"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Hot Smoking",
+      "content": "Hot smoking combines heat and smoke to cook and preserve food simultaneously."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Cooks food while reducing moisture content",
+        "Faster than cold smoking methods",
+        "Requires fuel and controlled heat source",
+        "Suitable for fish, meats, and dense plant foods"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Field Drying Integration",
+      "content": "Smoking is often combined with dehydration techniques to ensure long-term storage stability."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Pre-dry food before smoking when possible",
+        "Maintain airflow to prevent spoilage",
+        "Rotate pieces for even exposure",
+        "Avoid contamination from insects or debris"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Improper smoking or insufficient drying can lead to spoilage or unsafe food storage. Ensure full preservation before long-term packing."
+    },
+    {
+      "type": "quote",
+      "text": "Smoke is both preservation and signal—turning perishability into endurance."
+    }
+  ]
 }

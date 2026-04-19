@@ -333,7 +333,6 @@ function renderContent(data) {
     page.className = 'page';
     page.style.position = 'static';
     page.style.height = 'auto'; // Allow to grow during measurement
-    page.style.overflow = 'visible'; // Allow overflow during measurement
     
     const wrapper = document.createElement('div');
     wrapper.style.padding = '40px';
@@ -400,7 +399,8 @@ function renderContent(data) {
   document.body.removeChild(tempContainer);
 
   // Build result with actual page styling
-  const result = document.createElement('div');
+  const result = document.createElement('section');
+  result.className = 'page';
   pages.forEach(({ page, wrapper }) => {
     // Reset page to fixed dimensions
     page.style.position = 'relative';
@@ -417,6 +417,40 @@ function renderContent(data) {
 // MAIN ENGINE
 // -----------------------------
 
+// Helper: count pages in rendered element
+function countPages(el) {
+  if (el.classList && el.classList.contains('page')) {
+    return 1;
+  }
+  return Array.from(el.children || []).filter(child => child.classList && child.classList.contains('page')).length || 0;
+}
+
+// Helper: add page number footer to page
+function addPageFooter(page, pageNum) {
+  let footer = page.querySelector('.page-number');
+  if (!footer) {
+    footer = document.createElement('div');
+    footer.className = 'page-number';
+    page.appendChild(footer);
+  }
+  footer.textContent = pageNum;
+}
+
+// Helper: get all page elements from a rendering result
+function getAllPages(el) {
+  const pages = [];
+  if (el.classList && el.classList.contains('page')) {
+    pages.push(el);
+  } else if (el.children) {
+    Array.from(el.children).forEach(child => {
+      if (child.classList && child.classList.contains('page')) {
+        pages.push(child);
+      }
+    });
+  }
+  return pages;
+}
+
 async function initManifestRender() {
   const manifest = await loadManifest();
   if (!manifest.length) return;
@@ -427,60 +461,215 @@ async function initManifestRender() {
 
   if (!book || !recipeTemplate || !coverTemplate) return;
 
-  const staticTocs = Array.from(document.querySelectorAll('section.page'))
-    .filter(p => p.querySelector('.toc-nav'))
-    .map(p => p.cloneNode(true));
-
   const reference = document.querySelector('#reference-guide');
   const referenceCopy = reference ? reference.cloneNode(true) : null;
 
-  const pages = [];
-  let tocIndex = 0;
-
+  // Build page structure from manifest
+  const pageStructure = [];
   for (const entry of manifest) {
-    if (entry.type === 'cover') pages.push({ type: 'cover', file: entry.file });
-    else if (entry.type === 'chapter-cover') pages.push({ type: 'cover', file: entry.file });
-    else if (entry.type === 'toc') pages.push({ type: 'toc', index: tocIndex++ });
-    else if (entry.type === 'recipe') pages.push({ type: 'recipe', file: entry.file });
-    else if (entry.type === 'content') pages.push({ type: 'content', file: entry.file });
-    else if (entry.type === 'reference') pages.push({ type: 'reference' });
+    if (entry.type === 'cover') pageStructure.push({ type: 'cover', file: entry.file, title: entry.title });
+    else if (entry.type === 'chapter-cover') pageStructure.push({ type: 'chapter-cover', file: entry.file, title: entry.title });
+    else if (entry.type === 'toc') pageStructure.push({ type: 'toc', title: entry.title });
+    else if (entry.type === 'recipe') pageStructure.push({ type: 'recipe', file: entry.file, title: entry.title });
+    else if (entry.type === 'content') pageStructure.push({ type: 'content', file: entry.file, title: entry.title });
+    else if (entry.type === 'reference') pageStructure.push({ type: 'reference', title: entry.title });
   }
 
   book.innerHTML = '';
+  const renderedContent = [];
 
-  for (const p of pages) {
+  // Step 1: Render all content (skip TOC for now)
+  for (const entry of pageStructure) {
+    if (entry.type === 'toc') continue; // Skip TOC entries for now
+
     let el = null;
 
-    if (p.type === 'cover') {
-      const data = await loadJSON(p.file);
+    if (entry.type === 'cover' || entry.type === 'chapter-cover') {
+      const data = await loadJSON(entry.file);
       if (data) el = renderCover(data, coverTemplate);
     }
 
-    if (p.type === 'recipe') {
-      const data = await loadJSON(p.file);
+    if (entry.type === 'recipe') {
+      const data = await loadJSON(entry.file);
       if (data) el = renderRecipe(data, recipeTemplate);
     }
 
-    if (p.type === 'content') {
-      const data = await loadJSON(p.file);
+    if (entry.type === 'content') {
+      const data = await loadJSON(entry.file);
       if (data) el = renderContent(data);
     }
 
-    if (p.type === 'toc') el = staticTocs[p.index] || null;
-    if (p.type === 'reference') el = referenceCopy;
+    if (entry.type === 'reference') {
+      el = referenceCopy;
+    }
 
     if (el) {
-      // For content, el may be a container with multiple pages
-      if (el.classList && el.classList.contains('page')) {
-        book.appendChild(el);
-      } else if (el.children) {
-        // Container with multiple pages, append each page
-        Array.from(el.children).forEach(page => book.appendChild(page));
-      } else {
-        book.appendChild(el);
-      }
+      const pages = getAllPages(el);
+      renderedContent.push({ entry, pages });
     }
   }
+
+  // Step 2: Build page map with actual page numbers
+  const pageMap = [];
+  let pageNum = 1;
+  const entryToPageMap = {}; // Maps entry title to starting page number
+
+  for (const { entry, pages } of renderedContent) {
+    entryToPageMap[entry.title] = pageNum;
+    for (const page of pages) {
+      pageMap.push({ page, entry, startPage: pageNum });
+      pageNum++;
+    }
+  }
+
+  // Step 3: Generate TOC with accurate page numbers
+  const tocPages = buildTOC(pageStructure, entryToPageMap, pageNum);
+
+  // Step 4: Assemble final book
+  book.innerHTML = '';
+
+  // Add first rendered item (front cover) if it's a cover type
+  if (renderedContent.length > 0 && (renderedContent[0].entry.type === 'cover' || renderedContent[0].entry.type === 'chapter-cover')) {
+    renderedContent[0].pages.forEach(page => book.appendChild(page));
+    renderedContent.shift();
+  }
+
+  // Add TOC pages
+  tocPages.forEach(tocPage => book.appendChild(tocPage));
+
+  // Add remaining content
+  for (const { pages } of renderedContent) {
+    pages.forEach(page => book.appendChild(page));
+  }
+
+  // Step 5: Number all pages
+  const allPages = Array.from(book.querySelectorAll('section.page'));
+  allPages.forEach((page, idx) => {
+    addPageFooter(page, idx + 1);
+  });
+}
+
+// Build dynamic table of contents
+function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
+  // Build hierarchical TOC: chapter-covers as parents, content as children
+  const chapters = [];
+  let currentChapter = null;
+
+  // Skip first entry (front cover)
+  for (let i = 1; i < pageStructure.length; i++) {
+    const entry = pageStructure[i];
+    
+    if (entry.type === 'toc') continue; // Skip TOC entries
+    if (entry.type === 'recipe') continue; // Skip recipes
+    if (entry.type === 'reference') continue; // Skip reference
+    
+    if (entry.type === 'chapter-cover') {
+      // Start new chapter
+      currentChapter = {
+        title: entry.title,
+        pageNum: entryToPageMap[entry.title],
+        items: []
+      };
+      chapters.push(currentChapter);
+    } else if (entry.type === 'content' && currentChapter) {
+      // Add content to current chapter
+      currentChapter.items.push({
+        title: entry.title,
+        pageNum: entryToPageMap[entry.title]
+      });
+    }
+  }
+
+  // Split TOC into pages (aim for 20-25 items per page including chapter headers)
+  const tocPages = [];
+  let currentPageItems = [];
+  let itemsOnCurrentPage = 0;
+
+  for (const chapter of chapters) {
+    // Check if chapter fits on current page
+    const itemsNeeded = 1 + chapter.items.length; // 1 for section label + items
+    const itemsPerPage = 22; // Conservative estimate
+
+    if (itemsOnCurrentPage > 0 && itemsOnCurrentPage + itemsNeeded > itemsPerPage) {
+      // Start new page
+      tocPages.push(currentPageItems);
+      currentPageItems = [];
+      itemsOnCurrentPage = 0;
+    }
+
+    currentPageItems.push(chapter);
+    itemsOnCurrentPage += itemsNeeded;
+  }
+
+  // Add final page
+  if (currentPageItems.length > 0) {
+    tocPages.push(currentPageItems);
+  }
+
+  // Render TOC pages
+  const renderedPages = tocPages.map((pageChapters, idx) => 
+    createTOCPage(pageChapters, idx + 1)
+  );
+
+  return renderedPages;
+}
+
+// Create a single TOC page element
+function createTOCPage(chapters, pageNum) {
+  const page = document.createElement('section');
+  page.className = 'page';
+  page.style.position = 'relative';
+
+  // Create wrapper with padding (like renderContent does)
+  const wrapper = document.createElement('div');
+  wrapper.style.padding = '40px';
+  page.appendChild(wrapper);
+
+  const title = document.createElement('h1');
+  title.className = 'page-title';
+  title.textContent = `Table of Contents${pageNum > 1 ? ` (Page ${pageNum})` : ''}`;
+  wrapper.appendChild(title);
+
+  const nav = document.createElement('div');
+  nav.className = 'toc-nav';
+
+  let itemCounter = 0;
+
+  chapters.forEach(chapter => {
+    // Chapter section label
+    const sectionLabel = document.createElement('div');
+    sectionLabel.className = 'toc-section-label';
+    sectionLabel.textContent = chapter.title;
+    nav.appendChild(sectionLabel);
+
+    // Chapter items list
+    const list = document.createElement('ol');
+    list.className = 'toc-list';
+    list.style.counterReset = `toc ${itemCounter}`;
+
+    chapter.items.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'toc-item';
+
+      const link = document.createElement('span');
+      link.className = 'toc-link';
+      link.textContent = item.title;
+
+      const meta = document.createElement('span');
+      meta.className = 'toc-meta';
+      meta.textContent = item.pageNum;
+
+      li.appendChild(link);
+      li.appendChild(meta);
+      list.appendChild(li);
+      itemCounter++;
+    });
+
+    nav.appendChild(list);
+  });
+
+  wrapper.appendChild(nav);
+  return page;
 }
 
 // -----------------------------

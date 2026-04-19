@@ -1,9 +1,111 @@
 {
-  "id": "meal-planning",
+  "type": "page",
   "title": "Backcountry Meal Planning",
-  "content": "Effective meal planning accounts for crew preferences, cooking systems, terrain, weather, and resupply opportunities. Build flexible day menus that work within weight and time constraints.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Logistics",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Backcountry meal planning is the system that ties everything together—nutrition, weight, fuel use, and time. A good plan ensures you have what you need without carrying what you don’t."
+    },
+    {
+      "type": "paragraph",
+      "text": "Effective planning accounts for real-world variables: terrain, weather, group dynamics, and resupply opportunities. The goal is not rigid perfection, but a flexible structure that holds up under changing conditions."
+    },
+    {
+      "type": "section",
+      "heading": "Core Planning Factors",
+      "content": "Every trip has constraints. Your meal plan should be built around them from the start."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Trip duration and daily mileage",
+        "Elevation gain and overall exertion level",
+        "Crew size, preferences, and dietary restrictions",
+        "Cooking system capabilities and fuel limits",
+        "Resupply points and food availability along the route"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Plan for conditions, not expectations. Weather, fatigue, and delays will change how and when you eat."
+    },
+    {
+      "type": "section",
+      "heading": "Daily Meal Structure",
+      "content": "Organizing meals by day helps balance weight, energy, and preparation time across the trip."
+    },
+    {
+      "type": "table",
+      "headers": ["Meal Type", "Purpose", "Characteristics"],
+      "rows": [
+        ["Breakfast", "Start energy", "Quick, simple, minimal cleanup"],
+        ["Trail Snacks", "Sustain energy", "Frequent, high-calorie, no-cook"],
+        ["Lunch", "Midday recovery", "Light, fast, often no-cook"],
+        ["Dinner", "Recovery & morale", "Largest meal, hot if possible"],
+        ["Emergency/Backup", "Contingency", "No-cook or minimal prep"]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Weight & Efficiency Balance",
+      "content": "Meal plans should minimize carried weight while still meeting energy demands and maintaining usability in the field."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Weight-Focused Planning",
+          "content": "Prioritize calorie density, dehydrated foods, and minimal packaging to reduce pack load."
+        },
+        {
+          "type": "section",
+          "heading": "Convenience-Focused Planning",
+          "content": "Favor easy prep, quick meals, and minimal cooking to reduce time and effort during the trip."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Overplanning complex meals can lead to wasted food and fuel when conditions don’t allow for full preparation."
+    },
+    {
+      "type": "section",
+      "heading": "Flexibility & Adaptation",
+      "content": "Rigid plans break under real conditions. Build in flexibility so your system can adjust without failure."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Include meals that can be skipped, combined, or delayed",
+        "Carry extra snacks to cover increased energy demands",
+        "Use interchangeable ingredients across multiple meals",
+        "Plan at least one low-effort meal per day",
+        "Adjust portions based on daily output and appetite"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Execution Strategy",
+      "content": "A good plan is only useful if it is easy to follow in the field. Organization and accessibility matter."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Group meals by day or type before packing",
+        "Label all meal bags clearly",
+        "Store frequently used items within easy reach",
+        "Separate cooking and no-cook food systems",
+        "Review the next day’s meals each night"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A solid meal plan doesn’t just feed you—it removes decisions when you’re tired, cold, or under pressure."
+    }
+  ]
 }

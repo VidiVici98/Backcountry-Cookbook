@@ -1,9 +1,76 @@
 {
-  "id": "field-hygiene",
+  "id": "field-hygiene-practices",
   "title": "Field Hygiene Practices",
-  "content": "Prevent contamination through proper hand hygiene, food storage, waste disposal, and cooking area sanitation. Illness prevention starts with discipline.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backcountry Safety",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Field hygiene is one of the most important defenses against illness in the backcountry. Careful habits around hands, food, waste, and cooking areas dramatically reduce contamination risk."
+    },
+    {
+      "type": "section",
+      "heading": "Hand Hygiene",
+      "content": "Clean hands are the first barrier against foodborne illness and water contamination in camp environments."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Wash hands before food preparation and eating",
+        "Use biodegradable soap and water when available",
+        "Use alcohol-based sanitizer when water is limited",
+        "Clean hands after handling waste or fuel"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Do not assume clean-looking hands are safe hands. Invisible contamination is the primary risk."
+    },
+    {
+      "type": "section",
+      "heading": "Food Storage",
+      "content": "Proper food storage prevents spoilage, wildlife encounters, and cross-contamination."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Use sealed, waterproof containers or bags",
+        "Separate raw and ready-to-eat ingredients",
+        "Store food away from sleeping areas",
+        "Use bear-resistant containers where required"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Cooking Area Sanitation",
+      "content": "Maintaining a clean cooking area reduces contamination and improves efficiency during meal preparation."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Establish a dedicated cooking zone away from sleeping area",
+        "Wipe surfaces before and after cooking when possible",
+        "Avoid placing food directly on unclean surfaces",
+        "Keep utensils organized and off the ground"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Waste Disposal",
+      "content": "Proper waste management prevents wildlife attraction and environmental contamination."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Pack out all non-biodegradable waste",
+        "Dispose of food scraps according to Leave No Trace principles",
+        "Strain dishwater before dispersal",
+        "Keep waste sealed and away from camp"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Good field hygiene is not convenience—it is discipline under constraint."
+    }
+  ]
 }

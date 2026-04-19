@@ -1,9 +1,119 @@
 {
-  "id": "environment-factors",
+  "type": "content",
   "title": "Weather & Altitude Considerations",
-  "content": "Cold, wind, and altitude affect cooking times, fuel efficiency, and water availability. Adjust techniques and fuel quantities for environmental conditions.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Weather and altitude dramatically influence how you cook in the backcountry. Cold, wind, and elevation all affect heat transfer, fuel efficiency, and water availability."
+    },
+    {
+      "type": "paragraph",
+      "text": "A system that works at sea level in calm conditions can become inefficient or unreliable in high-altitude, cold, or windy environments. Adjusting expectations and technique is essential for consistent results."
+    },
+    {
+      "type": "section",
+      "heading": "Cold Weather Impacts",
+      "content": "Low temperatures reduce stove efficiency and increase fuel consumption while slowing cooking times."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Longer boil times due to heat loss",
+        "Increased fuel usage per meal",
+        "Reduced stove and canister efficiency",
+        "Food and water freezing risks",
+        "Slower rehydration of dehydrated meals"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Wind Effects on Cooking",
+      "content": "Wind is one of the most significant factors affecting fuel efficiency and heat stability in field cooking systems."
+    },
+    {
+      "type": "table",
+      "headers": ["Wind Condition", "Impact", "Mitigation"],
+      "rows": [
+        ["Light Wind", "Minor heat loss", "Basic windscreen or natural shelter"],
+        ["Moderate Wind", "Noticeable fuel waste", "Full wind barrier or stove shielding"],
+        ["Strong Wind", "Severe efficiency loss", "Sheltered cooking area or fire management"],
+        ["Gusty Conditions", "Unstable flame and heat", "Delay cooking or relocate site"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Wind can double fuel consumption or completely prevent efficient boiling if not properly managed."
+    },
+    {
+      "type": "section",
+      "heading": "Altitude Considerations",
+      "content": "Higher elevations reduce air pressure, which affects boiling point, combustion efficiency, and cooking performance."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Water boils at lower temperatures, increasing cooking times",
+        "Stoves may burn less efficiently due to reduced oxygen",
+        "Fuel consumption increases for the same meals",
+        "Dehydration rehydration takes longer",
+        "Some foods require adjusted cooking methods or times"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Water Availability Challenges",
+      "content": "Cold and high-altitude environments can limit water access or freeze existing sources, impacting both cooking and hydration."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Plan for melting snow or ice if necessary",
+        "Carry extra fuel for water production",
+        "Protect water containers from freezing",
+        "Account for longer boil times in planning",
+        "Pre-filter or pre-treat water when possible"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Adjustment Strategies",
+      "content": "Small operational changes can significantly improve performance in harsh environments."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Increase Fuel Margin",
+          "content": "Carry more fuel than baseline estimates to compensate for inefficiency."
+        },
+        {
+          "type": "section",
+          "heading": "Use Wind Protection",
+          "content": "Shield stoves and fires to stabilize heat output and reduce waste."
+        },
+        {
+          "type": "section",
+          "heading": "Batch Cooking",
+          "content": "Cook multiple meals or boil larger volumes at once to reduce repeated fuel use."
+        },
+        {
+          "type": "section",
+          "heading": "Pre-Plan Meals",
+          "content": "Choose lower-effort cooking methods in high-stress environmental conditions."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "In harsh conditions, simplicity beats versatility. The fewer variables in your cooking system, the more reliable it becomes."
+    },
+    {
+      "type": "quote",
+      "text": "The environment doesn’t change your system—you adapt your system to the environment."
+    }
+  ]
 }

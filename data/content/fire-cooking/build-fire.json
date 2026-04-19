@@ -1,9 +1,115 @@
 {
-  "id": "building-fire",
+  "type": "content",
   "title": "Building a Cooking Fire",
-  "content": "Construct fires for cooking with proper structure, heat distribution, and burn control. Learn tinder, kindling, and fuel wood selection for reliable cooking heat.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "A cooking fire is not just about flame—it is about control. Proper structure, fuel selection, and heat management determine whether your fire cooks efficiently or wastes time, fuel, and effort."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike a campfire built for warmth or light, a cooking fire must produce consistent, usable heat. This means building with intention from the ground up—starting with ignition materials and progressing to stable coals that provide even cooking temperatures."
+    },
+    {
+      "type": "section",
+      "heading": "Fire Building Fundamentals",
+      "content": "Every reliable fire follows the same progression: ignition, growth, and stabilization. Skipping or rushing stages leads to weak or unstable fires."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Tinder ignites quickly and starts the fire",
+        "Kindling builds initial flame and heat",
+        "Fuel wood sustains long-term burn",
+        "Airflow maintains combustion and heat output",
+        "Structure determines burn efficiency and control"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Material Selection",
+      "content": "Choosing the right materials is more important than the ignition method. Poor fuel selection leads to weak fires regardless of technique."
+    },
+    {
+      "type": "table",
+      "headers": ["Material Type", "Characteristics", "Best Use"],
+      "rows": [
+        ["Tinder", "Dry, fine, ignites easily", "Fire starting"],
+        ["Kindling", "Small sticks, catches quickly", "Building flame"],
+        ["Fuel Wood", "Larger pieces, sustained burn", "Long-term heat"],
+        ["Hardwood", "Dense, burns hot and long", "Cooking coals"],
+        ["Softwood", "Burns fast, more flame than coals", "Initial heat"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "If your tinder isn’t dry enough to ignite easily, nothing else matters. Fix your materials before trying again."
+    },
+    {
+      "type": "section",
+      "heading": "Fire Structures for Cooking",
+      "content": "Different fire structures produce different heat profiles. Choose based on how you plan to cook."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Teepee Fire",
+          "content": "Fast ignition and strong flame. Good for starting but less efficient for sustained cooking."
+        },
+        {
+          "type": "section",
+          "heading": "Log Cabin Fire",
+          "content": "Stable structure with good airflow. Produces steady heat and consistent burn."
+        },
+        {
+          "type": "section",
+          "heading": "Dakota Fire Hole",
+          "content": "Efficient and wind-resistant. Burns hot with minimal fuel and low visibility."
+        },
+        {
+          "type": "section",
+          "heading": "Coal Bed Fire",
+          "content": "Built for cooking. Focuses on producing coals rather than flame for even heat."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Heat Management",
+      "content": "Cooking requires controlling heat, not just creating it. Flames are inconsistent—coals provide stable cooking energy."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Let the fire burn down to coals before cooking",
+        "Spread coals for even heat distribution",
+        "Add fuel gradually to maintain temperature",
+        "Use distance from heat to control intensity",
+        "Shield fire from wind to preserve efficiency"
+      ]
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Dry tinder prepared before ignition",
+        "Kindling staged and ready",
+        "Fuel wood sized and accessible",
+        "Fire structure planned before lighting",
+        "Cooking area cleared and stable"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Uncontrolled fires waste fuel, cook unevenly, and increase risk. Always build with intention and maintain control throughout the burn."
+    },
+    {
+      "type": "quote",
+      "text": "Good fire isn’t about making flames—it’s about making heat you can use."
+    }
+  ]
 }

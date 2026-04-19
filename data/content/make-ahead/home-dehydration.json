@@ -1,0 +1,96 @@
+{
+  "id": "home-dehydration-systems",
+  "title": "Home Dehydration Systems",
+  "section": "Backcountry Meal Preparation",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Home dehydration is the primary method for transforming fresh or cooked foods into lightweight, shelf-stable components for backcountry meals. It shifts time, energy, and precision into a controlled environment before the trip begins."
+    },
+    {
+      "type": "section",
+      "heading": "Purpose of Dehydration",
+      "content": "Dehydration reduces water content in food to dramatically lower weight, extend shelf life, and improve field usability."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Reduce pack weight without reducing calories",
+        "Extend storage life without refrigeration",
+        "Enable fast rehydration in the field",
+        "Standardize meal components for system-based cooking"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "What Works Well for Dehydration",
+      "content": "Not all foods behave equally when dehydrated. Successful systems rely on predictable rehydration and stable texture behavior."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Cooked grains (rice, pasta, couscous)",
+        "Lean proteins (ground meat, shredded meat, legumes)",
+        "Cooked vegetable mixtures",
+        "Sauces and stews with uniform composition",
+        "Pureed or blended flavor bases"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Pre-cooking before dehydration often improves rehydration consistency compared to raw dehydration."
+    },
+    {
+      "type": "section",
+      "heading": "Dehydration Methods",
+      "content": "Different methods vary in speed, control, and equipment requirements."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Electric dehydrator (consistent temperature and airflow)",
+        "Oven dehydration (accessible but less efficient)",
+        "Air drying (low-tech, environment dependent)",
+        "Hybrid approaches for batch optimization"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Rehydration Behavior",
+      "content": "Understanding how foods rehydrate is critical to field performance and meal reliability."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Uniform particle size improves consistency",
+        "Fats slow rehydration and may require adjustments",
+        "Sauces should be fully integrated before drying",
+        "Over-drying can increase rehydration time"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Inconsistent dehydration leads to unpredictable field meals. Uniformity matters more than speed."
+    },
+    {
+      "type": "section",
+      "heading": "System Integration",
+      "content": "Dehydrated components should be designed as interchangeable modules within a larger meal architecture."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Standardize portion sizes for packing efficiency",
+        "Group ingredients by rehydration time",
+        "Design meals around a single hydration event when possible",
+        "Separate high-fat components when necessary"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Dehydration is not preservation—it is pre-processing for field execution."
+    }
+  ]
+}

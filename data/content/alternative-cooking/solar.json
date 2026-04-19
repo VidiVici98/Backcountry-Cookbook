@@ -1,9 +1,76 @@
 {
-  "id": "solar",
+  "id": "solar-cooking",
   "title": "Solar Cooking",
-  "content": "Solar cookers harness sun energy for fuel-free cooking. Effective in clear skies, slower cooking times, and altitude-dependent reliability.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backcountry Cooking Methods",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Solar cooking uses direct sunlight to heat and cook food without traditional fuel sources. While it can reduce fuel dependency, it is inherently slow and highly dependent on weather and environmental conditions."
+    },
+    {
+      "type": "section",
+      "heading": "How Solar Cooking Works",
+      "content": "Solar cookers concentrate or trap sunlight to generate heat sufficient for slow cooking and warming food over extended periods."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Uses reflective surfaces or insulated enclosures",
+        "Relies entirely on consistent sunlight exposure",
+        "Best performance in clear, high-sun environments",
+        "Cooking times are significantly longer than stove-based methods"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Solar cooking is not reliable as a primary cooking method in variable weather, forested terrain, or high-latitude conditions."
+    },
+    {
+      "type": "section",
+      "heading": "Advantages",
+      "content": "Despite its limitations, solar cooking can be useful in specific scenarios where fuel conservation is a priority."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Zero fuel consumption",
+        "Silent operation with no fire risk",
+        "Low equipment weight once deployed",
+        "Useful for passive cooking during daytime travel breaks"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Limitations",
+      "content": "Solar cooking is constrained by environmental dependency and long cooking durations."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Slow cooking times compared to stoves",
+        "Highly weather-dependent performance",
+        "Reduced effectiveness in cold or cloudy conditions",
+        "Altitude and angle of sunlight affect efficiency"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Field Use Considerations",
+      "content": "Solar cookers should be treated as supplemental tools rather than primary cooking systems."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Best used for reheating or slow simmering",
+        "Requires planning around daylight hours",
+        "Should not be relied upon for time-sensitive meals",
+        "Works best as a secondary system alongside a stove"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Solar cooking trades speed and reliability for fuel independence—and that trade is not always favorable in the field."
+    }
+  ]
 }

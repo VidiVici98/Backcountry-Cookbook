@@ -1,9 +1,111 @@
 {
-  "id": "ingredient-sourcing",
+  "type": "page",
   "title": "Ingredient Sourcing & Storage",
-  "content": "Quality ingredients start with proper sourcing and storage. Understand shelf life, moisture control, and packaging strategies for field conditions.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Logistics",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Good field meals start long before the trail—with how you source, prepare, and store your ingredients. Proper handling preserves quality, extends shelf life, and prevents waste in conditions where resupply is limited or impossible."
+    },
+    {
+      "type": "paragraph",
+      "text": "Backcountry environments amplify small mistakes. Moisture, heat, and poor packaging can quickly degrade food, reduce calorie value, and create safety risks. A reliable system focuses on stability, efficiency, and durability."
+    },
+    {
+      "type": "section",
+      "heading": "Sourcing for the Field",
+      "content": "Not all ingredients are suitable for backpacking. Prioritize items that are stable, lightweight, and compatible with your cooking system."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Choose dehydrated or low-moisture ingredients when possible",
+        "Favor calorie-dense foods to reduce carried weight",
+        "Select ingredients that require minimal prep or cooking time",
+        "Avoid items with fragile packaging or high spoilage risk",
+        "Standardize ingredients across multiple recipes for efficiency"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Store-bought items often contain excess packaging—repackaging at home reduces weight and improves pack organization."
+    },
+    {
+      "type": "section",
+      "heading": "Shelf Life Considerations",
+      "content": "Understanding how long food lasts under varying conditions helps prevent spoilage and waste."
+    },
+    {
+      "type": "table",
+      "headers": ["Category", "Shelf Stability", "Notes"],
+      "rows": [
+        ["Dehydrated Foods", "High", "Long shelf life if kept dry"],
+        ["Freeze-Dried", "Very High", "Lightweight and stable but costly"],
+        ["Fresh Ingredients", "Low", "Short lifespan, best for early-trip use"],
+        ["Fats & Oils", "Moderate", "Can go rancid if exposed to heat and air"],
+        ["Cooked/Prepared", "Low", "Requires careful handling and quick use"]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Moisture & Contamination Control",
+      "content": "Moisture is one of the biggest threats to food stability in the field. Controlling exposure is critical."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Use airtight containers or sealed bags",
+        "Keep ingredients dry during prep and packing",
+        "Separate wet and dry components until cooking",
+        "Avoid repeated opening of bulk storage bags",
+        "Protect food from insects and environmental exposure"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Once moisture enters a dry ingredient, shelf life drops rapidly and spoilage risk increases."
+    },
+    {
+      "type": "section",
+      "heading": "Packaging Strategies",
+      "content": "Efficient packaging reduces weight, improves access, and protects food from damage."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Individual Meal Packs",
+          "content": "Pre-portion ingredients for each meal. Simplifies cooking and prevents overuse of supplies."
+        },
+        {
+          "type": "section",
+          "heading": "Bulk Storage",
+          "content": "Carry larger quantities for flexibility, but requires more careful rationing and handling."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Practical Storage Tips",
+      "content": "Small adjustments in storage approach can significantly improve reliability and efficiency."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Label all meal bags clearly before packing",
+        "Use durable, resealable bags to prevent leaks",
+        "Store frequently used items in easy-access locations",
+        "Keep a consistent organization system inside your pack",
+        "Test your storage setup before extended trips"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Well-prepared ingredients turn field cooking from a challenge into a routine."
+    }
+  ]
 }
