@@ -1,9 +1,93 @@
 {
-  "id": "boil-only",
   "title": "Boil-Only Cooking",
-  "content": "Boil-only stoves maximize fuel efficiency. Focus on rehydrated meals, instant grains, and freeze-dried components that require heat but not fine temperature control.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Boil-only cooking is the backbone of efficient backcountry food systems. If your stove can reliably bring water to a boil, you can prepare the majority of lightweight meals with minimal effort, minimal fuel, and minimal cleanup."
+    },
+    {
+      "type": "paragraph",
+      "text": "This approach strips cooking down to its most reliable function: heating water. Instead of managing complex cooking techniques, you focus on rehydration, steeping, and simple heat transfer. The result is a system that is fast, predictable, and hard to mess up in real-world conditions."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "If conditions are poor—wind, cold, fatigue—default to boil-only meals. They are the most reliable option when everything else starts to break down."
+    },
+    {
+      "type": "section",
+      "heading": "Why It Works",
+      "content": "Boil-only cooking minimizes variables. You are not balancing heat levels, managing cook times, or risking burned food. Water either boils or it does not. That simplicity translates directly into reliability in the field."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Consistent results regardless of skill level",
+        "Lower fuel consumption compared to extended cooking",
+        "Minimal cleanup and cookware requirements",
+        "Works well in poor weather conditions",
+        "Reduces risk of burning or ruining meals"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Common Boil-Only Foods",
+      "content": "Most boil-only meals rely on dehydrated or fast-cooking ingredients that rehydrate quickly with hot water."
+    },
+    {
+      "type": "table",
+      "headers": ["Food Type", "Examples", "Notes"],
+      "rows": [
+        ["Instant grains", "Rice, couscous, instant potatoes", "Fast rehydration, calorie dense"],
+        ["Noodles", "Ramen, pasta sides", "Very fuel efficient"],
+        ["Dehydrated meals", "Freeze-dried entrees", "Just add boiling water"],
+        ["Oats", "Instant oatmeal", "No simmer needed"],
+        ["Drink-based calories", "Coffee, cocoa, broth", "Useful for quick energy and warmth"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Not all foods labeled 'instant' truly work without simmering. Test meals beforehand to confirm they fully rehydrate with boiling water alone."
+    },
+    {
+      "type": "section",
+      "heading": "Basic Method",
+      "content": "The process is straightforward: heat water, combine with food, and allow time for rehydration. The key is controlling heat retention rather than continued cooking."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Measure water accurately before heating",
+        "Bring water to a full rolling boil",
+        "Combine water and ingredients immediately",
+        "Cover and retain heat (lid, cozy, or wrap)",
+        "Allow adequate time for rehydration before eating"
+      ]
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Fuel Efficiency",
+          "content": "Boil-only systems are among the most fuel-efficient methods available. Short burn times mean less fuel carried overall, which directly reduces pack weight."
+        },
+        {
+          "type": "section",
+          "heading": "Limitations",
+          "content": "Boil-only cooking limits texture and technique. You sacrifice browning, crisping, and complex preparation in exchange for reliability and speed."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "If you can boil water, you can eat well in the backcountry. Everything else is optional."
+    },
+    {
+      "type": "paragraph",
+      "text": "For most trips, boil-only cooking is not a compromise—it is the baseline. More complex cooking methods should be layered on top of it, not replace it."
+    }
+  ]
 }

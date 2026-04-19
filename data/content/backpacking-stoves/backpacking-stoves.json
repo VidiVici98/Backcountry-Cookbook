@@ -1,9 +1,91 @@
 {
-  "id": "stove-overview",
+  "type": "page",
   "title": "Backpacking Stove Overview",
-  "content": "Portable stoves enable hot meals, beverages, and wider ingredient options. Choose based on fuel type, wind resistance, simmer control, and reliability.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "section": "Backpacking Stoves",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Backpacking stoves expand your food options from cold and prepackaged to hot, calorie-dense, and morale-boosting meals. The right stove setup determines not just what you can cook, but how efficiently, safely, and reliably you can do it in the field."
+    },
+    {
+      "type": "paragraph",
+      "text": "Choosing a stove is not about picking the most powerful or the lightest option in isolation—it is about selecting a system that matches your cooking style. Boil-only setups prioritize speed and simplicity, while simmer-capable stoves allow for more complex meals like sauces, fried foods, and multi-step recipes."
+    },
+    {
+      "type": "section",
+      "heading": "Core Stove Types",
+      "content": "Most backpacking stoves fall into a few primary categories, each with strengths and limitations depending on environment and cooking needs."
+    },
+    {
+      "type": "table",
+      "headers": ["Type", "Strengths", "Limitations"],
+      "rows": [
+        ["Canister Stove", "Fast, convenient, easy ignition", "Poor cold performance, limited simmer on some models"],
+        ["Liquid Fuel Stove", "Reliable in cold, strong output", "Heavier, requires maintenance and priming"],
+        ["Alcohol Stove", "Lightweight, simple, silent", "Slow boil times, limited control"],
+        ["Integrated System", "Efficient, wind-resistant, fast boil", "Less flexible for real cooking"],
+        ["Solid Fuel Stove", "Ultra-light, minimal parts", "Very slow, low output"]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Key Factors to Consider",
+      "content": "Your stove choice should be guided by how and where you cook, not just specs on paper."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Fuel availability and ease of resupply",
+        "Weight of stove plus fuel over trip duration",
+        "Wind resistance and need for shielding",
+        "Simmer control versus boil-only performance",
+        "Setup complexity and reliability in field conditions"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "A lighter stove is not always a lighter system. Fuel efficiency and trip length can make a heavier stove the better choice overall."
+    },
+    {
+      "type": "section",
+      "heading": "Boil vs. Cook",
+      "content": "Not all stoves are built for real cooking. Some excel at boiling water quickly, while others allow for controlled heat needed for frying, simmering, and layered meals."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Boil-Focused Systems",
+          "content": "Designed for speed and efficiency. Ideal for dehydrated meals, coffee, and simple routines."
+        },
+        {
+          "type": "section",
+          "heading": "Cooking-Capable Systems",
+          "content": "Offer better flame control for frying, simmering, and more advanced recipes at the cost of complexity."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Wind is one of the biggest performance killers. Even a powerful stove can fail without proper shielding or positioning."
+    },
+    {
+      "type": "quote",
+      "text": "Your stove isn’t just gear—it’s your kitchen. Choose it based on how you actually eat, not how you think you should."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Test your stove before every trip",
+        "Carry a reliable ignition source backup",
+        "Understand fuel consumption for your cooking style",
+        "Practice setup and breakdown until it’s second nature",
+        "Know your stove’s limitations in wind and cold"
+      ]
+    }
+  ]
 }

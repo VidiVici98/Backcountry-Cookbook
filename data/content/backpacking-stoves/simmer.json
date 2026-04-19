@@ -1,9 +1,107 @@
 {
-  "id": "simmer-techniques",
   "title": "Simmer Cooking Techniques",
-  "content": "Controlled simmering enables sauces, slow cooking, and flavor development. Requires fuel efficiency knowledge and temperature management skills.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Controlled simmering allows you to go beyond basic rehydration and into real cooking. By maintaining a steady, lower heat, you can develop flavor, soften tougher ingredients, and produce meals that feel far more substantial than boil-only options."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike boiling, simmering requires active control. You are managing heat output, fuel consumption, and timing simultaneously. Done well, it opens up a much wider range of meals. Done poorly, it wastes fuel and risks burning food."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Simmering is fuel-intensive compared to boil-only cooking. If you do not account for this in your planning, you can run out of fuel quickly."
+    },
+    {
+      "type": "section",
+      "heading": "What Simmering Actually Does",
+      "content": "Simmering keeps food just below a rolling boil, allowing heat to transfer gradually. This is critical for thick mixtures, sauces, and ingredients that require time to fully hydrate or soften."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Prevents scorching compared to high heat cooking",
+        "Allows starches and proteins to fully hydrate",
+        "Improves texture and consistency of meals",
+        "Enables more complex recipes in the field",
+        "Supports ingredients that cannot be fully rehydrated by steeping alone"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "When to Use It",
+      "content": "Simmering is most useful when a meal requires sustained heat rather than simple rehydration."
+    },
+    {
+      "type": "table",
+      "headers": ["Use Case", "Example Meals", "Why Simmering Matters"],
+      "rows": [
+        ["Sauces", "Pasta sides, gravy mixes", "Prevents separation and improves texture"],
+        ["Protein rehydration", "Jerky-based meals", "Softens tougher ingredients over time"],
+        ["Thick meals", "Oatmeal, rice dishes", "Avoids uneven hydration"],
+        ["One-pot meals", "Skillet-style mixes", "Blends flavors more effectively"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "A proper simmer is gentle. If your pot is aggressively bubbling, you are wasting fuel and increasing the risk of burning your food."
+    },
+    {
+      "type": "section",
+      "heading": "Basic Simmer Method",
+      "content": "The goal is to reach boiling temperature quickly, then immediately reduce heat to maintain a controlled, low-energy cook."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Bring water or mixture to a full boil first",
+        "Reduce stove output immediately after boiling",
+        "Maintain small, gentle bubbles rather than a rolling boil",
+        "Stir periodically to prevent sticking",
+        "Monitor closely to avoid overheating or burning"
+      ]
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Fuel Impact",
+          "content": "Simmering increases fuel consumption significantly compared to boil-only cooking. Extended cook times require careful planning, especially on longer trips where fuel resupply is not possible."
+        },
+        {
+          "type": "section",
+          "heading": "Skill Requirement",
+          "content": "Unlike boil-only methods, simmering requires attention and adjustment. Wind, stove design, and pot material all affect how easily you can maintain a stable temperature."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Common Mistakes",
+      "content": "Most issues with simmer cooking come from poor heat control and lack of attention."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Keeping heat too high and effectively boiling instead of simmering",
+        "Not stirring, leading to burned or stuck food",
+        "Underestimating fuel usage",
+        "Walking away from the stove during cooking",
+        "Using cookware that distributes heat unevenly"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Simmering is where cooking skill starts to matter. It rewards attention and punishes neglect."
+    },
+    {
+      "type": "paragraph",
+      "text": "Simmer cooking is not always necessary, but it is a powerful tool when used correctly. For trips where comfort and meal quality matter, it can significantly expand what is possible in the backcountry."
+    }
+  ]
 }

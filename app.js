@@ -112,28 +112,305 @@ function renderRecipe(data, template) {
   return el;
 }
 
+// ========================================
+// BLOCK RENDERERS
+// ========================================
+
+function renderBlock(block) {
+  if (!block || !block.type) return null;
+
+  switch (block.type) {
+    case 'intro':
+      return renderIntro(block);
+    case 'paragraph':
+      return renderParagraph(block);
+    case 'section':
+      return renderSection(block);
+    case 'callout':
+      return renderCallout(block);
+    case 'quote':
+      return renderQuote(block);
+    case 'list':
+      return renderList(block);
+    case 'checklist':
+      return renderChecklist(block);
+    case 'table':
+      return renderTable(block);
+    case 'grid':
+      return renderGrid(block);
+    default:
+      console.warn(`Unknown block type: ${block.type}`);
+      return null;
+  }
+}
+
+function renderIntro(block) {
+  const el = document.createElement('p');
+  el.className = 'block block-intro';
+  el.textContent = safeString(block.text);
+  return el;
+}
+
+function renderParagraph(block) {
+  const el = document.createElement('p');
+  el.className = 'block block-paragraph';
+  el.textContent = safeString(block.text);
+  return el;
+}
+
+function renderSection(block) {
+  const container = document.createElement('section');
+  container.className = 'block block-section';
+
+  if (block.heading) {
+    const heading = document.createElement('h2');
+    heading.className = 'section-heading';
+    heading.textContent = safeString(block.heading);
+    container.appendChild(heading);
+  }
+
+  if (block.content) {
+    const content = document.createElement('p');
+    content.className = 'section-content';
+    content.textContent = safeString(block.content);
+    container.appendChild(content);
+  }
+
+  return container;
+}
+
+function renderCallout(block) {
+  const container = document.createElement('div');
+  const variant = block.variant || 'note';
+  container.className = `block block-callout callout-${variant}`;
+
+  const inner = document.createElement('p');
+  inner.className = 'callout-text';
+  inner.textContent = safeString(block.text);
+  container.appendChild(inner);
+
+  return container;
+}
+
+function renderQuote(block) {
+  const el = document.createElement('blockquote');
+  el.className = 'block block-quote';
+  el.textContent = safeString(block.text);
+  return el;
+}
+
+function renderList(block) {
+  const ul = document.createElement('ul');
+  ul.className = 'block block-list';
+
+  if (Array.isArray(block.items)) {
+    block.items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = safeString(item);
+      ul.appendChild(li);
+    });
+  }
+
+  return ul;
+}
+
+function renderChecklist(block) {
+  const ul = document.createElement('ul');
+  ul.className = 'block block-checklist';
+
+  if (Array.isArray(block.items)) {
+    block.items.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'checklist-item';
+      
+      const checkbox = document.createElement('span');
+      checkbox.className = 'checkbox';
+      checkbox.setAttribute('aria-label', 'checkbox');
+      
+      const text = document.createElement('span');
+      text.textContent = safeString(item);
+      
+      li.appendChild(checkbox);
+      li.appendChild(text);
+      ul.appendChild(li);
+    });
+  }
+
+  return ul;
+}
+
+function renderTable(block) {
+  const container = document.createElement('div');
+  container.className = 'block block-table-wrapper';
+
+  const table = document.createElement('table');
+  table.className = 'block-table';
+
+  if (Array.isArray(block.headers) && block.headers.length > 0) {
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+
+    block.headers.forEach(header => {
+      const th = document.createElement('th');
+      th.textContent = safeString(header);
+      headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+  }
+
+  if (Array.isArray(block.rows) && block.rows.length > 0) {
+    const tbody = document.createElement('tbody');
+
+    block.rows.forEach(rowData => {
+      const tr = document.createElement('tr');
+      if (Array.isArray(rowData)) {
+        rowData.forEach(cell => {
+          const td = document.createElement('td');
+          td.textContent = safeString(cell);
+          tr.appendChild(td);
+        });
+      }
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+  }
+
+  container.appendChild(table);
+  return container;
+}
+
+function renderGrid(block) {
+  const container = document.createElement('div');
+  container.className = 'block block-grid';
+
+  const columns = block.columns || 2;
+  container.style.setProperty('--grid-columns', columns);
+
+  if (Array.isArray(block.items)) {
+    block.items.forEach(item => {
+      const column = document.createElement('div');
+      column.className = 'grid-column';
+
+      const blockEl = renderBlock(item);
+      if (blockEl) {
+        column.appendChild(blockEl);
+        container.appendChild(column);
+      }
+    });
+  }
+
+  return container;
+}
+
 function renderContent(data) {
-  const section = document.createElement('section');
-  section.className = 'page';
+  const PAGE_HEIGHT = 1056;
+  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - 80; // minus 40px top + 40px bottom padding
 
-  const wrapper = document.createElement('div');
-  wrapper.style.padding = '40px';
+  // Temporary measurement container
+  const tempContainer = document.createElement('div');
+  tempContainer.style.position = 'fixed';
+  tempContainer.style.top = '0';
+  tempContainer.style.left = '0';
+  tempContainer.style.width = '816px';
+  tempContainer.style.visibility = 'hidden';
+  tempContainer.style.pointerEvents = 'none';
+  document.body.appendChild(tempContainer);
 
-  if (data?.title) {
-    const h1 = document.createElement('h1');
-    h1.textContent = safeString(data.title);
-    wrapper.appendChild(h1);
+  const pages = [];
+  let currentPageWrapper = null;
+  let pageCount = 0;
+
+  function startNewPage() {
+    // Remove old page from temp container before adding new one
+    if (currentPageWrapper) {
+      tempContainer.innerHTML = '';
+    }
+
+    const page = document.createElement('section');
+    page.className = 'page';
+    page.style.position = 'static';
+    page.style.height = 'auto'; // Allow to grow during measurement
+    page.style.overflow = 'visible'; // Allow overflow during measurement
+    
+    const wrapper = document.createElement('div');
+    wrapper.style.padding = '40px';
+    page.appendChild(wrapper);
+    tempContainer.appendChild(page);
+    pages.push({ page, wrapper });
+    currentPageWrapper = wrapper;
+    pageCount++;
   }
 
-  if (typeof data?.content === 'string') {
-    const p = document.createElement('p');
-    p.textContent = data.content;
-    wrapper.appendChild(p);
-  }
-  
+  // Start first page
+  startNewPage();
 
-  section.appendChild(wrapper);
-  return section;
+  // Add title if present
+  if (Array.isArray(data?.blocks)) {
+    if (data.title) {
+      const h1 = document.createElement('h1');
+      h1.className = 'page-title';
+      h1.textContent = safeString(data.title);
+      currentPageWrapper.appendChild(h1);
+    }
+
+    // Add all blocks with pagination
+    data.blocks.forEach((block) => {
+      const blockEl = renderBlock(block);
+      if (!blockEl) return;
+
+      // Add to current page
+      currentPageWrapper.appendChild(blockEl);
+
+      // Check wrapper height
+      const wrapperHeight = currentPageWrapper.scrollHeight;
+      
+      if (wrapperHeight > WRAPPER_MAX_HEIGHT) {
+        // Overflow! Remove the block
+        currentPageWrapper.removeChild(blockEl);
+
+        // Start new page
+        if (currentPageWrapper.children.length > 0) {
+          startNewPage();
+          currentPageWrapper.appendChild(blockEl);
+        } else {
+          // Block is too big for a page on its own, keep it anyway
+          currentPageWrapper.appendChild(blockEl);
+        }
+      }
+    });
+  } else {
+    // Fallback for old string-based content
+    if (data?.title) {
+      const h1 = document.createElement('h1');
+      h1.textContent = safeString(data.title);
+      currentPageWrapper.appendChild(h1);
+    }
+
+    if (typeof data?.content === 'string') {
+      const p = document.createElement('p');
+      p.textContent = data.content;
+      currentPageWrapper.appendChild(p);
+    }
+  }
+
+  // Extract pages from pages array and clean up
+  document.body.removeChild(tempContainer);
+
+  // Build result with actual page styling
+  const result = document.createElement('div');
+  pages.forEach(({ page, wrapper }) => {
+    // Reset page to fixed dimensions
+    page.style.position = 'relative';
+    page.style.height = '1056px';
+    page.style.overflow = 'hidden';
+    
+    result.appendChild(page);
+  });
+
+  return result;
 }
 
 // -----------------------------
@@ -192,7 +469,17 @@ async function initManifestRender() {
     if (p.type === 'toc') el = staticTocs[p.index] || null;
     if (p.type === 'reference') el = referenceCopy;
 
-    if (el) book.appendChild(el);
+    if (el) {
+      // For content, el may be a container with multiple pages
+      if (el.classList && el.classList.contains('page')) {
+        book.appendChild(el);
+      } else if (el.children) {
+        // Container with multiple pages, append each page
+        Array.from(el.children).forEach(page => book.appendChild(page));
+      } else {
+        book.appendChild(el);
+      }
+    }
   }
 }
 

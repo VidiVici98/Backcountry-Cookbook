@@ -1,9 +1,108 @@
 {
-  "id": "pan-frying",
   "title": "Pan Frying Basics",
-  "content": "Frying adds texture, flavor, and browning. Requires additional gear, fuel, and skill but opens possibilities for fresh ingredients and dynamic textures.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
-  }
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Pan frying brings something boil-only and simmer cooking cannot: texture. Browning, crisp edges, and layered flavor transform simple ingredients into meals that feel fresh and substantial in the backcountry."
+    },
+    {
+      "type": "paragraph",
+      "text": "This technique requires more control, more fuel, and more attention, but it dramatically expands what you can do with both packaged and fresh ingredients. When done well, pan frying turns basic staples into meals that feel closer to home cooking."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Pan frying is one of the easiest ways to waste fuel and burn food. Heat management is critical—too much heat and you scorch, too little and you never develop proper browning."
+    },
+    {
+      "type": "section",
+      "heading": "What Frying Adds",
+      "content": "Frying applies direct heat through a cooking surface, allowing moisture to evaporate while developing flavor through browning. This creates contrast in texture that cannot be achieved through boiling or simmering alone."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Crisp edges and improved texture",
+        "Enhanced flavor through browning",
+        "Ability to cook fresh ingredients effectively",
+        "Greater control over final consistency",
+        "More satisfying meals with minimal ingredient changes"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "When to Use It",
+      "content": "Pan frying is best used when texture matters or when working with ingredients that benefit from direct heat."
+    },
+    {
+      "type": "table",
+      "headers": ["Use Case", "Examples", "Why Frying Matters"],
+      "rows": [
+        ["Flatbreads", "Tortillas, wraps", "Adds warmth and slight crisping"],
+        ["Protein", "Spam, sausage, rehydrated meats", "Improves flavor and texture"],
+        ["Mixed dishes", "Hash-style meals", "Combines ingredients while developing browning"],
+        ["Breakfast", "Eggs, pancakes", "Requires surface cooking rather than boiling"]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "Use a small amount of oil and let the pan fully heat before adding food. This prevents sticking and improves browning."
+    },
+    {
+      "type": "section",
+      "heading": "Basic Frying Method",
+      "content": "Pan frying is about controlled direct heat. You are managing both the stove output and the contact between food and the pan."
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Preheat the pan before adding oil",
+        "Add a small amount of oil or fat",
+        "Allow oil to heat briefly before adding food",
+        "Avoid overcrowding the pan",
+        "Turn or stir food as needed to prevent burning",
+        "Adjust heat continuously to maintain control"
+      ]
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Gear Considerations",
+          "content": "Pan frying requires a stable stove and suitable cookware. Thin or uneven pans can create hot spots, making it harder to control cooking and increasing the risk of burning."
+        },
+        {
+          "type": "section",
+          "heading": "Fuel Impact",
+          "content": "Frying often uses more fuel than boil-only methods due to sustained heat and longer cook times. Efficient technique and proper heat control can reduce unnecessary consumption."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Common Mistakes",
+      "content": "Most frying problems come from poor heat management or improper preparation."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Adding food before the pan is hot",
+        "Using too much oil or none at all",
+        "Cooking at consistently high heat",
+        "Overcrowding the pan, preventing browning",
+        "Not adjusting heat as conditions change"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Frying rewards patience. Let the heat do the work instead of forcing it."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pan frying is not always necessary, but it is one of the most effective ways to elevate simple backcountry meals. When used strategically, it adds variety, improves morale, and makes better use of both packaged and fresh ingredients."
+    }
+  ]
 }
