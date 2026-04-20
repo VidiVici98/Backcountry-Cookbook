@@ -345,8 +345,6 @@ function renderContent(data) {
 
   // Start first page
   startNewPage();
-
-  // Add title if present
   if (Array.isArray(data?.blocks)) {
     if (data.title) {
       const h1 = document.createElement('h1');
@@ -440,7 +438,17 @@ function addPageFooter(page, pageNum) {
 function getAllPages(el) {
   const pages = [];
   if (el.classList && el.classList.contains('page')) {
-    pages.push(el);
+    // If this element is an outer wrapper containing inner .page children
+    // (as created by renderContent), return the inner pages directly so
+    // they become proper siblings in #book rather than nested boxes.
+    const innerPages = Array.from(el.children).filter(
+      child => child.classList && child.classList.contains('page')
+    );
+    if (innerPages.length > 0) {
+      pages.push(...innerPages);
+    } else {
+      pages.push(el);
+    }
   } else if (el.children) {
     Array.from(el.children).forEach(child => {
       if (child.classList && child.classList.contains('page')) {
@@ -607,15 +615,18 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
   }
 
   // Render TOC pages
-  const renderedPages = tocPages.map((pageChapters, idx) => 
-    createTOCPage(pageChapters, idx + 1)
-  );
+  const renderedPages = [];
+  let startItemIndex = 0;
+  for (let idx = 0; idx < tocPages.length; idx++) {
+    renderedPages.push(createTOCPage(tocPages[idx], idx + 1, startItemIndex));
+    startItemIndex += tocPages[idx].reduce((sum, ch) => sum + ch.items.length, 0);
+  }
 
   return renderedPages;
 }
 
 // Create a single TOC page element
-function createTOCPage(chapters, pageNum) {
+function createTOCPage(chapters, pageNum, startItemIndex = 0) {
   const page = document.createElement('section');
   page.className = 'page';
   page.style.position = 'relative';
@@ -633,7 +644,7 @@ function createTOCPage(chapters, pageNum) {
   const nav = document.createElement('div');
   nav.className = 'toc-nav';
 
-  let itemCounter = 0;
+  let itemCounter = startItemIndex;
 
   chapters.forEach(chapter => {
     // Chapter section label

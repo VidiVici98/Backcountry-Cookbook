@@ -1,6 +1,6 @@
 @page {
   size: 8.5in 11in;
-  margin: 0.75in 0.75in 0.85in 0.75in;
+  margin: 0;
 }
 
 /* PRINT MODE */
@@ -34,29 +34,39 @@
   }
 
   #book {
+    display: block;
     background: transparent;
     margin-top: 0;
   }
 
+  /* Prevent trailing blank page — break-after:page on the last element
+     always generates an empty sheet. Override it on the last page only. */
+  #book > .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
   .page {
     width: auto;
-    height: auto;
+    height: 1056px;
     min-height: 0;
     margin: 0;
-    overflow: visible;
+    overflow: visible !important;
     break-after: page;
-    break-inside: avoid;
+    break-inside: auto;
     page-break-after: always;
-    page-break-inside: avoid;
-    box-shadow: none;
+    page-break-inside: auto;
+    box-shadow: none !important;
     background: #fff;
   }
 
   .page.recipe {
+    height: 1056px;
+    overflow: visible !important;
     break-after: page;
-    break-inside: avoid;
+    break-inside: auto;
     page-break-after: always;
-    page-break-inside: avoid;
+    page-break-inside: auto;
   }
 
   .page.recipe .hero,
