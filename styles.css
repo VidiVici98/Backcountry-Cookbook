@@ -12,6 +12,12 @@
     --step-1: 14pt;
     --step-2: 18pt;
     --step-3: 24pt;
+    --space-xs: 2pt;
+    --space-sm: 4pt;
+    --space-md: 8pt;
+    --space-lg: 14pt;
+    --space-xl: 20pt;
+    --space-xxl: 32pt;
   }
 
   body {
@@ -38,6 +44,9 @@
     margin: 0;
     overflow: visible;
     break-after: page;
+    break-inside: avoid;
+    page-break-after: always;
+    page-break-inside: avoid;
     box-shadow: none;
     background: #fff;
   }
@@ -45,6 +54,8 @@
   .page.recipe {
     break-after: page;
     break-inside: avoid;
+    page-break-after: always;
+    page-break-inside: avoid;
   }
 
   .page.recipe .hero,
@@ -57,10 +68,13 @@
   .page.recipe .left ul,
   .page.recipe .right ul {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .page.recipe .content {
     gap: var(--space-lg);
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .page.recipe .meta {
@@ -81,27 +95,67 @@
 
   .hero {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .block {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .block-section {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .block-table {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .block-callout {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .block-grid {
     grid-template-columns: 1fr;
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .block-checklist {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .block-section {
+    margin-bottom: 14pt;
+  }
+
+  .block-list {
+    margin: 8pt 0;
+  }
+
+  .block-table-wrapper {
+    margin: 8pt 0;
+  }
+
+  .block-callout {
+    margin-bottom: 10pt;
+    padding: 8pt 12pt;
+  }
+
+  p {
+    margin-bottom: 6pt;
+  }
+
+  .variation-section,
+  .continuation-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-before: auto;
+    page-break-before: auto;
   }
 
   .grid-column {
@@ -196,7 +250,10 @@ ol {
   margin: 20px 0;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
   position: relative;
+  break-after: page;
+  break-inside: avoid;
   page-break-after: always;
+  page-break-inside: avoid;
   overflow: hidden;
 }
 
@@ -230,6 +287,10 @@ header h1 {
   font-family: Georgia, serif;
   padding: 0;
   position: relative;
+  break-after: page;
+  break-inside: avoid;
+  page-break-after: always;
+  page-break-inside: avoid;
 }
 
 /* HERO */
@@ -299,6 +360,17 @@ header h1 {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   padding: var(--space-lg);
+}
+
+.page.recipe .hero,
+.page.recipe .meta,
+.page.recipe .content {
+  break-before: auto;
+  break-after: auto;
+  break-inside: avoid;
+  page-break-before: auto;
+  page-break-after: auto;
+  page-break-inside: avoid;
 }
 
 /* LEFT SIDE */
@@ -802,7 +874,12 @@ header h1 {
 
 .block {
   margin-bottom: var(--space-lg);
+  break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.block + .block {
+  margin-top: 0;
 }
 
 .block:last-child {
@@ -875,7 +952,7 @@ header h1 {
 }
 
 .block-quote {
-  margin: var(--space-xl) 0;
+  margin: 0 0 var(--space-lg) 0;
   padding-left: var(--spacing-lg);
   border-left: 3px solid var(--color-border);
   font-size: var(--step-1);
@@ -888,7 +965,7 @@ header h1 {
 .block-list {
   list-style-type: disc;
   padding-left: var(--spacing-xl);
-  margin: var(--spacing-lg) 0;
+  margin: 0 0 var(--space-lg) 0;
 }
 
 .block-list li {
@@ -903,7 +980,7 @@ header h1 {
 .block-checklist {
   list-style: none;
   padding: 0;
-  margin: var(--spacing-lg) 0;
+  margin: 0 0 var(--space-lg) 0;
 }
 
 .block-checklist .checklist-item {
@@ -943,7 +1020,8 @@ header h1 {
 
 .block-table-wrapper {
   overflow-x: auto;
-  margin: var(--spacing-lg) 0;
+  margin: 0 0 var(--space-lg) 0;
+  break-inside: avoid;
   page-break-inside: avoid;
 }
 
@@ -980,8 +1058,41 @@ header h1 {
   grid-template-columns: repeat(var(--grid-columns, 1), minmax(0, 1fr));
   gap: var(--space-lg);
   align-items: start;
-  margin: var(--spacing-lg) 0;
+  margin: 0 0 var(--space-lg) 0;
+  break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.block-intro + .block-paragraph,
+.block-section + .block-list,
+.block-callout + .block {
+  margin-top: 0;
+}
+
+.variation-section {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: var(--step--1, 0.875em);
+  line-height: 1.5;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.variation-section + .variation-section {
+  margin-top: 0;
+}
+
+.continuation-section {
+  margin-top: var(--space-lg);
+  font-size: var(--step-0, 1em);
+  line-height: 1.6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.continuation-section.force-break {
+  break-before: page;
+  page-break-before: always;
 }
 
 .grid-column {
@@ -991,7 +1102,7 @@ header h1 {
 }
 
 .grid-column .block {
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
 .grid-column .block:last-child {
