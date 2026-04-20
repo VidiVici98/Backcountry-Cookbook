@@ -9,7 +9,7 @@
     "title": "Campfire Baked Muffins"
   },
   "meta": {
-    "calories": 1000,
+    "calories": 520,
     "packedWeight": "8oz",
     "cookingTime": "~20 Min"
   },
@@ -33,24 +33,25 @@
         },
         {
           "quantity": 4,
-          "unit": "oz",
+          "unit": "ounce",
           "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "Combine muffin mix, Carnation Essentials, and water.",
-        "Place mixture in nesting pot or mug.",
-        "Set inside larger pot and cover.",
-        "Place coals around and on top to bake evenly."
+        "Combine muffin mix, Carnation Essentials, and water until just blended.",
+        "Pour the batter into a nesting pot or mug.",
+        "Set the smaller container inside a larger covered pot.",
+        "Surround the pot with coals and cook until the muffin is set in the center."
       ],
-      "note": "Keep a wind barrier over the batter until cooling to ensure even baking."
+      "note": "Keep a wind screen around your heat source for steadier baking temperatures."
     }
   },
-  "quote": "Who Doesn't Like Muffins? While They Can Be Tricky If You've Never Tried Baking in the Field, But Are More Than Worth It.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "With a simple steam-bake setup, you can have fresh camp muffins without carrying a full oven.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Use silicone muffin liners in your mug to make cleanup faster and prevent sticking."
   }
 }

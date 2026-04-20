@@ -9,8 +9,8 @@
     "title": "Cinnamon Rolls"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 700,
+    "packedWeight": "6oz",
     "cookingTime": "~30 Min"
   },
   "content": {
@@ -38,7 +38,7 @@
         {
           "quantity": 1,
           "unit": "ounce",
-          "item": "raisins"
+          "item": "Raisins"
         },
         {
           "quantity": 8,
@@ -49,17 +49,18 @@
     },
     "right": {
       "steps": [
-        "Make A Soft Dough By Combining Pancake Mix With Water, Knead Into An Even Consistency And Roll Into A Thin Sheet",
-        "Sprinkle On Brown Sugar And Raisins And Roll Into A Log Before Slicing Into Individual Rounds",
-        "After Placing In A Sealed Oven BAg, Submerge In Boiling Water For 15 Minutes",
-        "Remove From Bag And Let Sit For Atleast 3 Minutes"
+        "Mix pancake mix with water to make a soft dough, knead briefly, and roll into a thin sheet.",
+        "Sprinkle brown sugar, butter, and raisins over the dough, then roll into a log and slice rounds.",
+        "Place rounds in a sealed oven bag and submerge in boiling water for about 15 minutes.",
+        "Remove from the bag and let rest for at least 3 minutes before eating."
       ],
-      "note": "Due To The Boil-In-Bag Method, These Won't Brown The Way They Would In An Oven. This Is Normal."
+      "note": "Boil-in-bag cinnamon rolls stay pale; texture is done when the centers feel springy."
     }
   },
-  "quote": "Ready To Show Off Your Outdoor Cooking Skills With Delicious And Presentable Baked Goods? Then These Boil-In-The-Bag Cinnamon Rolls Are For You.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "These trail cinnamon rolls deliver bakery comfort with a simple boil-in-bag method.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Roll the dough on a lightly oiled freezer bag so you can shape it without using extra flour."
   }
 }

@@ -9,48 +9,68 @@
     "title": "Red Lentil Sloppy Joes"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "calories": 680,
+    "packedWeight": "6oz",
+    "cookingTime": "~20 Min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Pot",
+        "Spoon"
       ],
       "ingredients": [
         {
           "quantity": 1,
           "unit": "cup",
-          "item": "Muffin Mix"
+          "item": "Red Lentils"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoon",
+          "item": "Tomato Paste Powder"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "tablespoon",
+          "item": "Brown Sugar"
         },
         {
-          "quantity": 4,
-          "unit": "",
-          "item": ""
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Garlic Powder"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Onion Powder"
+        },
+        {
+          "quantity": 2,
+          "unit": "count",
+          "item": "Buns or Tortillas"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounce",
+          "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Bring water to a boil, then stir in red lentils.",
+        "Reduce to a simmer and cook until lentils are soft, about 12 to 15 minutes.",
+        "Stir in tomato paste powder, brown sugar, garlic powder, and onion powder until saucy.",
+        "Spoon onto buns or tortillas and serve hot."
       ],
-      "note": ""
+      "note": "If fuel is low, boil for 2 minutes then insulate the pot for 15 minutes to finish softening lentils."
     }
   },
-  "quote": "",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Toast buns briefly in a dry pan while lentils finish for better texture and less sogginess."
   }
 }

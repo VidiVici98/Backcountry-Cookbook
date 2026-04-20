@@ -9,9 +9,9 @@
     "title": "Simple Shepherd's Pie"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~15 Min "
+    "calories": 700,
+    "packedWeight": "6oz",
+    "cookingTime": "~15 Min"
   },
   "content": {
     "left": {
@@ -42,23 +42,29 @@
         {
           "quantity": 1,
           "unit": "teaspoon",
-          "item": "Italian Seasonings"
+          "item": "Italian Seasoning"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounce",
+          "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Bring water to a boil and add dehydrated meat and mixed vegetables.",
+        "Simmer 5 to 7 minutes until the meat and vegetables are tender.",
+        "Stir in Worcestershire sauce and Italian seasoning.",
+        "Add instant potatoes, mix until thick, and let rest 2 minutes before serving."
       ],
-      "note": "Especially On Grueling Winter Hikes, A Shepherd's Pie Is A Great Recovery Meal Back At Camp."
+      "note": "Especially on cold trips, this thick meal helps restore warmth and calories quickly."
     }
   },
-  "quote": "",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "A one-pot shepherd's pie is rich, savory, and ideal when you need a filling camp dinner.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "For thicker texture, hold back a little water and add it only if needed after potatoes hydrate."
   }
 }

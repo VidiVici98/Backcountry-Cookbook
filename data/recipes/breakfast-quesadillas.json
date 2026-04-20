@@ -5,20 +5,20 @@
       "src": "../images/blank-placeholder.webp",
       "alt": "Breakfast Quesadillas"
     },
-    "tag": "",
+    "tag": "One-Pot",
     "title": "Breakfast Quesadillas"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 780,
+    "packedWeight": "7oz",
     "cookingTime": "~10 Min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Pot",
+        "Skillet",
+        "Spoon"
       ],
       "ingredients": [
         {
@@ -45,22 +45,33 @@
           "quantity": 1,
           "unit": "cup",
           "item": "Bell Peppers"
+        },
+        {
+          "quantity": 2,
+          "unit": "count",
+          "item": "Tortillas"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounce",
+          "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Rehydrate powdered eggs with water in a pot, then stir in onion powder.",
+        "Heat a skillet, cook the eggs until just set, then fold in chorizo and bell peppers to warm through.",
+        "Place tortillas in the skillet, add egg mixture and cheddar, then fold in half.",
+        "Toast each side until the cheese melts, then slice and serve."
       ],
-      "note": ""
+      "note": "Cook filling first, then reuse the same pan for tortillas to reduce fuel and cleanup."
     }
   },
-  "quote": "While Best Enjoyed Hot, These Breakfast Quesadillas Can Be Adapted To Cold Soaking As Well (Provided That The Powdered Eggs Are Pre-Cooked) And Feature Cured Chorizo For Added Protein And A Bold Flavor.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "These quesadillas deliver a hot, protein-heavy breakfast that still comes together quickly in camp.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Pre-cook and dehydrate the chorizo at home to cut morning cook time and reduce grease in camp."
   }
 }

@@ -9,8 +9,8 @@
     "title": "Cold Soak Smoothie"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 420,
+    "packedWeight": "3oz",
     "cookingTime": "~10 Min"
   },
   "content": {
@@ -27,7 +27,7 @@
         {
           "quantity": 1,
           "unit": "scoop",
-          "item": "Strawberry Protien Powder"
+          "item": "Strawberry Protein Powder"
         },
         {
           "quantity": 1,
@@ -53,16 +53,17 @@
     },
     "right": {
       "steps": [
-        "Crush Freeze Dried Fruit Into A Fine Powder Inside A Plastic Bag",
-        "Pour Into A Bottle Of Cold Water And Shake Well",
-        "Let Sit For At Least 5 Minutes Before Consuming"
+        "Crush freeze-dried raspberries and blackberries into a fine powder inside a sealed bag.",
+        "Add all dry ingredients to a bottle with water and shake hard until combined.",
+        "Let sit for at least 5 minutes, then shake again before drinking."
       ],
-      "note": ""
+      "note": "Use cold water for best flavor, and shake again just before drinking to keep powders suspended."
     }
   },
-  "quote": "Not Every Meal Needs to be ‘Hearty’, Sometimes A Well Balanced Smoothie Is The Better Choice For Recovery From Long Hikes. And They Are Certainly A Great Addition To Short Hikes As Well.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "When you want quick recovery without cooking, this smoothie gives you carbs and protein in minutes.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "If water is very cold, keep the bottle in your jacket for a few minutes to help powders dissolve."
   }
 }

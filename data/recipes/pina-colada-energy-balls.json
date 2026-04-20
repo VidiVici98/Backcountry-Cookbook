@@ -9,16 +9,14 @@
     "title": "Pina Colada Energy Balls"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 1600,
+    "packedWeight": "12oz",
     "cookingTime": "~10 Min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "Food Processor or Blender",
-        "",
-        ""
+        "Food Processor or Blender"
       ],
       "ingredients": [
         {
@@ -50,17 +48,18 @@
     },
     "right": {
       "steps": [
-        "Soften Dates In Boiling Water",
-        "In A Food Processor, Pulse Nutes Until Finely Chopped",
-        "Add Dates And Pineapple And Pulse Until The Mixture Begins To Form Into A Paste",
-        "Shape Into Balls Or Bars And Coat With Finely Chopped Coconut To Prevent Sticking"
+        "Soften dates briefly in hot water, then drain well.",
+        "Pulse almonds and cashews until finely chopped.",
+        "Add dates and dried pineapple, then pulse until a sticky paste forms.",
+        "Shape into balls or bars and coat with finely chopped coconut."
       ],
-      "note": "Makes Approximately 20 One Inch Balls"
+      "note": "Makes about 20 one-inch balls; portion into daily snack bags before your trip."
     }
   },
-  "quote": "These Tropically Inspired Energy Balls Are As Tasty As They Are Easy To Make And Will Give You The Energy You Need To Put In The Miles.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "These no-cook energy balls are calorie-dense, packable, and ideal for long days on trail.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Roll balls in extra coconut and freeze overnight before your trip so they travel better on warm days."
   }
 }

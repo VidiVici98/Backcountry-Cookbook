@@ -9,8 +9,8 @@
     "title": "Chia Pudding"
   },
   "meta": {
-    "calories": 300,
-    "packedWeight": "oz",
+    "calories": 480,
+    "packedWeight": "4oz",
     "cookingTime": "Overnight"
   },
   "content": {
@@ -26,7 +26,7 @@
         },
         {
           "quantity": 1,
-          "unit": "Package",
+          "unit": "package",
           "item": "Carnation Essentials"
         },
         {
@@ -37,11 +37,11 @@
         {
           "quantity": 1,
           "unit": "scoop",
-          "item": "Vanilla Protien Powder"
+          "item": "Vanilla Protein Powder"
         },
         {
           "quantity": 2,
-          "unit": "Tablespoon",
+          "unit": "tablespoon",
           "item": "Sugar"
         },
         {
@@ -53,14 +53,15 @@
     },
     "right": {
       "steps": [
-        "Mix And Let Sit Overnight Or Until A Pudding-Like Consistency Is Reached"
+        "Mix all ingredients in a soak jar, shake well, and let sit overnight until thickened."
       ],
-      "note": ""
+      "note": "Shake once after 10 minutes to break up clumps and improve texture by morning."
     }
   },
-  "quote": "Treat Yourself To A Healthy And Delicious Breakfast With This Easy Overnight Chia Pudding.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "This overnight pudding is a reliable no-cook breakfast with steady energy and almost zero morning effort.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Add a pinch of cinnamon or cocoa powder for flavor without extra fuel or prep."
   }
 }

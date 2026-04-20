@@ -10,8 +10,8 @@
   },
   "meta": {
     "calories": 340,
-    "packedWeight": "",
-    "cookingTime": "<5 Min"
+    "packedWeight": "3oz",
+    "cookingTime": "~5 Min"
   },
   "content": {
     "left": {
@@ -33,27 +33,27 @@
           "quantity": 1,
           "unit": "count",
           "item": "Tortilla Wrap"
-        },        
+        },
         {
           "quantity": 1,
           "unit": "tablespoon",
-          "item": "Marinara Sauce of Honey Mustard (Optional)"
+          "item": "Marinara Sauce or Honey Mustard (Optional)"
         }
       ]
     },
     "right": {
       "steps": [
-        "Shed Or Slice Cheese Into Thin Slices",
-        "Layer Pepperoni And Cheese On Half A Tortilla",
-        "Fold And Dip Into Honey Mustard Or Marinara Sauce",
-        ""
+        "Shred or slice the cheese thinly.",
+        "Layer pepperoni and cheese on half of the tortilla.",
+        "Fold, then dip in marinara sauce or honey mustard if desired."
       ],
-      "note": ""
+      "note": "Use shelf-stable cheese crisps if temperatures are high and fresh cheese may sweat."
     }
   },
-  "quote": "These Are My Favorite Wraps Both On And Off The Trail, Yet Super Simple To Make. Similarly, You Could Use Summer Sausage Instead Of Pepperoni For A Different Flavor Profile.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "Quick to build and easy to eat on the move, pizza wraps are a reliable no-cook lunch option.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Warm the tortilla in the sun or inside your jacket for a minute to reduce cracking when folding."
   }
 }

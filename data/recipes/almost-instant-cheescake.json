@@ -10,7 +10,7 @@
   },
   "meta": {
     "calories": 540,
-    "packedWeight": "",
+    "packedWeight": "5oz",
     "cookingTime": "~1 Hour"
   },
   "content": {
@@ -41,22 +41,24 @@
         },
         {
           "quantity": 8,
-          "unit": "ounces",
+          "unit": "ounce",
           "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "Crush Oreos And Pack Into The Bottom Of A Bowl Or Pot With A Little Butter Or Water To Hold Together",
-        "Mix Remaining Dry Ingredients With Just Enough Water To Fully Saturate",
-        "Pour Into The Crust And Let Sit For About An Hour"      ],
-      "note": ""
+        "Crush the mini mint Oreos and press them into the bottom of a bowl or pot to form a crust.",
+        "Whisk cheesecake mix, Carnation Essentials, and instant coffee with the water until smooth.",
+        "Pour over the crust and let it sit for about 1 hour to thicken before eating."
+      ],
+      "note": "Set the bowl in shade while it chills; warmer weather can add extra set time."
     }
   },
-  "quote": "For A Delicious Camp Dessert, You’ve Got To Try This No-Bake, No-Refrigeration Cheesecake. While Not Quite As Firm As A Traditional Cheesecake, These Set In Under An Hour And Taste Too Good For The Trail.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "This quick trail cheesecake sets surprisingly fast and delivers a rich dessert without a stove or cooler.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "For a firmer texture, mix in cold water and set the bowl in a shaded stream or snow patch while it thickens."
   }
 }
