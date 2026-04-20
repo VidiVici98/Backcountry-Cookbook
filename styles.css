@@ -6,6 +6,7 @@
 /* PRINT MODE */
 @media print {
   :root {
+    --base-size: 12pt;
     --step--1: 10pt;
     --step-0: 12pt;
     --step-1: 14pt;
@@ -27,9 +28,15 @@
 
   #book {
     background: transparent;
+    margin-top: 0;
   }
 
   .page {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    overflow: visible;
     break-after: page;
     box-shadow: none;
     background: #fff;
@@ -38,6 +45,39 @@
   .page.recipe {
     break-after: page;
     break-inside: avoid;
+  }
+
+  .page.recipe .hero,
+  .page.recipe .meta,
+  .page.recipe .content,
+  .page.recipe .left,
+  .page.recipe .right,
+  .page.recipe .quote,
+  .page.recipe .footer,
+  .page.recipe .left ul,
+  .page.recipe .right ul {
+    break-inside: avoid;
+  }
+
+  .page.recipe .content {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .page.recipe .meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: var(--space-xs);
+    justify-items: start;
+    text-align: left;
+  }
+
+  .title {
+    font-size: var(--step-3);
+  }
+
+  .tag {
+    font-size: var(--step--1);
   }
 
   .hero {
@@ -61,13 +101,31 @@
   }
 
   .block-grid {
+    grid-template-columns: 1fr;
     break-inside: avoid;
+  }
+
+  .grid-column {
+    display: block;
   }
 
   h1,
   h2,
   h3 {
     break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .page-title,
+  .section-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
   }
 
   .variation-header,
@@ -776,15 +834,6 @@ header h1 {
   page-break-after: avoid;
 }
 
-.section-heading {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: var(--spacing-md);
-  margin-top: 0;
-  color: var(--color-text);
-  page-break-after: avoid;
-}
-
 .block-section .section-content {
   font-size: var(--step-0);
   line-height: 1.6;
@@ -855,7 +904,7 @@ header h1 {
 
 .block-checklist .checklist-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: var(--space-md);
   line-height: var(--line-height-base);
   gap: var(--space-sm);
@@ -870,7 +919,7 @@ header h1 {
   width: 1.25rem;
   height: 1.25rem;
   margin-right: var(--space-sm);
-  margin-top: 0;
+  margin-top: 0.15em;
   flex-shrink: 0;
   border: 2px solid var(--color-border);
   border-radius: 2px;
