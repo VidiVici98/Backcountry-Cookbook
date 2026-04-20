@@ -55,10 +55,22 @@
       "note": "Use less water than standard ramen directions so the noodles cook faster and save fuel."
     }
   },
-  "quote": "This simple remix turns basic ramen into a richer savory meal with pantry ingredients.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Save a tablespoon of hot noodle water before draining to make a creamier sauce with less oil."
+  "quote": "This ramen remix turns a basic packet into a richer, savory meal with pantry staples.",
+  "variation": {
+    "title": "Spicy Garlic Ramen",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "red pepper flakes",
+          "quantity": 0.5,
+          "unit": "teaspoon"
+        }
+      ],
+      "steps": [
+        "Stir in red pepper flakes with the parmesan, oil, and garlic powder, then adjust heat level to taste."
+      ]
+    },
+    "note": "Best for cold or wet evenings when you want a hotter meal without adding extra cook time."
   }
 }

@@ -67,9 +67,19 @@
     }
   },
   "quote": "A classic one-pot dinner, chili mac is hearty, familiar, and easy to scale for hungry groups.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Swap kidney beans for instant refried bean flakes when you need faster cook times in bad weather."
+  "variation": {
+    "title": "Vegetarian Chili Mac",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Dehydrated beef crumbles -> Dehydrated black beans"
+        }
+      ],
+      "steps": [
+        "Soak and simmer black beans with kidney beans until tender before adding macaroni."
+      ]
+    },
+    "note": "This keeps protein high while dropping meat weight and simplifying storage on longer trips."
   }
 }

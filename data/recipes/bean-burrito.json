@@ -61,9 +61,21 @@
     }
   },
   "quote": "Fast to assemble and easy to customize, these burritos are dependable trail fuel with minimal cleanup.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Pack cheese in a small zip bag and keep it near the center of your pack so it stays cooler through the day."
+  "variation": {
+    "title": "Skillet-Melt Burrito",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "olive oil",
+          "quantity": 1,
+          "unit": "teaspoon"
+        }
+      ],
+      "steps": [
+        "After rolling, toast each burrito in a lightly oiled skillet for 1 to 2 minutes per side until crisp and warmed through."
+      ]
+    },
+    "note": "Use this in cold weather when you want a hotter, heartier burrito and have a little extra fuel."
   }
 }

@@ -49,9 +49,21 @@
     }
   },
   "quote": "With a simple steam-bake setup, you can have fresh camp muffins without carrying a full oven.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Use silicone muffin liners in your mug to make cleanup faster and prevent sticking."
+  "variation": {
+    "title": "Chocolate Chip Muffins",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "mini chocolate chips",
+          "quantity": 0.25,
+          "unit": "cup"
+        }
+      ],
+      "steps": [
+        "Fold chocolate chips into the batter right before pouring it into the baking container."
+      ]
+    },
+    "note": "Use this when you want extra calories and morale on cold mornings; chips melt well in the steam-bake setup."
   }
 }

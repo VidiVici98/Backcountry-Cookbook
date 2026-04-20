@@ -58,9 +58,21 @@
     }
   },
   "quote": "These trail cinnamon rolls deliver bakery comfort with a simple boil-in-bag method.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Roll the dough on a lightly oiled freezer bag so you can shape it without using extra flour."
+  "variation": {
+    "title": "Apple Cinnamon Rolls",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "dried apples, chopped",
+          "quantity": 0.25,
+          "unit": "cup"
+        }
+      ],
+      "steps": [
+        "Mix chopped dried apples into the filling before rolling the dough log."
+      ]
+    },
+    "note": "Great for shoulder-season mornings when you want a fruit-forward breakfast with minimal extra prep."
   }
 }

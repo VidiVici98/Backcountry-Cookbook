@@ -59,9 +59,25 @@
     }
   },
   "quote": "This overnight pudding is a reliable no-cook breakfast with steady energy and almost zero morning effort.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Add a pinch of cinnamon or cocoa powder for flavor without extra fuel or prep."
+  "variation": {
+    "title": "Chocolate Chia Pudding",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "cocoa powder",
+          "quantity": 1,
+          "unit": "tablespoon"
+        },
+        {
+          "action": "substitute",
+          "item": "Vanilla Carnation Essentials -> Chocolate Carnation Essentials"
+        }
+      ],
+      "steps": [
+        "Whisk cocoa powder with the dry mix before adding water so it disperses without clumping."
+      ]
+    },
+    "note": "Choose this for dessert-style breakfasts or as a recovery snack with a richer flavor profile."
   }
 }
