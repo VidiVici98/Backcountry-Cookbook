@@ -60,7 +60,7 @@ Recipe pages keep a two-column strategy:
 - Right column (steps) has larger text and looser spacing for procedural readability
 - Metadata is intentionally de-emphasized (`--step--1`, muted color, subtle letter-spacing)
 
-Block spacing follows a shared scale so intros, sections, callouts, lists, tables, and grids feel consistent. This improves scanability and keeps visual rhythm predictable across mixed content pages.
+Block spacing follows a shared scale so intros, sections, callouts, lists, tables, and grids feel consistent. This improves scannability and keeps visual rhythm predictable across mixed content pages.
 
 ## 5. Future Recommendations
 
