@@ -9,8 +9,8 @@
     "title": "Steamed Bread Pudding"
   },
   "meta": {
-    "calories": 400,
-    "packedWeight": "",
+    "calories": 420,
+    "packedWeight": "4oz",
     "cookingTime": "~15 Min"
   },
   "content": {
@@ -59,16 +59,18 @@
     },
     "right": {
       "steps": [
-        "Tear Bread Into 1 Inch Cubes And Place Into An Oven Bag",
-        "Pour In A Thick Mixture Of Powdered Eggs, Carnation Essentials, Sugar and Water",
-        "Tie Shut And Let Sit An Hour Before Submerging In Boiling Water For 10-15 Minutes"
+        "Tear the stale bread into 1-inch pieces and place them in an oven bag.",
+        "Mix Carnation Essentials, powdered eggs, baking powder, sugar, cinnamon, and water into a thick batter.",
+        "Pour the batter into the bag, seal it, and let it rest for 1 hour.",
+        "Submerge the sealed bag in gently boiling water for 10 to 15 minutes until set."
       ],
-      "note": ""
+      "note": "Keep the bag above direct pot contact with a small rack or cloth to prevent scorching."
     }
   },
-  "quote": "Bread Pudding Is One Of Those Great Depression Creations That Never Goes Out Of Style And It’s No Wonder Why.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "This steamed pudding turns simple pantry ingredients into a warm dessert that feels far from basic camp food.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Pre-measure the dry mix in one bag so all you add at camp is water and bread."
   }
 }

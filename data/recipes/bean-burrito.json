@@ -9,9 +9,9 @@
     "title": "Bean Burrito"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "calories": 650,
+    "packedWeight": "6oz",
+    "cookingTime": "~5 Min"
   },
   "content": {
     "left": {
@@ -53,16 +53,17 @@
     },
     "right": {
       "steps": [
-        "Heat Pouch Of Refried Beans By Submerging In Boiling Water (Optional)",
-        "Mix Taco Seasoning Into The Bean Mixture And Squees Contents Onto Tortillas",
-        "Layer On Cheese, Olives, Lettuce And Other Toppings Of Choice"
+        "Warm the refried bean pouch in hot water for a few minutes if you want a hot burrito.",
+        "Mix taco seasoning into the beans and squeeze the mixture onto the tortillas.",
+        "Top with cheddar, olives, and lettuce, then roll tightly and serve."
       ],
-      "note": ""
+      "note": "Skip heating to save fuel; this recipe works well as a no-cook lunch."
     }
   },
-  "quote": "Simple, Filling And Great Tasting, These Bean Burritos Are Heartier Than Most Other Wraps While Still Not Requiring Any Cooking And Taking Minimum Effort To Throw Together.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "Fast to assemble and easy to customize, these burritos are dependable trail fuel with minimal cleanup.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Pack cheese in a small zip bag and keep it near the center of your pack so it stays cooler through the day."
   }
 }

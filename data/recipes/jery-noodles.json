@@ -9,8 +9,8 @@
     "title": "Jerky Noodles"
   },
   "meta": {
-    "calories": 400,
-    "packedWeight": "~3oz",
+    "calories": 430,
+    "packedWeight": "3oz",
     "cookingTime": "~5 Min"
   },
   "content": {
@@ -41,24 +41,25 @@
         },
         {
           "quantity": 16,
-          "unit": "ounces",
+          "unit": "ounce",
           "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "Remove And Discard Seasoning Packet",
-        "Add Add Beef Jerky To Ramen And Pour Boiling Water Over It",
-        "Allow To Rehydrate For 3-5 Minutes",
-        "Drain Excess Water And Mix In Remaining Ingredients"
+        "Discard the ramen seasoning packet.",
+        "Add beef jerky to the ramen and pour boiling water over both.",
+        "Let sit for 3 to 5 minutes to rehydrate.",
+        "Drain excess water and stir in peanut butter powder and stroganoff seasoning."
       ],
-      "note": ""
+      "note": "Cut jerky into thin strips before packing so it softens faster."
     }
   },
-  "quote": "A Stroganoff Flavored Ramen With Rehydrated Beef Jerky, There’s No Wonder Why Jerky Noodles Are So Popular On The Trail.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "Jerky noodles are quick, filling, and offer a welcome protein boost over plain ramen.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Slice jerky thin before packing so it hydrates quickly and evenly in camp."
   }
 }

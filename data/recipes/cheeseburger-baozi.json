@@ -9,9 +9,9 @@
     "title": "Cheeseburger Baozi"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "calories": 900,
+    "packedWeight": "9oz",
+    "cookingTime": "~25 Min"
   },
   "content": {
     "left": {
@@ -59,17 +59,19 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Mix flour with enough water to make a soft dough, then let it rest for 10 minutes.",
+        "Soak dehydrated beef, peppers, and onions in hot water for 5 minutes, then drain well.",
+        "Combine the rehydrated filling with cheddar and mozzarella.",
+        "Divide dough into rounds, add filling, pinch closed, and place in a steamer basket or oven bag.",
+        "Steam over simmering water for 12 to 15 minutes until the dough is cooked through."
       ],
-      "note": ""
+      "note": "Keep the steam gentle instead of a rolling boil so the baozi stay soft and do not split."
     }
   },
-  "quote": "Adapted For The Field From One Of My Grandmother’s Favorite Recipes, These Are Essentially A Meat And Cheese Meatball Wrapped In A Steamed Bread - What’s Not To Love?",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "These savory buns pack cheeseburger flavor into a warm, hand-held meal that travels well in cold weather.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Seal each baozi in parchment before steaming to keep them from sticking to the bag or basket."
   }
 }

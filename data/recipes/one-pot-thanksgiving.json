@@ -6,11 +6,11 @@
       "alt": "Thanksgiving Turkey"
     },
     "tag": "One-Pot",
-    "title": "One-Pot-Thanksgiving"
+    "title": "One-Pot Thanksgiving"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 820,
+    "packedWeight": "7oz",
     "cookingTime": "~15 Min"
   },
   "content": {
@@ -41,7 +41,7 @@
         },
         {
           "quantity": 1,
-          "unit": "Pouch",
+          "unit": "pouch",
           "item": "Chicken"
         },
         {
@@ -53,17 +53,18 @@
     },
     "right": {
       "steps": [
-        "Layer Instant Potatoes With Dehydrated Veggies Over Stuffing Mix In A Pot Or Bowl",
-        "Stir Powdered Gravy Mix Into A Pouch Of Chicken Before Spreading Over The Dry Ingredients",
-        "Pour In Boiling Water Without Mixing",
-        "Let Stand For 5 Minutes Or Until Fully Rehydrated"
+        "Layer stuffing in the pot, then add dehydrated vegetables and instant potatoes on top.",
+        "Mix gravy powder into the chicken pouch and spread it over the dry layers.",
+        "Pour in boiling water without stirring.",
+        "Cover and let stand about 5 minutes, then stir and serve."
       ],
-      "note": "Ensure The Stuffing Is The Bottom Layer For A Moist, But Not Soggy Result"
+      "note": "Keep stuffing on the bottom so it hydrates fully without turning mushy."
     }
   },
-  "quote": "Spending The Holidays In The Field To Avoid Family, But Missing The Food? A Pot Of Potatoes, Chicken, Stuffing And Gravy Is The Homesick Cure You Need.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "This one-pot holiday-style meal is warm, savory, and easy to make when you are far from home.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Pack stuffing and potatoes in separate layers in one bag so you can pour and cook without measuring."
   }
 }

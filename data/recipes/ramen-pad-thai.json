@@ -9,8 +9,8 @@
     "title": "Ramen Pad Thai"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 520,
+    "packedWeight": "4oz",
     "cookingTime": "~5 Min"
   },
   "content": {
@@ -32,13 +32,13 @@
         {
           "quantity": 4,
           "unit": "tablespoon",
-          "item": "Peanutbutter Powder"
+          "item": "Peanut Butter Powder"
         },
         {
           "quantity": 1,
           "unit": "tablespoon",
           "item": "Dehydrated Vegetables"
-        },        
+        },
         {
           "quantity": 1,
           "unit": "splash",
@@ -46,24 +46,25 @@
         },
         {
           "quantity": 16,
-          "unit": "ounces",
+          "unit": "ounce",
           "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "Remove And Discard Seasoning Packet",
-        "Add Dehydrated Vegetables To Ramen And Pour Boiling Water Over It",
-        "Allow To Rehydrate For 3-5 Minutes",
-        "Drain Excess Water And Mix In Remaining Ingredients"
+        "Discard the ramen seasoning packet.",
+        "Add dehydrated vegetables to ramen and cover with boiling water.",
+        "Let sit 3 to 5 minutes until noodles soften.",
+        "Drain excess water, then mix in chicken, peanut butter powder, and soy sauce."
       ],
-      "note": "Can Also Be Prepared Via Cold Soaking In ~20 Minutes"
+      "note": "Cold-soak friendly: give it about 20 minutes and stir halfway through for even hydration."
     }
   },
-  "quote": "This Was The First Way I Ever Tried Upgrading My Ramen, And Not Only Did It Taste Good, But Was Incredibly Easy To Make.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "This ramen pad thai variation is fast, savory, and a strong upgrade from plain noodles.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Add a squeeze packet of lime at serving for brightness without carrying fresh produce."
   }
 }

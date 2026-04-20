@@ -9,8 +9,8 @@
     "title": "Classic Chili Mac"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 880,
+    "packedWeight": "7oz",
     "cookingTime": "~15 Min"
   },
   "content": {
@@ -58,16 +58,18 @@
     },
     "right": {
       "steps": [
-        "Pre-Soak Kidney Beans And Ground Beef For About 10 Minutes Before Bringing To Boil",
-        "Stir In Macaroni And Cook Until Al Dente",
-        "Next Add Tomato Paste And Chili Powder, Reduce Heat, And Let Simmer For 10 Minutes, Stirring Regularly"
+        "Soak kidney beans and dehydrated beef in water for about 10 minutes, then bring to a boil.",
+        "Stir in macaroni and cook until tender.",
+        "Add tomato paste or powder and chili powder, then simmer for 5 to 10 minutes while stirring.",
+        "Stir in cheddar just before serving."
       ],
-      "note": "Conserve Your Fuel By Removing Entirely From Heat And Placing In An Insulated Sleeve"
+      "note": "Conserve fuel by removing from heat and placing the pot in an insulated sleeve to finish cooking."
     }
   },
-  "quote": "Enhancing Chili By Combining It With A Box Of Macaroni, Chili Mac Is Another Outdoorsman’s Classic.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "A classic one-pot dinner, chili mac is hearty, familiar, and easy to scale for hungry groups.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Swap kidney beans for instant refried bean flakes when you need faster cook times in bad weather."
   }
 }

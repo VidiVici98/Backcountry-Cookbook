@@ -9,9 +9,9 @@
     "title": "Powdered Custard"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "calories": 430,
+    "packedWeight": "4oz",
+    "cookingTime": "~10 Min"
   },
   "content": {
     "left": {
@@ -22,17 +22,17 @@
         {
           "quantity": 2,
           "unit": "pouch",
-          "item": "Carnation Esentials"
+          "item": "Carnation Essentials"
         },
         {
           "quantity": 1,
           "unit": "count",
-          "item": "Eggs"
+          "item": "Egg"
         },
         {
           "quantity": 2,
           "unit": "tablespoon",
-          "item": "sugar"
+          "item": "Sugar"
         },
         {
           "quantity": 1,
@@ -53,17 +53,18 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Whisk the egg with water in a soak jar until blended.",
+        "Add Carnation Essentials, sugar, vanilla pudding mix, and nutmeg.",
+        "Shake hard for 30 seconds, then let sit 5 to 10 minutes to thicken.",
+        "Stir once more and eat chilled or at ambient temperature."
       ],
-      "note": ""
+      "note": "Use pasteurized egg powder if raw egg handling is a concern on longer trips."
     }
   },
-  "quote": "",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "This sweet custard-style dessert comes together fast and satisfies without firing up a stove.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Use chilled stream water and whisk hard for a smoother set with no cooking required."
   }
 }

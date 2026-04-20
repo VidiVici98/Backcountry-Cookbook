@@ -5,13 +5,13 @@
       "src": "../images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
+    "tag": "One-Pot",
     "title": "Hearty Potato Chowder"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~15"
+    "calories": 620,
+    "packedWeight": "6oz",
+    "cookingTime": "~15 Min"
   },
   "content": {
     "left": {
@@ -48,17 +48,18 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Bring water to a gentle boil in a pot.",
+        "Stir in cream-style corn and bacon bits, then simmer 3 to 4 minutes.",
+        "Whisk in instant potatoes until the chowder thickens.",
+        "Remove from heat, stir in cheddar, and let stand 2 minutes before serving."
       ],
-      "note": ""
+      "note": "Add water a little at a time if you want a thinner chowder; instant potatoes thicken quickly."
     }
   },
-  "quote": "A Thick Potato Chowder Is The Only Soup I Ever Find Myself Craving. With Potatoes, Corn, Bacon, Ancd Cheese, It's Like A Mashed Loaded Potato In Terms Of Both Consistency and Flavor.",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "Creamy, salty, and satisfying, this chowder is an easy cold-weather dinner after a long hike.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Stir in cheese after removing from heat to avoid scorching and save fuel."
   }
 }

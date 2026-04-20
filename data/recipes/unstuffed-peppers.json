@@ -5,12 +5,12 @@
       "src": "../images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
+    "tag": "One-Pot",
     "title": "Unstuffed Peppers"
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
+    "calories": 840,
+    "packedWeight": "7oz",
     "cookingTime": "~15 Min"
   },
   "content": {
@@ -63,16 +63,17 @@
     },
     "right": {
       "steps": [
-        "Combine Precooked Rice, Chorizo, And Dehydrated Bell Peppers In A Pot Of Water And Bring To Boil",
-        "Reduce Heat And Let Simmer For 7 Minute, Or Remove From Heat And Place In An Insulated Container",
-        "Fold In Mozzarella, Parmesan Cheese, And Olives"
+        "Combine Knorr rice, chorizo, and dehydrated bell peppers with water in a pot and bring to a boil.",
+        "Reduce heat and simmer about 7 minutes, or insulate the pot to finish hydrating off-flame.",
+        "Stir in mozzarella, parmesan, olives, and garlic powder until evenly mixed."
       ],
-      "note": ""
+      "note": "Add cheese after cooking to prevent sticking and cut fuel use."
     }
   },
-  "quote": "You Might Not Think Of Stuffed Peppers As A Trail Meal, But After Giving UnStuffed Peppers a Try, They Will Surely Become One Of Your Favorites",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
+  "quote": "All the comfort of stuffed peppers without the extra prep, this is a strong one-pot dinner for big mileage days.",
+  "extra": {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Pack olives separately and stir them in at the end so the dish keeps a cleaner pepper flavor."
   }
 }
