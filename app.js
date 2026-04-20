@@ -32,6 +32,29 @@ function safeString(v) {
   return String(v);
 }
 
+function normalizeArray(val) {
+  if (!val) return [];
+  if (typeof val === 'string') return [val];
+  if (Array.isArray(val)) return val;
+  return [];
+}
+
+function sanitizeText(val) {
+  return safeString(val);
+}
+
+function hasContinuationContent(continuation) {
+  if (!continuation) return false;
+  const { tips, tricks, troubleshooting, substitutions, notes } = continuation;
+  return (
+    normalizeArray(tips).length > 0 ||
+    normalizeArray(tricks).length > 0 ||
+    normalizeArray(troubleshooting).length > 0 ||
+    (Array.isArray(substitutions) && substitutions.length > 0) ||
+    normalizeArray(notes).length > 0
+  );
+}
+
 // -----------------------------
 // RENDERERS
 // -----------------------------
@@ -113,7 +136,168 @@ function renderRecipe(data, template) {
   const quote = el.querySelector('.quote');
   if (quote) quote.textContent = safeString(data?.quote);
 
+  const variationContent = data?.variation?.content;
+  if (variationContent) {
+    const variationSection = document.createElement('div');
+    variationSection.className = 'variation-section';
+
+    const varTitle = document.createElement('h3');
+    varTitle.className = 'variation-section-title';
+    varTitle.textContent = sanitizeText(data.variation.title || 'Variation');
+    variationSection.appendChild(varTitle);
+
+    const varBody = document.createElement('p');
+    varBody.className = 'variation-section-body';
+    varBody.textContent = sanitizeText(variationContent);
+    variationSection.appendChild(varBody);
+
+    el.appendChild(variationSection);
+  }
+
+  if (hasContinuationContent(data?.continuation)) {
+    const fieldGuideLink = document.createElement('div');
+    fieldGuideLink.className = 'field-guide-link';
+    fieldGuideLink.textContent = 'See Field Guide →';
+    el.appendChild(fieldGuideLink);
+  }
+
   return el;
+}
+
+function renderContinuationSubsection(id, icon, title, items, cssClass) {
+  const section = document.createElement('section');
+  section.className = `continuation-section ${cssClass}`;
+  section.id = id;
+
+  const h2 = document.createElement('h2');
+  h2.textContent = `${icon} ${title}`;
+  section.appendChild(h2);
+
+  const ul = document.createElement('ul');
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = sanitizeText(item);
+    ul.appendChild(li);
+  });
+
+  section.appendChild(ul);
+  return section;
+}
+
+function renderContinuationPage(data, recipeName) {
+  if (!hasContinuationContent(data?.continuation)) return null;
+
+  const c = data.continuation;
+  const FIELD_GUIDE_ICONS = {
+    tips: '💡',
+    tricks: '🔧',
+    troubleshooting: '⚠️',
+    substitutions: '🔄',
+    notes: '📓'
+  };
+
+  const page = document.createElement('section');
+  page.className = 'page page-continuation field-guide-page';
+
+  const inner = document.createElement('div');
+  inner.className = 'field-guide-inner';
+
+  const header = document.createElement('header');
+  header.className = 'field-guide-header';
+  const h1 = document.createElement('h1');
+  h1.className = 'field-guide-title';
+  h1.textContent = `${sanitizeText(recipeName)} — Field Guide`;
+  header.appendChild(h1);
+  inner.appendChild(header);
+
+  const sections = [];
+  if (normalizeArray(c.tips).length > 0) sections.push({ id: 'fg-tips', label: 'Tips' });
+  if (normalizeArray(c.tricks).length > 0) sections.push({ id: 'fg-tricks', label: 'Tricks' });
+  if (normalizeArray(c.troubleshooting).length > 0) sections.push({ id: 'fg-troubleshooting', label: 'Troubleshooting' });
+  if (Array.isArray(c.substitutions) && c.substitutions.length > 0) sections.push({ id: 'fg-substitutions', label: 'Substitutions' });
+  if (normalizeArray(c.notes).length > 0) sections.push({ id: 'fg-notes', label: 'Field Notes' });
+
+  if (sections.length > 1) {
+    const toc = document.createElement('nav');
+    toc.className = 'field-guide-toc';
+
+    const tocLabel = document.createElement('span');
+    tocLabel.className = 'field-guide-toc-label';
+    tocLabel.textContent = 'In this guide: ';
+    toc.appendChild(tocLabel);
+
+    sections.forEach((s, i) => {
+      const span = document.createElement('span');
+      span.className = 'field-guide-toc-item';
+      span.textContent = s.label;
+      toc.appendChild(span);
+      if (i < sections.length - 1) {
+        const sep = document.createElement('span');
+        sep.className = 'field-guide-toc-sep';
+        sep.textContent = ' · ';
+        toc.appendChild(sep);
+      }
+    });
+
+    inner.appendChild(toc);
+  }
+
+  const tips = normalizeArray(c.tips);
+  if (tips.length > 0) {
+    inner.appendChild(renderContinuationSubsection('fg-tips', FIELD_GUIDE_ICONS.tips, 'Tips', tips, 'recipe-tips'));
+  }
+
+  const tricks = normalizeArray(c.tricks);
+  if (tricks.length > 0) {
+    inner.appendChild(renderContinuationSubsection('fg-tricks', FIELD_GUIDE_ICONS.tricks, 'Tricks', tricks, 'recipe-tricks'));
+  }
+
+  const troubleshooting = normalizeArray(c.troubleshooting);
+  if (troubleshooting.length > 0) {
+    const section = renderContinuationSubsection(
+      'fg-troubleshooting',
+      FIELD_GUIDE_ICONS.troubleshooting,
+      'Troubleshooting',
+      troubleshooting,
+      'recipe-troubleshooting'
+    );
+    const ul = section.querySelector('ul');
+    if (ul) {
+      Array.from(ul.querySelectorAll('li')).forEach(li => {
+        li.className = 'quick-fix';
+      });
+    }
+    inner.appendChild(section);
+  }
+
+  if (Array.isArray(c.substitutions) && c.substitutions.length > 0) {
+    const subsSection = document.createElement('section');
+    subsSection.className = 'continuation-section recipe-substitutions';
+    subsSection.id = 'fg-substitutions';
+
+    const h2 = document.createElement('h2');
+    h2.textContent = `${FIELD_GUIDE_ICONS.substitutions} Substitutions`;
+    subsSection.appendChild(h2);
+
+    const ul = document.createElement('ul');
+    c.substitutions.forEach(sub => {
+      const li = document.createElement('li');
+      const ingredient = sanitizeText(sub?.ingredient || '');
+      const alts = normalizeArray(sub?.alternatives).map(a => sanitizeText(a)).join(', ');
+      li.textContent = `${ingredient} → ${alts}`;
+      ul.appendChild(li);
+    });
+    subsSection.appendChild(ul);
+    inner.appendChild(subsSection);
+  }
+
+  const notes = normalizeArray(c.notes);
+  if (notes.length > 0) {
+    inner.appendChild(renderContinuationSubsection('fg-notes', FIELD_GUIDE_ICONS.notes, 'Field Notes', notes, 'recipe-notes'));
+  }
+
+  page.appendChild(inner);
+  return page;
 }
 
 // ========================================
@@ -522,7 +706,20 @@ async function initManifestRender() {
 
     if (entry.type === 'recipe') {
       const data = await loadJSON(entry.file);
-      if (data) el = renderRecipe(data, recipeTemplate);
+      if (data) {
+        el = renderRecipe(data, recipeTemplate);
+        const recipeName = data?.hero?.title || entry.title || 'Recipe';
+        const continuationEl = renderContinuationPage(data, recipeName);
+        if (continuationEl) {
+          const recipePages = getAllPages(el);
+          renderedContent.push({ entry, pages: recipePages });
+          renderedContent.push({
+            entry: { ...entry, title: `${entry.title} — Field Guide`, type: 'continuation' },
+            pages: [continuationEl]
+          });
+          continue;
+        }
+      }
     }
 
     if (entry.type === 'content') {
@@ -546,7 +743,9 @@ async function initManifestRender() {
   const entryToPageMap = {}; // Maps entry title to starting page number
 
   for (const { entry, pages } of renderedContent) {
-    entryToPageMap[entry.title] = pageNum;
+    if (entry.type !== 'continuation') {
+      entryToPageMap[entry.title] = pageNum;
+    }
     for (const page of pages) {
       pageMap.push({ page, entry, startPage: pageNum });
       pageNum++;
@@ -592,6 +791,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
     
     if (entry.type === 'toc') continue; // Skip TOC entries
     if (entry.type === 'recipe') continue; // Skip recipes
+    if (entry.type === 'continuation') continue; // Skip continuation pages
     if (entry.type === 'reference') continue; // Skip reference
     
     if (entry.type === 'chapter-cover') {
