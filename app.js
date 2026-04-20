@@ -307,7 +307,11 @@ function renderGrid(block) {
 
 function renderContent(data) {
   const PAGE_HEIGHT = 1056;
-  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - 80; // minus 40px top + 40px bottom padding
+  const WRAPPER_PADDING = 80; // 40px top + 40px bottom
+  const SAFETY_BUFFER = 40;
+  // 80px wrapper padding + 40px safety buffer
+  // to absorb block margins and print/screen measurement rounding differences.
+  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - WRAPPER_PADDING - SAFETY_BUFFER;
 
   // Temporary measurement container
   const tempContainer = document.createElement('div');
@@ -398,12 +402,12 @@ function renderContent(data) {
 
   // Build result with actual page styling
   const result = document.createElement('section');
-  result.className = 'page';
+  // Structural wrapper only; getAllPages unwraps inner .page elements.
+  result.className = 'page-group';
   pages.forEach(({ page, wrapper }) => {
     // Reset page to fixed dimensions
     page.style.position = 'relative';
     page.style.height = '1056px';
-    page.style.overflow = 'hidden';
     
     result.appendChild(page);
   });
@@ -437,7 +441,7 @@ function addPageFooter(page, pageNum) {
 // Helper: get all page elements from a rendering result
 function getAllPages(el) {
   const pages = [];
-  if (el.classList && el.classList.contains('page')) {
+  if (el.classList && (el.classList.contains('page') || el.classList.contains('page-group'))) {
     // If this element is an outer wrapper containing inner .page children
     // (as created by renderContent), return the inner pages directly so
     // they become proper siblings in #book rather than nested boxes.
