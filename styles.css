@@ -59,15 +59,6 @@
     page-break-inside: avoid;
   }
 
-  .page-continuation {
-    break-before: page;
-    break-after: page;
-    break-inside: avoid;
-    page-break-before: always;
-    page-break-after: always;
-    page-break-inside: avoid;
-  }
-
   .page.recipe .hero,
   .page.recipe .meta,
   .page.recipe .content,
@@ -145,14 +136,10 @@
 
   .block-list {
     margin: 10pt 0;
-    break-inside: auto;
-    page-break-inside: auto;
   }
 
   .block-list li {
     margin-bottom: 4pt;
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 
   .block-table-wrapper {
