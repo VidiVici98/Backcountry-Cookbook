@@ -307,7 +307,9 @@ function renderGrid(block) {
 
 function renderContent(data) {
   const PAGE_HEIGHT = 1056;
-  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - 120; // 80px padding (40px top + 40px bottom) + 40px safety buffer for margins/rounding
+  // 80px wrapper padding (40px top + 40px bottom) + 40px safety buffer
+  // to absorb block margins and print/screen measurement rounding differences.
+  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - 120;
 
   // Temporary measurement container
   const tempContainer = document.createElement('div');
@@ -398,6 +400,7 @@ function renderContent(data) {
 
   // Build result with actual page styling
   const result = document.createElement('section');
+  // Structural wrapper only; getAllPages unwraps inner .page elements.
   result.className = 'page-group';
   pages.forEach(({ page, wrapper }) => {
     // Reset page to fixed dimensions
