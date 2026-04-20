@@ -37,14 +37,18 @@ function safeString(v) {
 // -----------------------------
 
 function renderCover(data, template) {
-  const el = template.cloneNode(true);
-  el.removeAttribute('style');
+  const el = document.createElement('section');
+  el.className = 'page cover-template';
 
-  const img = el.querySelector('img');
-
-  if (img && data?.image) {
-    if (data.image.src) img.src = data.image.src;
-    if (data.image.alt) img.alt = data.image.alt;
+  if (data?.image?.src) {
+    const img = document.createElement('img');
+    img.src = data.image.src;
+    img.alt = data.image.alt || '';
+    // width: 816px, height: auto — image scales proportionally to fill width.
+    // The section clips the bottom via overflow:hidden, avoiding object-fit
+    // which can behave unexpectedly in Chrome's print-to-PDF engine.
+    img.style.cssText = 'display:block;width:816px;height:auto;';
+    el.appendChild(img);
   }
 
   return el;
@@ -307,13 +311,13 @@ function renderGrid(block) {
 
 function renderContent(data) {
   const PAGE_HEIGHT = 1056;
-  const WRAPPER_PADDING = 80; // 40px top + 40px bottom
-  const SAFETY_BUFFER = 40;
-  // 80px wrapper padding + 40px safety buffer
-  // to absorb block margins and print/screen measurement rounding differences.
-  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - WRAPPER_PADDING - SAFETY_BUFFER;
+  const SAFETY_BUFFER = 30;
+  // wrapper.scrollHeight includes the wrapper's own padding, so compare
+  // directly against PAGE_HEIGHT (not PAGE_HEIGHT minus padding).
+  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - SAFETY_BUFFER;
 
-  // Temporary measurement container
+  // Temporary measurement container — use print-equivalent CSS variable
+  // values so block heights measure the same as they will in print output.
   const tempContainer = document.createElement('div');
   tempContainer.style.position = 'fixed';
   tempContainer.style.top = '0';
@@ -321,6 +325,21 @@ function renderContent(data) {
   tempContainer.style.width = '816px';
   tempContainer.style.visibility = 'hidden';
   tempContainer.style.pointerEvents = 'none';
+  tempContainer.style.fontSize = '14.67px';
+  tempContainer.style.lineHeight = '1.5';
+  // CSS custom properties must use setProperty
+  tempContainer.style.setProperty('--base-size', '14.67px');
+  tempContainer.style.setProperty('--step--1', '12px');
+  tempContainer.style.setProperty('--step-0', '14.67px');
+  tempContainer.style.setProperty('--step-1', '17.33px');
+  tempContainer.style.setProperty('--step-2', '22.67px');
+  tempContainer.style.setProperty('--step-3', '29.33px');
+  tempContainer.style.setProperty('--space-xs', '4px');
+  tempContainer.style.setProperty('--space-sm', '8px');
+  tempContainer.style.setProperty('--space-md', '13.33px');
+  tempContainer.style.setProperty('--space-lg', '21.33px');
+  tempContainer.style.setProperty('--space-xl', '32px');
+  tempContainer.style.setProperty('--space-xxl', '48px');
   document.body.appendChild(tempContainer);
 
   const pages = [];
@@ -561,7 +580,7 @@ async function initManifestRender() {
   });
 }
 
-// Build dynamic table of contents
+// Build dynamic table of contents with proper pagination
 function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
   // Build hierarchical TOC: chapter-covers as parents, content as children
   const chapters = [];
@@ -592,75 +611,92 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
     }
   }
 
-  // Split TOC into pages (aim for 20-25 items per page including chapter headers)
+  // Use actual height measurement for pagination (like renderContent)
+  const PAGE_HEIGHT = 1056;
+  // TOC items use hardcoded px padding (10px per item, 32px section margins)
+  // not CSS variables, so we need extra buffer to avoid overflow.
+  const SAFETY_BUFFER = 60;
+  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - SAFETY_BUFFER;
+
+  // Persistent item counter across all pages
+  let globalItemCounter = 0;
+
+  // Temporary measurement container
+  const tempContainer = document.createElement('div');
+  tempContainer.style.position = 'fixed';
+  tempContainer.style.top = '0';
+  tempContainer.style.left = '0';
+  tempContainer.style.width = '816px';
+  tempContainer.style.visibility = 'hidden';
+  tempContainer.style.pointerEvents = 'none';
+  tempContainer.style.fontSize = '14.67px';
+  tempContainer.style.lineHeight = '1.5';
+  tempContainer.style.setProperty('--base-size', '14.67px');
+  tempContainer.style.setProperty('--step--1', '12px');
+  tempContainer.style.setProperty('--step-0', '14.67px');
+  tempContainer.style.setProperty('--step-1', '17.33px');
+  tempContainer.style.setProperty('--step-2', '22.67px');
+  tempContainer.style.setProperty('--step-3', '29.33px');
+  tempContainer.style.setProperty('--space-xs', '4px');
+  tempContainer.style.setProperty('--space-sm', '8px');
+  tempContainer.style.setProperty('--space-md', '13.33px');
+  tempContainer.style.setProperty('--space-lg', '21.33px');
+  tempContainer.style.setProperty('--space-xl', '32px');
+  tempContainer.style.setProperty('--space-xxl', '48px');
+  document.body.appendChild(tempContainer);
+
   const tocPages = [];
-  let currentPageItems = [];
-  let itemsOnCurrentPage = 0;
+  let currentPageWrapper = null;
+  let currentPageChapters = [];
+  let pageItemCountStart = 0;
 
-  for (const chapter of chapters) {
-    // Check if chapter fits on current page
-    const itemsNeeded = 1 + chapter.items.length; // 1 for section label + items
-    const itemsPerPage = 22; // Conservative estimate
-
-    if (itemsOnCurrentPage > 0 && itemsOnCurrentPage + itemsNeeded > itemsPerPage) {
-      // Start new page
-      tocPages.push(currentPageItems);
-      currentPageItems = [];
-      itemsOnCurrentPage = 0;
+  function startNewTOCPage() {
+    if (currentPageWrapper) {
+      tempContainer.innerHTML = '';
     }
 
-    currentPageItems.push(chapter);
-    itemsOnCurrentPage += itemsNeeded;
+    const page = document.createElement('section');
+    page.className = 'page';
+    page.style.position = 'static';
+    page.style.height = 'auto';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.padding = '40px';
+    page.appendChild(wrapper);
+    tempContainer.appendChild(page);
+
+    return { page, wrapper };
   }
 
-  // Add final page
-  if (currentPageItems.length > 0) {
-    tocPages.push(currentPageItems);
-  }
+  // Start first TOC page
+  let { page: currentPage, wrapper: currentWrapper } = startNewTOCPage();
+  currentPageWrapper = currentWrapper;
 
-  // Render TOC pages
-  const renderedPages = [];
-  let startItemIndex = 0;
-  for (let idx = 0; idx < tocPages.length; idx++) {
-    renderedPages.push(createTOCPage(tocPages[idx], idx + 1, startItemIndex));
-    startItemIndex += tocPages[idx].reduce((sum, ch) => sum + ch.items.length, 0);
-  }
-
-  return renderedPages;
-}
-
-// Create a single TOC page element
-function createTOCPage(chapters, pageNum, startItemIndex = 0) {
-  const page = document.createElement('section');
-  page.className = 'page';
-  page.style.position = 'relative';
-
-  // Create wrapper with padding (like renderContent does)
-  const wrapper = document.createElement('div');
-  wrapper.style.padding = '40px';
-  page.appendChild(wrapper);
-
+  // Add title to first page
+  const titleIndex = tocPages.length;
   const title = document.createElement('h1');
   title.className = 'page-title';
-  title.textContent = `Table of Contents${pageNum > 1 ? ` (Page ${pageNum})` : ''}`;
-  wrapper.appendChild(title);
+  title.textContent = `Table of Contents${titleIndex > 0 ? ` (Page ${titleIndex + 1})` : ''}`;
+  currentPageWrapper.appendChild(title);
 
-  const nav = document.createElement('div');
-  nav.className = 'toc-nav';
+  // Add all chapters with pagination
+  for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
+    const chapter = chapters[chIdx];
 
-  let itemCounter = startItemIndex;
+    // Create chapter section
+    const sectionDiv = document.createElement('div');
+    sectionDiv.style.breakInside = 'avoid';
+    sectionDiv.style.pageBreakInside = 'avoid';
 
-  chapters.forEach(chapter => {
-    // Chapter section label
     const sectionLabel = document.createElement('div');
     sectionLabel.className = 'toc-section-label';
     sectionLabel.textContent = chapter.title;
-    nav.appendChild(sectionLabel);
+    sectionDiv.appendChild(sectionLabel);
 
-    // Chapter items list
     const list = document.createElement('ol');
     list.className = 'toc-list';
-    list.style.counterReset = `toc ${itemCounter}`;
+    // Start counting from where we left off on previous page
+    list.style.counterReset = `toc ${globalItemCounter}`;
 
     chapter.items.forEach(item => {
       const li = document.createElement('li');
@@ -677,14 +713,60 @@ function createTOCPage(chapters, pageNum, startItemIndex = 0) {
       li.appendChild(link);
       li.appendChild(meta);
       list.appendChild(li);
-      itemCounter++;
+      globalItemCounter++;
     });
 
-    nav.appendChild(list);
-  });
+    sectionDiv.appendChild(list);
 
-  wrapper.appendChild(nav);
-  return page;
+    // Try adding chapter to current page
+    currentPageWrapper.appendChild(sectionDiv);
+
+    // Check wrapper height
+    const wrapperHeight = currentPageWrapper.scrollHeight;
+
+    if (wrapperHeight > WRAPPER_MAX_HEIGHT) {
+      // Overflow! Remove the chapter section
+      currentPageWrapper.removeChild(sectionDiv);
+
+      // If current page has content, save it and start new page
+      if (currentPageWrapper.children.length > 1) { // Title + at least one chapter
+        // Save current page
+        tocPages.push({ page: currentPage, wrapper: currentPageWrapper });
+
+        // Start new page
+        const { page: newPage, wrapper: newWrapper } = startNewTOCPage();
+        currentPage = newPage;
+        currentPageWrapper = newWrapper;
+
+        // Add title to new page
+        const newTitle = document.createElement('h1');
+        newTitle.className = 'page-title';
+        newTitle.textContent = `Table of Contents (Page ${tocPages.length + 1})`;
+        currentPageWrapper.appendChild(newTitle);
+
+        // Add the chapter that didn't fit
+        currentPageWrapper.appendChild(sectionDiv);
+      } else {
+        // Chapter is too big for a page on its own, keep it anyway
+        currentPageWrapper.appendChild(sectionDiv);
+      }
+    }
+  }
+
+  // Add final page
+  if (currentPageWrapper && currentPageWrapper.children.length > 1) {
+    tocPages.push({ page: currentPage, wrapper: currentPageWrapper });
+  }
+
+  // Clean up temp container
+  document.body.removeChild(tempContainer);
+
+  // Reset all pages to fixed height and return
+  return tocPages.map(({ page }) => {
+    page.style.height = '1056px';
+    page.style.position = 'relative';
+    return page;
+  });
 }
 
 // -----------------------------
