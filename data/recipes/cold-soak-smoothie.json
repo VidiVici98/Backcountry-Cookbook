@@ -60,10 +60,24 @@
       "note": "Use cold water for best flavor, and shake again just before drinking to keep powders suspended."
     }
   },
-  "quote": "When you want quick recovery without cooking, this smoothie gives you carbs and protein in minutes.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "If water is very cold, keep the bottle in your jacket for a few minutes to help powders dissolve."
+  "quote": "When you want quick recovery without cooking, this smoothie delivers carbs and protein in minutes.",
+  "variation": {
+    "title": "Strawberry-Blueberry Smoothie",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Freeze-dried raspberries \u2192 Freeze-dried strawberries"
+        },
+        {
+          "action": "substitute",
+          "item": "Freeze-dried blackberries \u2192 Freeze-dried blueberries"
+        }
+      ],
+      "steps": [
+        "Crush strawberries and blueberries the same way as the base recipe, then mix and soak as directed."
+      ]
+    },
+    "note": "Use this when you want a milder berry flavor and lower seed texture for easier drinking."
   }
 }

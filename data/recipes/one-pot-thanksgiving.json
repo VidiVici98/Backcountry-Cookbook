@@ -61,10 +61,26 @@
       "note": "Keep stuffing on the bottom so it hydrates fully without turning mushy."
     }
   },
-  "quote": "This one-pot holiday-style meal is warm, savory, and easy to make when you are far from home.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Pack stuffing and potatoes in separate layers in one bag so you can pour and cook without measuring."
+  "quote": "This one-pot holiday meal is warm, savory, and easy to make far from home.",
+  "variation": {
+    "title": "Gravy-Less Holiday Bowl",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "remove",
+          "item": "Turkey gravy powder"
+        },
+        {
+          "action": "add",
+          "item": "Poultry seasoning",
+          "quantity": 1,
+          "unit": "teaspoon"
+        }
+      ],
+      "steps": [
+        "Mix poultry seasoning into the chicken pouch and continue layering without gravy."
+      ]
+    },
+    "note": "Cuts carried powder weight and still keeps a savory profile when you want a lighter packout."
   }
 }

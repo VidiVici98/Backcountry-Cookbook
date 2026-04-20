@@ -51,9 +51,19 @@
     }
   },
   "quote": "Quick to build and easy to eat on the move, pizza wraps are a reliable no-cook lunch option.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Warm the tortilla in the sun or inside your jacket for a minute to reduce cracking when folding."
+  "variation": {
+    "title": "Summer Sausage Pizza Wrap",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Pepperoni \u2192 Summer sausage"
+        }
+      ],
+      "steps": [
+        "Slice summer sausage thin so it layers evenly and is easier to bite through in the wrap."
+      ]
+    },
+    "note": "Summer sausage handles warm trail days better and gives a firmer, smokier bite."
   }
 }

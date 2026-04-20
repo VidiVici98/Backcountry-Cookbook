@@ -61,10 +61,23 @@
       "note": "Cold-soak friendly: give it about 20 minutes and stir halfway through for even hydration."
     }
   },
-  "quote": "This ramen pad thai variation is fast, savory, and a strong upgrade from plain noodles.",
-  "extra": {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Add a squeeze packet of lime at serving for brightness without carrying fresh produce."
+  "quote": "This pad-thai-style ramen is fast, savory, and a big upgrade from plain noodles.",
+  "variation": {
+    "title": "Cold-Soak Pad Thai",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "Lime juice packet",
+          "quantity": 1,
+          "unit": "packet"
+        }
+      ],
+      "steps": [
+        "Use cold water instead of boiling water and soak 20 to 30 minutes, stirring once halfway through.",
+        "Add lime juice just before eating to brighten flavor after soaking."
+      ]
+    },
+    "note": "Use this variation for no-stove lunches or strict fuel days; longer soak time gives full noodle hydration."
   }
 }
