@@ -1,0 +1,114 @@
+{
+  "type": "recipe",
+  "_note": "This is an example file demonstrating the full variation + continuation schema. See chili-mac.json for the base recipe.",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Chili Mac"
+    },
+    "tag": "Crowd Pleaser",
+    "title": "Chili Mac"
+  },
+  "meta": {
+    "calories": 720,
+    "packedWeight": "8oz",
+    "cookingTime": "~15 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot",
+        "Spoon",
+        "Stove"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Elbow Macaroni"
+        },
+        {
+          "quantity": 1,
+          "unit": "packet",
+          "item": "Chili Seasoning"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "cup",
+          "item": "Dehydrated Ground Beef"
+        },
+        {
+          "quantity": 0.25,
+          "unit": "cup",
+          "item": "Powdered Cheddar"
+        },
+        {
+          "quantity": 2,
+          "unit": "cups",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Bring 2 cups of water to a boil.",
+        "Add macaroni and cook until just tender, about 8 minutes.",
+        "Drain most water, leaving about 2 tablespoons.",
+        "Stir in chili seasoning, beef, and cheddar until combined.",
+        "Let sit 2 minutes before eating."
+      ],
+      "note": "Add a splash of hot sauce or red pepper flakes for extra heat at altitude."
+    }
+  },
+  "quote": "Comfort food that actually packs well — this one earns its weight every trip.",
+  "variation": {
+    "title": "Smoky Bean Version",
+    "content": "Swap the dehydrated beef for 1/2 cup dehydrated black beans. Add 1 tsp smoked paprika with the seasoning. Rehydrate beans separately for 10 minutes in cold water before adding."
+  },
+  "continuation": {
+    "tips": [
+      "Pre-measure your spice packet into a zip bag to save time at camp.",
+      "Cook pasta al dente — it continues to soften as it sits and absorbs the sauce."
+    ],
+    "tricks": [
+      "Add a splash of olive oil at the end for extra calories and a silkier texture.",
+      "Crush a handful of corn chips on top for crunch without extra pack weight."
+    ],
+    "troubleshooting": [
+      "Pasta sticking to the pot: stir more frequently and ensure enough water.",
+      "Too watery: let it simmer uncovered an extra 2 minutes.",
+      "Sauce too thick: add a tablespoon of water at a time and stir."
+    ],
+    "substitutions": [
+      {
+        "ingredient": "Elbow Macaroni",
+        "alternatives": [
+          "Rotini",
+          "Penne",
+          "Instant Ramen noodles (broken)"
+        ]
+      },
+      {
+        "ingredient": "Powdered Cheddar",
+        "alternatives": [
+          "Parmesan powder",
+          "Nutritional yeast",
+          "Velveeta powder packets"
+        ]
+      },
+      {
+        "ingredient": "Dehydrated Ground Beef",
+        "alternatives": [
+          "Dehydrated black beans",
+          "TVP (textured vegetable protein)",
+          "Bacon crumbles"
+        ]
+      }
+    ],
+    "notes": [
+      "First made this on a rainy night in the Winds — ate two helpings.",
+      "Works great as a post-summit meal when you need maximum comfort.",
+      "Scales up well for group trips; double everything."
+    ]
+  }
+}

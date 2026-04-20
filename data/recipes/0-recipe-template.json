@@ -52,5 +52,33 @@
   "footer": {
     "bookTitle": "Ultimate Guide to Backcountry Cooking",
     "pageNumber": null
+  },
+  "_comment_optional_fields": "The following fields are optional. Remove _comment fields before use.",
+  "variation": {
+    "title": "Variation Name",
+    "content": "Describe the variation here. Keep it brief and trail-relevant."
+  },
+  "continuation": {
+    "tips": [
+      "Add tips here"
+    ],
+    "tricks": [
+      "Add tricks here"
+    ],
+    "troubleshooting": [
+      "Add troubleshooting items here"
+    ],
+    "substitutions": [
+      {
+        "ingredient": "Ingredient Name",
+        "alternatives": [
+          "Alternative 1",
+          "Alternative 2"
+        ]
+      }
+    ],
+    "notes": [
+      "Optional field notes here"
+    ]
   }
 }
