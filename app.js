@@ -307,9 +307,11 @@ function renderGrid(block) {
 
 function renderContent(data) {
   const PAGE_HEIGHT = 1056;
-  // 80px wrapper padding (40px top + 40px bottom) + 40px safety buffer
+  const WRAPPER_PADDING = 80; // 40px top + 40px bottom
+  const SAFETY_BUFFER = 40;
+  // 80px wrapper padding + 40px safety buffer
   // to absorb block margins and print/screen measurement rounding differences.
-  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - 120;
+  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - WRAPPER_PADDING - SAFETY_BUFFER;
 
   // Temporary measurement container
   const tempContainer = document.createElement('div');
