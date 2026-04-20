@@ -7,25 +7,26 @@
 @media print {
   :root {
     --base-size: 12pt;
-    --step--1: 10pt;
-    --step-0: 12pt;
-    --step-1: 14pt;
-    --step-2: 18pt;
-    --step-3: 24pt;
-    --space-xs: 2pt;
-    --space-sm: 4pt;
-    --space-md: 8pt;
-    --space-lg: 14pt;
-    --space-xl: 20pt;
-    --space-xxl: 32pt;
+    --step--1: 9pt;
+    --step-0: 11pt;
+    --step-1: 13pt;
+    --step-2: 17pt;
+    --step-3: 22pt;
+    --space-xs: 3pt;
+    --space-sm: 6pt;
+    --space-md: 10pt;
+    --space-lg: 16pt;
+    --space-xl: 24pt;
+    --space-xxl: 36pt;
   }
 
   body {
-    font-size: 12pt;
+    font-size: 11pt;
     line-height: 1.5;
+    color: #000;
     margin: 0;
     padding: 0;
-    background: #fff;
+    background: none;
   }
 
   #controls {
@@ -54,6 +55,15 @@
   .page.recipe {
     break-after: page;
     break-inside: avoid;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+
+  .page-continuation {
+    break-before: page;
+    break-after: page;
+    break-inside: avoid;
+    page-break-before: always;
     page-break-after: always;
     page-break-inside: avoid;
   }
@@ -134,7 +144,15 @@
   }
 
   .block-list {
-    margin: 8pt 0;
+    margin: 10pt 0;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .block-list li {
+    margin-bottom: 4pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .block-table-wrapper {
@@ -142,12 +160,23 @@
   }
 
   .block-callout {
-    margin-bottom: 10pt;
-    padding: 8pt 12pt;
+    margin-bottom: 12pt;
+    padding: 10pt 14pt;
   }
 
   p {
+    margin-bottom: 8pt;
+  }
+
+  h1,
+  h2,
+  h3 {
     margin-bottom: 6pt;
+  }
+
+  .block-table th,
+  .block-table td {
+    padding: 6pt 8pt;
   }
 
   .variation-section,
@@ -187,6 +216,18 @@
     background: transparent;
   }
 
+  .variation-section {
+    font-size: 9pt;
+    line-height: 1.4;
+    margin-bottom: 8pt;
+  }
+
+  .continuation-section {
+    font-size: 11pt;
+    line-height: 1.5;
+    margin-top: 12pt;
+  }
+
   .page,
   .page.recipe,
   .variation-frame,
@@ -213,6 +254,11 @@ h3 {
   margin-top: 0;
   margin-bottom: var(--space-md);
   page-break-after: avoid;
+}
+
+h2,
+h3 {
+  break-after: avoid;
 }
 
 h1 {
@@ -293,9 +339,20 @@ header h1 {
   page-break-inside: avoid;
 }
 
+.page-continuation {
+  break-before: page;
+  break-after: page;
+  break-inside: avoid;
+  page-break-before: always;
+  page-break-after: always;
+  page-break-inside: avoid;
+}
+
 /* HERO */
 .hero {
   position: relative;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .hero img {
@@ -346,6 +403,8 @@ header h1 {
   display: flex;
   justify-content: space-around;
   padding: var(--space-md);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .meta span {
@@ -903,7 +962,13 @@ header h1 {
 }
 
 .block-section {
+  break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.section-heading {
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .block-section .section-heading {
@@ -927,6 +992,7 @@ header h1 {
   border-left: 4px solid;
   background-color: #fff;
   margin-bottom: var(--space-lg);
+  break-inside: avoid;
   page-break-inside: avoid;
 }
 
@@ -966,11 +1032,15 @@ header h1 {
   list-style-type: disc;
   padding-left: var(--spacing-xl);
   margin: 0 0 var(--space-lg) 0;
+  break-inside: auto;
+  page-break-inside: auto;
 }
 
 .block-list li {
   margin-bottom: var(--space-sm);
   line-height: 1.6;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .block-list li:last-child {
@@ -981,6 +1051,8 @@ header h1 {
   list-style: none;
   padding: 0;
   margin: 0 0 var(--space-lg) 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .block-checklist .checklist-item {
@@ -1030,6 +1102,8 @@ header h1 {
   border-collapse: collapse;
   font-size: var(--font-size-sm);
   background-color: #fff;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .block-table thead {
@@ -1064,7 +1138,7 @@ header h1 {
 }
 
 .block-intro + .block-paragraph,
-.block-section + .block-list,
+.block-section + .block,
 .block-callout + .block {
   margin-top: 0;
 }
@@ -1079,13 +1153,13 @@ header h1 {
 }
 
 .variation-section + .variation-section {
-  margin-top: 0;
+  margin-top: var(--space-sm);
 }
 
 .continuation-section {
   margin-top: var(--space-lg);
   font-size: var(--step-0, 1em);
-  line-height: 1.6;
+  line-height: 1.55;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -1093,6 +1167,25 @@ header h1 {
 .continuation-section.force-break {
   break-before: page;
   page-break-before: always;
+}
+
+.variation-section .block {
+  margin-bottom: var(--space-sm);
+}
+
+.variation-section .block:last-child {
+  margin-bottom: 0;
+}
+
+.variation-section ul,
+.variation-section ol {
+  font-size: var(--step--1, 0.875em);
+  padding-left: var(--space-md);
+}
+
+.variation-section li {
+  margin-bottom: var(--space-xs);
+  line-height: 1.45;
 }
 
 .grid-column {
