@@ -50,8 +50,8 @@
     width: auto;
     height: 1056px;
     min-height: 0;
-    margin: 0;
-    overflow: visible !important;
+    margin: 0 !important;
+    overflow: hidden !important;
     break-after: page;
     break-inside: auto;
     page-break-after: always;
@@ -62,7 +62,8 @@
 
   .page.recipe {
     height: 1056px;
-    overflow: visible !important;
+    margin: 0 !important;
+    overflow: hidden !important;
     break-after: page;
     break-inside: auto;
     page-break-after: always;
@@ -298,6 +299,10 @@ ol {
   page-break-after: always;
   page-break-inside: avoid;
   overflow: hidden;
+}
+
+.page-group {
+  display: contents;
 }
 
 /* HEADER */
