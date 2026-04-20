@@ -68,7 +68,7 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "Lime juice packet",
+          "item": "lime juice packet",
           "quantity": 1,
           "unit": "packet"
         }

@@ -18,7 +18,7 @@ Each recipe may include one optional `variation` object at the top level:
       },
       {
         "action": "substitute",
-        "item": "Original Ingredient → New Ingredient"
+        "item": "Original Ingredient -> New Ingredient"
       },
       {
         "action": "remove",
@@ -50,7 +50,7 @@ Each recipe may include one optional `variation` object at the top level:
 - `variation.changes.ingredients` (array): change records using:
   - `action: "add"` with `item`, `quantity`, `unit`
   - `action: "remove"` with `item`
-  - `action: "substitute"` with `item` using `Original → New`
+  - `action: "substitute"` with `item` using `Original -> New` (ASCII-safe format)
 - `variation.changes.steps` (array of strings): only step-level changes from base flow.
 - `variation.note` (string): practical when/why guidance (1–2 sentences).
 
@@ -59,6 +59,8 @@ Each recipe may include one optional `variation` object at the top level:
 ## 2) Renderer Update Plan (JavaScript)
 
 ### ADD THIS FUNCTION (`app.js`)
+
+Add this function in `app.js` near the existing recipe render helpers (next to `renderRecipe` and before block renderers) to keep renderer organization consistent.
 
 ```javascript
 function renderVariation(variation) {
@@ -69,7 +71,7 @@ function renderVariation(variation) {
 
   const title = document.createElement('h3');
   title.className = 'variation-title';
-  title.textContent = `Variation: ${safeString(variation.title || 'Alternate')}`;
+  title.textContent = `Variation: ${safeString(variation.title)}`;
   container.appendChild(title);
 
   const ingredientChanges = variation?.changes?.ingredients;
@@ -78,7 +80,7 @@ function renderVariation(variation) {
     ingredientSection.className = 'variation-changes variation-ingredients';
 
     const ingredientHeading = document.createElement('h4');
-    ingredientHeading.textContent = 'Ingredient changes';
+    ingredientHeading.textContent = 'Ingredient Changes';
     ingredientSection.appendChild(ingredientHeading);
 
     const ingredientList = document.createElement('ul');
@@ -90,7 +92,7 @@ function renderVariation(variation) {
       const item = safeString(change?.item);
 
       if (action === 'add') {
-        li.textContent = `Add: ${`${qty} ${unit}`.trim()} ${item}`.replace(/\s+/g, ' ').trim();
+        li.textContent = ['Add:', qty, unit, item].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
       } else if (action === 'remove') {
         li.textContent = `Remove: ${item}`;
       } else if (action === 'substitute') {
@@ -112,7 +114,7 @@ function renderVariation(variation) {
     stepSection.className = 'variation-changes variation-steps';
 
     const stepHeading = document.createElement('h4');
-    stepHeading.textContent = 'Step changes';
+    stepHeading.textContent = 'Step Changes';
     stepSection.appendChild(stepHeading);
 
     const stepList = document.createElement('ul');
@@ -141,7 +143,10 @@ function renderVariation(variation) {
 
 Add this block after quote assignment and before `return el;`:
 
+Place the variation block before the quote so recipe instructions stay primary, then variation deltas, then closing quote.
+
 ```javascript
+// Inside renderRecipe(data, template), after quote assignment and before return el;
 const variationEl = renderVariation(data?.variation);
 if (variationEl) {
   const quote = el.querySelector('.quote');
@@ -235,16 +240,16 @@ Safe rollout sequence:
   <h3 class="variation-title">Variation: Chocolate Chip</h3>
 
   <div class="variation-changes variation-ingredients">
-    <h4>Ingredient changes</h4>
+    <h4>Ingredient Changes</h4>
     <ul>
       <li>Add: 1/4 cup mini chocolate chips</li>
-      <li>Substitute: Pepperoni → Summer sausage</li>
+      <li>Substitute: Pepperoni -> Summer sausage</li>
       <li>Remove: Turkey gravy powder</li>
     </ul>
   </div>
 
   <div class="variation-changes variation-steps">
-    <h4>Step changes</h4>
+    <h4>Step Changes</h4>
     <ul>
       <li>Fold chips into batter just before steaming.</li>
     </ul>

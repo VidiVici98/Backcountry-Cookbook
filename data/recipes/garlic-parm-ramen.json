@@ -62,7 +62,7 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "Red pepper flakes",
+          "item": "red pepper flakes",
           "quantity": 0.5,
           "unit": "teaspoon"
         }

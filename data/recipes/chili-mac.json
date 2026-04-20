@@ -73,7 +73,7 @@
       "ingredients": [
         {
           "action": "substitute",
-          "item": "Dehydrated beef crumbles \u2192 Dehydrated black beans"
+          "item": "Dehydrated beef crumbles -> Dehydrated black beans"
         }
       ],
       "steps": [

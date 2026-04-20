@@ -57,7 +57,7 @@
       "ingredients": [
         {
           "action": "substitute",
-          "item": "Pepperoni \u2192 Summer sausage"
+          "item": "Pepperoni -> Summer sausage"
         }
       ],
       "steps": [

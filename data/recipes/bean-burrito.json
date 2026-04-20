@@ -67,7 +67,7 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "Olive oil",
+          "item": "olive oil",
           "quantity": 1,
           "unit": "teaspoon"
         }

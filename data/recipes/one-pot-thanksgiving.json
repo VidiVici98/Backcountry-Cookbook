@@ -68,11 +68,11 @@
       "ingredients": [
         {
           "action": "remove",
-          "item": "Turkey gravy powder"
+          "item": "turkey gravy powder"
         },
         {
           "action": "add",
-          "item": "Poultry seasoning",
+          "item": "poultry seasoning",
           "quantity": 1,
           "unit": "teaspoon"
         }

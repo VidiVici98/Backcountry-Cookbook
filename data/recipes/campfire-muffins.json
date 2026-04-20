@@ -55,7 +55,7 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "Mini chocolate chips",
+          "item": "mini chocolate chips",
           "quantity": 0.25,
           "unit": "cup"
         }

@@ -64,7 +64,7 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "Dried apples, chopped",
+          "item": "dried apples, chopped",
           "quantity": 0.25,
           "unit": "cup"
         }

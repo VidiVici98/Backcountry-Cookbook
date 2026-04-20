@@ -65,13 +65,13 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "Cocoa powder",
+          "item": "cocoa powder",
           "quantity": 1,
           "unit": "tablespoon"
         },
         {
           "action": "substitute",
-          "item": "Vanilla Carnation Essentials \u2192 Chocolate Carnation Essentials"
+          "item": "Vanilla Carnation Essentials -> Chocolate Carnation Essentials"
         }
       ],
       "steps": [
