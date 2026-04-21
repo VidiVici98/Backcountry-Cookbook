@@ -74,7 +74,7 @@
     page-break-after: always;
     page-break-inside: auto;
     box-shadow: none !important;
-    background: #fff;
+    background: linear-gradient(15deg, hsl(25, 30%, 50%), hsl(30, 25%, 60%), hsl(35, 35%, 70%));
   }
 
   .page.recipe {
@@ -230,7 +230,7 @@
     bottom: 20px;
     right: 20px;
     font-size: 9pt;
-    color: #333;
+    color: #666;
     padding: 2px 6px;
     z-index: 100;
   }
@@ -307,7 +307,7 @@ ol {
 .page {
   width: 816px;   /* ~8.5in @96dpi */
   height: 1056px; /* ~11in */
-  background: white;
+  background: hsl(35, 25%, 85%);
   margin: 20px 0;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
   position: relative;
@@ -329,7 +329,7 @@ header h1 {
 
 .tags {
   font-size: 0.9em;
-  color: #555;
+  color: #e90808;
 }
 
 /* CONTENT */
@@ -340,19 +340,23 @@ header h1 {
 /* PAGE NUMBER */
 .page-number {
   position: absolute;
-  bottom: 20px;
-  right: 20px;
-  font-size: 0.9em;
-  color: #333;
-  padding: 4px 8px;
+  bottom: 30px;
+  right: 40px;
+  font-size: 1.1em;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif ;
+  color: #666;
+  font-weight: bold;
+  font-style: italic;
+  padding: 6px 12px;
   z-index: 100;
+  border-left: 3px groove #999;
 }
 .page.recipe {
   width: 816px;
   height: auto;
   min-height: 1056px;
   overflow: visible;
-  background: #f4f1ea;
+  background: hsl(35, 25%, 85%);
   font-family: Georgia, serif;
   padding: 0;
   position: relative;
@@ -380,11 +384,12 @@ header h1 {
 
 .hero img {
   width: 50%;
-  height: 350px;
+  height: 325px;
   object-fit: cover;
-  border-bottom: 6px solid #333;
   left: 50%;
   transform: translateX(50%);
+  border: none;
+  background: transparent;
 }
 .page.cover-template {
   padding: 0;
@@ -403,15 +408,20 @@ header h1 {
 /* TITLE OVERLAY */
 .title {
   position: absolute;
-  bottom: -15px;
-  left: 20%;
-  right: 20%;
-  background: black;
-  color: white;
+  bottom: -35px;
+  left: 15%;
+  right: 15%;
+  color: #000;
   padding: 8px 20px;
+  margin-bottom: 12px;
   font-style: italic;
-  font-size: 40px;
-  border: 3px groove #666;
+  font-weight: bold;
+  font-size: 36px;
+  border: 3px dashed #666;
+  box-shadow: 3px 3px 4px #15151570;
+  text-align: center;
+  text-shadow: 1px 1px 3px #666;
+  background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
 }
 
 /* TAG */
@@ -419,7 +429,7 @@ header h1 {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: #7fbf7f;
+  background: linear-gradient(15deg, hsl(50, 55%, 75%), hsl(45, 55%, 80%), hsl(50, 60%, 75%));
   padding: 4px 8px;
   font-size: 24px;
   text-shadow: 1px 1px 1px #111;
@@ -430,19 +440,24 @@ header h1 {
 /* META */
 .meta {
   margin-top: 25px;
+  margin-bottom: -20px;
   text-align: center;
   font-size: 12px;
-  color: #333;
+  color: #111;
   display: flex;
+  flex-direction: row;
   justify-content: space-around;
-  padding: var(--space-md);
+  padding: 10pt;
   break-inside: avoid;
   page-break-inside: avoid;
+  border-bottom: 3px dotted #666;
+  margin-left: 50px;
+  margin-right: 50px;
 }
 
 .meta span {
   font-size: var(--step--1);
-  color: #555;
+  color: #333;
   letter-spacing: 0.02em;
 }
 
@@ -452,6 +467,8 @@ header h1 {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   padding: var(--space-lg);
+  margin-left: 30px;
+  margin-right: 30px;
 }
 
 .page.recipe .hero,
@@ -467,21 +484,31 @@ header h1 {
 
 /* LEFT SIDE */
 .left {
-  font-size: var(--step--1);
+  font-size: 14pt;
+  margin-left: 20px;
 }
 
 .left h3 {
   margin-bottom: 5px;
   font-size: 14px;
 }
+.left p {
+  font-style: italic;
+}
 
 .left ul {
   padding-left: 15px;
+  color: #333;
+  font-weight: 700;
+  font-size: 13pt;
 }
 
 .left ul li {
   line-height: 1.5;
   margin-bottom: var(--space-xs);
+  margin-left: 0px;
+  list-style: none;
+
 }
 
 /* RIGHT SIDE BOX */
@@ -489,21 +516,28 @@ header h1 {
   border: 1px solid #999;
   padding: 15px;
   font-size: var(--step-0);
+  background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
+  box-shadow: 1px 3px 4px #666;
+  padding-bottom: 0px;
+  padding-top: 4px;
+  margin-top: -21px;
 }
 
 .right ul {
   padding-left: 15px;
+  list-style:square;
 }
 
 .right ul li {
   line-height: 1.7;
-  margin-bottom: var(--space-sm);
+  margin-bottom: 0;
+  padding-top: 10px;
 }
 
 /* NOTE */
 .note {
-  font-size: 11px;
-  margin-top: 10px;
+  font-size: 11pt;
+  margin-top: 0;
   font-style: italic;
 }
 
@@ -511,8 +545,12 @@ header h1 {
 .quote {
   text-align: center;
   font-style: italic;
-  font-size: 13px;
-  padding: 0 40px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;/*Needs custom font from google*/
+  font-weight: bold;
+  font-size: 18px;
+  padding: 16px 20px;
+  color:#222;
+  text-shadow: 1px 1px 2px #999;
 }
 
 /* FOOTER */
@@ -617,13 +655,21 @@ header h1 {
       font-size: 30px;
       font-weight: 700;
       margin: 0;
+      padding-left: 30px;
+      padding-bottom: 8px;
       letter-spacing: -0.02em;
+      border-bottom: 2px groove #999;
+      margin-right: 30px;
+      text-shadow: 1px 1px 1px #333;
+      color: #333;
     }
 
     .ref-subtitle {
-      font-size: 14px;
-      color: #6b7280;
+      font-size: 16px;
+      color: #444;
+      text-shadow: 0px 1px 1px #222;
       margin-top: 6px;
+      font-weight: bold;
     }
 
     .ref-section {
@@ -641,31 +687,32 @@ header h1 {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
+      border: 2px dashed #15151595;
     }
 
     .ref-table th,
     .ref-table td {
       text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid #e5e7eb;
+      padding: 4px 16px;
+      border-right: 2px dashed #333;
+      color: #333;
+      font-weight: bold;
     }
 
     .ref-table th {
       font-size: 12px;
+      text-align: center;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #6b7280;
-      background: #f9fafb;
+      color: #151515;
+      text-shadow: 0px 1px 1px #666;
+      border: 2px dashed #15151595;
+      background: linear-gradient(15deg, hsl(25, 25%, 70%), hsl(20, 25%, 70%));
     }
-
-    .ref-table tr:hover td {
-      background: #f3f4f6;
-    }
-
     .ref-note {
       margin-top: 12px;
-      font-size: 13px;
-      color: #6b7280;
+      font-size: 16px;
+      color: #222;
     }
 
     .ref-grid {
@@ -697,10 +744,12 @@ header h1 {
    VARIATION SECTION (inline on recipe page)
    ============================================================ */
 .variation-section {
-  margin: 12px 40px 16px;
-  padding: 10px 16px;
+  margin: 16px 100px 40px 40px;
+  padding: 10px 24px;
   border-left: 3px solid #555;
-  background: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
+  box-shadow: 1px 3px 4px #666;
+  border: 1px solid #999;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -710,30 +759,42 @@ header h1 {
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #444;
+  font-style: italic;
+  font-weight: bold;
+  color: #222;
+  text-shadow: 1px 1px 2px #666;  
   margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 2px groove #66666650;
 }
 
 .variation-section-body {
-  font-size: 12px;
+  font-size: 11pt;
   font-style: italic;
-  color: #333;
+  color: #222;
   margin: 0;
 }
-
+.variation-section ul {
+  margin-left:30px;
+  list-style: none;
+  font-style: italic;
+  color: #353535;
+  font-weight: bold;
+  margin-bottom: 0;
+}
 .field-guide-link {
   text-align: right;
-  font-size: 11px;
+  font-size: 11pt;
   color: #555;
-  padding: 0 40px 10px;
+  padding: 20px 40px 10px;
   font-style: italic;
+  margin-right: 70px;
 }
 
 /* ============================================================
    CONTINUATION / FIELD GUIDE PAGE
    ============================================================ */
 .field-guide-page {
-  background: #f4f1ea;
   font-family: Georgia, serif;
 }
 
@@ -862,11 +923,11 @@ header h1 {
   --color-text-light: #666;
   --color-border: #ddd;
   --color-bg-light: #f9f9f9;
-  --color-callout-note-bg: #f0f4f8;
+  --color-callout-note-bg: hsl(210, 10%, 98%);
   --color-callout-note-border: #2c5aa0;
-  --color-callout-tip-bg: #f0f8f4;
+  --color-callout-tip-bg: hsl(150, 10%, 98%);
   --color-callout-tip-border: #2d7659;
-  --color-callout-warning-bg: #fef8f0;
+  --color-callout-warning-bg: hsl(34, 10%, 98%);
   --color-callout-warning-border: #b85c1c;
 }
 
@@ -963,10 +1024,13 @@ header h1 {
 .block-callout {
   padding: var(--space-md) var(--space-lg);
   border-left: 4px solid;
-  background-color: #fff;
+  border: 2px dashed #333;
+  box-shadow: 1px 1px 2px #666;
+  filter: brightness(.80);
   margin-bottom: var(--space-lg);
   break-inside: avoid;
   page-break-inside: avoid;
+  margin-right: 80px;
 }
 
 .callout-text {
