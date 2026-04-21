@@ -62,5 +62,32 @@
       "note": "Stir often while rehydrating to prevent scorching and help the meat soften evenly."
     }
   },
-  "quote": "Prepared ahead and dehydrated, this meatloaf meal brings serious comfort to high-mile days."
+  "quote": "Prepared ahead and dehydrated, this meatloaf meal brings serious comfort to high-mile days.",
+  "continuation": {
+    "tips": [
+      "Use lean ground beef (90/10 or leaner) — fat does not dehydrate well and can turn rancid in the pack.",
+      "Dehydrate in thin, level layers no more than 1/4 inch thick; score the surface lightly for faster drying.",
+      "Vacuum seal or include an oxygen absorber — dehydrated meat has a short shelf life without one."
+    ],
+    "tricks": [
+      "Freeze the cooked mixture for 30 minutes before dehydrating — frozen fat separates and is easier to blot away.",
+      "Pack a small foil ketchup packet to squeeze over the finished meal at camp for extra moisture and flavor.",
+      "Test doneness by breaking a piece: fully dehydrated meat snaps cleanly with no soft spots."
+    ],
+    "troubleshooting": [
+      "Rubbery chunks after rehydrating: add 2oz more water and simmer 5 more minutes while stirring.",
+      "Scorching during rehydration: lower heat immediately, stir from the bottom, and add water a little at a time.",
+      "Greasy texture in the bag: too much fat wasn't removed; blot cooked meat heavily before dehydrating next time."
+    ],
+    "substitutions": [
+      { "ingredient": "Ground beef", "alternatives": ["Ground turkey (lower fat)", "Ground pork (blot well)", "Pre-dehydrated chicken crumbles"] },
+      { "ingredient": "Ketchup", "alternatives": ["BBQ sauce powder", "Tomato paste powder", "Worcestershire sauce (use half the amount)"] },
+      { "ingredient": "Tomato paste", "alternatives": ["Tomato powder (1 tablespoon per tablespoon of paste)", "Sun-dried tomato paste packet"] }
+    ],
+    "notes": [
+      "Dehydrated meatloaf keeps 2–3 weeks at room temperature; refrigerate or freeze for trips longer than a week.",
+      "Make a double batch at home — dehydrated portions store flat and take minimal extra pack space.",
+      "Pairs well with instant mashed potatoes or couscous for a fuller one-pot meal."
+    ]
+  }
 }

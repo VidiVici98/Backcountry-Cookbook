@@ -136,20 +136,59 @@ function renderRecipe(data, template) {
   const quote = el.querySelector('.quote');
   if (quote) quote.textContent = safeString(data?.quote);
 
-  const variationContent = data?.variation?.content;
-  if (variationContent) {
+  const variation = data?.variation;
+  if (variation && (variation.content || variation.changes)) {
     const variationSection = document.createElement('div');
     variationSection.className = 'variation-section';
 
     const varTitle = document.createElement('h3');
     varTitle.className = 'variation-section-title';
-    varTitle.textContent = sanitizeText(data.variation.title || 'Variation');
+    varTitle.textContent = sanitizeText(variation.title || 'Variation');
     variationSection.appendChild(varTitle);
 
-    const varBody = document.createElement('p');
-    varBody.className = 'variation-section-body';
-    varBody.textContent = sanitizeText(variationContent);
-    variationSection.appendChild(varBody);
+    if (variation.content) {
+      const varBody = document.createElement('p');
+      varBody.className = 'variation-section-body';
+      varBody.textContent = sanitizeText(variation.content);
+      variationSection.appendChild(varBody);
+    } else if (variation.changes) {
+      const changes = variation.changes;
+
+      if (Array.isArray(changes.ingredients) && changes.ingredients.length > 0) {
+        const ul = document.createElement('ul');
+        changes.ingredients.forEach(change => {
+          const li = document.createElement('li');
+          const action = safeString(change.action);
+          if (action === 'add') {
+            const parts = [safeString(change.quantity || ''), safeString(change.unit || ''), sanitizeText(change.item || '')].filter(Boolean);
+            li.textContent = `Add: ${parts.join(' ')}`;
+          } else if (action === 'remove') {
+            li.textContent = `Remove: ${sanitizeText(change.item || '')}`;
+          } else {
+            // substitute: item field contains "old -> new"
+            li.textContent = sanitizeText(change.item || '').replace(' -> ', ' → ');
+          }
+          ul.appendChild(li);
+        });
+        variationSection.appendChild(ul);
+      }
+
+      if (Array.isArray(changes.steps) && changes.steps.length > 0) {
+        changes.steps.forEach(step => {
+          const p = document.createElement('p');
+          p.className = 'variation-section-body';
+          p.textContent = sanitizeText(step);
+          variationSection.appendChild(p);
+        });
+      }
+    }
+
+    if (variation.note) {
+      const noteEl = document.createElement('p');
+      noteEl.className = 'variation-section-body';
+      noteEl.textContent = sanitizeText(variation.note);
+      variationSection.appendChild(noteEl);
+    }
 
     el.appendChild(variationSection);
   }
@@ -666,7 +705,20 @@ function getAllPages(el) {
   return pages;
 }
 
+function setRenderStatus(state) {
+  const el = document.getElementById('render-status');
+  if (!el) return;
+  if (state === 'ready') {
+    el.textContent = '\u2713 Ready to export';
+    el.className = 'render-status render-status--ready';
+  } else {
+    el.textContent = 'Rendering book\u2026';
+    el.className = 'render-status render-status--loading';
+  }
+}
+
 async function initManifestRender() {
+  setRenderStatus('loading');
   const manifest = await loadManifest();
   if (!manifest.length) return;
 
@@ -777,6 +829,8 @@ async function initManifestRender() {
   allPages.forEach((page, idx) => {
     addPageFooter(page, idx + 1);
   });
+
+  setRenderStatus('ready');
 }
 
 // Build dynamic table of contents with proper pagination

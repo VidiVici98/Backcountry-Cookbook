@@ -59,7 +59,7 @@
   },
   {
     "type": "content",
-    "file": "data/content/foundations/environmental-considerations.json",
+    "file": "data/content/foundations/environment-considerations.json",
     "title": "Weather & Altitude Considerations"
   },
   {
@@ -150,7 +150,7 @@
   {
     "type": "content",
     "file": "data/content/backpacking-stoves/make-alcohol-stove.json",
-    "title": "Types of Backpacking Stoves"
+    "title": "DIY Alcohol Stove"
   },
   {
     "type": "content",

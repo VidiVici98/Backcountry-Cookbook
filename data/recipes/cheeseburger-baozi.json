@@ -68,5 +68,32 @@
       "note": "Keep the steam gentle instead of a rolling boil so the baozi stay soft and do not split."
     }
   },
-  "quote": "These savory buns pack cheeseburger flavor into a warm, hand-held meal that travels well in cold weather."
+  "quote": "These savory buns pack cheeseburger flavor into a warm, hand-held meal that travels well in cold weather.",
+  "continuation": {
+    "tips": [
+      "Pinch the dough seams firmly and twist the top — loose seals split open under steam pressure.",
+      "Use an oven bag rated for boiling; thin storage bags puncture and let filling escape into the water.",
+      "Let filled baozi rest 5 minutes before steaming so the seals set and the dough relaxes slightly."
+    ],
+    "tricks": [
+      "Mix the dough the night before and store in a sealed bag — a cold overnight rest improves texture.",
+      "Place a small folded cloth at the bottom of the pot to keep the bag off direct heat.",
+      "Portion and flatten filling into even discs before wrapping to get consistently sized baozi."
+    ],
+    "troubleshooting": [
+      "Dough dense and gummy: likely overworked — knead just until smooth, then stop.",
+      "Filling leaked during steaming: seal was not tight enough, or filling was too wet; drain rehydrated meat more thoroughly.",
+      "Outside cooked but inside raw: steam was too aggressive; lower heat to a gentle simmer."
+    ],
+    "substitutions": [
+      { "ingredient": "Dehydrated ground beef", "alternatives": ["Canned chicken (drained)", "Tuna packet", "Dehydrated sausage crumbles"] },
+      { "ingredient": "Cheddar", "alternatives": ["Swiss cheese", "Mozzarella block", "Parmesan"] },
+      { "ingredient": "Flour", "alternatives": ["Self-rising biscuit mix", "Plain pancake mix"] }
+    ],
+    "notes": [
+      "A Dutch oven with a small rack works as an excellent steamer for a larger batch over campfire coals.",
+      "Make and freeze baozi at home for a day-one camp dinner — they reheat well over a stove.",
+      "The dough recipe yields 4–6 baozi; press leftovers flat to fit in a resealable bag."
+    ]
+  }
 }

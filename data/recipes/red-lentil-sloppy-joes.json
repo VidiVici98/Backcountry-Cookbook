@@ -67,5 +67,32 @@
       "note": "If fuel is low, boil for 2 minutes then insulate the pot for 15 minutes to finish softening lentils."
     }
   },
-  "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients."
+  "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients.",
+  "continuation": {
+    "tips": [
+      "Pre-rinse lentils at home and dry them before packing — rinsing removes starch that causes foaming.",
+      "Stir every 3–4 minutes as the lentils thicken toward the end of cooking to prevent sticking.",
+      "Add a splash of vinegar or lemon juice packet just before serving to balance the sweetness."
+    ],
+    "tricks": [
+      "Boil 2 minutes then insulate the pot in your sleeping bag for 15 minutes — lentils finish without burning fuel.",
+      "Stir in a tablespoon of olive oil at the end for a richer, glossier sauce that clings better to the bun.",
+      "Pack lentils and all seasonings pre-mixed in the same bag — one bag, nothing to fumble with at camp."
+    ],
+    "troubleshooting": [
+      "Lentils still firm after 15 minutes: they may be old stock — add 2oz water and simmer 5 more minutes.",
+      "Mixture too soupy: simmer uncovered on low heat, stirring constantly, for 2–3 minutes to reduce.",
+      "Sticking to the pot: lentils scorch after thickening; lower heat and stir from the bottom immediately."
+    ],
+    "substitutions": [
+      { "ingredient": "Buns", "alternatives": ["Tortillas (wrap style)", "Pita bread", "Flatbread crackers"] },
+      { "ingredient": "Tomato paste powder", "alternatives": ["Ketchup packets (3–4)", "Sundried tomato powder", "Half packet tomato soup mix"] },
+      { "ingredient": "Red lentils", "alternatives": ["Yellow lentils", "Green lentils (add 5 min cook time)", "Instant refried beans (no cook needed)"] }
+    ],
+    "notes": [
+      "Fully vegan as written — no swaps needed.",
+      "Red lentils need no soaking, making this one of the fastest bean-based meals on trail.",
+      "Scales easily: use 1/4 cup lentils and 3oz water per serving."
+    ]
+  }
 }

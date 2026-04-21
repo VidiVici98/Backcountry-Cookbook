@@ -39,6 +39,10 @@
     display: none;
   }
 
+  .render-status {
+    display: none;
+  }
+
   #book {
     display: block;
     background: transparent;
@@ -345,7 +349,9 @@ header h1 {
 }
 .page.recipe {
   width: 816px;
+  height: auto;
   min-height: 1056px;
+  overflow: visible;
   background: #f4f1ea;
   font-family: Georgia, serif;
   padding: 0;
@@ -862,6 +868,31 @@ header h1 {
   --color-callout-tip-border: #2d7659;
   --color-callout-warning-bg: #fef8f0;
   --color-callout-warning-border: #b85c1c;
+}
+
+/* RENDER STATUS BAR */
+.render-status {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 13px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.render-status--loading {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.render-status--ready {
+  background: #d1e7dd;
+  color: #0a3622;
+  border: 1px solid #198754;
 }
 
 .page-title {
