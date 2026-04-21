@@ -20,7 +20,7 @@
         "Spoon"
       ],
       "ingredients": [
-        { "quantity": 1, "unit": "cup", "item": "Dehydrated Hashbrowns" },
+        { "quantity": 1, "unit": "cup", "item": "Dehydrated Hash Browns" },
         { "quantity": 2, "unit": "tbsp", "item": "Taco Seasoning" },
         { "quantity": 0.25, "unit": "cup", "item": "Dehydrated Black Beans" },
         { "quantity": 0.25, "unit": "cup", "item": "Shredded Cheddar" },
