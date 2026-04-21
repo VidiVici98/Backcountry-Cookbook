@@ -616,7 +616,7 @@ function renderGrid(block) {
   return container;
 }
 
-function renderContent(data, pageFile) {
+function renderContent(data) {
   const PAGE_HEIGHT = 1056;
   const SAFETY_BUFFER = 30;
   // wrapper.scrollHeight includes the wrapper's own padding, so compare
@@ -661,9 +661,6 @@ function renderContent(data, pageFile) {
 
     const page = document.createElement('section');
     page.className = 'page';
-    if (DEBUG_MODE) {
-      page.setAttribute('data-page-file', safeString(pageFile || data?.title || ''));
-    }
     page.style.position = 'static';
     page.style.height = 'auto'; // Allow to grow during measurement
     
@@ -897,7 +894,7 @@ async function initManifestRender() {
         if (!data) throw new Error(`Failed to load content JSON: ${entry.file}`);
         if (DEBUG_MODE) console.log(`[Debug] Raw JSON for content: ${entry.file}`, data);
         validatePage(data, entry.file);
-        el = renderContent(data, entry.file);
+        el = renderContent(data);
       } catch (err) {
         console.error(`[Render Error] Failed to render content page: ${entry.title}`, err);
         el = renderErrorPage(entry.title, err.message);
