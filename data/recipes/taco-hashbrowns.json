@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Cheesy Taco Hashbrowns"
+    },
+    "tag": "Backpacking Stove",
+    "title": "Cheesy Taco Hashbrowns"
+  },
+  "meta": {
+    "calories": 820,
+    "packedWeight": "10oz",
+    "cookingTime": "~16 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot",
+        "Spoon"
+      ],
+      "ingredients": [
+        { "quantity": 1, "unit": "cup", "item": "Dehydrated Hashbrowns" },
+        { "quantity": 2, "unit": "tbsp", "item": "Taco Seasoning" },
+        { "quantity": 0.25, "unit": "cup", "item": "Dehydrated Black Beans" },
+        { "quantity": 0.25, "unit": "cup", "item": "Shredded Cheddar" },
+        { "quantity": 1, "unit": "tbsp", "item": "Olive Oil" },
+        { "quantity": 1.25, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Bring water to a simmer and stir in dehydrated hashbrowns.",
+        "Add taco seasoning and black beans, then cook until potatoes soften.",
+        "Drizzle olive oil and continue stirring to keep the mixture from sticking.",
+        "Cook uncovered for 2-3 minutes to thicken and lightly crisp.",
+        "Top with cheddar and let melt before serving."
+      ],
+      "note": "Add extra water gradually if cooking in dry or high-altitude conditions."
+    }
+  },
+  "quote": "This one-pot breakfast brings taco-night flavor to cold mountain mornings."
+}

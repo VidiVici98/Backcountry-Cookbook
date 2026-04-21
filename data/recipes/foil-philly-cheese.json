@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Foil Philly Cheese"
+    },
+    "tag": "Campfire",
+    "title": "Foil Philly Cheese"
+  },
+  "meta": {
+    "calories": 910,
+    "packedWeight": "12oz",
+    "cookingTime": "~22 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Foil Packets",
+        "Campfire Tongs"
+      ],
+      "ingredients": [
+        { "quantity": 1, "unit": "cup", "item": "Instant Rice" },
+        { "quantity": 4, "unit": "ounce", "item": "Freeze-Dried Beef" },
+        { "quantity": 0.5, "unit": "cup", "item": "Bell Pepper Strips" },
+        { "quantity": 0.25, "unit": "cup", "item": "Onion Flakes" },
+        { "quantity": 2, "unit": "slice", "item": "Provolone" },
+        { "quantity": 1, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Hydrate beef, peppers, and onions with warm water for 10 minutes.",
+        "Combine hydrated ingredients with instant rice inside a heavy foil packet.",
+        "Season lightly, seal tightly, and place on medium campfire coals.",
+        "Cook 10-12 minutes, flipping once for even heating.",
+        "Open carefully, top with provolone, and let melt before serving."
+      ],
+      "note": "Double-wrap foil packets to prevent leaks and scorching."
+    }
+  },
+  "quote": "Foil-packet cooking keeps cleanup simple while delivering bold sandwich flavor."
+}

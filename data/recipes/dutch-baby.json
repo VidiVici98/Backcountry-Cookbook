@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Dutch Baby Pancakes"
+    },
+    "tag": "Campfire",
+    "title": "Dutch Baby Pancakes"
+  },
+  "meta": {
+    "calories": 700,
+    "packedWeight": "8oz",
+    "cookingTime": "~25 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dutch Oven",
+        "Mixing Cup"
+      ],
+      "ingredients": [
+        { "quantity": 0.5, "unit": "cup", "item": "Pancake Mix" },
+        { "quantity": 2, "unit": "tbsp", "item": "Powdered Egg" },
+        { "quantity": 2, "unit": "tbsp", "item": "Powdered Milk" },
+        { "quantity": 1, "unit": "tbsp", "item": "Sugar" },
+        { "quantity": 1, "unit": "tbsp", "item": "Butter" },
+        { "quantity": 0.5, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Preheat the Dutch oven with coals above and below.",
+        "Whisk dry ingredients with water until a smooth batter forms.",
+        "Melt butter in the oven and swirl to coat the bottom.",
+        "Pour in batter, cover, and bake until puffed and golden.",
+        "Serve warm with fruit, syrup, or powdered sugar."
+      ],
+      "note": "Keep top heat slightly stronger than bottom heat for an even rise."
+    }
+  },
+  "quote": "A Dutch baby is a fun, high-reward breakfast bake when camp is settled in."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Ramen Carbonara"
+    },
+    "tag": "Stoveless",
+    "title": "Ramen Carbonara"
+  },
+  "meta": {
+    "calories": 780,
+    "packedWeight": "8oz",
+    "cookingTime": "~12 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Insulated Jar",
+        "Spoon"
+      ],
+      "ingredients": [
+        { "quantity": 1, "unit": "block", "item": "Instant Ramen" },
+        { "quantity": 2, "unit": "tbsp", "item": "Powdered Egg" },
+        { "quantity": 2, "unit": "tbsp", "item": "Parmesan Powder" },
+        { "quantity": 1, "unit": "tbsp", "item": "Bacon Bits" },
+        { "quantity": 1, "unit": "tsp", "item": "Black Pepper" },
+        { "quantity": 1.25, "unit": "cup", "item": "Hot Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Break ramen into bite-size pieces and place in an insulated jar.",
+        "Add powdered egg, parmesan powder, bacon bits, and pepper.",
+        "Pour in hot water, stir well, and seal for 8-10 minutes.",
+        "Open, stir again to emulsify the sauce, and adjust with extra water if needed.",
+        "Serve immediately while creamy and hot."
+      ],
+      "note": "Use water just off the boil for best noodle hydration and sauce texture."
+    }
+  },
+  "quote": "This trail carbonara delivers rich pasta flavor with minimal gear and cleanup."
+}

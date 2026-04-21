@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Chicken Pot Pie"
+    },
+    "tag": "Campfire",
+    "title": "Chicken Pot Pie"
+  },
+  "meta": {
+    "calories": 930,
+    "packedWeight": "12oz",
+    "cookingTime": "~30 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dutch Oven",
+        "Mixing Spoon"
+      ],
+      "ingredients": [
+        { "quantity": 1, "unit": "cup", "item": "Freeze-Dried Chicken" },
+        { "quantity": 0.5, "unit": "cup", "item": "Mixed Dehydrated Vegetables" },
+        { "quantity": 2, "unit": "tbsp", "item": "Cream Soup Powder" },
+        { "quantity": 1, "unit": "cup", "item": "Biscuit Mix" },
+        { "quantity": 1, "unit": "tbsp", "item": "Butter Powder" },
+        { "quantity": 2, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Hydrate chicken and vegetables in hot water for 10 minutes.",
+        "Stir in soup powder and butter powder to make a thick filling.",
+        "Transfer filling to a Dutch oven and bring to a gentle simmer.",
+        "Mix biscuit dough and drop spoonfuls over the filling.",
+        "Cover and bake over coals until biscuits are cooked through and golden."
+      ],
+      "note": "Rotate the oven regularly to avoid hot spots under the biscuits."
+    }
+  },
+  "quote": "A campfire classic that turns dehydrated staples into comfort food."
+}

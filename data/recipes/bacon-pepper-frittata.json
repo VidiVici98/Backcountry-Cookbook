@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Bacon Bell Pepper Frittata"
+    },
+    "tag": "Backpacking Stove",
+    "title": "Bacon Bell Pepper Frittata"
+  },
+  "meta": {
+    "calories": 760,
+    "packedWeight": "9oz",
+    "cookingTime": "~18 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Lidded Fry Pan",
+        "Spatula"
+      ],
+      "ingredients": [
+        { "quantity": 4, "unit": "strip", "item": "Shelf-Stable Bacon" },
+        { "quantity": 2, "unit": "tbsp", "item": "Dehydrated Bell Peppers" },
+        { "quantity": 4, "unit": "tbsp", "item": "Powdered Egg Mix" },
+        { "quantity": 2, "unit": "tbsp", "item": "Powdered Milk" },
+        { "quantity": 2, "unit": "tbsp", "item": "Shredded Cheddar" },
+        { "quantity": 0.5, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Warm the pan and crisp the bacon pieces until lightly browned.",
+        "Add bell peppers with a splash of water and cook until softened.",
+        "Whisk egg mix, powdered milk, and remaining water until smooth.",
+        "Pour eggs into the pan, cover, and cook on low heat until mostly set.",
+        "Sprinkle cheddar on top and finish until the center is firm."
+      ],
+      "note": "Keep heat low to prevent scorching and improve texture."
+    }
+  },
+  "quote": "A high-protein trail breakfast that feels like a real skillet meal."
+}

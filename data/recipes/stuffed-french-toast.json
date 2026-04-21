@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Stuffed French Toast"
+    },
+    "tag": "Campfire",
+    "title": "Stuffed French Toast"
+  },
+  "meta": {
+    "calories": 880,
+    "packedWeight": "11oz",
+    "cookingTime": "~20 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Skillet",
+        "Spatula"
+      ],
+      "ingredients": [
+        { "quantity": 4, "unit": "slice", "item": "Bread" },
+        { "quantity": 3, "unit": "tbsp", "item": "Cream Cheese" },
+        { "quantity": 2, "unit": "tbsp", "item": "Jam" },
+        { "quantity": 4, "unit": "tbsp", "item": "Powdered Egg Mix" },
+        { "quantity": 1, "unit": "tbsp", "item": "Cinnamon Sugar" },
+        { "quantity": 0.5, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Spread cream cheese and jam between bread slices to make sandwiches.",
+        "Whisk egg mix with water until smooth and fully hydrated.",
+        "Dip each sandwich into the egg mixture to coat both sides.",
+        "Cook in a lightly greased skillet over campfire coals until browned.",
+        "Sprinkle cinnamon sugar before serving."
+      ],
+      "note": "Use medium coals for even browning without burning the outside."
+    }
+  },
+  "quote": "A cozy camp breakfast that balances comfort and calories for long days outside."
+}

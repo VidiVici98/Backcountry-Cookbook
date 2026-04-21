@@ -22,6 +22,8 @@ async function loadJSON(path) {
   }
 }
 
+const DEBUG_MODE = false; // Set to true to enable debug overlays
+
 // -----------------------------
 // SAFE HELPERS
 // -----------------------------
@@ -41,6 +43,33 @@ function normalizeArray(val) {
 
 function sanitizeText(val) {
   return safeString(val);
+}
+
+function validatePage(data, file) {
+  if (!data) throw new Error(`Page data is null or undefined (file: ${file})`);
+  if (!data.title) throw new Error(`Page missing title (file: ${file})`);
+  if (!Array.isArray(data.blocks)) throw new Error(`Page 'blocks' is not an array (file: ${file})`);
+  data.blocks.forEach((block, index) => {
+    if (!block || typeof block !== 'object') throw new Error(`Block at index ${index} is not an object (file: ${file})`);
+    if (!block.type) throw new Error(`Block at index ${index} is missing 'type' (file: ${file})`);
+  });
+  return true;
+}
+
+function applyDebugBlockMetadata(el, blockType) {
+  if (!DEBUG_MODE || !el) return;
+  el.setAttribute('data-block-type', safeString(blockType || 'unknown'));
+  const label = document.createElement('span');
+  label.className = 'debug-label';
+  label.textContent = `block: ${safeString(blockType || 'unknown')}`;
+  el.prepend(label);
+}
+
+function applyDebugPageMetadata(pages, pageFile) {
+  if (!DEBUG_MODE || !Array.isArray(pages)) return;
+  pages.forEach((page) => {
+    page.setAttribute('data-page-file', safeString(pageFile || ''));
+  });
 }
 
 function hasContinuationContent(continuation) {
@@ -75,6 +104,39 @@ function renderCover(data, template) {
   }
 
   return el;
+}
+
+function renderTextOnlyCover(title) {
+  const el = document.createElement('section');
+  el.className = 'page cover-template cover-text-only';
+
+  const heading = document.createElement('div');
+  heading.className = 'cover-text-only-title';
+  heading.textContent = safeString(title);
+  el.appendChild(heading);
+
+  return el;
+}
+
+function renderErrorPage(title, message) {
+  const page = document.createElement('section');
+  page.className = 'page';
+
+  const content = document.createElement('div');
+  content.className = 'error-page';
+
+  const heading = document.createElement('h2');
+  heading.className = 'error-page-title';
+  heading.textContent = `Render Error: ${safeString(title)}`;
+
+  const details = document.createElement('p');
+  details.className = 'error-page-message';
+  details.textContent = safeString(message || 'Unknown render failure');
+
+  content.appendChild(heading);
+  content.appendChild(details);
+  page.appendChild(content);
+  return page;
 }
 
 function renderRecipe(data, template) {
@@ -344,31 +406,53 @@ function renderContinuationPage(data, recipeName) {
 // ========================================
 
 function renderBlock(block) {
-  if (!block || !block.type) return null;
+  if (!block || typeof block !== 'object') {
+    const debugEl = document.createElement('div');
+    debugEl.className = 'block block-unknown';
+    debugEl.textContent = '⚠️ Unknown block type: "invalid-block"';
+    applyDebugBlockMetadata(debugEl, 'invalid-block');
+    return debugEl;
+  }
 
+  let el = null;
   switch (block.type) {
     case 'intro':
-      return renderIntro(block);
+      el = renderIntro(block);
+      break;
     case 'paragraph':
-      return renderParagraph(block);
+      el = renderParagraph(block);
+      break;
     case 'section':
-      return renderSection(block);
+      el = renderSection(block);
+      break;
     case 'callout':
-      return renderCallout(block);
+      el = renderCallout(block);
+      break;
     case 'quote':
-      return renderQuote(block);
+      el = renderQuote(block);
+      break;
     case 'list':
-      return renderList(block);
+      el = renderList(block);
+      break;
     case 'checklist':
-      return renderChecklist(block);
+      el = renderChecklist(block);
+      break;
     case 'table':
-      return renderTable(block);
+      el = renderTable(block);
+      break;
     case 'grid':
-      return renderGrid(block);
+      el = renderGrid(block);
+      break;
     default:
-      console.warn(`Unknown block type: ${block.type}`);
-      return null;
+      console.warn(`[Block Render] Unknown block type: "${block.type}"`);
+      el = document.createElement('div');
+      el.className = 'block block-unknown';
+      el.textContent = `⚠️ Unknown block type: "${safeString(block.type)}"`;
+      break;
   }
+
+  applyDebugBlockMetadata(el, block.type);
+  return el;
 }
 
 function renderIntro(block) {
@@ -532,7 +616,7 @@ function renderGrid(block) {
   return container;
 }
 
-function renderContent(data) {
+function renderContent(data, pageFile) {
   const PAGE_HEIGHT = 1056;
   const SAFETY_BUFFER = 30;
   // wrapper.scrollHeight includes the wrapper's own padding, so compare
@@ -577,6 +661,9 @@ function renderContent(data) {
 
     const page = document.createElement('section');
     page.className = 'page';
+    if (DEBUG_MODE) {
+      page.setAttribute('data-page-file', safeString(pageFile || data?.title || ''));
+    }
     page.style.position = 'static';
     page.style.height = 'auto'; // Allow to grow during measurement
     
@@ -727,6 +814,11 @@ async function initManifestRender() {
   const coverTemplate = document.querySelector('section.page.cover-template');
 
   if (!book || !recipeTemplate || !coverTemplate) return;
+  if (DEBUG_MODE) {
+    book.classList.add('debug-mode');
+  } else {
+    book.classList.remove('debug-mode');
+  }
 
   const reference = document.querySelector('#reference-guide');
   const referenceCopy = reference ? reference.cloneNode(true) : null;
@@ -741,6 +833,13 @@ async function initManifestRender() {
     else if (entry.type === 'content') pageStructure.push({ type: 'content', file: entry.file, title: entry.title });
     else if (entry.type === 'reference') pageStructure.push({ type: 'reference', title: entry.title });
   }
+  console.log('[Book Render] Pages being rendered:', pageStructure.map(p => `${p.type}: ${p.title} (${p.file || 'no file'})`));
+  const alcoholStoveEntry = pageStructure.find(p => p.file && p.file.includes('make-alcohol-stove'));
+  if (alcoholStoveEntry) {
+    console.log('[Debug] make-alcohol-stove entry found in pipeline:', alcoholStoveEntry);
+  } else {
+    console.warn('[Debug] make-alcohol-stove entry NOT found in pipeline!');
+  }
 
   book.innerHTML = '';
   const renderedContent = [];
@@ -752,18 +851,33 @@ async function initManifestRender() {
     let el = null;
 
     if (entry.type === 'cover' || entry.type === 'chapter-cover') {
-      const data = await loadJSON(entry.file);
-      if (data) el = renderCover(data, coverTemplate);
+      try {
+        if (entry.file) {
+          const data = await loadJSON(entry.file);
+          if (!data) throw new Error(`Failed to load cover JSON: ${entry.file}`);
+          if (DEBUG_MODE) console.log(`[Debug] Raw JSON for ${entry.type}: ${entry.file}`, data);
+          el = renderCover(data, coverTemplate);
+        } else {
+          el = renderTextOnlyCover(entry.title);
+        }
+      } catch (err) {
+        console.error(`[Render Error] Failed to render cover page: ${entry.title}`, err);
+        el = renderErrorPage(entry.title, err.message);
+      }
     }
 
     if (entry.type === 'recipe') {
-      const data = await loadJSON(entry.file);
-      if (data) {
+      try {
+        const data = await loadJSON(entry.file);
+        if (!data) throw new Error(`Failed to load recipe JSON: ${entry.file}`);
+        if (DEBUG_MODE) console.log(`[Debug] Raw JSON for recipe: ${entry.file}`, data);
         el = renderRecipe(data, recipeTemplate);
         const recipeName = data?.hero?.title || entry.title || 'Recipe';
         const continuationEl = renderContinuationPage(data, recipeName);
         if (continuationEl) {
           const recipePages = getAllPages(el);
+          applyDebugPageMetadata(recipePages, entry.file);
+          applyDebugPageMetadata([continuationEl], `${entry.file}#field-guide`);
           renderedContent.push({ entry, pages: recipePages });
           renderedContent.push({
             entry: { ...entry, title: `${entry.title} — Field Guide`, type: 'continuation' },
@@ -771,20 +885,37 @@ async function initManifestRender() {
           });
           continue;
         }
+      } catch (err) {
+        console.error(`[Render Error] Failed to render recipe page: ${entry.title}`, err);
+        el = renderErrorPage(entry.title, err.message);
       }
     }
 
     if (entry.type === 'content') {
-      const data = await loadJSON(entry.file);
-      if (data) el = renderContent(data);
+      try {
+        const data = await loadJSON(entry.file);
+        if (!data) throw new Error(`Failed to load content JSON: ${entry.file}`);
+        if (DEBUG_MODE) console.log(`[Debug] Raw JSON for content: ${entry.file}`, data);
+        validatePage(data, entry.file);
+        el = renderContent(data, entry.file);
+      } catch (err) {
+        console.error(`[Render Error] Failed to render content page: ${entry.title}`, err);
+        el = renderErrorPage(entry.title, err.message);
+      }
     }
 
     if (entry.type === 'reference') {
-      el = referenceCopy;
+      try {
+        el = referenceCopy;
+      } catch (err) {
+        console.error(`[Render Error] Failed to render reference page: ${entry.title}`, err);
+        el = renderErrorPage(entry.title, err.message);
+      }
     }
 
     if (el) {
       const pages = getAllPages(el);
+      applyDebugPageMetadata(pages, entry.file || entry.title);
       renderedContent.push({ entry, pages });
     }
   }

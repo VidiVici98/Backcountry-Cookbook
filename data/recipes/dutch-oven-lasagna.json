@@ -1,0 +1,43 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": "Dutch Oven Lasagna"
+    },
+    "tag": "Campfire",
+    "title": "Dutch Oven Lasagna"
+  },
+  "meta": {
+    "calories": 980,
+    "packedWeight": "13oz",
+    "cookingTime": "~35 Min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dutch Oven",
+        "Spoon"
+      ],
+      "ingredients": [
+        { "quantity": 2, "unit": "cup", "item": "Broken Lasagna Noodles" },
+        { "quantity": 0.5, "unit": "cup", "item": "Dehydrated Meat Sauce Mix" },
+        { "quantity": 0.5, "unit": "cup", "item": "Ricotta Powder Blend" },
+        { "quantity": 0.5, "unit": "cup", "item": "Mozzarella" },
+        { "quantity": 1, "unit": "tbsp", "item": "Olive Oil" },
+        { "quantity": 2.5, "unit": "cup", "item": "Water" }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Hydrate sauce mix and ricotta blend separately with warm water.",
+        "Oil the Dutch oven and layer noodles, sauce, ricotta blend, and cheese.",
+        "Repeat layers until ingredients are used, finishing with mozzarella.",
+        "Cover and bake over coals for 25-30 minutes, rotating halfway through.",
+        "Rest 5 minutes before serving so layers can set."
+      ],
+      "note": "Use parchment under the first layer to reduce sticking and cleanup."
+    }
+  },
+  "quote": "Big flavor and serious calories make this a perfect group dinner at base camp."
+}
