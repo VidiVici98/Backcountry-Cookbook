@@ -85,7 +85,6 @@
   "continuation": {
     "tips": [
       "Pre-soak dried kidney beans for at least 10 minutes in cold water before cooking to shorten simmer time.",
-      "Use small elbow macaroni — it hydrates faster and more evenly than larger pasta shapes.",
       "Cut fuel use by bringing to a full boil, then insulating the pot in a sleeping bag or pack for 10 minutes."
     ],
     "tricks": [
@@ -95,19 +94,10 @@
     ],
     "troubleshooting": [
       "Pasta still firm after 10 minutes: add 1–2oz water, cover, and insulate 5 more minutes.",
-      "Beans still crunchy: they needed a longer presoak; next time soak overnight in a sealed bag.",
-      "Sticking to pot: lower heat immediately and add a splash of water, then stir continuously from the bottom."
-    ],
-    "substitutions": [
-      { "ingredient": "Dehydrated ground beef", "alternatives": ["Chicken pouch", "Dehydrated black beans", "TVP crumbles"] },
-      { "ingredient": "Kidney beans", "alternatives": ["Black beans", "Pinto beans", "Chickpeas"] },
-      { "ingredient": "Cheddar cheese", "alternatives": ["Parmesan crisps", "Nutritional yeast", "Pepper jack"] },
-      { "ingredient": "Elbow macaroni", "alternatives": ["Broken ramen noodles", "Rotini", "Ditalini"] }
+      "Beans still crunchy: they needed a longer presoak; next time soak overnight in a sealed bag."
     ],
     "notes": [
-      "Scales well for 2–3 people; double all ingredients and use a larger pot.",
-      "Works as a cold-soak if you use small pasta and soaked beans — soak everything 45–60 minutes in cold water.",
-      "Add chili flakes or hot sauce at camp to customize heat level without increasing pack weight."
+      "Works as a cold-soak if you use small pasta and soaked beans — soak everything 45–60 minutes in cold water."
     ]
   }
 }

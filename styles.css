@@ -2,8 +2,6 @@
   size: 8.5in 11in;
   margin: 0;
 }
-
-
 /* PRINT MODE */
 @media print {
   :root {
@@ -20,7 +18,6 @@
     --space-xl: 24pt;
     --space-xxl: 36pt;
   }
-
   body {
     font-size: 11pt;
     line-height: 1.5;
@@ -29,39 +26,32 @@
     padding: 0;
     background: none;
   }
-
   html {
     margin: 0;
     padding: 0;
   }
-
   #controls {
     display: none;
   }
-
   .render-status {
     display: none;
   }
-
   #book {
     display: block;
     background: transparent;
     margin: 0 !important;
     padding: 0 !important;
   }
-
   /* Prevent trailing blank page — break-after:page on the last element
      always generates an empty sheet. Override it on the last page only. */
   #book > .page:last-child {
     break-after: auto;
     page-break-after: auto;
   }
-
   #book > .page:first-child {
     break-before: auto;
     page-break-before: auto;
   }
-
   .page {
     width: auto;
     height: 1056px;
@@ -76,7 +66,6 @@
     box-shadow: none !important;
     background: linear-gradient(15deg, hsl(25, 30%, 50%), hsl(30, 25%, 60%), hsl(35, 35%, 70%));
   }
-
   .page.recipe {
     height: 1056px;
     margin: 0 !important;
@@ -86,7 +75,6 @@
     page-break-after: always;
     page-break-inside: auto;
   }
-
   .page.recipe .hero,
   .page.recipe .meta,
   .page.recipe .content,
@@ -99,13 +87,11 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .page.recipe .content {
     gap: var(--space-lg);
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .page.recipe .meta {
     display: grid;
     grid-template-columns: 1fr;
@@ -113,87 +99,69 @@
     justify-items: start;
     text-align: left;
   }
-
   .title {
     font-size: var(--step-3);
   }
-
   .tag {
     font-size: var(--step--1);
   }
-
   .hero {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block-section {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block-table {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block-callout {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block-grid {
     grid-template-columns: 1fr;
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block-checklist {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
   .block-section {
     margin-bottom: 14pt;
   }
-
   .block-list {
     margin: 10pt 0;
   }
-
   .block-list li {
     margin-bottom: 4pt;
   }
-
   .block-table-wrapper {
     margin: 8pt 0;
   }
-
   .block-callout {
     margin-bottom: 12pt;
     padding: 10pt 14pt;
   }
-
   p {
     margin-bottom: 8pt;
   }
-
   h1,
   h2,
   h3 {
     margin-bottom: 6pt;
   }
-
   .block-table th,
   .block-table td {
     padding: 6pt 8pt;
   }
-
   .variation-section,
   .continuation-section {
     break-inside: avoid;
@@ -201,30 +169,25 @@
     break-before: auto;
     page-break-before: auto;
   }
-
   .grid-column {
     display: block;
   }
-
   h1,
   h2,
   h3 {
     break-after: avoid;
     page-break-after: avoid;
   }
-
   .page-title,
   .section-heading {
     break-after: avoid;
     page-break-after: avoid;
   }
-
   p,
   li {
     orphans: 3;
     widows: 3;
   }
-
   .page-number {
     position: absolute;
     bottom: 20px;
@@ -234,7 +197,6 @@
     padding: 2px 6px;
     z-index: 100;
   }
-
   .page.cover-template {
     padding: 0 !important;
     margin: 0 !important;
@@ -245,15 +207,12 @@
     page-break-after: always;
     page-break-inside: auto;
   }
-
   .page.cover-template img {
     display: block;
     width: 816px;
     height: auto;
   }
 }
-
-
 body {
   background: #ccc;
   font-family: serif;
@@ -261,7 +220,6 @@ body {
   line-height: 1.6;
   box-sizing: border-box;
 }
-
 h1,
 h2,
 h3 {
@@ -349,7 +307,6 @@ header h1 {
   font-style: italic;
   padding: 6px 12px;
   z-index: 100;
-  border-left: 3px groove #999;
 }
 .page.recipe {
   width: 816px;
@@ -450,7 +407,6 @@ header h1 {
   padding: 10pt;
   break-inside: avoid;
   page-break-inside: avoid;
-  border-bottom: 3px dotted #666;
   margin-left: 50px;
   margin-right: 50px;
 }
@@ -564,7 +520,7 @@ header h1 {
   padding: 0 40px;
 }
     .toc-header {
-      border-bottom: 2px solid #e5e7eb;
+      border-bottom: 2px solid #333;
       margin-bottom: 24px;
       padding-bottom: 16px;
     }
@@ -591,7 +547,7 @@ header h1 {
     .toc-list {
       list-style: none;
       padding: 0;
-      margin: 0;
+      margin: 0 60px;
       counter-reset: toc;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -602,7 +558,6 @@ header h1 {
       justify-content: space-between;
       align-items: baseline;
       padding: 10px 0;
-      border-bottom: 1px solid #f3f4f6;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -623,11 +578,6 @@ header h1 {
       font-weight: 500;
       transition: color 0.15s ease;
     }
-
-    .toc-link:hover {
-      color: #2563eb;
-    }
-
     .toc-meta {
       font-size: 12px;
       color: #6b7280;
@@ -636,7 +586,7 @@ header h1 {
     }
 
     .toc-section-label {
-      margin-top: 32px;
+      margin-top: 30px;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -644,6 +594,9 @@ header h1 {
       color: #6b7280;
       break-after: avoid;
       page-break-after: avoid;
+      border-top: 2px dashed #666;
+      padding-top: 30px;
+      margin-left: 30px;
     }
     .ref-header {
       border-bottom: 2px solid #e5e7eb;
@@ -726,7 +679,7 @@ header h1 {
       border: 1px solid #e5e7eb;
       border-radius: 8px;
       padding: 12px;
-      background: #ffffff;
+      background: hsl(35, 35%, 70%);
     }
 
     .ref-card-title {
@@ -800,6 +753,8 @@ header h1 {
 
 .field-guide-inner {
   padding: 40px;
+  padding-left: 60px;
+  padding-right: 60px;
 }
 
 .field-guide-header {
@@ -835,9 +790,11 @@ header h1 {
 }
 
 .continuation-section {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
   break-inside: avoid;
   page-break-inside: avoid;
+  border-bottom: 2px dashed #666;
 }
 
 .continuation-section h2 {
@@ -923,8 +880,8 @@ header h1 {
   --color-text-light: #666;
   --color-border: #ddd;
   --color-bg-light: #f9f9f9;
-  --color-callout-note-bg: hsl(210, 10%, 98%);
-  --color-callout-note-border: #2c5aa0;
+  --color-callout-note-bg: none;
+  --color-callout-note-border: none;
   --color-callout-tip-bg: hsl(150, 10%, 98%);
   --color-callout-tip-border: #2d7659;
   --color-callout-warning-bg: hsl(34, 10%, 98%);
@@ -960,9 +917,13 @@ header h1 {
   font-size: var(--step-3);
   font-weight: 700;
   line-height: 1.2;
-  margin-bottom: var(--space-xxl);
+  margin-bottom: 30px;
   color: var(--color-text);
   page-break-after: avoid;
+  padding-bottom: 12px;
+  padding-left: 24px;
+  border-bottom: 2px dashed #999;
+  margin-right: 60px;
 }
 
 .block {
@@ -980,11 +941,7 @@ header h1 {
 }
 
 .block-intro {
-  font-size: var(--step-1);
-  font-weight: 600;
   line-height: 1.4;
-  color: var(--color-text);
-  margin: 0;
   max-width: var(--max-prose-width);
 }
 
@@ -1009,7 +966,7 @@ header h1 {
   font-size: var(--step-2);
   font-weight: 700;
   margin-bottom: var(--space-md);
-  margin-top: 0;
+  margin-top: 0px;
   color: var(--color-text);
   page-break-after: avoid;
 }
@@ -1022,36 +979,37 @@ header h1 {
 }
 
 .block-callout {
-  padding: var(--space-md) var(--space-lg);
-  border-left: 4px solid;
+  padding: 6px var(--space-lg);
   border: 2px dashed #333;
-  box-shadow: 1px 1px 2px #666;
-  filter: brightness(.80);
-  margin-bottom: var(--space-lg);
+  box-shadow: 1px 2px 2px #33333380;
   break-inside: avoid;
+  background: linear-gradient(20deg, hsla(25, 30%, 50%, .2) 30%, hsla(30, 25%, 70%, .9));
   page-break-inside: avoid;
   margin-right: 80px;
+  margin-left: 30px;
 }
 
 .callout-text {
   margin: 0;
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
+  font-style: italic;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
 .callout-note {
-  background-color: var(--color-callout-note-bg);
-  border-left-color: var(--color-callout-note-border);
+  background-color: none;
+  border-left-color: none;
 }
 
 .callout-tip {
-  background-color: var(--color-callout-tip-bg);
-  border-left-color: var(--color-callout-tip-border);
+  background-color: none;
 }
 
 .callout-warning {
-  background-color: var(--color-callout-warning-bg);
+  background-color: hsl(5, 40%, 80%);
   border-left-color: var(--color-callout-warning-border);
+  border: 2px dashed #111;
 }
 
 .block-quote {
@@ -1106,14 +1064,15 @@ header h1 {
 
 .checkbox {
   display: inline-block;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: .75rem;
+  height: .75rem;
   margin-right: var(--space-sm);
+  margin-left: 60px;
   margin-top: var(--space-xs);
   flex-shrink: 0;
-  border: 2px solid var(--color-border);
+  border: none;
   border-radius: 2px;
-  background-color: #fff;
+  background-color: none;
 }
 
 .checkbox::after {
@@ -1128,7 +1087,7 @@ header h1 {
 }
 
 .block-table-wrapper {
-  overflow-x: auto;
+  overflow-x: hidden;
   margin: 0 0 var(--space-lg) 0;
   break-inside: avoid;
   page-break-inside: avoid;
@@ -1138,20 +1097,25 @@ header h1 {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
-  background-color: #fff;
   break-inside: avoid;
   page-break-inside: avoid;
+  margin: 12px;
+  overflow: hidden;
 }
 
 .block-table thead {
-  background-color: var(--color-bg-light);
+    filter: brightness(.85);
+    font-weight: bold;
+    font-size: 13pt;
+    border: 2px dashed #15151595;
+    background: linear-gradient(15deg, hsl(25, 20%, 70%), hsl(20, 20%, 70%));
 }
 
 .block-table th,
 .block-table td {
   padding: var(--space-sm) var(--space-md);
   text-align: left;
-  border-bottom: 1px solid var(--color-border);
+  border-right: 2px dashed #15151595;
 }
 
 .block-table th {
@@ -1159,11 +1123,6 @@ header h1 {
   color: var(--color-text);
   page-break-after: avoid;
 }
-
-.block-table tbody tr:hover {
-  background-color: var(--color-bg-light);
-}
-
 .block-grid {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns, 1), minmax(0, 1fr));
