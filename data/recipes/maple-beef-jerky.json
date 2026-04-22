@@ -16,15 +16,15 @@
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Dehydrator",
+        "Food Processor",
+        "Large Mixing Bowl"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 2,
+          "unit": "pounds",
+          "item": "Lean Ground Beef"
         },
         {
           "quantity": 1,

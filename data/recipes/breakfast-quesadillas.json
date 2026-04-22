@@ -17,8 +17,7 @@
     "left": {
       "cookingImplements": [
         "Pot",
-        "Skillet",
-        "Spoon"
+        "Skillet"
       ],
       "ingredients": [
         {
@@ -70,14 +69,12 @@
   },
   "quote": "These quesadillas deliver a hot, protein-heavy breakfast that still comes together quickly in camp.",
   "variation": {
-    "title": "",
+    "title": "Mushroom and Egg Quesadilla",
     "changes": {
       "ingredients": [
         {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "action": "substitute",
+          "item": "Chorizo -> Mushrooms"
         }
       ],
       "steps": [

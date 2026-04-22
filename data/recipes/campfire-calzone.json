@@ -11,30 +11,53 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~1hr"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Dutch Oven"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Pizza Dough"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 16,
+          "unit": "slices",
+          "item": "Pepperoni"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Mozzerela Cheese"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Parmasean Cheese"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Bacon Bits"
+        },
+        {
+          "quantity": 3,
+          "unit": "tablespoons",
+          "item": "Powdered Tomato Sauce"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },
@@ -55,9 +78,15 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "item": "ham",
+          "quantity": "3",
+          "unit": "cup"
+        },
+        {
+          "action": "add",
+          "item": "chopped bell peppers",
+          "quantity": "2",
+          "unit": "cup"
         }
       ],
       "steps": [

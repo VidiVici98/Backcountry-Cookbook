@@ -11,30 +11,48 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~60min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Aluminum Foil"
       ],
       "ingredients": [
         {
-          "quantity": 1,
+          "quantity": 2,
           "unit": "",
-          "item": ""
+          "item": "Flour Tortillas"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Mozzerella Cheese"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Dried Ground Beef"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Dried Bell Peppers"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Dried Onions"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "ounces",
+          "item": "Dried Mushrooms"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },

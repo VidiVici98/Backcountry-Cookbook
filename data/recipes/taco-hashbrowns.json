@@ -10,40 +10,52 @@
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "packedWeight": "10 oz",
+    "cookingTime": "~20min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Medium Pot"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Dehydrated Hashbrowns"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 0.5,
+          "unit": "packet",
+          "item": "Mild Taco Seasoning"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "ounces",
+          "item": "Bacon Bits"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Olive Oil"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Presoak hashbrowns in water for 10 minutes, ensuring they are fully submerged.",
+        "Drain excess water and fry with a splash of oil until faint browning.",
+        "Stir in cubed cheddar cheese, taco seasoning and bacon bits and continue frying until hashbrowns are fully browned and cheese is melted."
       ],
       "note": ""
     }

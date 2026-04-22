@@ -11,30 +11,29 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~30min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Medium Pot or Bowl",
+        "Frying Pan"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Pancake Mix"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "packet",
+          "item": "Carnation Essentials"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },

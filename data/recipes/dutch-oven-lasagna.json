@@ -11,30 +11,43 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~90min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Dutch Oven"
       ],
       "ingredients": [
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "package",
+          "item": "Par Cooked Lasagna Noodles"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 4,
+          "unit": "tablespoons",
+          "item": "Tomato Sauce Powder"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Summer Sausage"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Ricotta Cheese"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Parmasean Cheese"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },

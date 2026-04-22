@@ -5,36 +5,39 @@
       "src": "../images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
+    "tag": "One-Pot",
     "title": "Chicken Pot Pie"
   },
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~30min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Medium Pot"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 2,
+          "unit": "pouches",
+          "item": "Chicken"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Dried Corn"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "ounce",
+          "item": "Dried Peas"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 8,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },

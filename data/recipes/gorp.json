@@ -11,30 +11,38 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~5min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Large Mixing Bowl"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 2,
+          "unit": "cups",
+          "item": "Dried Oats"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "cup",
+          "item": "Raisins"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "cup",
+          "item": "Peanuts"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "M&Ms"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Pretzels"
         }
       ]
     },

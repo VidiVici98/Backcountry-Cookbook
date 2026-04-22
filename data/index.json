@@ -299,6 +299,11 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/campfire-calzone.json",
+    "title": "Campfire Calzone"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/chicken-pot-pie.json",
     "title": "Chicken Pot Pie"
   },

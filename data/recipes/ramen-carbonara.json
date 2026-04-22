@@ -11,30 +11,28 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~15min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Medium Pot"
       ],
       "ingredients": [
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "package",
+          "item": "Instant Ramen"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "ounce",
+          "item": "Bacon Bits"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },

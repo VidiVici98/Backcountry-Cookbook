@@ -11,30 +11,39 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~20min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Medium Pot or Bowl",
+        "Frying Pan"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 4,
+          "unit": "tablespoons",
+          "item": "Powdered Eggs"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 0.5,
+          "unit": "ounces",
+          "item": "Bacon Bits"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Chopped Bell Peppers"
+        },
+        {
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },

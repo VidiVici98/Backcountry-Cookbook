@@ -11,57 +11,71 @@
   "meta": {
     "calories": 1000,
     "packedWeight": "",
-    "cookingTime": "~"
+    "cookingTime": "~30min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Medium Nesting Pots",
+        "Frying Pan",
+        "Medium Bowl (optional)"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 2,
+          "unit": "slices",
+          "item": "Firm Bread"
+        },
+        {
+          "quantity": 3,
+          "unit": "pouches",
+          "item": "Vanilla Carnation Essentials"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": ""
+          "unit": "pouch",
+          "item": "Instant Cheesecake Pudding Mix"
         },
         {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Powdered Eggs"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Freezedried Raspberries"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounces",
+          "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Prepare cheesecake pudding mix with a pouch of carnation essentials and 4 ounces of water.",
+        "Soak bread in a well stirred mixture of powdered eggs, Carnation Essentials, water and sugar.",
+        "When well saturated, fry flat on pre-heated and oiled pan.",
+        "Flip when the first side browns and then continue to fry until fully cooked.",
+        "Sandwich cheesecake pudding mixture between two slices of french toast and top with fruit syrup."
       ],
       "note": ""
     }
   },
   "quote": "",
   "variation": {
-    "title": "",
+    "title": "Fried Breakfast Sandwich",
     "changes": {
       "ingredients": [
         {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "action": "substitute",
+          "item": "Pudding Mix -> Powdered Eggs, Cheese & Bacon"
         }
       ],
       "steps": [
-        ""
+        "Scramble powdered eggs, cheddar cheese and bacon bits and add between two slices of french toast for a hearty morning sandwich."
       ]
     },
     "note": ""
