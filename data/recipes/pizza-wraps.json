@@ -5,7 +5,7 @@
       "src": "../images/blank-placeholder.webp",
       "alt": "Pizza Wraps"
     },
-    "tag": "",
+    "tag": "No-Cook",
     "title": "Pizza Wraps"
   },
   "meta": {
@@ -65,5 +65,19 @@
       ]
     },
     "note": "Summer sausage handles warm trail days better and gives a firmer, smokier bite."
+  },
+  "continuation": {
+    "tips": [
+      ""
+    ],
+    "tricks": [
+      ""
+      ],
+    "troubleshooting": [
+      ""
+    ],
+    "notes": [
+      ""
+    ]
   }
 }

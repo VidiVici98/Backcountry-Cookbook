@@ -627,12 +627,14 @@ header h1 {
 
     .ref-section {
       margin-top: 40px;
+      background: hsl(35, 25%, 85%);
     }
 
     .ref-section h2 {
       font-size: 18px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 0px;
+      margin-top: 30px;
       letter-spacing: 0.02em;
     }
 
@@ -965,9 +967,13 @@ header h1 {
 .block-section .section-heading {
   font-size: var(--step-2);
   font-weight: 700;
-  margin-bottom: var(--space-md);
-  margin-top: 0px;
-  color: var(--color-text);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  padding-right: 30px;
+  padding-left: 30px;
+  border-bottom: 3px dashed #66666695;
+  margin-top: 30px;
+  width: max-content;  color: var(--color-text);
   page-break-after: avoid;
 }
 

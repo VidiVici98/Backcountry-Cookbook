@@ -57,6 +57,23 @@
     }
   },
   "quote": "Creamy, salty, and satisfying, this chowder is an easy cold-weather dinner after a long hike.",
+  "variation": {
+    "title": "Creamy Potato Soup",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "ailk",
+          "quantity": 0.25,
+          "unit": "cup"
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
   "continuation": {
     "tips": [
       "Add cream-style corn first and let it simmer before adding instant potatoes — the starch thickens fast.",

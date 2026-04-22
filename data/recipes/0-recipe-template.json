@@ -23,8 +23,8 @@
       "ingredients": [
         {
           "quantity": 1,
-          "unit": "cup",
-          "item": "Muffin Mix"
+          "unit": "",
+          "item": ""
         },
         {
           "quantity": 1,
@@ -32,7 +32,7 @@
           "item": ""
         },
         {
-          "quantity": 4,
+          "quantity": 1,
           "unit": "",
           "item": ""
         }
@@ -49,14 +49,22 @@
     }
   },
   "quote": "",
-  "footer": {
-    "bookTitle": "Ultimate Guide to Backcountry Cooking",
-    "pageNumber": null
-  },
-  "_comment_optional_fields": "The following fields are optional. Remove _comment fields before use.",
   "variation": {
-    "title": "Variation Name",
-    "content": "Describe the variation here. Keep it brief and trail-relevant."
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
   },
   "continuation": {
     "tips": [
@@ -67,15 +75,6 @@
     ],
     "troubleshooting": [
       "Add troubleshooting items here"
-    ],
-    "substitutions": [
-      {
-        "ingredient": "Ingredient Name",
-        "alternatives": [
-          "Alternative 1",
-          "Alternative 2"
-        ]
-      }
     ],
     "notes": [
       "Optional field notes here"

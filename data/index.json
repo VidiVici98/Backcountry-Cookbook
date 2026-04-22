@@ -83,6 +83,21 @@
     "title": "Planning For Fuel & Water Usage"
   },
   {
+    "type": "recipe",
+    "file": "data/recipes/dehydrated-soup.json",
+    "title": "Dehydrated Soup"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/maple-beef-jerky.json",
+    "title": "Maple Beef Jerky"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/gorp.json",
+    "title": "DIY Trail Mix"
+  },
+  {
     "type": "chapter-cover",
     "file": "data/covers/stoveless.json",
     "title": "Stoveless Cooking"

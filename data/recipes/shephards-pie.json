@@ -61,5 +61,36 @@
       "note": "Especially on cold trips, this thick meal helps restore warmth and calories quickly."
     }
   },
-  "quote": "A one-pot shepherd's pie is rich, savory, and ideal when you need a filling camp dinner."
+  "quote": "A one-pot shepherd's pie is rich, savory, and ideal when you need a filling camp dinner.",
+  "variation": {
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      ""
+    ],
+    "tricks": [
+      ""
+      ],
+    "troubleshooting": [
+      ""
+    ],
+    "notes": [
+      ""
+    ]
+  }
 }

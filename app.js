@@ -533,7 +533,7 @@ function renderGrid(block) {
 }
 
 function renderContent(data) {
-  const PAGE_HEIGHT = 1056;
+  const PAGE_HEIGHT = 970;
   const SAFETY_BUFFER = 30;
   // wrapper.scrollHeight includes the wrapper's own padding, so compare
   // directly against PAGE_HEIGHT (not PAGE_HEIGHT minus padding).

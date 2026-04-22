@@ -5,7 +5,7 @@
       "src": "../images/blank-placeholder.webp",
       "alt": "Energy Balls"
     },
-    "tag": "Make Ahead",
+    "tag": "Make-Ahead",
     "title": "Pina Colada Energy Balls"
   },
   "meta": {
@@ -56,5 +56,35 @@
       "note": "Makes about 20 one-inch balls; portion into daily snack bags before your trip."
     }
   },
-  "quote": "These no-cook energy balls are calorie-dense, packable, and ideal for long days on trail."
+  "quote": "These no-cook energy balls are calorie-dense, packable, and ideal for long days on trail.",
+  "variation": {
+    "title": "Mocha Energy Balls",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Dried Pineapple -> Dark Chocolate"
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      ""
+    ],
+    "tricks": [
+      ""
+      ],
+    "troubleshooting": [
+      ""
+    ],
+    "notes": [
+      ""
+    ]
+  }
 }
+

@@ -1,0 +1,83 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "One-Pot",
+    "title": "Ramen Carbonara"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": ""
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": ""
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": ""
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      "Add tips here"
+    ],
+    "tricks": [
+      "Add tricks here"
+    ],
+    "troubleshooting": [
+      "Add troubleshooting items here"
+    ],
+    "notes": [
+      "Optional field notes here"
+    ]
+  }
+}

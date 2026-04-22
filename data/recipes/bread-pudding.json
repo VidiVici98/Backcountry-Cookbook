@@ -67,5 +67,34 @@
       "note": "Keep the bag above direct pot contact with a small rack or cloth to prevent scorching."
     }
   },
-  "quote": "This steamed pudding turns simple pantry ingredients into a warm dessert that feels far from basic camp food."
+  "quote": "This steamed pudding turns simple pantry ingredients into a warm dessert that feels far from basic camp food.",
+  "variation": {
+    "title": "Bannana Bread Pudding",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "White Bread -> Bannana Bread"
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      ""
+    ],
+    "tricks": [
+      ""
+      ],
+    "troubleshooting": [
+      ""
+    ],
+    "notes": [
+      "Cooking Breads At Elevation"
+    ]
+  }
 }

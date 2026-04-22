@@ -61,5 +61,36 @@
       "note": "Use pasteurized egg powder if raw egg handling is a concern on longer trips."
     }
   },
-  "quote": "This sweet custard-style dessert comes together fast and satisfies without firing up a stove."
+  "quote": "This sweet custard-style dessert comes together fast and satisfies without firing up a stove.",
+  "variation": {
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      ""
+    ],
+    "tricks": [
+      ""
+      ],
+    "troubleshooting": [
+      ""
+    ],
+    "notes": [
+      ""
+    ]
+  }
 }

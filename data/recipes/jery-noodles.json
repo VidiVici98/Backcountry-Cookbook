@@ -56,5 +56,38 @@
       "note": "Cut jerky into thin strips before packing so it softens faster."
     }
   },
-  "quote": "Jerky noodles are quick, filling, and offer a welcome protein boost over plain ramen."
+  "quote": "Jerky noodles are quick, filling, and offer a welcome protein boost over plain ramen.",
+  "variation": {
+    "title": "Chicken Alfredo",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Stroganoff Seasoning -> Powdered Alfredo Mix"
+        },
+        {
+          "action": "substitute",
+          "item": "Peanut Butter & Beef Jerky -> Chicken Pouch"
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      ""
+    ],
+    "tricks": [
+      ""
+      ],
+    "troubleshooting": [
+      ""
+    ],
+    "notes": [
+      ""
+    ]
+  }
 }
