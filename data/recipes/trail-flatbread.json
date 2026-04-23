@@ -1,0 +1,96 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "",
+    "title": "Trail Flatbread"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Flour"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Baking Powder"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Dried Onions"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Italian Seasonings"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Olive Oil"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "Cinnamon Bread",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Dried Onions & Italian Seasoning -> Brown Sugar & Cinnamon"
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      "Add tips here"
+    ],
+    "tricks": [
+      "Add tricks here"
+    ],
+    "troubleshooting": [
+      "Add troubleshooting items here"
+    ],
+    "notes": [
+      "Optional field notes here"
+    ]
+  }
+}

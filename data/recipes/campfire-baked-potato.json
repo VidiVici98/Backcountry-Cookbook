@@ -1,0 +1,86 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "",
+    "title": "Campfire Baked Potato"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Aluminum Foil"
+      ],
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "",
+          "item": "Russet Potatoes"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 4,
+          "unit": "tablespoons",
+          "item": "Steak Sauce"
+        },
+        {
+          "quantity": 2,
+          "unit": "teaspoons",
+          "item": "Salt"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      "Add tips here"
+    ],
+    "tricks": [
+      "Add tricks here"
+    ],
+    "troubleshooting": [
+      "Add troubleshooting items here"
+    ],
+    "notes": [
+      "Optional field notes here"
+    ]
+  }
+}

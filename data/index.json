@@ -89,6 +89,11 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/protein-bars.json",
+    "title": "Protein Bars"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/maple-beef-jerky.json",
     "title": "Maple Beef Jerky"
   },
@@ -224,6 +229,21 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/breakfast-rice.json",
+    "title": "Breakfast Rice"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/loaded-trail-grits.json",
+    "title": "Loaded Trail Grits"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/oatmeal.json",
+    "title": "Trail Oatmeal"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/shepherds-pie.json",
     "title": "Simple Shepherd's Pie"
   },
@@ -234,8 +254,23 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/cheddar-chicken-casserole.json",
+    "title": "Cheddar Chicken Casserole"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/trail-pancakes.json",
+    "title": "Trail Pancakes"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/chili-mac.json",
     "title": "Classic Chili Mac"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/mochi.json",
+    "title": "Mochi"
   },
   {
     "type": "recipe",
@@ -246,6 +281,16 @@
     "type": "recipe",
     "file": "data/recipes/cinnamon-rolls.json",
     "title": "Cinnamon Rolls"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/dump-cake.json",
+    "title": "Campsite Dump Cake"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/trail-fudge.json",
+    "title": "Trail Fudge"
   },
   {
     "type": "chapter-cover",
@@ -279,6 +324,11 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/campfire-baked-potato.json",
+    "title": "Campfire Baked Potato"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/stuffed-french-toast.json",
     "title": "Stuffed French Toast"
   },
@@ -294,8 +344,23 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/campfire-donut-holes.json",
+    "title": "Campfire Donut Holes"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/apple-crisp.json",
+    "title": "Simple Apple Crisp"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/dutch-oven-lasagna.json",
     "title": "Dutch Oven Lasagna"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/trail-flatbread.json",
+    "title": "Trail Flatbread"
   },
   {
     "type": "recipe",

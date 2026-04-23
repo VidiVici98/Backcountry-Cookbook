@@ -1,0 +1,91 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "One-Pot",
+    "title": "Breakfast Rice"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~20min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Medium Pot or Bowl"
+      ],
+      "ingredients": [
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Minute Rice"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Brown Sugar"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Cinnamon"
+        },
+        {
+          "quantity": 2,
+          "unit": "",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      "Add tips here"
+    ],
+    "tricks": [
+      "Add tricks here"
+    ],
+    "troubleshooting": [
+      "Add troubleshooting items here"
+    ],
+    "notes": [
+      "Optional field notes here"
+    ]
+  }
+}

@@ -49,14 +49,12 @@
   },
   "quote": "",
   "variation": {
-    "title": "",
+    "title": "Johnny Cakes",
     "changes": {
       "ingredients": [
         {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "action": "substitute",
+          "item": "Pancake Mix -> Corn Flour Mix"
         }
       ],
       "steps": [
@@ -67,7 +65,7 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
+      "Potato pancakes - "
     ],
     "tricks": [
       "Add tricks here"
@@ -76,7 +74,7 @@
       "Add troubleshooting items here"
     ],
     "notes": [
-      "Optional field notes here"
+      "Poor Man's Pancakes - Mix Flour, Sugar & Water for a Quick and Cheap Pancake Mix From Scratch"
     ]
   }
 }

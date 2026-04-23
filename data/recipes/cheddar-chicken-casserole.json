@@ -1,0 +1,81 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tag": "One-Pot",
+    "title": "Cheddar Chicken Casserole"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~30min"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Medium Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "pouch",
+          "item": "Chicken"
+        },
+        {
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "sleeve",
+          "item": "Crackers"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "tips": [
+      "Add tips here"
+    ],
+    "tricks": [
+      "Add tricks here"
+    ],
+    "troubleshooting": [
+      "Add troubleshooting items here"
+    ],
+    "notes": [
+      "Optional field notes here"
+    ]
+  }
+}

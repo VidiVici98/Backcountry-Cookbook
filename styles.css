@@ -299,10 +299,6 @@ ol {
 header h1 {
   margin: 0;
 }
-.tags {
-  font-size: 0.9em;
-  color: #e90808;
-}
 /* CONTENT */
 .content {
   margin-top: 20px;
@@ -422,6 +418,9 @@ header h1 {
   color: #333;
   letter-spacing: 0.02em;
 }
+.meta span strong {
+  font-size: 14pt;
+}
 /* CONTENT LAYOUT */
 .content {
   display: grid;
@@ -444,7 +443,7 @@ header h1 {
 /* LEFT SIDE */
 .left {
   font-size: 14pt;
-  margin-left: 20px;
+  margin-left: 40px;
 }
 .left h3 {
   margin-bottom: 5px;
@@ -481,7 +480,8 @@ header h1 {
 }
 .right ul {
   padding-left: 15px;
-  list-style:square;
+  list-style-position: inside;
+  list-style-type: square;
 }
 .right ul li {
   line-height: 1.7;
