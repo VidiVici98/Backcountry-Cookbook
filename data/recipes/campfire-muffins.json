@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../images/muffin-line-art.png",
+      "src": "../assets/images/muffin-line-art.png",
       "alt": "Campfire Muffins"
     },
     "tag": "Vegetarian",

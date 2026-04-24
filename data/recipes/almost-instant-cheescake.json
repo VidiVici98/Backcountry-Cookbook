@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../images/blank-placeholder.webp",
+      "src": "../assets/images/blank-placeholder.webp",
       "alt": "Cheesecake"
     },
     "tag": "No-Cook",

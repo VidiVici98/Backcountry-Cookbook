@@ -2,6 +2,14 @@
   size: 8.5in 11in;
   margin: 0;
 }
+@font-face {
+  font-family: 'Estonia';
+  src: url(/assets/fonts/Estonia/Estonia-Regular.ttf);
+}
+@font-face {
+  font-family: 'Fredericka';
+  src: url(/assets/fonts/Fredericka/Fredericka-Regular.ttf);
+}
 /* PRINT MODE */
 @media print {
   :root {
@@ -282,7 +290,6 @@ ol {
 .page {
   width: 816px;   /* ~8.5in @96dpi */
   height: 1056px; /* ~11in */
-  background: hsl(35, 25%, 85%);
   margin: 20px 0;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
   position: relative;
@@ -291,7 +298,12 @@ ol {
   page-break-after: always;
   page-break-inside: avoid;
   overflow: hidden;
+  background-image: url(assets/images/weathered-page.png);
+  background-size: stretch;
+  background-repeat: no-repeat;
+  background-position: center;
 }
+
 .page-group {
   display: contents;
 }
@@ -413,10 +425,20 @@ header h1 {
   margin-left: 50px;
   margin-right: 50px;
 }
+.meta img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-right: -80px;
+  opacity: .8;
+  transform: translateY(-10px);
+  padding: 0;
+}
 .meta span {
   font-size: var(--step--1);
   color: #333;
   letter-spacing: 0.02em;
+  margin-left: -30px;
 }
 .meta span strong {
   font-size: 14pt;
@@ -465,8 +487,19 @@ header h1 {
   line-height: 1.5;
   margin-bottom: var(--space-xs);
   margin-left: 0px;
+  padding-left: 10px;
   list-style: none;
 }
+.left ul li:last-child::before {
+  width: 1rem;
+  height: 1rem;
+  margin-left: -30px;
+  padding-left: 0px;
+  margin-right: 5px;
+  position: absolute;
+  content: url("/assets/icons/water.svg");
+}
+
 /* RIGHT SIDE BOX */
 .right {
   border: 1px solid #999;

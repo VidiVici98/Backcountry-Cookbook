@@ -81,9 +81,9 @@ function renderRecipe(data, template) {
   }
   if (data?.meta) {
     const spans = el.querySelectorAll('.meta span');
-    if (spans[0]) spans[0].innerHTML = `Calories: <strong>${safeString(data.meta.calories)}</strong>`;
-    if (spans[1]) spans[1].innerHTML = `Weight: <strong>${safeString(data.meta.packedWeight)}</strong>`;
-    if (spans[2]) spans[2].innerHTML = `Time: <strong>${safeString(data.meta.cookingTime)}</strong>`;
+    if (spans[0]) spans[0].innerHTML = `<strong>${safeString(data.meta.calories)} cal</strong>`;
+    if (spans[1]) spans[1].innerHTML = `<strong>${safeString(data.meta.packedWeight)}</strong>`;
+    if (spans[2]) spans[2].innerHTML = `<strong>${safeString(data.meta.cookingTime)}</strong>`;
   }
   const left = el.querySelector('.content .left');
   if (left && data?.content?.left) {

@@ -267,7 +267,7 @@ Design tokens for consistency:
 1. **Recipe:**
    - Copy `data/recipes/0-recipe-template.json`
    - Fill in recipe data (ingredients, steps, metadata)
-   - Add hero image to `images/` directory
+   - Add hero image to `assets/images/` directory
    - Register in `data/index.json` manifest
 
 2. **Content Page:**
