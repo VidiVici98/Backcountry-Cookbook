@@ -68,7 +68,7 @@
       {
         "type": "callout",
         "variation": "tip",
-        "content": [ "Preheat pan fully",
+        "text": [ "Preheat pan fully",
                      "Test heat with a small drop of batter",
                      "Pour and commit—don’t over-adjust mid-cook",
                      "Watch edges, not center, for doneness cues",
