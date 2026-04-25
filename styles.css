@@ -1161,6 +1161,34 @@ header h1 {
   break-inside: avoid;
   page-break-inside: avoid;
 }
+.block-section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 30px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.block-section-divider::before,
+.block-section-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed #66666695;
+}
+.block-section-divider:not(:has(.section-divider-label))::after {
+  display: none;
+}
+.block-section-divider:not(:has(.section-divider-label))::before {
+  flex: 1;
+}
+.section-divider-label {
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--color-text-light, #666);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
 .block-intro + .block-paragraph,
 .block-section + .block {
   margin-top: 0;

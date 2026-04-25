@@ -306,6 +306,8 @@ function renderBlock(block) {
       return renderTable(block);
     case 'grid':
       return renderGrid(block);
+    case 'section-divider':
+      return renderSectionDivider(block);
     default:
       console.warn(`Unknown block type: ${block.type}`);
       return null;
@@ -438,6 +440,17 @@ function renderGrid(block) {
     });
   }
   return container;
+}
+function renderSectionDivider(block) {
+  const el = document.createElement('div');
+  el.className = 'block block-section-divider';
+  if (block.label) {
+    const label = document.createElement('span');
+    label.className = 'section-divider-label';
+    label.textContent = safeString(block.label);
+    el.appendChild(label);
+  }
+  return el;
 }
 function renderContent(data) {
   const PAGE_HEIGHT = 970;
