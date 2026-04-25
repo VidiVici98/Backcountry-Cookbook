@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/smoothie.png",
+      "src": "../assets/images/fruit.png",
       "alt": ""
     },
     "title": "Cold Soak Smoothie",

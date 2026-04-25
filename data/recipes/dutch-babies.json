@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/dutch-baby.png",
       "alt": ""
     },
     "title": "Dutch Baby Pancakes",

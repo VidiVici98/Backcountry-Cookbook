@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/pizza-wraps.png",
       "alt": "Pizza Wraps"
     },
     "title": "Pizza Wraps",

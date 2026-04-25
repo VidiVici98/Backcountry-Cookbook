@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/french-toast.png",
       "alt": ""
     },
     "title": "Stuffed French Toast",
