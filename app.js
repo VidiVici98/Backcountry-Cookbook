@@ -457,9 +457,7 @@ function renderSectionDivider(data) {
     img.src = heroSrc;
     img.alt = safeString(data.title);
     const heroScale = (data.style && data.style.heroScale != null) ? Number(data.style.heroScale) : 1;
-    if (heroScale !== 1) {
-      img.style.transform = `scale(${heroScale})`;
-    }
+    img.style.setProperty('--sd-hero-scale', heroScale);
     frame.appendChild(img);
   }
   // Section title with CSS underline via ::after
@@ -475,7 +473,9 @@ function renderSectionDivider(data) {
     const offsetY = (data.style && data.style.cardOffsetY != null) ? Number(data.style.cardOffsetY) : 0;
     const card = document.createElement('div');
     card.className = 'sd-notecard';
-    card.style.transform = `rotate(${rotation}deg) translate(${offsetX}px, ${offsetY}px)`;
+    card.style.setProperty('--sd-card-rotation', `${rotation}deg`);
+    card.style.setProperty('--sd-card-offset-x', `${offsetX}px`);
+    card.style.setProperty('--sd-card-offset-y', `${offsetY}px`);
     if (data.note.title) {
       const heading = document.createElement('p');
       heading.className = 'sd-notecard-heading';

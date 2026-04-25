@@ -926,6 +926,7 @@ header h1 {
   filter: grayscale(100%) contrast(1.2);
   display: block;
   margin-bottom: 20px;
+  transform: scale(var(--sd-hero-scale, 1));
 }
 /* Large serif section title */
 .sd-title {
@@ -974,6 +975,7 @@ header h1 {
     1px 3px 6px rgba(0, 0, 0, 0.28);
   overflow: hidden;
   z-index: 3;
+  transform: rotate(var(--sd-card-rotation, -2.5deg)) translate(var(--sd-card-offset-x, 0px), var(--sd-card-offset-y, 0px));
 }
 /* Italic heading on notecard */
 .sd-notecard-heading {
