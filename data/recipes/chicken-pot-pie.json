@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Chicken Pot Pie"
+    "title": "Chicken Pot Pie",
+    "tags": [
+      "One-Pot",
+      "Advanced"
+    ]
   },
   "meta": {
     "calories": 1000,

@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Make-Ahead",
-    "title": "Maple Beef Jerky"
+    "title": "Maple Beef Jerky",
+    "tags": [
+      "Make-Ahead",
+      "High-Protein"
+    ]
   },
   "meta": {
     "calories": 1000,

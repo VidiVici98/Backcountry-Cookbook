@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "No-Cook",
-    "title": "Chia Pudding"
+    "title": "Chia Pudding",
+    "tags": [
+      "No-Cook",
+      "Vegetarian",
+      "Make-Ahead"
+    ]
   },
   "meta": {
     "calories": 480,
@@ -86,7 +90,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

@@ -5,8 +5,11 @@
       "src": "../assets/images/ramen-pad-thai.png",
       "alt": "Fancy Ramen"
     },
-    "tag": "One-Pot",
-    "title": "Ramen Pad Thai"
+    "title": "Ramen Pad Thai",
+    "tags": [
+      "One-Pot",
+      "Quick"
+    ]
   },
   "meta": {
     "calories": 520,
@@ -86,7 +89,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

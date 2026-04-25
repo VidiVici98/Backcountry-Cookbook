@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Loaded Oatmeal"
+    "title": "Loaded Oatmeal",
+    "tags": [
+      "One-Pot",
+      "Breakfast",
+      "Vegetarian"
+    ]
   },
   "meta": {
     "calories": 1000,

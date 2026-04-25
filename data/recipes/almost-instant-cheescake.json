@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Cheesecake"
     },
-    "tag": "No-Cook",
-    "title": "Almost Instant Cheesecake"
+    "title": "Almost Instant Cheesecake",
+    "tags": [
+      "No-Cook",
+      "Dessert",
+      "Vegetarian"
+    ]
   },
   "meta": {
     "calories": 540,
@@ -79,14 +83,15 @@
       {
         "type": "section",
         "heading": "Rest-and-Stir",
-        "content": "Most failures come from dumping all liquid in at once. That leads to uneven hydration—some parts turn creamy while others stay powdery or clumpy. Better field method:"
+        "content": "Most failures come from dumping all liquid in at once. That leads to uneven hydration\u2014some parts turn creamy while others stay powdery or clumpy. Better field method:"
       },
       {
         "type": "list",
-        "itms": [ "Mix all dry components thoroughly first (this prevents “sweet pockets”)",
-                  "Add liquid in small stages rather than all at once",
-                  "Stir aggressively, scraping edges and bottom to prevent dry layering",
-                  "Let it sit briefly, then re-stir before eating to even out texture"
+        "itms": [
+          "Mix all dry components thoroughly first (this prevents \u201csweet pockets\u201d)",
+          "Add liquid in small stages rather than all at once",
+          "Stir aggressively, scraping edges and bottom to prevent dry layering",
+          "Let it sit briefly, then re-stir before eating to even out texture"
         ]
       },
       {
@@ -103,9 +108,10 @@
       },
       {
         "type": "list",
-        "items": [ "Store dry mix in a rigid or semi-rigid container when possible",
-                   "Keep it away from heavy compression zones in the pack",
-                   "Avoid pre-mixing ingredients that absorb moisture differently (they degrade unevenly over time)"
+        "items": [
+          "Store dry mix in a rigid or semi-rigid container when possible",
+          "Keep it away from heavy compression zones in the pack",
+          "Avoid pre-mixing ingredients that absorb moisture differently (they degrade unevenly over time)"
         ]
       }
     ]

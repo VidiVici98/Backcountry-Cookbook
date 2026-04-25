@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
-    "title": "Trail Flatbread"
+    "title": "Trail Flatbread",
+    "tags": [
+      "Vegetarian",
+      "Advanced"
+    ]
   },
   "meta": {
     "calories": 1000,

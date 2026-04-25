@@ -5,8 +5,11 @@
       "src": "../assets/images/lasagna.png",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Dutch Oven Lasagna"
+    "title": "Dutch Oven Lasagna",
+    "tags": [
+      "One-Pot",
+      "Advanced"
+    ]
   },
   "meta": {
     "calories": 1000,

@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Jerky Noodles"
     },
-    "tag": "One-Pot",
-    "title": "Jerky Noodles"
+    "title": "Jerky Noodles",
+    "tags": [
+      "One-Pot",
+      "Make-Ahead"
+    ]
   },
   "meta": {
     "calories": 430,
@@ -82,7 +85,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

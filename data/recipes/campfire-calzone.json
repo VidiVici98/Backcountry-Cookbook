@@ -5,8 +5,11 @@
       "src": "../assets/images/calzone.png",
       "alt": ""
     },
-    "tag": "Advanced",
-    "title": "Campfire Calzone"
+    "title": "Campfire Calzone",
+    "tags": [
+      "Advanced",
+      "Make-Ahead"
+    ]
   },
   "meta": {
     "calories": 1000,

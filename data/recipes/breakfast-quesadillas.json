@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Breakfast Quesadillas"
     },
-    "tag": "One-Pot",
-    "title": "Breakfast Quesadillas"
+    "title": "Breakfast Quesadillas",
+    "tags": [
+      "One-Pot",
+      "Breakfast"
+    ]
   },
   "meta": {
     "calories": 780,
@@ -89,7 +92,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Thanksgiving Turkey"
     },
-    "tag": "One-Pot",
-    "title": "One-Pot Thanksgiving"
+    "title": "One-Pot Thanksgiving",
+    "tags": [
+      "One-Pot",
+      "Make-Ahead"
+    ]
   },
   "meta": {
     "calories": 820,
@@ -82,14 +85,14 @@
       ]
     },
     "note": "Cuts carried powder weight and still keeps a savory profile when you want a lighter packout."
-    },
+  },
   "continuation": {
     "tips": [
       ""
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

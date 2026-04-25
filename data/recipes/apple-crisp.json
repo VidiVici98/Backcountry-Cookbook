@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Apple Crisp"
+    "title": "Apple Crisp",
+    "tags": [
+      "One-Pot",
+      "Dessert",
+      "Vegetarian"
+    ]
   },
   "meta": {
     "calories": 1000,

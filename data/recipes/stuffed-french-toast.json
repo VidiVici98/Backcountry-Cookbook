@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Vegetarian",
-    "title": "Stuffed French Toast"
+    "title": "Stuffed French Toast",
+    "tags": [
+      "Vegetarian",
+      "Breakfast",
+      "Advanced"
+    ]
   },
   "meta": {
     "calories": 1000,

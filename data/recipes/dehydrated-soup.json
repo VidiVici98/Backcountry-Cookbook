@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Make-Ahead",
-    "title": "Dehydrated Soup"
+    "title": "Dehydrated Soup",
+    "tags": [
+      "Make-Ahead",
+      "One-Pot"
+    ]
   },
   "meta": {
     "calories": 1000,

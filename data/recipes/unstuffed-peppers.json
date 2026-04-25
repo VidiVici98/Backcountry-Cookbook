@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Unstuffed Peppers"
+    "title": "Unstuffed Peppers",
+    "tags": [
+      "One-Pot",
+      "Quick"
+    ]
   },
   "meta": {
     "calories": 840,
@@ -94,7 +97,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

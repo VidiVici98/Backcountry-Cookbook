@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "No-Cook",
-    "title": "Powdered Custard"
+    "title": "Powdered Custard",
+    "tags": [
+      "No-Cook",
+      "Dessert",
+      "Vegetarian"
+    ]
   },
   "meta": {
     "calories": 430,
@@ -85,7 +89,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

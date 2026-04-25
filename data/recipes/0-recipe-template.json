@@ -5,7 +5,9 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
+    "tags": [
+      ""
+    ],
     "title": ""
   },
   "meta": {

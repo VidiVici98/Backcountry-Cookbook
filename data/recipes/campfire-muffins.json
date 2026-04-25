@@ -5,8 +5,12 @@
       "src": "../assets/images/muffin-line-art.png",
       "alt": "Campfire Muffins"
     },
-    "tag": "Vegetarian",
-    "title": "Campfire Baked Muffins"
+    "title": "Campfire Baked Muffins",
+    "tags": [
+      "Vegetarian",
+      "Breakfast",
+      "Advanced"
+    ]
   },
   "meta": {
     "calories": 520,
@@ -70,7 +74,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

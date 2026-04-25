@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Loaded Trail Grits"
+    "title": "Loaded Trail Grits",
+    "tags": [
+      "One-Pot",
+      "Breakfast"
+    ]
   },
   "meta": {
     "calories": 1000,

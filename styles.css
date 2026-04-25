@@ -120,7 +120,7 @@
   .title {
     font-size: var(--step-3);
   }
-  .tag {
+  .tag-item {
     font-size: var(--step--1);
   }
   .hero {
@@ -425,16 +425,23 @@ header h1 {
   z-index: 1;
 }
 /* TAG */
-.tag {
+.tags-container {
   position: absolute;
   top: 10px;
   right: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-xs, 4px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.tag-item {
   background: linear-gradient(15deg, hsl(50, 55%, 75%), hsl(45, 55%, 80%), hsl(50, 60%, 75%));
   padding: 4px 8px;
   font-size: 24px;
   text-shadow: 1px 1px 1px #111;
   border: 2px groove #333;
-  box-shadow: 1px 2px 3px #333; 
+  box-shadow: 1px 2px 3px #333;
 }
 /* META */
 .meta {
