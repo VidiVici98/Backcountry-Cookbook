@@ -2,19 +2,23 @@
   size: 8.5in 11in;
   margin: 0;
 }
-/* UNUSED: 'Estonia' is loaded but never referenced by any font-family declaration in this file.
-   Use it in a font-family stack where intended (e.g. the .title or .quote decorative elements),
-   or remove this @font-face to eliminate an unnecessary network request. */
+/* UNUSED - safe to remove after verification: 'Estonia' is loaded but never
+   referenced by any font-family declaration in this file. Use it in a font-family
+   stack where intended, or remove this @font-face to eliminate an unnecessary
+   network request.
 @font-face {
   font-family: 'Estonia';
   src: url(/assets/fonts/Estonia/Estonia-Regular.ttf);
 }
-/* UNUSED: 'Fredericka' is loaded but never referenced by any font-family declaration in this file.
-   Same as Estonia — assign it or remove it. */
+*/
+/* UNUSED - safe to remove after verification: 'Fredericka' is loaded but never
+   referenced by any font-family declaration in this file. Same as Estonia —
+   assign it or remove it.
 @font-face {
   font-family: 'Fredericka';
   src: url(/assets/fonts/Fredericka/Fredericka-Regular.ttf);
 }
+*/
 /* PRINT MODE */
 @media print {
   :root {
@@ -88,13 +92,14 @@
     page-break-after: always;
     page-break-inside: auto;
   }
+  /* UNUSED - safe to remove after verification: .footer does not exist in the
+     recipe template HTML or app.js; removed from this selector group. */
   .page.recipe .hero,
   .page.recipe .meta,
   .page.recipe .content,
   .page.recipe .left,
   .page.recipe .right,
   .page.recipe .quote,
-  .page.recipe .footer,
   .page.recipe .left ul,
   .page.recipe .right ul {
     break-inside: avoid;
@@ -129,6 +134,7 @@
   .block-section {
     break-inside: avoid;
     page-break-inside: avoid;
+    margin-bottom: 14pt;
   }
   .block-table {
     break-inside: avoid;
@@ -137,6 +143,8 @@
   .block-callout {
     break-inside: avoid;
     page-break-inside: avoid;
+    margin-bottom: 12pt;
+    padding: 10pt 14pt;
   }
   .block-grid {
     grid-template-columns: 1fr;
@@ -147,11 +155,6 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  /* CONFLICT: duplicate .block-section rule — merge margin-bottom into the
-     .block-section rule above to avoid two separate declarations. */
-  .block-section {
-    margin-bottom: 14pt;
-  }
   .block-list {
     margin: 10pt 0;
   }
@@ -160,12 +163,6 @@
   }
   .block-table-wrapper {
     margin: 8pt 0;
-  }
-  /* CONFLICT: duplicate .block-callout rule — merge margin-bottom and padding
-     into the .block-callout break-inside rule above to avoid two separate declarations. */
-  .block-callout {
-    margin-bottom: 12pt;
-    padding: 10pt 14pt;
   }
   p {
     margin-bottom: 8pt;
@@ -179,9 +176,6 @@
   .block-table td {
     padding: 6pt 8pt;
   }
-  /* CONSOLIDATE: .continuation-section is also declared on its own later in this
-     @media print block (below .field-guide-page). The break rules here and there
-     can be merged into a single declaration. */
   .variation-section,
   .continuation-section {
     break-inside: avoid;
@@ -237,13 +231,8 @@
     break-before: page;
     page-break-before: always;
   }
-  /* CONFLICT: duplicate .continuation-section print rule — break-inside: avoid
-     is already set in the .variation-section, .continuation-section group above.
-     Merge these or remove this redundant rule. */
-  .continuation-section {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  /* .continuation-section break rules are already declared in the
+     .variation-section, .continuation-section group above — removed duplicate. */
   .field-guide-header {
     break-after: avoid;
     page-break-after: avoid;
@@ -317,9 +306,7 @@ ol {
   page-break-inside: avoid;
   overflow: hidden;
   background-image: url(assets/images/weathered-page.png);
-  /* BUG: 'stretch' is not a valid CSS background-size value. Valid keywords are
-     'cover' or 'contain'; or use '100% 100%' to stretch without preserving ratio. */
-  background-size: stretch;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
 }
@@ -330,14 +317,6 @@ ol {
 /* HEADER */
 header h1 {
   margin: 0;
-}
-/* CONTENT */
-/* CONFLICT: This generic .content rule (margin-top only) is immediately shadowed
-   by the more specific .content grid layout declaration below (~line 465). For
-   .page.recipe .content the grid rule wins entirely. Consolidate into a single
-   .content declaration or scope this to a selector where it still applies. */
-.content {
-  margin-top: 20px;
 }
 /* PAGE NUMBER */
 /* NOTE: This screen definition is overridden by an @media print version above
@@ -492,10 +471,8 @@ header h1 {
   font-size: 14pt;
 }
 /* CONTENT LAYOUT */
-/* CONFLICT: A prior .content rule above sets margin-top: 20px. This grid
-   layout fully overrides it for all .page.recipe .content usage. Consider
-   removing the prior generic .content rule or merging the margin-top here. */
 .content {
+  margin-top: 20px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
@@ -590,11 +567,9 @@ header h1 {
   color:#222;
   text-shadow: 1px 1px 2px #999;
 }
-/* FOOTER */
-/* UNUSED: No element with class 'footer' exists in the recipe template HTML or
-   is created by app.js. The '@media print' block also targets '.page.recipe .footer'
-   for the same non-existent element. Remove both rules, or add a .footer div to
-   the recipe template if a footer section is needed. */
+/* UNUSED - safe to remove after verification: No element with class 'footer'
+   exists in the recipe template HTML or is created by app.js. Remove, or add
+   a .footer div to the recipe template if a footer section is needed.
 .footer {
   position: absolute;
   bottom: 15px;
@@ -604,10 +579,11 @@ header h1 {
   justify-content: space-between;
   padding: 0 40px;
 }
-/* UNUSED: .toc-header, .toc-title, .toc-subtitle, and .toc-nav are never used
-   by buildTOC() in app.js. That function renders the TOC heading with class
-   'page-title' and builds chapter/item elements using only: toc-section-label,
-   toc-list, toc-item, toc-link, and toc-meta. These four rules can be removed. */
+*/
+/* UNUSED - safe to remove after verification: .toc-header, .toc-title,
+   .toc-subtitle, and .toc-nav are never used by buildTOC() in app.js. That
+   function renders using only: page-title, toc-section-label, toc-list,
+   toc-item, toc-link, and toc-meta. These four rules can be removed.
 .toc-header {
   margin-bottom: 0px;
   padding-bottom: 16px;
@@ -628,6 +604,7 @@ header h1 {
   break-inside: avoid;
   page-break-inside: avoid;
 }
+*/
 .toc-list {
   list-style: none;
   padding: 0;
@@ -743,9 +720,10 @@ header h1 {
   font-size: 16px;
   color: #222;
 }
-/* UNUSED: .ref-grid, .ref-card, .ref-card-title, .ref-card-value are not present
-   in the reference guide HTML (index.html) and are not created by app.js.
-   These can be removed unless a card-grid layout is planned for the reference page. */
+/* UNUSED - safe to remove after verification: .ref-grid, .ref-card,
+   .ref-card-title, and .ref-card-value are not present in the reference guide
+   HTML (index.html) and are not created by app.js. Remove unless a card-grid
+   layout is planned for the reference page.
 .ref-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -767,30 +745,23 @@ header h1 {
   font-size: 14px;
   color: #111827;
 }
+*/
 /* ============================================================
    VARIATION SECTION (inline on recipe page)
    ============================================================ */
-/* CONFLICT: 'border-left: 3px solid #555' is immediately overridden by the
-   shorthand 'border: 1px solid #999' within this same rule — the border-left
-   declaration has no effect. Remove one of them.
-   CONFLICT: A second .variation-section rule ~150 lines below (in the Block
-   Renderer section) redefines margin, font-size, line-height, and break
-   properties. The two declarations partially override each other. Merge
-   into one declaration here and remove the duplicate. */
 .variation-section {
-  margin: 0px 100px 40px 40px;
+  margin: var(--space-md) 100px var(--space-md) 40px;
   padding: 10px 24px;
-  border-left: 3px solid #555;
   background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
   box-shadow: 1px 3px 4px #666;
   border: 1px solid #999;
+  font-size: var(--step--1, 0.875em);
+  line-height: 1.5;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 .variation-section-title {
   font-size: 13px;
-  /* CONFLICT: font-weight: bold is declared twice in this rule. Remove the first. */
-  font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-style: italic;
@@ -843,10 +814,10 @@ header h1 {
   font-style: italic;
   margin: 0;
 }
-/* UNUSED: .field-guide-toc, .field-guide-toc-label, .field-guide-toc-item, and
-   .field-guide-toc-sep are not created by renderContinuationPage() in app.js.
-   The mini inline TOC was apparently removed from the field guide renderer.
-   These four rules can be safely removed. */
+/* UNUSED - safe to remove after verification: .field-guide-toc,
+   .field-guide-toc-label, .field-guide-toc-item, and .field-guide-toc-sep are
+   not created by renderContinuationPage() in app.js. The mini inline TOC was
+   apparently removed from the field guide renderer.
 .field-guide-toc {
   font-size: 11px;
   color: #555;
@@ -863,9 +834,13 @@ header h1 {
 .field-guide-toc-sep {
   color: #aaa;
 }
+*/
 .continuation-section {
+  margin-top: var(--space-lg);
   margin-bottom: 20px;
   padding-bottom: 20px;
+  font-size: var(--step-0, 1em);
+  line-height: 1.55;
   break-inside: avoid;
   page-break-inside: avoid;
   border-bottom: 2px dashed #666;
@@ -895,20 +870,11 @@ header h1 {
 /* ========================================
    BLOCK RENDERER STYLES
    ======================================== */
-/* CONSOLIDATE: :root defines two parallel spacing families:
+/* NOTE: :root defines two parallel spacing families:
    --space-xs/sm/md/lg/xl/xxl  (computed from --base-size, used by most block styles)
-   --spacing-xs/sm/md/lg/xl/xxl (fixed rem values, used by .block-quote padding)
-   Pick one system. The --space-* family is the active one; --spacing-* appears
-   only in .block-quote's padding-left and .callout-text's font-size/line-height
-   (via --font-size-base and --line-height-base which are part of the same group).
-   Consider aliasing: --spacing-lg: var(--space-lg) etc., or migrating usages.
-
-   ALSO: Several callout color variables are defined here but never consumed:
-   --color-callout-note-bg, --color-callout-note-border, --color-callout-tip-bg,
-   --color-callout-tip-border — the callout rules use literal values instead.
-   --color-bg-light and --line-height-compact are also defined but unreferenced.
-   Note: 'none' is not a valid CSS color value; --color-callout-note-bg and
-   --color-callout-note-border should be 'transparent' if kept. */
+   --spacing-xs/sm/md/lg/xl/xxl (fixed rem values; only --spacing-lg is actively
+   used in .block-quote's padding-left). Consider migrating .block-quote to use
+   --space-lg to eliminate the --spacing-* family. */
 :root {
   --base-size: clamp(15px, 1.5vw, 17px);
   --step--1: clamp(0.85rem, 0.82rem + 0.18vw, 0.95rem);
@@ -933,23 +899,32 @@ header h1 {
   --font-size-sm: 0.875rem;
   --font-size-lg: 1.125rem;
   --line-height-base: 1.6;
-  --line-height-compact: 1.4;
+  /* UNUSED - safe to remove after verification: --line-height-compact is defined
+     but unreferenced throughout the stylesheet. */
+  /* --line-height-compact: 1.4; */
   --color-text: #333;
   --color-text-light: #666;
   --color-border: #ddd;
-  --color-bg-light: #f9f9f9;
-  --color-callout-note-bg: none;
-  --color-callout-note-border: none;
-  --color-callout-tip-bg: hsl(150, 10%, 98%);
-  --color-callout-tip-border: #2d7659;
+  /* UNUSED - safe to remove after verification: --color-bg-light is defined but
+     unreferenced throughout the stylesheet. */
+  /* --color-bg-light: #f9f9f9; */
+  /* Fixed: 'none' is not a valid CSS color value; changed to 'transparent'. */
+  --color-callout-note-bg: transparent;
+  --color-callout-note-border: transparent;
+  /* UNUSED - safe to remove after verification: --color-callout-tip-bg and
+     --color-callout-tip-border are defined but .callout-tip uses literal values
+     instead of these variables. */
+  /* --color-callout-tip-bg: hsl(150, 10%, 98%); */
+  /* --color-callout-tip-border: #2d7659; */
   --color-callout-warning-bg: hsl(34, 10%, 98%);
   --color-callout-warning-border: #b85c1c;
 }
 /* RENDER STATUS BAR */
-/* UNUSED: app.js calls getElementById('render-status') but no element with
-   id="render-status" exists in index.html. setRenderStatus() silently no-ops.
-   Either add <div id="render-status" class="render-status"> to index.html, or
-   remove these three rules and the setRenderStatus() function. */
+/* UNUSED - safe to remove after verification: app.js calls
+   getElementById('render-status') but no element with id="render-status" exists
+   in index.html. setRenderStatus() silently no-ops. Either add
+   <div id="render-status" class="render-status"> to index.html, or remove these
+   rules and the setRenderStatus() function.
 .render-status {
   position: fixed;
   bottom: 16px;
@@ -971,6 +946,7 @@ header h1 {
   color: #0a3622;
   border: 1px solid #198754;
 }
+*/
 .page-title {
   font-size: var(--step-3);
   font-weight: 700;
@@ -1048,17 +1024,11 @@ header h1 {
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 .callout-note {
-  /* BUG: 'none' is not a valid CSS color value for background-color or
-     border-left-color. Use 'transparent' instead. Also, :root defines
-     --color-callout-note-bg and --color-callout-note-border which were
-     presumably intended here but are not being used. */
-  background-color: none;
-  border-left-color: none;
+  background-color: transparent;
+  border-left-color: transparent;
 }
 .callout-tip {
-  /* BUG: 'none' is not a valid CSS color value. Use 'transparent'. Same
-     issue as .callout-note — --color-callout-tip-bg is defined but unused. */
-  background-color: none;
+  background-color: transparent;
 }
 .callout-warning {
   background-color: hsl(5, 40%, 80%);
@@ -1119,9 +1089,7 @@ header h1 {
   flex-shrink: 0;
   border: none;
   border-radius: 2px;
-  /* BUG: 'none' is not a valid CSS color value for background-color.
-     Use 'transparent' instead. */
-  background-color: none;
+  background-color: transparent;
 }
 .checkbox::after {
   content: '';
@@ -1183,38 +1151,17 @@ header h1 {
 .block-section + .block {
   margin-top: 0;
 }
-/* CONFLICT: Second .variation-section declaration. This redefines margin,
-   font-size, line-height, and break properties that conflict with the more
-   detailed rule in the 'VARIATION SECTION' block above (~line 730).
-   Merge these properties into the single declaration above and remove this. */
-.variation-section {
-  margin-top: var(--space-md);
-  margin-bottom: var(--space-md);
-  font-size: var(--step--1, 0.875em);
-  line-height: 1.5;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
 .variation-section + .variation-section {
   margin-top: var(--space-sm);
 }
-/* CONFLICT: Second .continuation-section declaration. This adds margin-top,
-   font-size, and line-height to the definition in the 'CONTINUATION / FIELD
-   GUIDE PAGE' block above (~line 840), which already sets margin-bottom,
-   padding-bottom, break rules, and border-bottom. Merge both into one rule. */
-.continuation-section {
-  margin-top: var(--space-lg);
-  font-size: var(--step-0, 1em);
-  line-height: 1.55;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-/* UNUSED: .continuation-section.force-break is not applied anywhere in app.js.
-   Remove, or call it when a section must start on a new page. */
+/* UNUSED - safe to remove after verification: .continuation-section.force-break
+   is not applied anywhere in app.js. Add the class in renderContinuationPage()
+   when a section must start on a new page.
 .continuation-section.force-break {
   break-before: page;
   page-break-before: always;
 }
+*/
 .variation-section .block {
   margin-bottom: var(--space-sm);
 }
