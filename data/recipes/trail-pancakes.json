@@ -65,13 +65,27 @@
   },
   "continuation": {
     "tips": [
-      "Potato pancakes - "
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
+      {
+        "type": "callout",
+        "variation": "tip",
+        "content": [ "Preheat pan fully",
+                     "Test heat with a small drop of batter",
+                     "Pour and commit—don’t over-adjust mid-cook",
+                     "Watch edges, not center, for doneness cues",
+                     "Flip once and avoid repeated flipping"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Control and Fuel Efficiency",
+        "content": [ "Pancakes expose one of the biggest backcountry cooking limitations -inconsistent heat regulation. On canister stoves or lightweight systems, heat tends to be localized and uneven. This creates hot spots that burn batter before the center sets. To manage this",
+                     "Cook at lower flame than you think you need",
+                     "Preheat the pan fully before adding batter",
+                     "Rotate pan frequently instead of adjusting heat aggressively",
+                     "Use residual heat between batches to prevent scorching",
+                     "Fuel efficiency is also a consideration—pancakes require sustained heat, making them more fuel-expensive than one-pot meals."
+        ]
+      }
     ],
     "notes": [
       "Poor Man's Pancakes - Mix Flour, Sugar & Water for a Quick and Cheap Pancake Mix From Scratch"
