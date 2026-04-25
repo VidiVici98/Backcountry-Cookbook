@@ -31,6 +31,10 @@ RECIPES_DIR = os.path.join(os.path.dirname(__file__), "data", "recipes")
 TEMPLATE_FILE = os.path.join(RECIPES_DIR, "0-recipe-template.json")
 INDEX_FILE = os.path.join(os.path.dirname(__file__), "data", "index.json")
 
+# Fields that are optional — only their sub-keys are enforced if the field
+# already exists; they are never added from scratch to a recipe that lacks them.
+OPTIONAL_FIELDS = {"variation"}
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -73,6 +77,9 @@ def apply_template_defaults(recipe, template):
     def _merge(target, source, path=""):
         for key, tmpl_val in source.items():
             full_path = f"{path}.{key}" if path else key
+            # Skip optional top-level fields that are absent from the recipe
+            if not path and key in OPTIONAL_FIELDS and key not in target:
+                continue
             if key not in target:
                 target[key] = default_for_template_value(tmpl_val)
                 changes.append(f"added missing key: {full_path!r}")
