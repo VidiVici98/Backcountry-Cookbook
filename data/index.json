@@ -31,12 +31,12 @@
     "type": "content",
     "file": "data/content/foundations/field-philosophy.json",
     "title": "Field Cooking Philosophy"
-  },  
+  },
   {
     "type": "content",
     "file": "data/content/foundations/calories.json",
     "title": "Calorie Density & Meal Design"
-  },  
+  },
   {
     "type": "content",
     "file": "data/content/foundations/ingredients.json",
@@ -51,7 +51,7 @@
     "type": "content",
     "file": "data/content/foundations/cook-systems.json",
     "title": "Camp Kitchens"
-  },  
+  },
   {
     "type": "content",
     "file": "data/content/foundations/logistics.json",
@@ -244,7 +244,7 @@
   },
   {
     "type": "recipe",
-    "file": "data/recipes/shepherds-pie.json",
+    "file": "data/recipes/shephards-pie.json",
     "title": "Simple Shepherd's Pie"
   },
   {
@@ -314,7 +314,7 @@
   },
   {
     "type": "content",
-    "file": "data/content/fire-cooking/duck-ovens.json",
+    "file": "data/content/fire-cooking/dutch-ovens.json",
     "title": "Dutch Ovens & Fire Baking"
   },
   {
@@ -339,7 +339,7 @@
   },
   {
     "type": "recipe",
-    "file": "data/recipes/dutch-baby.json",
+    "file": "data/recipes/dutch-babies.json",
     "title": "Dutch Baby Pancakes"
   },
   {
