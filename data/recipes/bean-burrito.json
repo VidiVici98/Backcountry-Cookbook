@@ -83,16 +83,104 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      ""
-    ]
+      {
+        "type": "intro",
+        "text": "Legumes—especially beans and lentils—are one of the most efficient protein systems available for backcountry cooking. They offer a rare combination of high satiety, long shelf life, low cost, and versatility, all without requiring refrigeration. But their real value isn’t just nutrition—it’s control."
+      },
+      {
+        "type": "section",
+        "heading": "Forms of Backcountry Beans",
+        "content": "Not all beans behave the same once you’re in the field. Choosing the right form directly affects cook time, fuel usage, and texture."
+      },
+      {
+        "type": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Instant Refried Beans",
+            "variant": "compact",
+            "items": [
+              "Pre-cooked and dehydrated into flakes or powder",
+              "Rehydrate quickly with hot or even warm water",
+              "Smooth texture, easy to season",
+              "Tradeoff: Less texture, can feel “paste-like” without added fat or solids"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Whole Dehydrated Beans",
+            "variant": "compact",
+            "items": [
+              "Retain shape and structure after rehydration",
+              "Better texture and bite",
+              "Work well in soups, stews, or rice dishes",
+              "Tradeoff: Longer soak or cook time, higher fuel and water demand"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Bean Powders / Flours",
+            "variant": "compact",
+            "items": [
+              "Extremely fast rehydration",
+              "Useful as thickeners or protein boosters",
+              "Can be mixed into sauces, soups, or doughs",
+              "Tradeoff: Easy to over-thicken, requires careful water control to avoid gluey textures"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Red Lentils (Special)",
+            "variant": "compact",
+            "items": [
+              "Cook faster than most legumes",
+              "Break down into a thick, smooth consistency",
+              "Excellent for fuel-efficient cooking",
+              "Tradeoff: Lose structure completely when cooked, better for base layers than standalone texture"
+            ]
+          }
+        ]
+      },
+      {
+          "type": "section",
+          "heading": "Water, Heat, and Texture Control",
+          "content": "Beans are extremely sensitive to water ratios and heat application. Small mistakes can ruin texture or waste fuel."
+        },
+        {
+          "type": "grid",
+          "columns": 3,
+          "items": [
+            {
+             "type": "list",
+             "heading": "Water Ratios",
+             "variant": "compact",
+             "items": [
+                "Too little → gritty texture",
+                "Too much → soupy consistency"
+              ]
+            },
+            {
+                  "type": "list",
+                  "heading": "Simmer",
+                  "variant": "compact",
+                  "items": [
+                    "High heat isn’t always better",
+                    "Gentle simmer or pre-soaking often works best"
+                  ]
+            },
+            {
+                  "type": "list",
+                  "heading": "Timing",
+                  "variant": "compact",
+                  "items": [
+                    "Let beans sit covered after adding water",
+                    "Stirring too early can break structure"
+                  ]
+            }
+          ]
+        }
+
+      ]
   }
 }

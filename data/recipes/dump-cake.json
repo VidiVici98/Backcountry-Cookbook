@@ -75,16 +75,54 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Dump cake works by layering dry and wet ingredients and letting heat and moisture do the mixing. Unlike most meals, you don’t actively combine components. Success depends on proper layering, controlled moisture, and resisting the urge to stir."
+      },
+      {
+        "type": "section",
+        "heading": "Layering Instead of Mixing",
+        "content": "Dump cakes rely on separation between ingredients. Mixing too early breaks the structure and leads to uneven texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Wet ingredients go in first as the base",
+          "Dry mix is added evenly on top",
+          "Do not stir after layering",
+          "Even distribution is more important than precision"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Control & Indirect Cooking",
+        "content": "Dump cakes cook best with indirect heat. Direct flame can burn the bottom before the top has time to hydrate and set."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use low to moderate heat",
+          "Avoid constant direct flame contact",
+          "Rotate or move pot to manage hot spots",
+          "Covered cooking traps heat and moisture"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Setting & Resting Phase",
+        "content": "Dump cake continues to develop after heat is removed. Letting it rest allows moisture to redistribute and the structure to set."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Allow to sit covered after cooking",
+          "Texture firms as it cools slightly",
+          "Resting improves consistency throughout"
+        ]
+      }
     ]
   }
 }

@@ -66,34 +66,68 @@
     },
     "note": ""
   },
-  "continuation": {
-    "tips": [
-      {
-        "type": "callout",
-        "variation": "tip",
-        "text": [
-          "Preheat pan fully",
-          "Test heat with a small drop of batter",
-          "Pour and commit\u2014don\u2019t over-adjust mid-cook",
-          "Watch edges, not center, for doneness cues",
-          "Flip once and avoid repeated flipping"
-        ]
-      },
-      {
-        "type": "section",
-        "heading": "Heat Control and Fuel Efficiency",
-        "content": [
-          "Pancakes expose one of the biggest backcountry cooking limitations -inconsistent heat regulation. On canister stoves or lightweight systems, heat tends to be localized and uneven. This creates hot spots that burn batter before the center sets. To manage this",
-          "Cook at lower flame than you think you need",
-          "Preheat the pan fully before adding batter",
-          "Rotate pan frequently instead of adjusting heat aggressively",
-          "Use residual heat between batches to prevent scorching",
-          "Fuel efficiency is also a consideration\u2014pancakes require sustained heat, making them more fuel-expensive than one-pot meals."
-        ]
-      }
-    ],
-    "notes": [
-      "Poor Man's Pancakes - Mix Flour, Sugar & Water for a Quick and Cheap Pancake Mix From Scratch"
-    ]
-  }
+ "continuation": {
+  "tips": [
+    {
+      "type": "section",
+      "heading": "Batter Consistency Control",
+      "content": "The most important variable in pancakes is the batter itself. In the field, you don’t have precise measuring tools, so learning to recognize the right consistency is key."
+    },
+    {
+      "type": "list",
+      "variant": "compact",
+      "items": [
+        "Too thick → uneven cooking, raw centers",
+        "Too thin → spreads too much, difficult to flip",
+        "Ideal batter flows slowly but holds shape",
+        "Adjust with small amounts of water at a time",
+        "Let batter rest briefly to fully hydrate"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Heat Management Without a Stove Dial",
+      "content": "Backcountry stoves often lack precise heat control, making pancakes one of the easiest foods to burn. Managing heat indirectly is more reliable than trying to cook over active flame."
+    },
+    {
+      "type": "list",
+      "variant": "compact",
+      "items": [
+        "Preheat pan, then reduce heat before cooking",
+        "Move pan on and off heat to control temperature",
+        "Avoid constant high flame",
+        "Cook slower for better results"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Pan Surface & Oil Control",
+      "content": "A proper cooking surface is critical. Thin cookware heats unevenly and increases the chance of burning or sticking."
+    },
+    {
+      "type": "list",
+      "variant": "compact",
+      "items": [
+        "Light oil coating prevents sticking",
+        "Too much oil leads to fried, uneven texture",
+        "Wipe excess oil instead of pouring more",
+        "Hot spots are common—rotate pan if needed"
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Cooking & Flip Timing",
+      "content": ""
+    },
+    {
+      "type": "list",
+      "variant": "compact",
+      "items": [
+        "Wait for bubbles to form and edges to set",
+        "Flip once—avoid repeated flipping",
+        "Pressing pancakes reduces fluffiness"
+      ]
+    }
+  ]
+}
 }

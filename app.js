@@ -306,6 +306,8 @@ function renderBlock(block) {
       return renderTable(block);
     case 'grid':
       return renderGrid(block);
+    case 'subsection':
+      return renderSubsection(block);
     default:
       console.warn(`Unknown block type: ${block.type}`);
       return null;
@@ -357,8 +359,17 @@ function renderQuote(block) {
   return el;
 }
 function renderList(block) {
+  const variant = block.variant || 'spaced';
+  const container = document.createElement('div');
+  container.className = 'block block-list-container';
+  if (block.heading) {
+    const heading = document.createElement('h4');
+    heading.className = 'block-list-heading';
+    heading.textContent = safeString(block.heading);
+    container.appendChild(heading);
+  }
   const ul = document.createElement('ul');
-  ul.className = 'block block-list';
+  ul.className = `block-list block-list--${variant}`;
   if (Array.isArray(block.items)) {
     block.items.forEach(item => {
       const li = document.createElement('li');
@@ -366,7 +377,25 @@ function renderList(block) {
       ul.appendChild(li);
     });
   }
-  return ul;
+  container.appendChild(ul);
+  return container;
+}
+function renderSubsection(block) {
+  const container = document.createElement('div');
+  container.className = 'block block-subsection';
+  if (block.title) {
+    const heading = document.createElement('h3');
+    heading.className = 'block-subsection-title';
+    heading.textContent = safeString(block.title);
+    container.appendChild(heading);
+  }
+  if (Array.isArray(block.content)) {
+    block.content.forEach(childBlock => {
+      const childEl = renderBlock(childBlock);
+      if (childEl) container.appendChild(childEl);
+    });
+  }
+  return container;
 }
 function renderChecklist(block) {
   const ul = document.createElement('ul');

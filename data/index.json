@@ -154,12 +154,12 @@
   },
   {
     "type": "recipe",
-    "file": "data/recipes/jery-noodles.json",
-    "title": "Jerry Noodles"
+    "file": "data/recipes/jerky-noodles.json",
+    "title": "Jerky Noodles"
   },
   {
-    "type": "section-divider",
-    "file": "data/covers/section-divider-backpacking-stoves.json",
+    "type": "cover",
+    "file": "data/covers/backpacking-stoves.json",
     "title": "Backpacking Stoves"
   },
   {
@@ -293,8 +293,8 @@
     "title": "Trail Fudge"
   },
   {
-    "type": "section-divider",
-    "file": "data/covers/section-divider-campfire-cooking.json",
+    "type": "cover",
+    "file": "data/covers/campfire-cooking.json",
     "title": "Campfire Cooking"
   },
   {

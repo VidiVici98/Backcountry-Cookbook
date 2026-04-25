@@ -84,16 +84,51 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Dutch oven lasagna in the backcountry relies on layering, retained heat, and indirect cooking rather than constant stirring. Success comes from building structure before heat is applied and maintaining even temperature so the dish cooks through without burning."
+      },
+      {
+        "type": "section",
+        "heading": "Layering for Structure",
+        "content": "Lasagna depends on defined layers. Mixing too early breaks structure and leads to uneven texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Start with a thin sauce layer to prevent sticking",
+          "Alternate noodles, filling, and sauce evenly",
+          "Keep layers consistent rather than thick and uneven"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Moisture Balance in Layered Cooking",
+        "content": "Each layer absorbs and releases moisture differently. Too little liquid leaves dry pasta, while too much causes collapse."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Ensure noodles have enough liquid to soften",
+          "Sauce should lightly coat, not flood layers"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Cooking Without Stirring",
+        "content": "Unlike one-pot meals, lasagna should not be stirred during cooking. The structure depends on leaving layers intact."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Allow heat to move through layers naturally",
+          "Stiring once assembled leads to uneven cooking",
+          "Check doneness by texture, not mixing"
+        ]
+      }
     ]
   }
 }

@@ -68,17 +68,106 @@
     "note": ""
   },
   "continuation": {
-    "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
-    ]
-  }
+  "tips": [
+    {
+      "type": "intro",
+      "text": "Cheese in the backcountry isn’t just a topping—it’s a fat and protein system that affects texture, flavor, and calorie density. Without controlled kitchen heat, cheese behaves very differently, and managing how it melts, binds, and distributes is what separates a cohesive meal from a greasy one."
+    },
+    {
+      "type":"section",
+      "heading": "Not All Cheese Is Created Equally"
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "list",
+          "heading": "Hard Cheeses",
+          "variant": "compact",
+          "items": [
+            "Short-term shelf stable",
+            "Sliceable and holds structure",
+            "Limited melt without strong heat",
+            "Best for wraps and layering"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Powdered Cheese",
+          "variant": "compact",
+          "items": [
+            "Lightweight and long shelf life",
+            "Works well for sauces",
+            "Can clump if added incorrectly",
+            "Flavor can become artificial if overused"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Processed / Shelf-Stable",
+          "variant": "compact",
+          "items": [
+            "Melts easily with low heat",
+            "High fat content improves texture",
+            "Heavier and can be messy",
+            "Good for creamy consistency"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Freeze-Dried / Specialty",
+          "variant": "compact",
+          "items": [
+            "Very lightweight",
+            "Long shelf life",
+            "Texture varies after rehydration",
+            "Often more expensive"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Common Failure Points",
+      "content": "Most issues with cheese come from heat mismanagement or poor integration into the meal."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "list",
+          "heading": "Clumping",
+          "variant": "compact",
+          "items": [
+            "Add gradually instead of all at once",
+            "Mix with liquid before adding",
+            "Stir consistently but gently"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Greasy Texture",
+          "variant": "compact",
+          "items": [
+            "Reduce heat to prevent separation",
+            "Add starch to help bind oils",
+            "Avoid overusing high-fat cheeses"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "No Melt",
+          "variant": "compact",
+          "items": [
+            "Use smaller pieces or thinner layers",
+            "Cover and let sit to trap heat",
+            "Allow more time instead of increasing heat"
+          ]
+        }
+      ]
+    }
+  ]
+}
 }

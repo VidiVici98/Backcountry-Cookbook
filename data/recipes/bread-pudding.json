@@ -88,16 +88,51 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      "Cooking Breads At Elevation"
+      {
+        "type": "intro",
+        "text": "Steamed bread pudding in the backcountry relies on moisture retention and indirect heat rather than direct cooking. Instead of browning or crisping, the goal is even hydration and gentle steaming to create a soft, cohesive texture without burning."
+      },
+      {
+        "type": "section",
+        "heading": "Moisture Control During Cooking",
+        "content": "Too much moisture results in a soggy texture, while too little leads to dryness. Balance is maintained through controlled liquid and steam retention."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use minimal excess water in the pot",
+          "Keep the environment humid but not flooded"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Management for Steaming",
+        "content": "Steaming requires steady, moderate heat rather than high output. Fluctuations can disrupt texture and cause uneven cooking."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Maintain low to moderate heat",
+          "Use on/off heat cycling to regulate temperature",
+          "Allow residual heat to finish cooking"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Texture Development Without Browning",
+        "content": "Without direct heat, texture must come from structure rather than crust. The goal is soft but set, not wet or collapsing."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Look for a firm but springy consistency",
+          "Avoid overmixing before cooking",
+          "Let pudding rest after steaming to set"
+        ]
+      }
     ]
   }
 }
