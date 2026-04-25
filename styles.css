@@ -341,7 +341,6 @@ header h1 {
   height: auto;
   min-height: 1056px;
   overflow: visible;
-  background: hsl(35, 25%, 85%);
   font-family: Georgia, serif;
   padding: 0;
   position: relative;
@@ -410,18 +409,22 @@ header h1 {
 }
 .title-wrapper {
   position: relative;
+  transform: translateY(-20px);
 }
 .title-wrapper .left-svg {
   left: -95px;
   top: -155px;
   position: absolute;
   transform: scale(.35);
+  opacity: 0.9;
+   z-index: 1;
 }
 .title-wrapper .right-svg {
   left: 500px;
   top: -155px;
   position:absolute;
   transform: scale(.35);
+  opacity: 0.9;
   z-index: 1;
 }
 /* TAG */
@@ -431,7 +434,7 @@ header h1 {
   right: 10px;
   display: flex;
   flex-direction: row;
-  gap: var(--space-xs, 4px);
+  gap: 20px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -460,10 +463,10 @@ header h1 {
   margin-right: 50px;
 }
 .meta img {
-  width: 40px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   object-fit: contain;
-  margin-right: -80px;
+  margin-right: -70px;
   opacity: .8;
   transform: translateY(-10px);
   padding: 0;
