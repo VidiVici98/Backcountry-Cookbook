@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/chicken-casserole.png",
       "alt": ""
     },
     "title": "Cheddar Chicken Casserole",

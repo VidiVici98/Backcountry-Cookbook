@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/breakfast-quesadillas.png",
       "alt": "Breakfast Quesadillas"
     },
     "title": "Breakfast Quesadillas",

@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/sloppy-joes.png",
       "alt": "Sloppy Joes"
     },
     "title": "Red Lentil Sloppy Joes",
