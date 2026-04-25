@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
-    "title": "Bacon Bell Pepper Frittata"
+    "title": "Bacon Bell Pepper Frittata",
+    "tags": [
+      "Breakfast",
+      "One-Pot"
+    ]
   },
   "meta": {
     "calories": 1000,

@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Pizza Wraps"
     },
-    "tag": "No-Cook",
-    "title": "Pizza Wraps"
+    "title": "Pizza Wraps",
+    "tags": [
+      "No-Cook",
+      "Quick"
+    ]
   },
   "meta": {
     "calories": 340,
@@ -72,7 +75,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

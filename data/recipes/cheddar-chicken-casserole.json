@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Cheddar Chicken Casserole"
+    "title": "Cheddar Chicken Casserole",
+    "tags": [
+      "One-Pot",
+      "Make-Ahead"
+    ]
   },
   "meta": {
     "calories": 1000,

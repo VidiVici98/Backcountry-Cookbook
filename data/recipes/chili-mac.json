@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Classic Chili Mac"
+    "title": "Classic Chili Mac",
+    "tags": [
+      "One-Pot",
+      "Quick"
+    ]
   },
   "meta": {
     "calories": 880,
@@ -89,15 +92,15 @@
     ],
     "tricks": [
       "Layer cheese on top after mixing and replace the lid for 1 minute to melt it cleanly without stirring.",
-      "Tomato powder packs lighter than paste and dissolves better at altitude — swap 1 tablespoon per tablespoon of paste.",
+      "Tomato powder packs lighter than paste and dissolves better at altitude \u2014 swap 1 tablespoon per tablespoon of paste.",
       "For a group meal, double the recipe and use a 2-liter pot; cook time stays nearly the same."
     ],
     "troubleshooting": [
-      "Pasta still firm after 10 minutes: add 1–2oz water, cover, and insulate 5 more minutes.",
+      "Pasta still firm after 10 minutes: add 1\u20132oz water, cover, and insulate 5 more minutes.",
       "Beans still crunchy: they needed a longer presoak; next time soak overnight in a sealed bag."
     ],
     "notes": [
-      "Works as a cold-soak if you use small pasta and soaked beans — soak everything 45–60 minutes in cold water."
+      "Works as a cold-soak if you use small pasta and soaked beans \u2014 soak everything 45\u201360 minutes in cold water."
     ]
   }
 }

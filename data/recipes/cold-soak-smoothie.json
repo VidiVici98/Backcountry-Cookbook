@@ -5,8 +5,12 @@
       "src": "../assets/images/smoothie.png",
       "alt": ""
     },
-    "tag": "No-Cook",
-    "title": "Cold Soak Smoothie"
+    "title": "Cold Soak Smoothie",
+    "tags": [
+      "No-Cook",
+      "Vegetarian",
+      "Breakfast"
+    ]
   },
   "meta": {
     "calories": 420,

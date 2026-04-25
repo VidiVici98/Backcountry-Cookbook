@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Sloppy Joes"
     },
-    "tag": "Vegetarian",
-    "title": "Red Lentil Sloppy Joes"
+    "title": "Red Lentil Sloppy Joes",
+    "tags": [
+      "Vegetarian",
+      "One-Pot",
+      "High-Protein"
+    ]
   },
   "meta": {
     "calories": 680,
@@ -67,8 +71,7 @@
       "note": "If fuel is low, boil for 2 minutes then insulate the pot for 15 minutes to finish softening lentils."
     }
   },
-  "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients."
-  ,
+  "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients.",
   "variation": {
     "title": "",
     "changes": {
@@ -88,20 +91,20 @@
   },
   "continuation": {
     "tips": [
-      "Pre-rinse lentils at home and dry them before packing — rinsing removes starch that causes foaming.",
-      "Stir every 3–4 minutes as the lentils thicken toward the end of cooking to prevent sticking.",
+      "Pre-rinse lentils at home and dry them before packing \u2014 rinsing removes starch that causes foaming.",
+      "Stir every 3\u20134 minutes as the lentils thicken toward the end of cooking to prevent sticking.",
       "Add a splash of vinegar or lemon juice packet just before serving to balance the sweetness."
     ],
     "tricks": [
-      "Boil 2 minutes then insulate the pot in your sleeping bag for 15 minutes — lentils finish without burning fuel.",
-      "Pack lentils and all seasonings pre-mixed in the same bag — one bag, nothing to fumble with at camp."
+      "Boil 2 minutes then insulate the pot in your sleeping bag for 15 minutes \u2014 lentils finish without burning fuel.",
+      "Pack lentils and all seasonings pre-mixed in the same bag \u2014 one bag, nothing to fumble with at camp."
     ],
     "troubleshooting": [
-      "Lentils still firm after 15 minutes: they may be old stock — add 2oz water and simmer 5 more minutes.",
-      "Mixture too soupy: simmer uncovered on low heat, stirring constantly, for 2–3 minutes to reduce."
+      "Lentils still firm after 15 minutes: they may be old stock \u2014 add 2oz water and simmer 5 more minutes.",
+      "Mixture too soupy: simmer uncovered on low heat, stirring constantly, for 2\u20133 minutes to reduce."
     ],
     "notes": [
-      "Fully vegan as written — no swaps needed.",
+      "Fully vegan as written \u2014 no swaps needed.",
       "Red lentils need no soaking, making this one of the fastest bean-based meals on trail.",
       "Scales easily: use 1/4 cup lentils and 3oz water per serving."
     ]

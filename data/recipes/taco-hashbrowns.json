@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Cheesy Taco Hashbrowns"
+    "title": "Cheesy Taco Hashbrowns",
+    "tags": [
+      "One-Pot",
+      "Breakfast"
+    ]
   },
   "meta": {
     "calories": 1000,

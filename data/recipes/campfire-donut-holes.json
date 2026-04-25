@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Advanced",
-    "title": "Campfire-Donut-Holes"
+    "title": "Campfire-Donut-Holes",
+    "tags": [
+      "Advanced",
+      "Dessert",
+      "Vegetarian"
+    ]
   },
   "meta": {
     "calories": 1000,

@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
-    "title": "Foil Philly Cheese"
+    "title": "Foil Philly Cheese",
+    "tags": [
+      "One-Pot",
+      "Make-Ahead"
+    ]
   },
   "meta": {
     "calories": 1000,

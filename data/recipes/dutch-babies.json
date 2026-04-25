@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Advanced",
-    "title": "Dutch Baby Pancakes"
+    "title": "Dutch Baby Pancakes",
+    "tags": [
+      "Advanced",
+      "Breakfast"
+    ]
   },
   "meta": {
     "calories": 1000,

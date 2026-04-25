@@ -5,8 +5,11 @@
       "src": "../assets/images/potato.png",
       "alt": ""
     },
-    "tag": "",
-    "title": "Campfire Baked Potato"
+    "title": "Campfire Baked Potato",
+    "tags": [
+      "Vegetarian",
+      "One-Pot"
+    ]
   },
   "meta": {
     "calories": 1000,

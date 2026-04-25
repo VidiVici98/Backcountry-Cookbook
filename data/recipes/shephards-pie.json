@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Simple Shepherd's Pie"
+    "title": "Simple Shepherd's Pie",
+    "tags": [
+      "One-Pot",
+      "Advanced"
+    ]
   },
   "meta": {
     "calories": 700,
@@ -85,7 +88,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

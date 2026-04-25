@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "",
-    "title": "Mochi"
+    "title": "Mochi",
+    "tags": [
+      "Vegetarian",
+      "Dessert",
+      "No-Cook"
+    ]
   },
   "meta": {
     "calories": 1000,

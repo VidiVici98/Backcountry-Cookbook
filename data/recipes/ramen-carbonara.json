@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "One-Pot",
-    "title": "Ramen Carbonara"
+    "title": "Ramen Carbonara",
+    "tags": [
+      "One-Pot",
+      "Quick"
+    ]
   },
   "meta": {
     "calories": 1000,

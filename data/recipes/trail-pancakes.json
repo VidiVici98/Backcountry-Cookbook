@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Vegetarian",
-    "title": "Trail Pancakes"
+    "title": "Trail Pancakes",
+    "tags": [
+      "Vegetarian",
+      "Breakfast",
+      "One-Pot"
+    ]
   },
   "meta": {
     "calories": 1000,
@@ -68,22 +72,24 @@
       {
         "type": "callout",
         "variation": "tip",
-        "text": [ "Preheat pan fully",
-                     "Test heat with a small drop of batter",
-                     "Pour and commit—don’t over-adjust mid-cook",
-                     "Watch edges, not center, for doneness cues",
-                     "Flip once and avoid repeated flipping"
+        "text": [
+          "Preheat pan fully",
+          "Test heat with a small drop of batter",
+          "Pour and commit\u2014don\u2019t over-adjust mid-cook",
+          "Watch edges, not center, for doneness cues",
+          "Flip once and avoid repeated flipping"
         ]
       },
       {
         "type": "section",
         "heading": "Heat Control and Fuel Efficiency",
-        "content": [ "Pancakes expose one of the biggest backcountry cooking limitations -inconsistent heat regulation. On canister stoves or lightweight systems, heat tends to be localized and uneven. This creates hot spots that burn batter before the center sets. To manage this",
-                     "Cook at lower flame than you think you need",
-                     "Preheat the pan fully before adding batter",
-                     "Rotate pan frequently instead of adjusting heat aggressively",
-                     "Use residual heat between batches to prevent scorching",
-                     "Fuel efficiency is also a consideration—pancakes require sustained heat, making them more fuel-expensive than one-pot meals."
+        "content": [
+          "Pancakes expose one of the biggest backcountry cooking limitations -inconsistent heat regulation. On canister stoves or lightweight systems, heat tends to be localized and uneven. This creates hot spots that burn batter before the center sets. To manage this",
+          "Cook at lower flame than you think you need",
+          "Preheat the pan fully before adding batter",
+          "Rotate pan frequently instead of adjusting heat aggressively",
+          "Use residual heat between batches to prevent scorching",
+          "Fuel efficiency is also a consideration\u2014pancakes require sustained heat, making them more fuel-expensive than one-pot meals."
         ]
       }
     ],

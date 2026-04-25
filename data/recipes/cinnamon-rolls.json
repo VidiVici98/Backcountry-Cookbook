@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Vegetarian",
-    "title": "Cinnamon Rolls"
+    "title": "Cinnamon Rolls",
+    "tags": [
+      "Vegetarian",
+      "Advanced",
+      "Breakfast"
+    ]
   },
   "meta": {
     "calories": 700,
@@ -77,21 +81,21 @@
   },
   "continuation": {
     "tips": [
-      "Use slightly less water than the mix calls for — a stiffer dough rolls more cleanly and holds its shape better.",
+      "Use slightly less water than the mix calls for \u2014 a stiffer dough rolls more cleanly and holds its shape better.",
       "Let the dough rest 5 minutes before rolling so the pancake mix hydrates fully and becomes less sticky.",
       "Keep roll thickness to about 1/4 inch so the centers cook through before the outside toughens."
     ],
     "tricks": [
       "Roll dough between two pieces of plastic bag to prevent sticking without adding camp cleanup.",
-      "Use clean dental floss to slice the log into rounds — it cuts cleanly without squashing the dough.",
+      "Use clean dental floss to slice the log into rounds \u2014 it cuts cleanly without squashing the dough.",
       "Double-bag the oven bag for extra insulation and a more even steam throughout."
     ],
     "troubleshooting": [
-      "Centers still doughy after 15 minutes: reseal the bag and steam 3–5 more minutes; altitude adds bake time.",
+      "Centers still doughy after 15 minutes: reseal the bag and steam 3\u20135 more minutes; altitude adds bake time.",
       "Dough too sticky to roll: dust hands with a pinch of dry pancake mix and work quickly."
     ],
     "notes": [
-      "Bake time increases with elevation — expect 18–22 minutes above 9,000 feet.",
+      "Bake time increases with elevation \u2014 expect 18\u201322 minutes above 9,000 feet.",
       "Rolls look pale when done; judge doneness by a springy center rather than color."
     ]
   }

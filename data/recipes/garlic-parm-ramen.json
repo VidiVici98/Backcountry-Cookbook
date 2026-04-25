@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Garlic Ramen"
     },
-    "tag": "One-Pot",
-    "title": "Garlic Parmesan Ramen"
+    "title": "Garlic Parmesan Ramen",
+    "tags": [
+      "One-Pot",
+      "Quick"
+    ]
   },
   "meta": {
     "calories": 390,
@@ -79,7 +82,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

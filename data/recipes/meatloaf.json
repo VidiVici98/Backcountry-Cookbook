@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Meatloaf"
     },
-    "tag": "Make-Ahead",
-    "title": "Make-Ahead Meatloaf"
+    "title": "Make-Ahead Meatloaf",
+    "tags": [
+      "Make-Ahead",
+      "High-Protein"
+    ]
   },
   "meta": {
     "calories": 760,
@@ -54,7 +57,7 @@
     },
     "right": {
       "steps": [
-        "At home, sauté chopped bell peppers and onions until tender.",
+        "At home, saut\u00e9 chopped bell peppers and onions until tender.",
         "Add ground beef and cook until browned, then stir in tomato paste and ketchup.",
         "Spread the mixture on dehydrator trays and dry 10 to 12 hours until brittle.",
         "In camp, add water and simmer until the meatloaf mix is fully rehydrated."
@@ -65,12 +68,12 @@
   "quote": "Prepared ahead and dehydrated, this meatloaf meal brings serious comfort to high-mile days.",
   "continuation": {
     "tips": [
-      "Use lean ground beef (90/10 or leaner) — fat does not dehydrate well and can turn rancid.",
+      "Use lean ground beef (90/10 or leaner) \u2014 fat does not dehydrate well and can turn rancid.",
       "Dehydrate in thin, level layers no more than 1/4 inch thick; score the surface lightly for faster drying.",
-      "Vacuum seal or include an oxygen absorber — dehydrated meat has a short shelf life without one."
+      "Vacuum seal or include an oxygen absorber \u2014 dehydrated meat has a short shelf life without one."
     ],
     "tricks": [
-      "Freeze the cooked mixture for 30 minutes before dehydrating — frozen fat separates and is easier to blot away.",
+      "Freeze the cooked mixture for 30 minutes before dehydrating \u2014 frozen fat separates and is easier to blot away.",
       "Test doneness by breaking a piece: fully dehydrated meat snaps cleanly with no soft spots."
     ],
     "troubleshooting": [
@@ -79,7 +82,7 @@
       "Greasy texture in the bag: too much fat wasn't removed; blot cooked meat heavily before dehydrating next time."
     ],
     "notes": [
-      "Dehydrated meatloaf keeps 2–3 weeks at room temperature; refrigerate or freeze for trips longer than a week."
+      "Dehydrated meatloaf keeps 2\u20133 weeks at room temperature; refrigerate or freeze for trips longer than a week."
     ]
   }
 }

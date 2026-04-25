@@ -5,8 +5,11 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": "Bean Burrito"
     },
-    "tag": "Vegetarian",
-    "title": "Bean Burrito"
+    "title": "Bean Burrito",
+    "tags": [
+      "Vegetarian",
+      "One-Pot"
+    ]
   },
   "meta": {
     "calories": 650,
@@ -84,7 +87,7 @@
     ],
     "tricks": [
       ""
-      ],
+    ],
     "troubleshooting": [
       ""
     ],

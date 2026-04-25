@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Make-Ahead",
-    "title": "Trail Fudge"
+    "title": "Trail Fudge",
+    "tags": [
+      "Make-Ahead",
+      "No-Cook",
+      "Dessert"
+    ]
   },
   "meta": {
     "calories": 1000,

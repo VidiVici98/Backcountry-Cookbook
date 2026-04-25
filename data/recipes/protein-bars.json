@@ -5,8 +5,12 @@
       "src": "../assets/images/blank-placeholder.webp",
       "alt": ""
     },
-    "tag": "Make-Ahead",
-    "title": "Homemade Protien Bars"
+    "title": "Homemade Protien Bars",
+    "tags": [
+      "Make-Ahead",
+      "No-Cook",
+      "High-Protein"
+    ]
   },
   "meta": {
     "calories": 1000,
