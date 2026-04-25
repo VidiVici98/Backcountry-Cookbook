@@ -397,22 +397,20 @@ header h1 {
   text-shadow: 1px 1px 3px #666;
   background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
 }
-title::before,
-.title::after {
-  content: "";
+.title-wrapper {
+  position: relative;
+}
+.title-wrapper .left-svg {
+  left: 95px;
+  top: -36px;
+  transform: scale(1.65);
   position: absolute;
-  top: 0;
-  width: 10px;
-  height: 100%;
-  background: inherit;
 }
-.title::before {
-  left: -8px;
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
-}
-.title::after {
-  right: -8px;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+.title-wrapper .right-svg {
+  right: 90px;
+  top: -36px;
+  position:absolute;
+  transform: scale(1.65);
 }
 /* TAG */
 .tag {
