@@ -158,8 +158,8 @@
     "title": "Jerry Noodles"
   },
   {
-    "type": "chapter-cover",
-    "file": "data/covers/backpacking-stoves.json",
+    "type": "section-divider",
+    "file": "data/covers/section-divider-backpacking-stoves.json",
     "title": "Backpacking Stoves"
   },
   {
@@ -293,8 +293,8 @@
     "title": "Trail Fudge"
   },
   {
-    "type": "chapter-cover",
-    "file": "data/covers/campfire-cooking.json",
+    "type": "section-divider",
+    "file": "data/covers/section-divider-campfire-cooking.json",
     "title": "Campfire Cooking"
   },
   {

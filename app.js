@@ -306,8 +306,6 @@ function renderBlock(block) {
       return renderTable(block);
     case 'grid':
       return renderGrid(block);
-    case 'section-divider':
-      return renderSectionDivider(block);
     default:
       console.warn(`Unknown block type: ${block.type}`);
       return null;
@@ -441,16 +439,66 @@ function renderGrid(block) {
   }
   return container;
 }
-function renderSectionDivider(block) {
-  const el = document.createElement('div');
-  el.className = 'block block-section-divider';
-  if (block.label) {
-    const label = document.createElement('span');
-    label.className = 'section-divider-label';
-    label.textContent = safeString(block.label);
-    el.appendChild(label);
+function renderSectionDivider(data) {
+  const page = document.createElement('section');
+  page.className = 'page page-section-divider';
+  // Dark vignette overlay
+  const vignette = document.createElement('div');
+  vignette.className = 'sd-vignette';
+  page.appendChild(vignette);
+  // Rounded frame
+  const frame = document.createElement('div');
+  frame.className = 'sd-frame';
+  // Hero illustration
+  const heroSrc = safeString(data.heroImage);
+  if (heroSrc) {
+    const img = document.createElement('img');
+    img.className = 'sd-hero-img';
+    img.src = heroSrc;
+    img.alt = safeString(data.title);
+    const heroScale = (data.style && data.style.heroScale != null) ? Number(data.style.heroScale) : 1;
+    if (heroScale !== 1) {
+      img.style.transform = `scale(${heroScale})`;
+    }
+    frame.appendChild(img);
   }
-  return el;
+  // Section title with CSS underline via ::after
+  const title = document.createElement('h1');
+  title.className = 'sd-title';
+  title.textContent = safeString(data.title);
+  frame.appendChild(title);
+  page.appendChild(frame);
+  // Note card
+  if (data.note) {
+    const rotation = (data.style && data.style.cardRotation != null) ? Number(data.style.cardRotation) : -2.5;
+    const offsetX = (data.style && data.style.cardOffsetX != null) ? Number(data.style.cardOffsetX) : 0;
+    const offsetY = (data.style && data.style.cardOffsetY != null) ? Number(data.style.cardOffsetY) : 0;
+    const card = document.createElement('div');
+    card.className = 'sd-notecard';
+    card.style.transform = `rotate(${rotation}deg) translate(${offsetX}px, ${offsetY}px)`;
+    if (data.note.title) {
+      const heading = document.createElement('p');
+      heading.className = 'sd-notecard-heading';
+      heading.textContent = safeString(data.note.title);
+      card.appendChild(heading);
+    }
+    if (Array.isArray(data.note.items)) {
+      const ul = document.createElement('ul');
+      ul.className = 'sd-notecard-list';
+      data.note.items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = safeString(item);
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    // Folded corner at bottom-right
+    const corner = document.createElement('div');
+    corner.className = 'sd-notecard-corner';
+    card.appendChild(corner);
+    page.appendChild(card);
+  }
+  return page;
 }
 function renderContent(data) {
   const PAGE_HEIGHT = 970;
@@ -634,6 +682,7 @@ async function initManifestRender() {
     else if (entry.type === 'recipe') pageStructure.push({ type: 'recipe', file: entry.file, title: entry.title });
     else if (entry.type === 'content') pageStructure.push({ type: 'content', file: entry.file, title: entry.title });
     else if (entry.type === 'reference') pageStructure.push({ type: 'reference', title: entry.title });
+    else if (entry.type === 'section-divider') pageStructure.push({ type: 'section-divider', file: entry.file, title: entry.title });
   }
   book.innerHTML = '';
   const renderedContent = [];
@@ -668,6 +717,10 @@ async function initManifestRender() {
     }
     if (entry.type === 'reference') {
       el = referenceCopy;
+    }
+    if (entry.type === 'section-divider') {
+      const data = await loadJSON(entry.file);
+      if (data) el = renderSectionDivider(data);
     }
     if (el) {
       const pages = getAllPages(el);
@@ -721,7 +774,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
     if (entry.type === 'recipe') continue; // Skip recipes
     if (entry.type === 'continuation') continue; // Skip continuation pages
     if (entry.type === 'reference') continue; // Skip reference
-    if (entry.type === 'chapter-cover') {
+    if (entry.type === 'chapter-cover' || entry.type === 'section-divider') {
       // Start new chapter
       currentChapter = {
         title: entry.title,

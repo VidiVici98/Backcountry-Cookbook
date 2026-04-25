@@ -1,0 +1,19 @@
+{
+  "type": "section-divider",
+  "title": "Backpacking Stoves",
+  "heroImage": "assets/images/Backbacking_Stoves_Chapter.png",
+  "note": {
+    "title": "In This Section:",
+    "items": [
+      "Types of Backpacking Stoves",
+      "Making an Alcohol Stove",
+      "Fundamentals of Cooking"
+    ]
+  },
+  "style": {
+    "cardRotation": -2.5,
+    "cardOffsetX": 0,
+    "cardOffsetY": 0,
+    "heroScale": 1
+  }
+}
