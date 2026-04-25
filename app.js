@@ -71,12 +71,22 @@ function renderRecipe(data, template) {
   const el = template.cloneNode(true);
   el.removeAttribute('style');
   const heroImg = el.querySelector('.hero img');
-  const heroTag = el.querySelector('.hero .tag');
+  const heroTagsContainer = el.querySelector('.hero .tags-container');
   const heroTitle = el.querySelector('.hero .title');
   if (data?.hero) {
     if (heroImg && data.hero.image?.src) heroImg.src = data.hero.image.src;
     if (heroImg && data.hero.image?.alt) heroImg.alt = data.hero.image.alt;
-    if (heroTag) heroTag.textContent = safeString(data.hero.tag);
+    if (heroTagsContainer) {
+      heroTagsContainer.innerHTML = '';
+      const tagsRaw = data.hero.tags !== undefined ? data.hero.tags : data.hero.tag;
+      const tags = normalizeArray(tagsRaw).map(t => safeString(t)).filter(t => t.length > 0);
+      tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'tag-item';
+        span.textContent = tag;
+        heroTagsContainer.appendChild(span);
+      });
+    }
     if (heroTitle) heroTitle.textContent = safeString(data.hero.title);
   }
   if (data?.meta) {
