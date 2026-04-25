@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/trailmix.png",
       "alt": ""
     },
     "tag": "Make-Ahead",
@@ -48,44 +48,59 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Combine all dry ingredients in a large mixing bowl.",
+        "Toss gently until evenly distributed.",
+        "Divide into 1-cup portions and seal in individual zip-lock bags.",
+        "Store in a cool, dry place until departure."
       ],
-      "note": ""
+      "note": "Makes ~7 cups. Scale freely — the ratios matter more than the volumes."
     }
   },
-  "quote": "",
+  "quote": "Trail mix is democracy in a bag — everyone has a vote on what goes in.",
   "variation": {
-    "title": "",
+    "title": "Savory GORP",
     "changes": {
       "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
+        { "action": "remove", "item": "M&Ms" },
+        { "action": "remove", "item": "Raisins" },
+        { "action": "add", "item": "Sunflower Seeds", "quantity": 1, "unit": "cup" },
+        { "action": "add", "item": "Corn Nuts", "quantity": 0.5, "unit": "cup" },
+        { "action": "add", "item": "Sesame Sticks", "quantity": 0.5, "unit": "cup" }
       ],
       "steps": [
-        ""
+        "Toss with 1 tsp olive oil and a pinch of smoked paprika before bagging for extra flavor depth."
       ]
     },
-    "note": ""
+    "note": "Great when sweet fatigue hits on longer trips."
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "Aim for a 2:1 ratio of carbs to fat and protein. It sustains energy longer than an all-sugar mix without causing GI distress on big miles."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Pre-portion into daily servings — it prevents mindless grazing from a shared bag.",
+          "Toast raw oats and nuts at 325°F for 10 minutes before mixing to deepen flavor.",
+          "Add dried citrus zest, coconut flakes, or espresso chips for complexity.",
+          "Label bags by day so the fun mix stays for the summit and the boring one goes on day one."
+        ]
+      }
     ],
     "notes": [
-      "Optional field notes here"
+      {
+        "type": "section",
+        "heading": "A Brief History",
+        "content": "GORP — Good Old Raisins and Peanuts — has been a trail staple since at least the early 1900s. The name itself was popularized in Woodall's Campground Directory and cemented by Appalachian Trail thru-hikers in the 1960s–70s. The formula is intentionally informal: any mix of dried fruit, nuts, grains, and sweets earns the name. Modern variations include everything from M&Ms to wasabi peas, but the underlying logic — calorie-dense, no-cook, shelf-stable — has never changed."
+      },
+      {
+        "type": "callout",
+        "variant": "note",
+        "text": "At roughly 140 cal/oz, GORP is one of the most calorie-dense foods by weight you can carry. Use it to fill caloric gaps between cooked meals or as emergency fuel when weather keeps you tentbound."
+      }
     ]
   }
 }

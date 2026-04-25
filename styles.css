@@ -413,19 +413,21 @@ header h1 {
   bottom: -35px;
   left: 15%;
   right: 15%;
-  color: #000;
-  padding: 8px 20px;
+  color: #d1d1d1;
+  padding: 4px 20px;
   margin-bottom: 12px;
   font-style: italic;
   font-weight: bold;
   font-size: 36px;
   border: 3px dashed #666;
+  border-left: none;
+  border-right: none;
   border-radius: 8px;
-  box-shadow: 3px 3px 4px #15151570;
+  box-shadow: 3px 3px 4px #11111170;
   text-align: center;
-  text-shadow: 1px 1px 3px #666;
+  text-shadow: 1px 1px 3px #333;
   z-index: 2;
-  background: linear-gradient(15deg, hsl(50, 50%, 60%), hsl(45, 50%, 70%), hsl(50, 55%, 70%));
+  background: linear-gradient(15deg, #151515, #050505, #222222, #111111);
 }
 .title-wrapper {
   position: relative;

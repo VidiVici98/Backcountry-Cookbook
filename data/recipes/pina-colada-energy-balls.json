@@ -74,16 +74,39 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-      ],
-    "troubleshooting": [
-      ""
+      {
+      "type": "section",
+      "heading": "Ingredient Selection",
+      "content": "Most energy balls are built from three interacting parts:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Dry base → structure and bulk (oats, crushed nuts, powders)",
+          "Binder → cohesion and primary energy delivery (nut butter, honey, fruit paste)",
+          "Add-ins → fast energy, flavor, and texture (dried fruit, chocolate, seeds)"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "",
+        "content": "The ratio matters more than the ingredients themselves. Too much dry base and the ball crumbles. Too much binder and it becomes dense, sticky, or greasy."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Nut butters create a stable, calorie-dense ball that holds shape well but can become heavy or oily in heat",
+          "Honey or syrups improve binding and quick energy but increase stickiness and heat sensitivity",
+          "Fruit pastes (dates, etc.) create softer texture and natural sweetness, but can become overly dense if overused"
+        ]
+      }
     ],
     "notes": [
-      ""
+      {
+        "type":"section",
+        "heading": "Environmental Sensitivity",
+        "content": "Energy balls are highly sensitive to temperature because their structure depends on fats and sugars, both of which change behavior as conditions shift. In hot environments, binders begin to soften—nut butters loosen and can become oily, while honey-based mixes turn sticky or tacky. This often leads to loss of shape, messy handling, and ingredients separating under pressure, especially if the mixture was already on the softer side. In cold conditions, the opposite happens: fats solidify, causing the balls to harden and become dense or difficult to bite. Mixes intended for heat should lean slightly drier and more structured, with fewer melt-prone ingredients and a stronger base to maintain form. For cold conditions, softer binders and less compression help keep the texture bite-friendly, even when temperatures drop."
+      }
     ]
   }
 }

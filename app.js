@@ -179,16 +179,24 @@ function renderContinuationSubsection(id, icon, title, items, cssClass) {
   const section = document.createElement('section');
   section.className = `continuation-section ${cssClass}`;
   section.id = id;
-  const h2 = document.createElement('h2');
-  h2.textContent = `${icon} ${title}`;
-  section.appendChild(h2);
-  const ul = document.createElement('ul');
+  // Items can be plain strings or block objects — render in order,
+  // grouping consecutive strings into a single <ul>.
+  let currentUl = null;
   items.forEach(item => {
-    const li = document.createElement('li');
-    li.textContent = sanitizeText(item);
-    ul.appendChild(li);
+    if (typeof item === 'string') {
+      if (!currentUl) {
+        currentUl = document.createElement('ul');
+        section.appendChild(currentUl);
+      }
+      const li = document.createElement('li');
+      li.textContent = sanitizeText(item);
+      currentUl.appendChild(li);
+    } else if (typeof item === 'object' && item !== null && item.type) {
+      currentUl = null;
+      const blockEl = renderBlock(item);
+      if (blockEl) section.appendChild(blockEl);
+    }
   });
-  section.appendChild(ul);
   return section;
 }
 function renderContinuationPage(data, recipeName) {
@@ -246,9 +254,6 @@ function renderContinuationPage(data, recipeName) {
     const subsSection = document.createElement('section');
     subsSection.className = 'continuation-section recipe-substitutions';
     subsSection.id = 'fg-substitutions';
-    const h2 = document.createElement('h2');
-    h2.textContent = `${FIELD_GUIDE_ICONS.substitutions} Substitutions`;
-    subsSection.appendChild(h2);
     const ul = document.createElement('ul');
     c.substitutions.forEach(sub => {
       const li = document.createElement('li');
