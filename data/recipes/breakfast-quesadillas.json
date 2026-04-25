@@ -87,16 +87,81 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      ""
+      {
+        "type": "intro",
+        "text": "Breakfast quesadillas rely on controlled heat and fat to create a crisp exterior while warming the filling inside. Without proper management, tortillas burn before the interior heats, or stay soft and greasy instead of crisp."
+      },
+      {
+        "type": "section",
+        "heading": "Crisping vs Burning",
+        "content": "The goal is a lightly crisped tortilla, not a charred surface. This requires moderate heat and patience rather than high flame."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use medium to low heat instead of high flame",
+          "Allow gradual browning rather than fast cooking",
+          "Flip once the surface firms, not when fully browned",
+          "Too much heat leads to burning before interior warms"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Pan Contact & Pressure",
+        "content": "Even contact with the pan improves crisping and heat transfer without crushing the structure."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Ensure full contact between tortilla and pan",
+          "Light pressure improves even browning",
+          "Avoid pressing too hard, which flattens filling",
+          "Rotate slightly if hot spots develop"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Common Failure Points",
+        "content": ""
+      },
+      {
+        "type": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Burnt Outside / Cold Inside",
+            "variant": "compact",
+            "items": [
+              "Heat too high",
+              "Filling too thick",
+              "Lower heat and cook longer"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Soft or Soggy Tortilla",
+            "variant": "compact",
+            "items": [
+              "Too much moisture in filling",
+              "Insufficient heat or fat",
+              "Reduce moisture and increase cook time slightly"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Greasy Texture",
+            "variant": "compact",
+            "items": [
+              "Excess oil in pan",
+              "Overuse of fatty ingredients",
+              "Use lighter coating and drain briefly"
+            ]
+          }
+        ]
+      }
     ]
   }
 }

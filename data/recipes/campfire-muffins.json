@@ -69,16 +69,81 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      ""
+      {
+        "type": "intro",
+        "text": "Campfire muffins cooked in an oven bag rely on contained boiling rather than direct heat. The dough sets through sustained hot water and trapped steam, creating an even cook without burning. Success comes from sealing, temperature control, and proper dough hydration."
+      },
+      {
+        "type": "section",
+        "heading": "Contained Boiling Method",
+        "content": "The oven bag acts as a barrier between the dough and the water. Heat transfers evenly through the water without exposing the dough to direct flame."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Keep the bag sealed to prevent water entry",
+          "Submerge in consistently hot water, not direct flame",
+          "Boiling water provides even heat distribution",
+          "Ensure the bag is positioned securely in the pot"
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "A rolling boil is not required. Excessive boiling can disrupt the bag and lead to uneven cooking."
+      },
+      {
+        "type": "section",
+        "heading": "Common Failure Points",
+        "content": ""
+      },
+      {
+        "type": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Water Intrusion",
+            "variant": "compact",
+            "items": [
+              "Bag not sealed properly",
+              "Submerged incorrectly",
+              "Seal tightly and keep closure above water when possible"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Dense or Undercooked",
+            "variant": "compact",
+            "items": [
+              "Insufficient cook time",
+              "Dough too thick or dry",
+              "Cook longer with proper hydration"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Uneven Shape",
+            "variant": "compact",
+            "items": [
+              "Overfilled bag",
+              "Dough compressed during cooking",
+              "Leave space and avoid pressure"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Broken Structure",
+            "variant": "compact",
+            "items": [
+              "Handled too early",
+              "Insufficient setting time",
+              "Allow proper rest before opening"
+            ]
+          }
+        ]
+      }
     ]
   }
 }

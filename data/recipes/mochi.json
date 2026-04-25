@@ -71,16 +71,40 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Mochi relies on starch gelatinization rather than traditional baking or frying. The texture comes from how starch absorbs water and sets under heat. Without proper control, mochi turns either tough, dry, or overly sticky instead of soft and elastic."
+      },
+      {
+        "type": "section",
+        "heading": "Starch Gelation & Elastic Texture",
+        "content": "Mochi forms its structure when starch absorbs water and transforms under heat. This process creates the characteristic chewy, elastic texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Requires sufficient moisture to activate starch",
+          "Heat must be steady to fully set structure",
+          "Undercooking leaves a raw, dense center",
+          "Proper gelation creates soft, flexible texture"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Handling Sticky Dough",
+        "content": "Mochi dough is naturally sticky and can be difficult to handle without proper preparation."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Lightly coat hands or surfaces to reduce sticking",
+          "Work quickly before dough cools and stiffens",
+          "Avoid over-handling, which can tear structure",
+          "Shape while still warm for best results"
+        ]
+      }
     ]
   }
 }

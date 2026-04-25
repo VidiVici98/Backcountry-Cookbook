@@ -69,16 +69,55 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Trail fudge relies on binding ingredients together without traditional cooking. Instead of baking or frying, structure comes from fat solidifying and dry ingredients absorbing moisture. The balance between these elements determines whether the result holds together or falls apart."
+      },
+      {
+        "type": "section",
+        "heading": "Binding Without Heat",
+        "content": "Fudge forms through a combination of fats and fine dry ingredients. Without enough binding, the mixture crumbles instead of holding shape."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Fats act as the primary binder",
+          "Powders help absorb and stabilize structure",
+          "Even mixing is critical for consistency",
+          "Insufficient binding leads to loose or crumbly texture"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Fat Behavior & Temperature",
+        "content": "Fat changes state with temperature. In warm conditions, fudge softens, while in cold conditions it firms up significantly."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Warm temperatures soften and loosen structure",
+          "Cool temperatures help fudge set and hold shape",
+          "High heat can cause separation",
+          "Store in a stable temperature range when possible"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Add-Ins & Texture Control",
+        "content": "Additional ingredients affect both structure and texture. Poor balance can weaken the final product."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Chopped additions distribute more evenly",
+          "Large pieces can break structure",
+          "Balance solids with enough binder",
+          "Avoid overloading with dry add-ins"
+        ]
+      }
     ]
   }
 }

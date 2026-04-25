@@ -70,16 +70,60 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Dutch baby pancakes rely on rapid heat and trapped steam to expand and rise. Unlike standard pancakes, they are not flipped or stirred. The structure forms as the edges set first while the center remains soft, creating a light, airy texture when done correctly."
+      },
+      {
+        "type": "section",
+        "heading": "Heat-Driven Expansion",
+        "content": "Dutch babies rise from steam and heat, not from flipping or manual shaping. Strong, consistent heat is required at the start."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Preheat the cooking surface before adding batter",
+          "Initial high heat creates rapid expansion",
+          "Steam forms inside the batter and lifts structure",
+          "Do not disturb during early cooking"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Batter Consistency & Distribution",
+        "content": "A thinner batter spreads evenly and allows proper expansion. Uneven batter leads to inconsistent rise and texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use a smooth, lump-free batter",
+          "Pour evenly into the hot surface",
+          "Avoid overly thick mixtures",
+          "Let batter settle briefly before cooking"
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "The edges cook and firm first while the center remains softer. This contrast is part of the final texture."
+      },
+      {
+        "type": "section",
+        "heading": "Do Not Disturb Cooking",
+        "content": "Movement disrupts the steam structure and prevents proper rise."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Do not stir or flip during cooking",
+          "Avoid lifting or checking too early",
+          "Let heat and steam do the work",
+          "Disturbing early leads to collapse"
+        ]
+      }
     ]
   }
 }

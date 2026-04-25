@@ -85,16 +85,40 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Cream cheese stuffed French toast relies on controlled soaking, sealed filling, and balanced heat. The bread must absorb enough liquid to cook through while maintaining structure, and the filling must warm without leaking or breaking the outer layer."
+      },
+      {
+        "type": "section",
+        "heading": "Crisping the Exterior",
+        "content": "A lightly crisp surface improves texture and prevents sogginess. This depends on both heat and fat."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use a light coating of fat in the pan",
+          "Allow surface to firm before flipping",
+          "Avoid overcrowding the pan",
+          "Even contact improves browning"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Warming the Filling",
+        "content": "The filling heats more slowly than the bread. Proper timing ensures it softens without leaking."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Cook long enough for heat to reach the center",
+          "Avoid high heat that forces filling out",
+          "Smaller portions heat more evenly",
+          "Residual heat continues warming after cooking"
+        ]
+      }
     ]
   }
 }

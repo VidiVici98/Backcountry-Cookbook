@@ -81,16 +81,53 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Fried donut holes rely on hot oil to cook the outside quickly while allowing the inside to finish through retained heat. Without controlled conditions, they easily burn on the outside while staying raw inside. Success comes from managing oil temperature, size, and timing."
+      },
+      {
+        "type": "section",
+        "heading": "Oil Temperature Control",
+        "content": "Oil temperature determines everything. Too hot burns the exterior before the inside cooks, while too cool leads to greasy, heavy results."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use moderate heat, not maximum flame",
+          "Oil should bubble steadily, not aggressively",
+          "Adjust heat between batches as oil cools or overheats"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Cooking Through Without Burning",
+        "content": "Donut holes cook from the outside in. Managing that progression prevents raw centers and burnt exteriors."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Turn frequently for even browning",
+          "Lower heat if outside darkens too quickly",
+          "Allow residual heat to finish cooking inside"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Oil Absorption & Texture",
+        "content": "Proper frying creates a light exterior rather than a greasy result."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Low oil temperature increases absorption",
+          "Correct heat creates a quick outer seal",
+          "Avoid overcrowding, which drops oil temperature",
+          "Drain briefly after cooking to reduce excess oil"
+        ]
+      }
     ]
   }
 }

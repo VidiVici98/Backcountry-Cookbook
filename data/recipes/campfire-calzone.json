@@ -100,16 +100,55 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Campfire calzones rely on sealing ingredients inside dough and using internal steam to cook the filling. Unlike open cooking, the exterior must protect the inside while still allowing even heat transfer. Success comes from proper sealing, controlled heat, and patience."
+      },
+      {
+        "type": "section",
+        "heading": "Internal Steam Cooking",
+        "content": "The filling cooks primarily through trapped steam. Moisture inside the calzone is what allows the interior to heat through."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Include some moisture in the filling",
+          "Too dry → undercooked interior",
+          "Too wet → soggy dough",
+          "Balanced moisture creates even cooking"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Control & Placement",
+        "content": "Direct flame will burn the outside before the inside cooks. Calzones require indirect heat and controlled exposure."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Cook near coals, not open flame",
+          "Rotate frequently to avoid hot spots",
+          "Use moderate, steady heat",
+          "Move off heat if exterior browns too quickly"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Dough Thickness & Cooking Time",
+        "content": "Dough thickness determines how heat penetrates. Too thick slows cooking, too thin risks tearing or burning."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Keep dough evenly rolled",
+          "Thicker dough requires longer, lower heat",
+          "Thin dough cooks faster but needs careful handling",
+          "Even thickness prevents uneven cooking"
+        ]
+      }
     ]
   }
 }
