@@ -2,7 +2,7 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/ramen-pad-thai.png",
       "alt": "Fancy Ramen"
     },
     "tag": "One-Pot",

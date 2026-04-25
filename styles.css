@@ -420,25 +420,28 @@ header h1 {
   font-weight: bold;
   font-size: 36px;
   border: 3px dashed #666;
+  border-radius: 8px;
   box-shadow: 3px 3px 4px #15151570;
   text-align: center;
   text-shadow: 1px 1px 3px #666;
+  z-index: 2;
   background: linear-gradient(15deg, hsl(50, 50%, 60%), hsl(45, 50%, 70%), hsl(50, 55%, 70%));
 }
 .title-wrapper {
   position: relative;
 }
 .title-wrapper .left-svg {
-  left: 95px;
-  top: -36px;
-  transform: scale(1.65);
+  left: -95px;
+  top: -155px;
   position: absolute;
+  transform: scale(.35);
 }
 .title-wrapper .right-svg {
-  right: 90px;
-  top: -36px;
+  left: 500px;
+  top: -155px;
   position:absolute;
-  transform: scale(1.65);
+  transform: scale(.35);
+  z-index: 1;
 }
 /* TAG */
 .tag {
