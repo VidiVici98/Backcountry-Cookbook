@@ -1,0 +1,21 @@
+{
+  "type": "section-divider",
+  "title": "Campfire Cooking",
+  "heroImage": "assets/images/Campfire_Cooking_Chapter.png",
+  "note": {
+    "title": "In This Section:",
+    "items": [
+      "Building A Cooking Fire",
+      "Finding Firewood",
+      "Types of Fire Lays",
+      "Putting Coals to Use",
+      "A Dutch Oven Primer"
+    ]
+  },
+  "style": {
+    "cardRotation": 2,
+    "cardOffsetX": 0,
+    "cardOffsetY": 0,
+    "heroScale": 1
+  }
+}
