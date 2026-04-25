@@ -908,7 +908,10 @@ header h1 {
   /* UNUSED - safe to remove after verification: --color-bg-light is defined but
      unreferenced throughout the stylesheet. */
   /* --color-bg-light: #f9f9f9; */
-  /* Fixed: 'none' is not a valid CSS color value; changed to 'transparent'. */
+  /* Fixed: 'none' is not a valid CSS color value; changed to 'transparent'.
+     Note: .callout-note overrides these with its own literal values rather than
+     using these variables. These variables can be removed or wired up to
+     .callout-note if a variable-driven approach is preferred. */
   --color-callout-note-bg: transparent;
   --color-callout-note-border: transparent;
   /* UNUSED - safe to remove after verification: --color-callout-tip-bg and
