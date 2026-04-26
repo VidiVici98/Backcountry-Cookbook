@@ -1,0 +1,10 @@
+{
+  "type": "chapter-divider",
+  "chapter": "Camp Kitchens",
+  "image": "assets/images/blank-placeholder.webp",
+  "items": [
+    "Camp Kitchens",
+    "Fuel, Weight & Efficiency Tradeoffs",
+    "Weather & Altitude Considerations"
+  ]
+}

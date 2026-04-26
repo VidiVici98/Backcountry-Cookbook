@@ -556,7 +556,7 @@ function renderChapterDivider(data, derivedItems) {
     card.className = 'cd-contents-card';
     const label = document.createElement('p');
     label.className = 'cd-contents-label';
-    label.textContent = 'In this chapter:';
+    label.textContent = '';
     card.appendChild(label);
     const ul = document.createElement('ul');
     ul.className = 'cd-contents-list';
