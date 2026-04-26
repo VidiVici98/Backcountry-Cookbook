@@ -1,0 +1,12 @@
+{
+  "name": "backcountry-cookbook",
+  "version": "1.0.0",
+  "description": "Print-first backcountry cookbook publishing system",
+  "private": true,
+  "scripts": {
+    "process:recipe-images": "node scripts/process-recipe-images.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
