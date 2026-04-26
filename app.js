@@ -532,6 +532,9 @@ function renderSectionDivider(data) {
 function renderChapterDivider(data, derivedItems) {
   const page = document.createElement('section');
   page.className = 'page chapter-divider-page';
+  if (data.design) {
+    page.classList.add('cd-style-' + safeString(data.design));
+  }
   // Large chapter title
   const titleEl = document.createElement('h1');
   titleEl.className = 'cd-title';

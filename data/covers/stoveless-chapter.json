@@ -1,5 +1,6 @@
 {
   "type": "chapter-divider",
+  "design": "campfire-dark",
   "chapter": "Stoveless Cooking",
   "image": "assets/images/soak-jar.png",
   "items": [
