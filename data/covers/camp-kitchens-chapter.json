@@ -1,11 +1,7 @@
 {
-  "type": "chapter-divider",
-  "design": "wanted-poster",
-  "chapter": "Camp Kitchens",
-  "image": "assets/images/blank-placeholder.webp",
-  "items": [
-    "Camp Kitchens",
-    "Fuel, Weight & Efficiency Tradeoffs",
-    "Weather & Altitude Considerations"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/2-camp-kitchen.png",
+    "alt": "Camp Kitchen Section Divider"
+  }
 }
