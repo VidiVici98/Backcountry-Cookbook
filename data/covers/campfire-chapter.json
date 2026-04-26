@@ -1,7 +1,8 @@
 {
   "type": "chapter-divider",
+  "design": "campfire-dark",
   "chapter": "Campfire Cooking",
-  "image": "assets/images/blank-placeholder.webp",
+  "image": "assets/images/Campfire_Cooking_Chapter.png",
   "items": [
     "Fire Safety & Ethics",
     "Mastering Fire Building",

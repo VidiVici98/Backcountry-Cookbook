@@ -1,7 +1,8 @@
 {
   "type": "chapter-divider",
+  "design": "campfire-dark",
   "chapter": "Stoveless Cooking",
-  "image": "assets/images/blank-placeholder.webp",
+  "image": "assets/images/Stoveless_Chapter.png",
   "items": [
     "Pina Colada Energy Balls",
     "Chia Pudding",
