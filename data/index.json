@@ -118,6 +118,11 @@
     "title": "Stoveless Cooking"
   },
   {
+    "type": "chapter-divider",
+    "file": "data/covers/stoveless-chapter-sidebar.json",
+    "title": "Stoveless Cooking — Sidebar Layout"
+  },
+  {
     "type": "recipe",
     "file": "data/recipes/pina-colada-energy-balls.json",
     "title": "Pina Colada Energy Balls"

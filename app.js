@@ -529,7 +529,101 @@ function renderSectionDivider(data) {
   }
   return page;
 }
+function renderChapterDividerSidebarLayout(data, items) {
+  const page = document.createElement('section');
+  page.className = 'page chapter-divider-page chapter-divider--sidebar-layout';
+  // Sidebar (left dark column)
+  const sidebar = document.createElement('div');
+  sidebar.className = 'cds-sidebar';
+  // Optional "Chapter X" label near the top of the sidebar
+  const chapterLabel = safeString(data.chapterLabel);
+  if (chapterLabel) {
+    const labelEl = document.createElement('span');
+    labelEl.className = 'cds-chapter-label';
+    labelEl.textContent = chapterLabel;
+    sidebar.appendChild(labelEl);
+  }
+  // Decorative separator (top)
+  const sep1 = document.createElement('div');
+  sep1.className = 'cds-separator';
+  sidebar.appendChild(sep1);
+  // Title wrap with rotated chapter title
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'cds-title-wrap';
+  const titleEl = document.createElement('h1');
+  titleEl.className = 'cds-title';
+  titleEl.textContent = safeString(data.chapter);
+  titleWrap.appendChild(titleEl);
+  sidebar.appendChild(titleWrap);
+  // Decorative separator (bottom)
+  const sep2 = document.createElement('div');
+  sep2.className = 'cds-separator';
+  sidebar.appendChild(sep2);
+  page.appendChild(sidebar);
+  // Main content area (right parchment panel)
+  const main = document.createElement('div');
+  main.className = 'cds-main';
+  // Hero sketch in image zone
+  const imageZone = document.createElement('div');
+  imageZone.className = 'cds-image-zone';
+  const imageSrc = safeString(data.image);
+  if (imageSrc) {
+    const imageWrap = document.createElement('div');
+    imageWrap.className = 'cds-image-wrap';
+    const img = document.createElement('img');
+    img.className = 'cds-image';
+    img.src = imageSrc;
+    img.alt = safeString(data.chapter);
+    imageWrap.appendChild(img);
+    imageZone.appendChild(imageWrap);
+  }
+  // Subtle horizontal divider below sketch
+  const dividerRule = document.createElement('hr');
+  dividerRule.className = 'cds-image-divider';
+  imageZone.appendChild(dividerRule);
+  main.appendChild(imageZone);
+  // Notecard — reuses existing cd-contents-card visual component
+  if (items.length > 0) {
+    const card = document.createElement('div');
+    card.className = 'cd-contents-card cds-notecard';
+    const label = document.createElement('p');
+    label.className = 'cd-contents-label';
+    label.textContent = '';
+    card.appendChild(label);
+    const ul = document.createElement('ul');
+    ul.className = 'cd-contents-list';
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = safeString(item);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    // Folded corner decoration
+    const corner = document.createElement('div');
+    corner.className = 'sd-notecard-corner';
+    card.appendChild(corner);
+    main.appendChild(card);
+  }
+  // Optional handwritten-style quote below the notecard
+  const quoteText = safeString(data.quote);
+  if (quoteText) {
+    const quoteEl = document.createElement('p');
+    quoteEl.className = 'cds-quote';
+    quoteEl.textContent = quoteText;
+    main.appendChild(quoteEl);
+  }
+  page.appendChild(main);
+  return page;
+}
 function renderChapterDivider(data, derivedItems) {
+  // Normalise the items list once — both branches need it
+  const items = (derivedItems && derivedItems.length > 0)
+    ? derivedItems
+    : normalizeArray(data.items).map(i => safeString(i)).filter(Boolean);
+  // Delegate to the sidebar variant when requested
+  if (data.layout === 'sidebar') {
+    return renderChapterDividerSidebarLayout(data, items);
+  }
   const page = document.createElement('section');
   page.className = 'page chapter-divider-page';
   if (data.design) {
@@ -549,11 +643,7 @@ function renderChapterDivider(data, derivedItems) {
     img.alt = safeString(data.chapter);
     page.appendChild(img);
   }
-  // "In this chapter:" contents panel
-  // Prefer auto-derived items from manifest; fall back to data.items array.
-  const items = (derivedItems && derivedItems.length > 0)
-    ? derivedItems
-    : normalizeArray(data.items).map(i => safeString(i)).filter(Boolean);
+  // "In this chapter:" contents panel (items already normalised above)
   if (items.length > 0) {
     const card = document.createElement('div');
     card.className = 'cd-contents-card';
