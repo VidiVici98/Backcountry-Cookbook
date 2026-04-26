@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Continuation — Var B: Rugged Notebook</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       VAR-B: RUGGED NOTEBOOK CONTINUATION
+       Design philosophy: This feels like field notes written
+       during and after a trip. Each section has a hand-stamped
+       tab label. Troubleshooting uses bold problem text with
+       solution below it. Substitutions written like a list of
+       trade notes. Feels like high-value experience, not text.
+       Palette: #ede5d0 (page), #231a0e (ink), #a84e1a (amber),
+                #c4a97a (tan), ruled notecard yellow
+    =================================================== */
+
+    .page.cont-rn {
+      background: #ede5d0;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 0;
+    }
+
+    /* ── Dark header strip ── */
+    .crn-header {
+      background: #231a0e;
+      padding: 18px 40px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .crn-header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #e8ddc8;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .crn-header-sub {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(196,169,122,0.7);
+    }
+
+    /* ── Content area ── */
+    .crn-body {
+      padding: 28px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 28px;
+    }
+
+    /* ── Section block ── */
+    .crn-section {}
+
+    /* Tab-stamp label */
+    .crn-section-tab {
+      display: inline-block;
+      background: #a84e1a;
+      color: #fdf0a8;
+      font-size: 8.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 3px 12px 3px 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .crn-section-tab.tricks-tab {
+      background: #3a5a32;
+    }
+
+    .crn-section-tab.trouble-tab {
+      background: #2a3a4a;
+    }
+
+    .crn-section-tab.subs-tab {
+      background: #6a4a1a;
+    }
+
+    /* Items list */
+    .crn-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .crn-list li {
+      font-size: 12.5px;
+      color: #231a0e;
+      line-height: 1.55;
+      padding: 6px 0 6px 0;
+      border-bottom: 1px dashed #c4a97a;
+      position: relative;
+    }
+
+    .crn-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Amp up first line */
+    .crn-list li strong {
+      color: #a84e1a;
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+
+    /* Troubleshooting — problem as title + solution as body */
+    .crn-trouble-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .crn-trouble-item {
+      padding: 8px 0 8px 10px;
+      border-left: 3px solid #2a3a4a;
+      margin-bottom: 8px;
+    }
+
+    .crn-trouble-problem {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2a3a4a;
+      margin: 0 0 2px 0;
+      line-height: 1.3;
+    }
+
+    .crn-trouble-solution {
+      font-size: 12px;
+      color: #231a0e;
+      margin: 0;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* Substitutions — trade-note style */
+    .crn-subs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .crn-subs li {
+      font-size: 12px;
+      color: #231a0e;
+      padding: 6px 0;
+      border-bottom: 1px dashed #c4a97a;
+      line-height: 1.4;
+    }
+
+    .crn-subs li:last-child {
+      border-bottom: none;
+    }
+
+    .crn-subs .from {
+      font-weight: 700;
+      color: #231a0e;
+    }
+
+    .crn-subs .arrow {
+      color: #a84e1a;
+      font-weight: 700;
+      margin: 0 4px;
+    }
+
+    .crn-subs .to {
+      font-style: italic;
+      color: #4a3a28;
+    }
+
+    /* ── Full-width notes band ── */
+    .crn-notes-band {
+      grid-column: 1 / 3;
+      background: #fdf0a8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 23px,
+        #90b8d0 23px,
+        #90b8d0 24.5px
+      );
+      border-top: 4px solid #b03020;
+      padding: 8px 16px 12px;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.18);
+    }
+
+    .crn-notes-heading {
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 700;
+      color: #231a0e;
+      line-height: 24px;
+      margin: 0 0 0 0;
+    }
+
+    .crn-notes-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .crn-notes-list li {
+      font-size: 12px;
+      color: #231a0e;
+      line-height: 24px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .crn-notes-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #7a5a3a;
+    }
+
+    /* ── Footer ── */
+    .crn-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #231a0e;
+      padding: 8px 40px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .crn-footer span {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(196,169,122,0.55);
+    }
+
+    @media print {
+      .page.cont-rn { background: #ede5d0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page cont-rn">
+
+    <!-- Header -->
+    <div class="crn-header">
+      <h1 class="crn-header-title">Classic Chili Mac — Field Guide</h1>
+      <span class="crn-header-sub">Cook Notes &amp; Hard-Won Fixes</span>
+    </div>
+
+    <!-- Two-column body -->
+    <div class="crn-body">
+
+      <!-- Tips -->
+      <div class="crn-section">
+        <div class="crn-section-tab">Tips</div>
+        <ul class="crn-list">
+          <li>Pre-soak dried kidney beans for at least 10 minutes in cold water before cooking to shorten simmer time.</li>
+          <li>Cut fuel use by bringing to a full boil, then insulating the pot in your sleeping bag for 10 minutes.</li>
+        </ul>
+      </div>
+
+      <!-- Tricks -->
+      <div class="crn-section">
+        <div class="crn-section-tab tricks-tab">Tricks</div>
+        <ul class="crn-list">
+          <li>Layer cheese on top after mixing and replace the lid for 1 minute — melts cleanly without stirring.</li>
+          <li>Tomato powder packs lighter than paste and dissolves better at altitude. 1:1 swap.</li>
+          <li>Double the recipe in a 2-liter pot for group use — cook time stays nearly the same.</li>
+        </ul>
+      </div>
+
+      <!-- Troubleshooting -->
+      <div class="crn-section">
+        <div class="crn-section-tab trouble-tab">Troubleshooting</div>
+        <ul class="crn-trouble-list">
+          <li class="crn-trouble-item">
+            <p class="crn-trouble-problem">Pasta still firm after 10 min</p>
+            <p class="crn-trouble-solution">Add 1–2 oz water, cover, and insulate 5 more minutes. Don't rush with heat.</p>
+          </li>
+          <li class="crn-trouble-item">
+            <p class="crn-trouble-problem">Beans still crunchy after cooking</p>
+            <p class="crn-trouble-solution">Needed longer presoak. Next time: soak overnight in a sealed bag before packing.</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Substitutions -->
+      <div class="crn-section">
+        <div class="crn-section-tab subs-tab">Substitutions</div>
+        <ul class="crn-subs">
+          <li>
+            <span class="from">Dehydrated beef</span>
+            <span class="arrow">→</span>
+            <span class="to">Black beans, TVP, or crumbled jerky</span>
+          </li>
+          <li>
+            <span class="from">Tomato paste</span>
+            <span class="arrow">→</span>
+            <span class="to">Tomato powder — lighter, altitude-friendly</span>
+          </li>
+          <li>
+            <span class="from">Macaroni</span>
+            <span class="arrow">→</span>
+            <span class="to">Ramen noodles, small shells, or instant potato</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Full-width notes band -->
+      <div class="crn-notes-band">
+        <p class="crn-notes-heading">Field Notes:</p>
+        <ul class="crn-notes-list">
+          <li>At altitude above 10,000 ft, water boils cooler — add 2–3 minutes to pasta cook time.</li>
+          <li>This meal rehydrates well in cold water if you have time to wait — useful for stoveless emergency fallback.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="crn-footer">
+      <span>Backcountry Cookbook</span>
+      <span>Classic Chili Mac · Field Reference</span>
+    </div>
+
+  </div>
+</body>
+</html>

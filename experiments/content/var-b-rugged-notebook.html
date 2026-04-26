@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Content — Var B: Rugged Notebook</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       VAR-B: RUGGED NOTEBOOK CONTENT PAGE
+       Design philosophy: Worn field journal. Two-column
+       newsletter layout with a dark header band. Callouts
+       span full width like annotation strips. Blockquote
+       uses a large CSS drop-cap quote mark. Tables have a
+       stamped-ink feel. The whole page reads like a camp
+       briefing torn from a binder.
+       Palette: #ede5d0 (page), #231a0e (ink), #a84e1a (accent),
+                #c4a97a (rule-line), #ddd4b8 (block-bg)
+    =================================================== */
+
+    .page.content-rn {
+      background: #ede5d0;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* ── Dark header band ── */
+    .crn-header {
+      background: #231a0e;
+      padding: 18px 44px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .crn-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .crn-header-eyebrow {
+      font-size: 8.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #c4a97a;
+    }
+
+    .crn-header-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #f0e8d0;
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .crn-header-right {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(196,169,122,0.55);
+      padding-bottom: 4px;
+    }
+
+    /* ── Two-column body ── */
+    .crn-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0 44px;
+    }
+
+    .crn-col {
+      padding: 20px 16px 0 0;
+    }
+
+    .crn-col:last-child {
+      padding: 20px 0 0 16px;
+      border-left: 1px solid #c4a97a;
+    }
+
+    /* Section heading */
+    .crn-h2 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #231a0e;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 2px solid #a84e1a;
+      padding-bottom: 4px;
+      margin: 0 0 10px 0;
+    }
+
+    /* Intro paragraph */
+    .crn-intro {
+      font-size: 12.5px;
+      color: #231a0e;
+      line-height: 1.6;
+      margin: 0 0 12px 0;
+      font-style: italic;
+    }
+
+    /* Regular paragraph */
+    .crn-para {
+      font-size: 12px;
+      color: #2a1e10;
+      line-height: 1.62;
+      margin: 0 0 10px 0;
+    }
+
+    /* Bullet list */
+    .crn-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+    }
+
+    .crn-list li {
+      font-size: 12px;
+      color: #2a1e10;
+      padding: 4px 0 4px 16px;
+      position: relative;
+      border-bottom: 1px solid rgba(196,169,122,0.4);
+      line-height: 1.45;
+    }
+
+    .crn-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #a84e1a;
+      font-size: 9px;
+      top: 7px;
+    }
+
+    /* Checklist with checkbox-style */
+    .crn-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+    }
+
+    .crn-checklist li {
+      font-size: 12px;
+      color: #2a1e10;
+      padding: 4px 0 4px 20px;
+      position: relative;
+      line-height: 1.45;
+      border-bottom: 1px solid rgba(196,169,122,0.4);
+    }
+
+    .crn-checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid #a84e1a;
+    }
+
+    /* Data table */
+    .crn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin: 0 0 12px 0;
+    }
+
+    .crn-table thead th {
+      background: #231a0e;
+      color: #c4a97a;
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 7px;
+      text-align: left;
+    }
+
+    .crn-table td {
+      padding: 5px 7px;
+      border-bottom: 1px solid #c4a97a;
+      color: #231a0e;
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    .crn-table tr:nth-child(even) td {
+      background: rgba(196,169,122,0.12);
+    }
+
+    .crn-table td:first-child {
+      font-weight: 700;
+    }
+
+    /* Two-col grid inside a column */
+    .crn-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .crn-grid-cell {
+      background: rgba(35,26,14,0.05);
+      border-left: 3px solid #a84e1a;
+      padding: 7px 10px;
+    }
+
+    .crn-grid-heading {
+      font-size: 11px;
+      font-weight: 700;
+      color: #231a0e;
+      margin: 0 0 2px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .crn-grid-text {
+      font-size: 11px;
+      color: #2a1e10;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Callout strip — spans full width outside the column grid */
+    .crn-callout-strip {
+      background: rgba(168,78,26,0.1);
+      border-top: 2px solid #a84e1a;
+      border-bottom: 2px solid #a84e1a;
+      padding: 10px 44px;
+      font-size: 12px;
+      font-style: italic;
+      color: #231a0e;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .crn-callout-strip.type-warning {
+      background: rgba(168,78,26,0.06);
+      border-color: #a84e1a;
+    }
+
+    .crn-callout-label {
+      font-size: 8px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #a84e1a;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Quote with big drop-cap quotation mark */
+    .crn-quote-strip {
+      background: #231a0e;
+      padding: 14px 44px 14px;
+      position: relative;
+      margin: 0;
+    }
+
+    .crn-quote-mark {
+      font-size: 72px;
+      color: rgba(196,169,122,0.25);
+      font-family: Georgia, serif;
+      line-height: 0.7;
+      position: absolute;
+      top: 10px;
+      left: 36px;
+    }
+
+    .crn-quote-text {
+      font-size: 14px;
+      font-style: italic;
+      color: #f0e8d0;
+      line-height: 1.5;
+      margin: 0;
+      padding-left: 36px;
+    }
+
+    .crn-quote-attr {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c4a97a;
+      margin-top: 5px;
+      padding-left: 36px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="page content-rn">
+
+    <!-- Dark header band -->
+    <div class="crn-header">
+      <div class="crn-header-left">
+        <span class="crn-header-eyebrow">Foundations</span>
+        <h1 class="crn-header-title">Field Cooking Philosophy</h1>
+      </div>
+      <span class="crn-header-right">Backcountry Cookbook</span>
+    </div>
+
+    <!-- Note: callout strips sit outside the two-column grid to span full width -->
+
+    <!-- Intro-level callout strip -->
+    <div class="crn-callout-strip" style="padding-top:14px; padding-bottom:14px;">
+      <span class="crn-callout-label">Overview</span>
+      Backcountry cooking is not about replicating a home kitchen — it is about making deliberate
+      tradeoffs between weight, fuel, time, nutrition, and morale. The goal is consistency
+      and reliability in the field.
+    </div>
+
+    <!-- Body columns -->
+    <div class="crn-body">
+
+      <!-- Left column -->
+      <div class="crn-col">
+
+        <h2 class="crn-h2">The Core Tradeoffs</h2>
+        <table class="crn-table">
+          <thead>
+            <tr><th>Priority</th><th>What It Gains</th><th>What It Costs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lightweight</td><td>Faster movement</td><td>Less variety</td></tr>
+            <tr><td>Calorie Density</td><td>Sustained energy</td><td>Less appealing meals</td></tr>
+            <tr><td>Fuel Efficiency</td><td>Longer range</td><td>Limited techniques</td></tr>
+            <tr><td>Speed</td><td>Less downtime</td><td>Reduced flavor</td></tr>
+            <tr><td>Morale</td><td>Better mental state</td><td>Extra weight &amp; fuel</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="crn-h2">Cook SystemAlignment</h2>
+        <ul class="crn-list">
+          <li>Boil-only systems pair best with dehydrated meals</li>
+          <li>Simmer stoves enable sauces and layered cooking</li>
+          <li>Frying rigs need extra fuel and stable cookware</li>
+          <li>Cold meal strategies eliminate fuel entirely</li>
+        </ul>
+
+      </div>
+
+      <!-- Right column -->
+      <div class="crn-col">
+
+        <h2 class="crn-h2">System Approach</h2>
+        <div class="crn-grid">
+          <div class="crn-grid-cell">
+            <p class="crn-grid-heading">Efficiency-Focused</p>
+            <p class="crn-grid-text">Minimal cooking, fast meals, strict fuel control. Ideal for long-distance, high-output trips.</p>
+          </div>
+          <div class="crn-grid-cell">
+            <p class="crn-grid-heading">Experience-Focused</p>
+            <p class="crn-grid-text">Richer meals, more techniques, higher morale. Best for basecamps or shorter trips.</p>
+          </div>
+        </div>
+
+        <h2 class="crn-h2">Adaptability Checklist</h2>
+        <ul class="crn-checklist">
+          <li>Match cook method to expected weather conditions</li>
+          <li>Pre-assess fuel needs before departure</li>
+          <li>Plan backup no-cook meals for emergencies</li>
+          <li>Build meals around your stove's core strengths</li>
+          <li>Adjust strategy based on group size and energy</li>
+        </ul>
+
+      </div>
+
+    </div><!-- .crn-body -->
+
+    <!-- Warning callout strip -->
+    <div class="crn-callout-strip type-warning" style="margin-top:0;">
+      <span class="crn-callout-label">Common Mistake</span>
+      Overcomplicating your food system is one of the fastest ways to waste fuel and time.
+      There is no universally "correct" setup — only what works best for your specific trip.
+    </div>
+
+    <!-- Quote strip at bottom -->
+    <div class="crn-quote-strip">
+      <span class="crn-quote-mark">"</span>
+      <p class="crn-quote-text">The best field cooking system is the one that keeps you fueled, efficient, and mentally sharp when it matters most.</p>
+      <span class="crn-quote-attr">— Backcountry Cookbook</span>
+    </div>
+
+  </div>
+</body>
+</html>

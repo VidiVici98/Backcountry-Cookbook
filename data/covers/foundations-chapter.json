@@ -1,16 +1,13 @@
 {
   "type": "chapter-divider",
   "chapter": "Foundations",
-  "image": "assets/images/blank-placeholder.webp",
+  "image": "assets/images/foundations.png",
   "items": [
     "Preface",
     "How to Use This Book",
     "Field Cooking Philosophy",
     "Calorie Density & Meal Design",
     "Ingredient Sourcing & Storage",
-    "Backcountry Meal Planning",
-    "Camp Kitchens",
-    "Fuel, Weight & Efficiency Tradeoffs",
-    "Weather & Altitude Considerations"
+    "Backcountry Meal Planning"
   ]
 }

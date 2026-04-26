@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Continuation — Var C: Ranger Handbook</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       VAR-C: RANGER HANDBOOK CONTINUATION
+       Design philosophy: Official field advisory document.
+       Each section looks like a classified advisory note —
+       formal, tabular, numbered. Troubleshooting in a two-
+       column problem/resolution table format. Dense with
+       information, but organized and authoritative.
+       Palette: #f2ecd8 (cream), #1a1a10 (ink), #3d4a1c (olive),
+                #8b7a30 (gold), #d6c99a (tan-border)
+    =================================================== */
+
+    .page.cont-rh {
+      background: #f2ecd8;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* ── Outer decorative border ── */
+    .crh-frame {
+      position: absolute;
+      inset: 24px;
+      border: 2px solid #3d4a1c;
+      pointer-events: none;
+    }
+
+    /* ── Green header band ── */
+    .crh-header {
+      background: #3d4a1c;
+      margin: 24px 24px 0;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .crh-header-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f2ecd8;
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .crh-header-ref {
+      font-size: 8.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(242,236,216,0.55);
+    }
+
+    /* ── Sub-header ── */
+    .crh-subheader {
+      margin: 0 24px;
+      background: rgba(61,74,28,0.1);
+      padding: 6px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #d6c99a;
+    }
+
+    .crh-subheader-text {
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #3d4a1c;
+    }
+
+    /* ── Main content ── */
+    .crh-content {
+      margin: 0 24px;
+      padding: 20px 28px;
+    }
+
+    /* Section header row */
+    .crh-section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      margin-top: 16px;
+    }
+
+    .crh-section-header:first-child {
+      margin-top: 0;
+    }
+
+    .crh-section-num {
+      background: #3d4a1c;
+      color: #f2ecd8;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .crh-section-title {
+      font-size: 8.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #3d4a1c;
+    }
+
+    .crh-section-line {
+      flex: 1;
+      height: 1px;
+      background: #d6c99a;
+    }
+
+    /* Advisory box for tips/tricks */
+    .crh-advisory {
+      background: rgba(61,74,28,0.05);
+      border: 1px solid #d6c99a;
+      border-left: 3px solid #3d4a1c;
+      margin-bottom: 2px;
+    }
+
+    .crh-advisory-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(214,201,154,0.5);
+    }
+
+    .crh-advisory-row:last-child {
+      border-bottom: none;
+    }
+
+    .crh-advisory-num {
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      color: #3d4a1c;
+      font-weight: 700;
+      min-width: 18px;
+      flex-shrink: 0;
+    }
+
+    .crh-advisory-text {
+      font-size: 11.5px;
+      color: #1a1a10;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Troubleshooting table */
+    .crh-trouble-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .crh-trouble-table thead tr {
+      background: rgba(61,74,28,0.12);
+      border-bottom: 2px solid #3d4a1c;
+    }
+
+    .crh-trouble-table th {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #3d4a1c;
+      padding: 5px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .crh-trouble-table td {
+      padding: 7px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(214,201,154,0.6);
+      line-height: 1.45;
+      color: #1a1a10;
+    }
+
+    .crh-trouble-table td.problem {
+      font-weight: 700;
+      width: 42%;
+      color: #2a3a4a;
+    }
+
+    /* Substitutions table */
+    .crh-subs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .crh-subs-table thead tr {
+      background: rgba(61,74,28,0.12);
+      border-bottom: 2px solid #3d4a1c;
+    }
+
+    .crh-subs-table th {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #3d4a1c;
+      padding: 5px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .crh-subs-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(214,201,154,0.6);
+      vertical-align: top;
+      line-height: 1.4;
+      color: #1a1a10;
+    }
+
+    .crh-subs-table td.original {
+      font-weight: 700;
+      width: 38%;
+      color: #1a1a10;
+    }
+
+    .crh-subs-table td.alternatives {
+      font-style: italic;
+      color: #3a3a2a;
+    }
+
+    /* Field notes bottom panel */
+    .crh-notes-panel {
+      margin-top: 14px;
+      background: #3d4a1c;
+      color: #f2ecd8;
+      padding: 10px 14px;
+    }
+
+    .crh-notes-label {
+      font-size: 7.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(242,236,216,0.6);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .crh-notes-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .crh-notes-list li {
+      font-size: 11.5px;
+      line-height: 1.5;
+      padding: 3px 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .crh-notes-list li::before {
+      content: '◆';
+      font-size: 7px;
+      margin-top: 5px;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    /* Footer band */
+    .crh-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      background: #f2ecd8;
+      border-top: 1px solid #d6c99a;
+      padding: 6px 4px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .crh-footer span {
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(61,74,28,0.6);
+    }
+
+    @media print {
+      .page.cont-rh { background: #f2ecd8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page cont-rh">
+
+    <div class="crh-frame"></div>
+
+    <!-- Header -->
+    <div class="crh-header">
+      <h1 class="crh-header-title">Classic Chili Mac — Field Reference Guide</h1>
+      <span class="crh-header-ref">Ref. R-14-FG</span>
+    </div>
+
+    <div class="crh-subheader">
+      <span class="crh-subheader-text">Advisory Notes · Performance Data · Substitution Index</span>
+      <span class="crh-subheader-text">One-Pot Hot Meals · Section 3</span>
+    </div>
+
+    <!-- Content -->
+    <div class="crh-content">
+
+      <!-- Tips -->
+      <div class="crh-section-header">
+        <span class="crh-section-num">§1</span>
+        <span class="crh-section-title">Performance Tips</span>
+        <div class="crh-section-line"></div>
+      </div>
+      <div class="crh-advisory">
+        <div class="crh-advisory-row">
+          <span class="crh-advisory-num">1.1</span>
+          <p class="crh-advisory-text">Pre-soak dried kidney beans for at least 10 minutes in cold water before cooking to reduce required simmer time.</p>
+        </div>
+        <div class="crh-advisory-row">
+          <span class="crh-advisory-num">1.2</span>
+          <p class="crh-advisory-text">Reduce fuel expenditure: bring to a full boil, then insulate pot in sleeping bag or pack cover for 10 minutes to complete cooking.</p>
+        </div>
+      </div>
+
+      <!-- Tricks -->
+      <div class="crh-section-header">
+        <span class="crh-section-num">§2</span>
+        <span class="crh-section-title">Preparation Techniques</span>
+        <div class="crh-section-line"></div>
+      </div>
+      <div class="crh-advisory">
+        <div class="crh-advisory-row">
+          <span class="crh-advisory-num">2.1</span>
+          <p class="crh-advisory-text">Layer cheese on top after mixing, replace lid for 1 minute — melts without stirring and prevents scorching.</p>
+        </div>
+        <div class="crh-advisory-row">
+          <span class="crh-advisory-num">2.2</span>
+          <p class="crh-advisory-text">Tomato powder substitutes 1:1 for paste, packs lighter, and dissolves more reliably above 8,000 ft elevation.</p>
+        </div>
+        <div class="crh-advisory-row">
+          <span class="crh-advisory-num">2.3</span>
+          <p class="crh-advisory-text">Scale to group use: double recipe in a 2-liter pot. Cook time remains constant.</p>
+        </div>
+      </div>
+
+      <!-- Troubleshooting -->
+      <div class="crh-section-header">
+        <span class="crh-section-num">§3</span>
+        <span class="crh-section-title">Troubleshooting</span>
+        <div class="crh-section-line"></div>
+      </div>
+      <table class="crh-trouble-table">
+        <thead>
+          <tr>
+            <th>Observed Problem</th>
+            <th>Recommended Resolution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="problem">Pasta still firm after 10 minutes</td>
+            <td>Add 1–2 oz water, cover pot, and insulate for 5 additional minutes. Do not apply additional heat.</td>
+          </tr>
+          <tr>
+            <td class="problem">Beans remain crunchy after cooking</td>
+            <td>Insufficient presoak time. For future use: soak overnight in sealed bag before packing.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Substitutions -->
+      <div class="crh-section-header">
+        <span class="crh-section-num">§4</span>
+        <span class="crh-section-title">Ingredient Substitution Index</span>
+        <div class="crh-section-line"></div>
+      </div>
+      <table class="crh-subs-table">
+        <thead>
+          <tr>
+            <th>Original Ingredient</th>
+            <th>Approved Substitutions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="original">Dehydrated ground beef</td>
+            <td class="alternatives">Dehydrated black beans (vegetarian); TVP; crumbled dried jerky</td>
+          </tr>
+          <tr>
+            <td class="original">Tomato paste</td>
+            <td class="alternatives">Tomato powder — 1:1 ratio, lighter, altitude-stable</td>
+          </tr>
+          <tr>
+            <td class="original">Macaroni</td>
+            <td class="alternatives">Ramen noodles, small pasta shells, or instant mashed potato</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Notes panel -->
+      <div class="crh-notes-panel">
+        <span class="crh-notes-label">Supplemental Field Notes</span>
+        <ul class="crh-notes-list">
+          <li>At elevations above 10,000 ft, add 2–3 minutes to all pasta cook times due to reduced boiling point.</li>
+          <li>Cold-soak fallback: given sufficient time (45–60 min), this meal can rehydrate without heat.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="crh-footer">
+      <span>Backcountry Cookbook</span>
+      <span>R-14-FG · Field Reference Guide</span>
+      <span>One-Pot · Hot Meals</span>
+    </div>
+
+  </div>
+</body>
+</html>
