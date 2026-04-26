@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Divider — Var B: Rugged Notebook</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       VAR-B: RUGGED NOTEBOOK — Full-bleed, weathered, worn-in
+       Design philosophy: Looks like it's been carried in a
+       pack. Aged parchment tones, high-contrast image, a
+       tilted notecard for contents, bold rough title treatment.
+       Palette: Dark brown (#231a0e), amber (#a84e1a),
+                parchment (#e8ddc8), ruled-card-yellow (#fdf0a8)
+    =================================================== */
+
+    .page.divider-rn {
+      background: #231a0e;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* ── Full-bleed background image with dark overlay ── */
+    .rn-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('../../assets/images/Backpacking_Stoves_Chapter.png');
+      background-size: cover;
+      background-position: center top;
+      filter: sepia(60%) contrast(1.1) brightness(0.48);
+    }
+
+    /* Graded vignette: heavy at edges, clear in center */
+    .rn-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 40%,
+          transparent 30%,
+          rgba(20, 10, 4, 0.72) 100%),
+        linear-gradient(to bottom,
+          rgba(20,10,4,0.5) 0%,
+          transparent 28%,
+          transparent 58%,
+          rgba(20,10,4,0.85) 100%);
+      z-index: 1;
+    }
+
+    /* ── Section eyebrow — top center ── */
+    .rn-eyebrow {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(232, 200, 140, 0.55);
+      z-index: 2;
+    }
+
+    /* ── Main title — large, bold, center-low ── */
+    .rn-title-block {
+      position: absolute;
+      bottom: 290px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .rn-title {
+      font-size: 68px;
+      font-weight: 700;
+      color: #e8ddc8;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px 0;
+      text-shadow: 0 3px 18px rgba(0,0,0,0.7);
+    }
+
+    /* Hand-drawn style rule: two offset lines */
+    .rn-title-rule {
+      width: 260px;
+      margin: 0 auto;
+      height: 4px;
+      background: #a84e1a;
+      box-shadow: 0 3px 0 rgba(168,78,26,0.4);
+    }
+
+    /* ── Notecard for chapter contents — tilted ── */
+    .rn-notecard {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.4deg);
+      width: 370px;
+      background-color: #fdf0a8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 25px,
+        #90b8d0 25px,
+        #90b8d0 27px
+      );
+      border-top: 5px solid #b03020;
+      box-shadow:
+        5px 8px 24px rgba(0,0,0,0.6),
+        0 2px 6px rgba(0,0,0,0.35);
+      overflow: visible;
+      z-index: 3;
+    }
+
+    .rn-notecard-heading {
+      font-style: italic;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #231a0e;
+      margin: 9px 16px 0;
+      padding: 0;
+      line-height: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rn-notecard-list {
+      list-style: none;
+      padding: 0 14px 10px 22px;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rn-notecard-list li {
+      font-size: 13px;
+      color: #231a0e;
+      line-height: 26px;
+    }
+
+    .rn-notecard-list li::before {
+      content: '— ';
+      color: #7a5a3a;
+    }
+
+    /* Folded corner tear effect */
+    .rn-notecard-corner {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, transparent 50%, #c9a83a 50%);
+      box-shadow: -2px -2px 5px rgba(0,0,0,0.28);
+    }
+
+    /* Tape strip on card */
+    .rn-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 20px;
+      background: rgba(200, 185, 130, 0.55);
+      border: 1px solid rgba(160, 145, 100, 0.4);
+      z-index: 4;
+    }
+
+    @media print {
+      .rn-bg {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page divider-rn">
+
+    <div class="rn-bg"></div>
+    <div class="rn-vignette"></div>
+
+    <p class="rn-eyebrow">Backcountry Cookbook · Section Three · Cook Systems</p>
+
+    <div class="rn-title-block">
+      <h1 class="rn-title">Backpacking<br>Stoves</h1>
+      <div class="rn-title-rule"></div>
+    </div>
+
+    <!-- Contents notecard -->
+    <div class="rn-notecard">
+      <div class="rn-tape"></div>
+      <p class="rn-notecard-heading">In this section:</p>
+      <ul class="rn-notecard-list">
+        <li>Stove Types &amp; Selection</li>
+        <li>Boil-Only Systems</li>
+        <li>Simmering Techniques</li>
+        <li>Pan-Frying in the Field</li>
+        <li>Making an Alcohol Stove</li>
+      </ul>
+      <div class="rn-notecard-corner"></div>
+    </div>
+
+  </div>
+</body>
+</html>

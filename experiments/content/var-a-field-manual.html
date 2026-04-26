@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Content — Var A: Field Manual</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       VAR-A: FIELD MANUAL CONTENT PAGE
+       Design philosophy: High-density reference with strong
+       typographic hierarchy. Clean single-column layout with
+       a narrow margin gutter. Section headings use thin rules.
+       Callouts are minimal strips. Tables are ruled-only.
+       Pull-quotes stand out through size and italic weight.
+       Pagination feels intentional — never orphan content.
+       Palette: #f5f4ef (page), #1a1917 (ink), #1e3a2f (accent),
+                #cdd4c8 (rule), #e8ede8 (callout-bg)
+    =================================================== */
+
+    .page.content-fm {
+      background: #f5f4ef;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 0;
+    }
+
+    /* ── Page header strip (above content) ── */
+    .cfm-page-header {
+      padding: 14px 52px 12px;
+      border-bottom: 2px solid #1e3a2f;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: #f5f4ef;
+    }
+
+    .cfm-page-section {
+      font-size: 8.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #1e3a2f;
+    }
+
+    .cfm-page-title-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1917;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Main content area ── */
+    .cfm-content {
+      padding: 28px 52px 44px;
+    }
+
+    /* Chapter title (h1) */
+    .cfm-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1917;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 6px 0;
+    }
+
+    .cfm-title-rule {
+      width: 48px;
+      height: 3px;
+      background: #1e3a2f;
+      margin-bottom: 18px;
+    }
+
+    /* Intro paragraph — larger, lead text */
+    .cfm-intro {
+      font-size: 14.5px;
+      color: #2a2a27;
+      line-height: 1.62;
+      margin: 0 0 20px 0;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #cdd4c8;
+    }
+
+    /* Regular paragraph */
+    .cfm-para {
+      font-size: 13px;
+      color: #2a2a27;
+      line-height: 1.65;
+      margin: 0 0 14px 0;
+    }
+
+    /* Section heading */
+    .cfm-h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1917;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin: 22px 0 4px 0;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #cdd4c8;
+    }
+
+    /* Callout: note */
+    .cfm-callout {
+      margin: 14px 0;
+      padding: 11px 16px;
+      border-left: 3px solid #1e3a2f;
+      background: #ecede8;
+      font-size: 12.5px;
+      font-style: italic;
+      color: #2a2a27;
+      line-height: 1.55;
+    }
+
+    .cfm-callout.warning {
+      border-left-color: #a86a1a;
+      background: rgba(168,106,26,0.07);
+    }
+
+    /* Pull quote */
+    .cfm-quote {
+      margin: 20px -10px;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-style: italic;
+      color: #1e3a2f;
+      line-height: 1.4;
+      text-align: center;
+      border-top: 2px solid #1e3a2f;
+      border-bottom: 2px solid #1e3a2f;
+    }
+
+    /* Bullet list */
+    .cfm-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px 0;
+    }
+
+    .cfm-list li {
+      font-size: 13px;
+      color: #2a2a27;
+      line-height: 1.55;
+      padding: 4px 0 4px 18px;
+      position: relative;
+      border-bottom: 1px solid rgba(205,212,200,0.4);
+    }
+
+    .cfm-list li::before {
+      content: '↗';
+      position: absolute;
+      left: 0;
+      font-size: 10px;
+      color: #1e3a2f;
+      top: 7px;
+    }
+
+    /* Checklist */
+    .cfm-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px 0;
+    }
+
+    .cfm-checklist li {
+      font-size: 13px;
+      color: #2a2a27;
+      line-height: 1.5;
+      padding: 4px 0 4px 22px;
+      position: relative;
+      border-bottom: 1px solid rgba(205,212,200,0.4);
+    }
+
+    .cfm-checklist li::before {
+      content: '□';
+      position: absolute;
+      left: 0;
+      font-size: 13px;
+      color: #1e3a2f;
+      top: 4px;
+    }
+
+    /* Data table */
+    .cfm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin: 0 0 16px 0;
+    }
+
+    .cfm-table thead tr {
+      border-bottom: 2px solid #1e3a2f;
+    }
+
+    .cfm-table th {
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1e3a2f;
+      padding: 5px 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .cfm-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #cdd4c8;
+      color: #1a1917;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    .cfm-table td:first-child {
+      font-weight: 700;
+    }
+
+    /* Two-column grid for paired content */
+    .cfm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cfm-grid-cell {
+      padding: 12px;
+      background: rgba(30,58,47,0.04);
+      border-top: 2px solid #1e3a2f;
+    }
+
+    .cfm-grid-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a1917;
+      margin: 0 0 5px 0;
+    }
+
+    .cfm-grid-text {
+      font-size: 12px;
+      color: #2a2a27;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Page number */
+    .cfm-page-num {
+      position: absolute;
+      bottom: 22px;
+      right: 52px;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: #8a8a84;
+    }
+
+    @media print {
+      .page.content-fm { background: #f5f4ef; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page content-fm">
+
+    <!-- Page header -->
+    <div class="cfm-page-header">
+      <span class="cfm-page-section">Foundations · Field Philosophy</span>
+      <span class="cfm-page-title-header">Backcountry Cookbook</span>
+    </div>
+
+    <!-- Content -->
+    <div class="cfm-content">
+
+      <h1 class="cfm-title">Field Cooking Philosophy</h1>
+      <div class="cfm-title-rule"></div>
+
+      <p class="cfm-intro">
+        Backcountry cooking is not about replicating a home kitchen — it is about making deliberate
+        tradeoffs between weight, fuel, time, nutrition, and morale. The goal is not perfection,
+        but consistency and reliability in the field.
+      </p>
+
+      <p class="cfm-para">
+        Every decision — what you carry, how you cook, and what you eat — should support your
+        overall objective for the trip. A weekend hike, a multi-day trek, and a survival scenario
+        all demand different approaches, even if they use similar tools.
+      </p>
+
+      <h2 class="cfm-h2">The Core Tradeoffs</h2>
+
+      <table class="cfm-table">
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>What It Gains</th>
+            <th>What It Costs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Lightweight</td><td>Faster movement, less fatigue</td><td>Reduced food variety and comfort</td></tr>
+          <tr><td>Calorie Density</td><td>Sustained energy output</td><td>Often less fresh or appealing meals</td></tr>
+          <tr><td>Fuel Efficiency</td><td>Longer cooking capability</td><td>More planning, limited techniques</td></tr>
+          <tr><td>Speed</td><td>Less downtime, simpler routine</td><td>Less flavor and complexity</td></tr>
+          <tr><td>Morale</td><td>Better mental state, enjoyment</td><td>Extra weight, fuel, and prep time</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cfm-callout">
+        There is no universally "correct" setup — only what works best for your specific trip, environment, and personal tolerance for discomfort.
+      </div>
+
+      <h2 class="cfm-h2">Cook System Alignment</h2>
+      <ul class="cfm-list">
+        <li>Boil-only systems pair best with dehydrated or instant meals</li>
+        <li>Simmer-capable stoves enable sauces and layered cooking</li>
+        <li>Frying setups require additional fuel and stable cookware</li>
+        <li>Cold meal strategies eliminate fuel but reduce variety</li>
+      </ul>
+
+      <div class="cfm-grid">
+        <div class="cfm-grid-cell">
+          <p class="cfm-grid-heading">Efficiency-Focused</p>
+          <p class="cfm-grid-text">Minimal cooking, fast meals, strict fuel control. Ideal for long-distance or high-output trips.</p>
+        </div>
+        <div class="cfm-grid-cell">
+          <p class="cfm-grid-heading">Experience-Focused</p>
+          <p class="cfm-grid-text">Richer meals, more techniques, higher morale. Ideal for basecamps or shorter trips.</p>
+        </div>
+      </div>
+
+      <div class="cfm-callout warning">
+        Overcomplicating your food system is one of the fastest ways to waste fuel and time in the field.
+      </div>
+
+      <p class="cfm-quote">"The best field cooking system is the one that keeps you fueled, efficient, and mentally sharp when it matters most."</p>
+
+    </div>
+
+    <span class="cfm-page-num">8</span>
+
+  </div>
+</body>
+</html>

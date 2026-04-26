@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Content — Var C: Ranger Handbook</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       VAR-C: RANGER HANDBOOK CONTENT PAGE
+       Design philosophy: Vintage U.S. Ranger / park-service
+       field manual circa 1950s. Wide outer rule border like
+       an official government publication. Serif headings with
+       small-cap section labels. Numbered sections use a
+       hanging-indent stamp style. Tables are double-ruled.
+       The callout block is a shaded "FIELD NOTE" stamp.
+       Pull-quotes use an ornamental rule above/below.
+       Palette: #f8f3e6 (ivory), #1e1a10 (ink), #4a3728 (brown),
+                #8b6b3d (gold-brown), #e4d9c0 (pale-bg)
+    =================================================== */
+
+    @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
+
+    .page.content-rh {
+      background: #f8f3e6;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* ── Outer border frame ── */
+    .crh-frame {
+      position: absolute;
+      inset: 14px;
+      border: 2px solid #4a3728;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .crh-frame::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 0.75px solid #8b6b3d;
+    }
+
+    /* ── Page header ── */
+    .crh-header {
+      padding: 24px 52px 0;
+      text-align: center;
+    }
+
+    .crh-header-super {
+      font-size: 7.5px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #8b6b3d;
+      border-top: 1.5px solid #4a3728;
+      border-bottom: 1px solid #8b6b3d;
+      padding: 5px 0;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .crh-header-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: #1e1a10;
+      line-height: 1.06;
+      margin: 16px 0 0;
+      letter-spacing: -0.01em;
+    }
+
+    .crh-header-subtitle {
+      font-size: 13px;
+      color: #4a3728;
+      font-style: italic;
+      margin: 6px 0 0;
+      letter-spacing: 0.03em;
+    }
+
+    .crh-divider-ornament {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 0;
+      justify-content: center;
+    }
+    .crh-divider-ornament .line {
+      flex: 1;
+      height: 1px;
+      background: #8b6b3d;
+    }
+    .crh-divider-ornament .diamond {
+      width: 6px;
+      height: 6px;
+      background: #4a3728;
+      transform: rotate(45deg);
+    }
+
+    /* ── Body ── */
+    .crh-body {
+      padding: 20px 56px 28px;
+    }
+
+    /* Numbered section heading */
+    .crh-section {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 20px 0 8px;
+    }
+
+    .crh-section-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #8b6b3d;
+      line-height: 1;
+      min-width: 28px;
+      padding-top: 2px;
+    }
+
+    .crh-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e1a10;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      line-height: 1.2;
+      padding-top: 7px;
+      border-bottom: 1px solid #8b6b3d;
+      flex: 1;
+      padding-bottom: 4px;
+    }
+
+    .crh-p {
+      font-size: 10.5px;
+      color: #1e1a10;
+      line-height: 1.68;
+      margin: 0 0 11px;
+      text-align: justify;
+      text-indent: 1.5em;
+    }
+    .crh-p:first-of-type {
+      text-indent: 0;
+    }
+
+    /* Drop-cap first paragraph after title */
+    .crh-dropcap::first-letter {
+      font-size: 3.4em;
+      font-weight: 700;
+      float: left;
+      line-height: 0.8;
+      margin: 4px 6px 0 0;
+      color: #4a3728;
+    }
+
+    /* Pull-quote */
+    .crh-quote {
+      border-top: 2px solid #4a3728;
+      border-bottom: 2px solid #4a3728;
+      margin: 20px 36px;
+      padding: 14px 0 12px;
+      text-align: center;
+    }
+
+    .crh-quote-mark {
+      font-size: 36px;
+      line-height: 0.5;
+      color: #8b6b3d;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .crh-quote-text {
+      font-size: 13px;
+      font-style: italic;
+      color: #1e1a10;
+      line-height: 1.5;
+    }
+
+    .crh-quote-attr {
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b6b3d;
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* Field Note callout */
+    .crh-fieldnote {
+      background: #e4d9c0;
+      border: 1.5px solid #8b6b3d;
+      padding: 14px 18px;
+      margin: 18px 0;
+      position: relative;
+    }
+
+    .crh-fieldnote::before {
+      content: 'FIELD NOTE';
+      position: absolute;
+      top: -9px;
+      left: 14px;
+      background: #e4d9c0;
+      font-size: 7.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #4a3728;
+      font-weight: 700;
+      padding: 0 6px;
+      border: 1px solid #8b6b3d;
+    }
+
+    .crh-fieldnote-text {
+      font-size: 10px;
+      color: #1e1a10;
+      line-height: 1.6;
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* Two-col list */
+    .crh-list-cols {
+      columns: 2;
+      column-gap: 28px;
+      margin: 10px 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .crh-list-cols li {
+      font-size: 10px;
+      color: #1e1a10;
+      line-height: 1.6;
+      padding: 2px 0 2px 14px;
+      position: relative;
+      break-inside: avoid;
+    }
+
+    .crh-list-cols li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #8b6b3d;
+      font-size: 8px;
+      top: 4px;
+    }
+
+    /* Double-ruled table */
+    .crh-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 10px;
+    }
+
+    .crh-table caption {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8b6b3d;
+      text-align: left;
+      padding-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .crh-table thead tr {
+      border-top: 2px solid #1e1a10;
+      border-bottom: 1px solid #1e1a10;
+    }
+
+    .crh-table thead th {
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #4a3728;
+      padding: 6px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .crh-table tbody tr {
+      border-bottom: 0.5px solid #c4b49a;
+    }
+
+    .crh-table tbody tr:last-child {
+      border-bottom: 2px solid #1e1a10;
+    }
+
+    .crh-table td {
+      padding: 5px 10px;
+      color: #1e1a10;
+      line-height: 1.5;
+    }
+
+    .crh-table td.label {
+      font-weight: 700;
+      color: #4a3728;
+    }
+
+    /* ── Page footer ── */
+    .crh-footer {
+      position: absolute;
+      bottom: 26px;
+      left: 52px;
+      right: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #8b6b3d;
+      padding-top: 7px;
+    }
+
+    .crh-footer-left {
+      font-size: 7.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b6b3d;
+    }
+
+    .crh-footer-page {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4a3728;
+    }
+
+    .crh-footer-right {
+      font-size: 7.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b6b3d;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== PAGE 1 ===== -->
+<div class="page content-rh">
+  <div class="crh-frame"></div>
+
+  <header class="crh-header">
+    <div class="crh-header-super">Backcountry Field Handbook &nbsp;·&nbsp; Foundations of Camp Cooking &nbsp;·&nbsp; Section II</div>
+    <h1 class="crh-header-title">Cooking Without a Kitchen</h1>
+    <p class="crh-header-subtitle">Practical Systems for Open-Terrain Food Preparation</p>
+    <div class="crh-divider-ornament">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <div class="crh-body">
+
+    <div class="crh-section">
+      <span class="crh-section-num">1</span>
+      <span class="crh-section-title">The Field Cook's Mandate</span>
+    </div>
+
+    <p class="crh-p crh-dropcap">The backcountry cook operates under constraints unknown in any kitchen. No countertop, no controlled flame, no running rinse water. Every tool must serve multiple purposes. Every fire is subject to conditions. Every meal must succeed or the endeavor suffers — energy, morale, and schedule all depend on it.</p>
+
+    <p class="crh-p">This is not hardship. This is craft. The finest backcountry meals are not diminished by their setting but defined by it. A proper stew finished in a Dutch oven buried in coals exceeds most restaurant fare. The constraints, once accepted, become the method.</p>
+
+    <div class="crh-fieldnote">
+      <p class="crh-fieldnote-text">Every open-fire cook should understand the difference between direct heat, radiant heat, and retained heat. Dutch oven cooking uses all three simultaneously. Mastery of heat application eliminates most camp cooking failures.</p>
+    </div>
+
+    <div class="crh-section">
+      <span class="crh-section-num">2</span>
+      <span class="crh-section-title">Equipment Selection Doctrine</span>
+    </div>
+
+    <p class="crh-p">Weight and function are in permanent tension. The following framework resolves the most common selection errors:</p>
+
+    <ul class="crh-list-cols">
+      <li>Cast iron holds heat but punishes the unprepared carrier</li>
+      <li>Titanium is light; it conducts heat unevenly at low flame</li>
+      <li>Stainless steel: the durable compromise for base camp</li>
+      <li>Aluminum distributes heat well; avoid acidic foods</li>
+      <li>White-gas stoves perform above 10,000 ft reliably</li>
+      <li>Canister stoves degrade in cold; prewarm in clothing</li>
+      <li>Windscreens reduce fuel consumption by 25–40%</li>
+      <li>A lid is not optional — it is a lid and a skillet both</li>
+    </ul>
+
+    <div class="crh-quote">
+      <span class="crh-quote-mark">"</span>
+      <p class="crh-quote-text">The best camp cook I ever knew carried less than anyone else and fed more people better than all of them. He understood that method outweighs equipment — always.</p>
+      <span class="crh-quote-attr">— Field Notes, Cascade Backcountry Patrol, Season 7</span>
+    </div>
+
+  </div>
+
+  <footer class="crh-footer">
+    <span class="crh-footer-left">Foundations · Field Cooking</span>
+    <span class="crh-footer-page">14</span>
+    <span class="crh-footer-right">Backcountry Cookbook</span>
+  </footer>
+</div>
+
+<!-- ===== PAGE 2 ===== -->
+<div class="page content-rh">
+  <div class="crh-frame"></div>
+
+  <header class="crh-header">
+    <div class="crh-header-super">Backcountry Field Handbook &nbsp;·&nbsp; Foundations of Camp Cooking &nbsp;·&nbsp; Section II (continued)</div>
+    <div class="crh-divider-ornament" style="margin-top:12px;">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <div class="crh-body">
+
+    <div class="crh-section">
+      <span class="crh-section-num">3</span>
+      <span class="crh-section-title">Heat Source Classification</span>
+    </div>
+
+    <p class="crh-p crh-dropcap">Not all fire is the same. The field cook who treats every heat source identically will over-burn, under-heat, and waste fuel in equal measure. The classification below is drawn from practical field experience across four stove categories and open-fire method.</p>
+
+    <table class="crh-table">
+      <caption>Heat Source Reference — Field Classification</caption>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Max Temp</th>
+          <th>Control</th>
+          <th>Best For</th>
+          <th>Limitations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">White Gas</td>
+          <td>High</td>
+          <td>Excellent</td>
+          <td>High altitude, cold weather</td>
+          <td>Pump maintenance required</td>
+        </tr>
+        <tr>
+          <td class="label">Canister (LPG)</td>
+          <td>Med–High</td>
+          <td>Good</td>
+          <td>Backpacking, 3-season</td>
+          <td>Degrades below 20°F</td>
+        </tr>
+        <tr>
+          <td class="label">Alcohol</td>
+          <td>Low–Med</td>
+          <td>Poor</td>
+          <td>Ultralight boiling</td>
+          <td>Wind sensitive; no simmer</td>
+        </tr>
+        <tr>
+          <td class="label">Wood Fire</td>
+          <td>Variable</td>
+          <td>Skill-based</td>
+          <td>Base camp, Dutch oven</td>
+          <td>Regulations, moisture dependent</td>
+        </tr>
+        <tr>
+          <td class="label">Coal Bed</td>
+          <td>Sustained</td>
+          <td>Radiant</td>
+          <td>Buried cooking, slow roast</td>
+          <td>Requires 45+ min prep time</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="crh-section">
+      <span class="crh-section-num">4</span>
+      <span class="crh-section-title">Fuel Planning Standards</span>
+    </div>
+
+    <p class="crh-p">Fuel failure is the most preventable camp cooking error. The following planning standards assume two cooked meals and two hot beverage preparations per person per day:</p>
+
+    <ul class="crh-list-cols">
+      <li>White gas: 0.5–0.75 fl oz per person/day at sea level</li>
+      <li>Canister (110g): supports 2 people × 3 days typical</li>
+      <li>Altitude penalty: add 20% above 8,000 ft</li>
+      <li>Cold penalty: add 30% below 25°F ambient</li>
+      <li>Wind penalty: 15–25% without effective windscreen</li>
+      <li>Soak/no-cook meals reduce fuel by up to 60%</li>
+      <li>Always carry a second ignition source (waterproof)</li>
+      <li>Practice cold-starts before departure, not at camp</li>
+    </ul>
+
+    <div class="crh-fieldnote">
+      <p class="crh-fieldnote-text">A cold soak strategy eliminates dependence on fuel entirely for appropriate recipes. Combined with one hot meal per day, a single 110g canister comfortably supports one person for 5–6 days in moderate conditions.</p>
+    </div>
+
+  </div>
+
+  <footer class="crh-footer">
+    <span class="crh-footer-left">Foundations · Field Cooking</span>
+    <span class="crh-footer-page">15</span>
+    <span class="crh-footer-right">Backcountry Cookbook</span>
+  </footer>
+</div>
+
+</body>
+</html>
