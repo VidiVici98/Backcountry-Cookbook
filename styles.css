@@ -422,6 +422,7 @@ header h1 {
   display: block;
   width: 816px;
   height: auto;
+  transform: translateY(-65px);
 }
 /* TITLE OVERLAY */
 .title {
@@ -1586,7 +1587,8 @@ header h1 {
 .chapter-divider--sidebar-layout .cds-sidebar {
   width: 200px;
   flex-shrink: 0;
-  background: #1a1208;
+  background-image: url('assets/images/leather.jpg');
+  background-size: 40% 130%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1594,17 +1596,7 @@ header h1 {
   padding: 48px 0;
   position: relative;
   overflow: hidden;
-}
-
-/* Faint parchment texture wash over the dark panel */
-.chapter-divider--sidebar-layout .cds-sidebar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('/assets/images/parchment.png');
-  background-size: cover;
-  opacity: 0.04;
-  pointer-events: none;
+  border-right: 4px solid #15151599;
 }
 
 /* Gold top cap rule on the sidebar */
@@ -1615,14 +1607,14 @@ header h1 {
   left: 36px;
   right: 36px;
   height: 1px;
-  background: rgba(200, 168, 112, 0.45);
+  background: rgba(200, 168, 112, 0.85);
 }
 
 /* Decorative separator lines (top + bottom of title area) */
 .chapter-divider--sidebar-layout .cds-separator {
   width: 50%;
   height: 1px;
-  background: rgba(200, 168, 112, 0.40);
+  background: rgba(200, 168, 112, 0.95);
   flex-shrink: 0;
   position: relative;
   z-index: 1;
@@ -1630,15 +1622,13 @@ header h1 {
 
 /* "Chapter X" small label — vertical tiny-caps near the top */
 .chapter-divider--sidebar-layout .cds-chapter-label {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.44em;
+  font-size: 18pt;
+  font-weight: bolder;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(200, 168, 112, 0.55);
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  transform: rotate(180deg);
+  color: rgba(200, 168, 112, 0.95);
   position: relative;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
   z-index: 1;
 }
 
@@ -1686,7 +1676,7 @@ header h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 36px 40px 0;
+  padding: 36px 0;
 }
 
 /* Image container — prevents layout shifts from transparent padding */
@@ -1694,20 +1684,18 @@ header h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: 400px;
   width: 100%;
 }
 
 /* Hero sketch image */
 .chapter-divider--sidebar-layout .cds-image {
-  max-height: 380px;
-  max-width: 100%;
   height: auto;
-  width: auto;
+  width: 100%;
   display: block;
   object-fit: contain;
   opacity: 0.82;
   filter: sepia(15%) contrast(0.92) brightness(1.04);
+  transform: translateY(-90px);
 }
 
 /* Subtle horizontal rule below the hero image */

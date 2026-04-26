@@ -1,11 +1,7 @@
 {
-  "type": "chapter-divider",
-  "design": "field-journal",
-  "chapter": "Make-Ahead Meals",
-  "image": "assets/images/blank-placeholder.webp",
-  "items": [
-    "Make-Ahead Philosophy",
-    "Home Dehydration",
-    "Planning For Fuel & Water Usage"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/3-make-ahead.png",
+    "alt": "Make-Ahead Meals Chapter Divider"
+  }
 }

@@ -577,30 +577,17 @@
       position: absolute;
       left: 0; top: 0; bottom: 0;
       width: 258px;
-      background: #1a1208;
+      background-image: url('../../assets/images/leather.jpg');
+      background-size: 1% 1%;
+      background-position: left bottom;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 52px 0;
+      padding: 0;
       overflow: hidden;
     }
-    .sp-left::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url('../../assets/images/parchment.png');
-      background-size: cover;
-      opacity: 0.04;
-      pointer-events: none;
-    }
-    .sp-left::after {
-      content: '';
-      position: absolute;
-      top: 36px; left: 40px; right: 40px;
-      height: 1px;
-      background: rgba(200,168,112,0.45);
-    }
+
     .sp-left-bottom-rule {
       position: absolute;
       bottom: 36px; left: 40px; right: 40px;

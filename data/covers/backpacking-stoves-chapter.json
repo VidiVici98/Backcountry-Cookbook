@@ -1,12 +1,7 @@
 {
-  "type": "chapter-divider",
-  "chapter": "Backpacking Stoves",
-  "image": "assets/images/jetboil.png",
-  "items": [
-    "Types of Backpacking Stoves",
-    "DIY Alcohol Stove",
-    "Boil-Only Cooking",
-    "Simmer Cooking Techniques",
-    "Pan Frying & Searing"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/5-backpacking-stoves.png",
+    "alt": "Backpacking Stoves Chapter Divider"
+  }
 }

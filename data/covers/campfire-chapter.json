@@ -1,12 +1,7 @@
 {
-  "type": "chapter-divider",
-  "design": "campfire-dark",
-  "chapter": "Campfire Cooking",
-  "image": "assets/images/Campfire_Cooking_Chapter.png",
-  "items": [
-    "Fire Safety & Ethics",
-    "Mastering Fire Building",
-    "Cooking Over Coals",
-    "Dutch Ovens & Fire Baking"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/5-campfire.png",
+    "alt": "Campfire Cooking Chapter Divider"
+  }
 }

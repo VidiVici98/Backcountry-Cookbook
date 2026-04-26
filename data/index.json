@@ -16,11 +16,11 @@
     "type": "chapter-divider",
     "file": "data/covers/foundations-chapter.json",
     "title": "Foundations"
-  },
+  },  
   {
-    "type": "chapter-divider",
-    "file": "data/covers/camp-kitchens-chapter.json",
-    "title": "Camp Kitchens"
+    "type": "cover",
+    "file": "data/covers/foundations-chapter.json",
+    "title": "Foundations"
   },
   {
     "type": "content",
@@ -53,6 +53,16 @@
     "title": "Backcountry Meal Planning"
   },
   {
+    "type": "chapter-divider",
+    "file": "data/covers/camp-kitchens-chapter.json",
+    "title": "Camp Kitchens"
+  },
+  {
+    "type": "cover",
+    "file": "data/covers/camp-kitchens-chapter.json",
+    "title": "Camp Kitchens"
+  },
+  {
     "type": "content",
     "file": "data/content/foundations/cook-systems.json",
     "title": "Camp Kitchens"
@@ -73,8 +83,8 @@
     "title": "Make-Ahead Meals"
   },
   {
-    "type": "chapter-cover",
-    "file": "",
+    "type": "cover",
+    "file": "data/covers/make-ahead-chapter.json",
     "title": "Make-Ahead Meals"
   },
   {
@@ -114,13 +124,13 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/stoveless-chapter.json",
-    "title": "Stoveless Cooking"
-  },
-  {
-    "type": "chapter-divider",
     "file": "data/covers/stoveless-chapter-sidebar.json",
-    "title": "Stoveless Cooking — Sidebar Layout"
+    "title": "Stoveless Cooking"
+  },  
+  {
+    "type": "cover",
+    "file": "data/covers/stoveless-chapter-sidebar.json",
+    "title": "Stoveless Cooking"
   },
   {
     "type": "recipe",
@@ -174,12 +184,12 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/backpacking-stoves-chapter.json",
+    "file": "data/covers/backpacking-stoves-chapter-sidebar.json",
     "title": "Backpacking Stoves"
   },
   {
     "type": "cover",
-    "file": "data/covers/backpacking-stoves.json",
+    "file": "data/covers/backpacking-stoves-chapter.json",
     "title": "Backpacking Stoves"
   },
   {
@@ -313,12 +323,12 @@
     "title": "Trail Fudge"
   },
   {
-    "type": "chapter-divider",
-    "file": "data/covers/campfire-chapter.json",
-    "title": "Campfire Cooking"
-  },
-  {
     "type": "cover",
+    "file": "data/covers/campfire-cooking.json",
+    "title": "Campfire Cooking"
+  },  
+  {
+    "type": "chapter-divider",
     "file": "data/covers/campfire-cooking.json",
     "title": "Campfire Cooking"
   },
@@ -429,12 +439,12 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/water-safety-chapter.json",
+    "file": "data/covers/water-safety-chapter-sidebar.json",
     "title": "Water Safety"
   },
   {
-    "type": "chapter-cover",
-    "file": "data/covers/water-chapter.json",
+    "type": "cover",
+    "file": "data/covers/water-safety-chapter-sidebar.json",
     "title": "Water Safety"
   },
   {
@@ -451,6 +461,16 @@
     "type": "content",
     "file": "data/content/water/field-hygiene.json",
     "title": "Field Hygiene & Sanitation"
+  },
+    {
+    "type": "chapter-divider",
+    "file": "data/covers/appendix.json",
+    "title": "Appendix"
+  },
+    {
+    "type": "cover",
+    "file": "data/covers/appendix.json",
+    "title": "Appendix"
   },
   {
     "type": "reference",

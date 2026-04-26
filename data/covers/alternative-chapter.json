@@ -1,12 +1,7 @@
 {
-  "type": "chapter-divider",
-  "design": "wanted-poster",
-  "chapter": "Advanced & Alternative Cooking Methods",
-  "image": "assets/images/blank-placeholder.webp",
-  "items": [
-    "Smoking & Drying",
-    "Solar Cooking",
-    "Field Dehydration",
-    "Sprouts & Microgreens"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/7-alt-cooking.png",
+    "alt": "Alternative Cooking Chapter Divider"
+  }
 }

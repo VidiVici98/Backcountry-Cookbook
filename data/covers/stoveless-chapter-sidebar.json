@@ -1,15 +1,7 @@
 {
-  "type": "chapter-divider",
-  "layout": "sidebar",
-  "chapter": "Stoveless Cooking",
-  "chapterLabel": "Chapter Four",
-  "image": "assets/images/soak-jar.png",
-  "quote": "Sometimes the best meals need no flame at all.",
-  "items": [
-    "Piña Colada Energy Balls",
-    "Chia Pudding",
-    "Cold Soak Smoothie",
-    "Pizza Wraps",
-    "Almost Instant Cheesecake"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/4-stoveless.png",
+    "alt": "Backpacking Stoves Chapter Divider"
+  }
 }
