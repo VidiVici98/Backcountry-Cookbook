@@ -1451,12 +1451,12 @@ header h1 {
   position: absolute;
   inset: 0;
   margin: 10%;
-  margin-bottom: 35%;
+  margin-bottom: 15%;
+  margin-right: 15%;
   border: 8px solid #222222;
   box-shadow: -2px 4px 3px hsla(30, 55%, 15%);
   border-radius: 20px;
 }
-/* Large prominent chapter title — upper portion of the page */
 .cd-title {
   position: absolute;
   top: 50%;
@@ -1469,14 +1469,13 @@ header h1 {
   color: #111;
   text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.95);
   z-index: 2;
-  /* Prevent page-break-after:avoid from bleeding into print */
   break-after: auto;
   page-break-after: auto;
 }
 .cd-title::after {
   content: '';
   display: block;
-  width: 115%;
+  width: 105%;
   height: 6px;
   background: linear-gradient(75deg, #151515, #252525);
   border-radius: 3px;
@@ -1484,19 +1483,19 @@ header h1 {
   margin-top: 2px;
   margin-left: -10px;
 }
-/* Foreground hero image — anchored to the bottom-right of the page */
 .cd-image {
   position: absolute;
   top: 8%;
-  left: 10%;
-  right: 10%;
-  width: 75%;
+  left: 15%;
+  right: 15%;
+  width: 70%;
   height: auto;
-  object-fit: contain;
+  padding: 20px;
+  object-fit:contain;
   object-position: bottom right;
   z-index: 1;
+  opacity: .8;
 }
-/* "In this chapter:" panel — bottom-left, notecard style */
 .cd-contents-card {
   position: absolute;
   top: 63%;
@@ -1509,7 +1508,7 @@ header h1 {
   background-repeat: no-repeat;
   background-position: center;
   padding: 8px;
-    z-index: 3;
+  z-index: 3;
   overflow: visible;
   transform: rotate(5deg);
   box-shadow: 6px 3px 8px rgba(0, 0, 0, 0.85);
@@ -1542,3 +1541,26 @@ header h1 {
 .cd-contents-list li:last-child {
   border-bottom: none;
 }
+
+    .ip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #1e3a2f;
+      border-radius: 2px;
+      padding: 4px 9px;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1e3a2f;
+    }
+
+    .ip-tag svg {
+      width: 12px;
+      height: 12px;
+      stroke: #1e3a2f;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }

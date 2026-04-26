@@ -1,17 +1,12 @@
 {
   "type": "chapter-divider",
   "chapter": "Stoveless Cooking",
-  "image": "assets/images/blank-placeholder.webp",
+  "image": "assets/images/soak-jar.png",
   "items": [
     "Pina Colada Energy Balls",
     "Chia Pudding",
     "Cold Soak Smoothie",
     "Pizza Wraps",
-    "Ramen Pad Thai",
-    "Almost Instant Cheesecake",
-    "Bean Burrito",
-    "Ramen Carbonara",
-    "Garlic Parmesan Ramen",
-    "Jerky Noodles"
+    "Almost Instant Cheesecake"
   ]
 }

@@ -82,7 +82,7 @@ function renderRecipe(data, template) {
       const tags = normalizeArray(tagsRaw).map(t => safeString(t)).filter(t => t.length > 0);
       tags.forEach(tag => {
         const span = document.createElement('span');
-        span.className = 'tag-item';
+        span.className = 'ip-tag';
         span.textContent = tag;
         heroTagsContainer.appendChild(span);
       });
