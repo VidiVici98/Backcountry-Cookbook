@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Icon System — Experiment</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* ===================================================
+       ICON SYSTEM EXPERIMENT
+       Purpose: Test a minimal, functional SVG icon set for
+       backcountry cookbook use. Icons are inline SVG, line-
+       style, 20×20 viewBox. Tests three contexts:
+         A. Reference grid (all icons labeled)
+         B. Inline recipe metadata usage
+         C. Section divider accent usage
+       Palette matches field manual palette for reference:
+       #1e3a2f (dark green), #3a6b4e (mid), #1a1917 (ink)
+    =================================================== */
+
+    .page.icons-page {
+      background: #f5f4ef;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 44px 52px;
+    }
+
+    /* ── Page section header ── */
+    .ip-heading {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1917;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .ip-sub {
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #3a6b4e;
+      margin: 0 0 24px;
+    }
+
+    .ip-rule {
+      border: none;
+      border-top: 1.5px solid #1e3a2f;
+      margin: 0 0 24px;
+    }
+
+    /* ── Section label ── */
+    .ip-section-label {
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #1e3a2f;
+      font-weight: 700;
+      margin: 0 0 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #cdd4c8;
+    }
+
+    /* ── Icon reference grid ── */
+    .ip-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin: 0 0 28px;
+    }
+
+    .ip-icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ip-icon-cell svg {
+      width: 32px;
+      height: 32px;
+      stroke: #1a1917;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ip-icon-label {
+      font-size: 7.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #5a5a55;
+      text-align: center;
+    }
+
+    /* ── Context B: metadata strip ── */
+    .ip-meta-strip {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: #eaede8;
+      border-radius: 2px;
+      padding: 10px 16px;
+      margin: 0 0 28px;
+    }
+
+    .ip-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ip-meta-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: #1e3a2f;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .ip-meta-item span {
+      font-size: 9.5px;
+      color: #1a1917;
+      letter-spacing: 0.04em;
+    }
+
+    .ip-meta-sep {
+      width: 1px;
+      height: 16px;
+      background: #c0c9bc;
+    }
+
+    /* ── Context C: tag-style icons ── */
+    .ip-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 28px;
+    }
+
+    .ip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #1e3a2f;
+      border-radius: 2px;
+      padding: 4px 9px;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1e3a2f;
+    }
+
+    .ip-tag svg {
+      width: 12px;
+      height: 12px;
+      stroke: #1e3a2f;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Context D: size comparison ── */
+    .ip-sizes {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      margin: 0 0 8px;
+    }
+
+    .ip-size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ip-size-item svg {
+      stroke: #1a1917;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ip-size-item span {
+      font-size: 7.5px;
+      color: #888;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Notes column ── */
+    .ip-notes {
+      font-size: 9.5px;
+      color: #3a3a35;
+      line-height: 1.65;
+      border-left: 2px solid #cdd4c8;
+      padding-left: 14px;
+      margin: 0;
+    }
+
+    .ip-notes strong {
+      color: #1a1917;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page icons-page">
+
+  <h1 class="ip-heading">Icon System — Functional Reference Set</h1>
+  <p class="ip-sub">Experiment · Line-style · 20×20 viewBox · SVG inline</p>
+  <hr class="ip-rule">
+
+  <!-- Section A: Full reference grid -->
+  <p class="ip-section-label">A — Complete Icon Set (all categories)</p>
+  <div class="ip-grid">
+
+    <!-- Flame / fire -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><path d="M10 2c0 4-5 5-5 9a5 5 0 0010 0c0-4-3-5-3-8a4 4 0 01-2-1z"/><path d="M10 14a2 2 0 010-4"/></svg>
+      <span class="ip-icon-label">Fire</span>
+    </div>
+
+    <!-- Canister stove -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><rect x="6" y="11" width="8" height="5" rx="1"/><rect x="8" y="8" width="4" height="3" rx="0.5"/><line x1="5" y1="16" x2="15" y2="16"/><path d="M8 8c0-2 1-4 2-5 1 1 2 3 2 5"/></svg>
+      <span class="ip-icon-label">Stove</span>
+    </div>
+
+    <!-- Pot / cookware -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><path d="M5 8h10v5a2 2 0 01-2 2H7a2 2 0 01-2-2V8z"/><line x1="5" y1="8" x2="15" y2="8"/><line x1="3" y1="8" x2="5" y2="8"/><line x1="15" y1="8" x2="17" y2="8"/><path d="M8 6V5M12 6V5"/></svg>
+      <span class="ip-icon-label">Cookware</span>
+    </div>
+
+    <!-- Water drop -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><path d="M10 3L5 11a5 5 0 0010 0L10 3z"/></svg>
+      <span class="ip-icon-label">Water</span>
+    </div>
+
+    <!-- Thermometer / temp -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><rect x="9" y="3" width="2" height="9" rx="1"/><circle cx="10" cy="14" r="2.5"/><line x1="12" y1="6" x2="14" y2="6"/><line x1="12" y1="9" x2="14" y2="9"/></svg>
+      <span class="ip-icon-label">Temp</span>
+    </div>
+
+    <!-- Clock / time -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><polyline points="10 6 10 10 13 12"/></svg>
+      <span class="ip-icon-label">Time</span>
+    </div>
+
+    <!-- Person / servings -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="2.5"/><path d="M5 17c0-3 2-5 5-5s5 2 5 5"/></svg>
+      <span class="ip-icon-label">Serves</span>
+    </div>
+
+    <!-- Pack / gear -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><rect x="6" y="5" width="8" height="11" rx="1.5"/><path d="M8 5V4a2 2 0 014 0v1"/><line x1="8" y1="9" x2="12" y2="9"/></svg>
+      <span class="ip-icon-label">Pack Weight</span>
+    </div>
+
+    <!-- Mountain / altitude -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><polyline points="2 16 8 6 11 11 13 8 18 16"/><line x1="2" y1="16" x2="18" y2="16"/></svg>
+      <span class="ip-icon-label">Altitude</span>
+    </div>
+
+    <!-- Leaf / vegetarian -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><path d="M5 15c1-4 4-7 10-9-1 6-4 9-10 9z"/><line x1="5" y1="15" x2="10" y2="10"/></svg>
+      <span class="ip-icon-label">Vegetarian</span>
+    </div>
+
+    <!-- Sun / drying / dehydrate -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><line x1="10" y1="4" x2="10" y2="2"/><line x1="10" y1="18" x2="10" y2="16"/><line x1="4" y1="10" x2="2" y2="10"/><line x1="18" y1="10" x2="16" y2="10"/><line x1="5.5" y1="5.5" x2="4" y2="4"/><line x1="16" y1="16" x2="14.5" y2="14.5"/><line x1="14.5" y1="5.5" x2="16" y2="4"/><line x1="4" y1="16" x2="5.5" y2="14.5"/></svg>
+      <span class="ip-icon-label">Dehydrate</span>
+    </div>
+
+    <!-- No-cook / cold soak -->
+    <div class="ip-icon-cell">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><line x1="5" y1="5" x2="15" y2="15"/><path d="M10 7v3l2 2"/></svg>
+      <span class="ip-icon-label">No Cook</span>
+    </div>
+
+  </div>
+
+  <!-- Section B: Inline metadata strip -->
+  <p class="ip-section-label">B — Inline Recipe Metadata (16px, practical usage)</p>
+  <div class="ip-meta-strip">
+    <div class="ip-meta-item">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><polyline points="10 6 10 10 13 12"/></svg>
+      <span>25 min</span>
+    </div>
+    <div class="ip-meta-sep"></div>
+    <div class="ip-meta-item">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="2.5"/><path d="M5 17c0-3 2-5 5-5s5 2 5 5"/></svg>
+      <span>Serves 2</span>
+    </div>
+    <div class="ip-meta-sep"></div>
+    <div class="ip-meta-item">
+      <svg viewBox="0 0 20 20"><rect x="6" y="11" width="8" height="5" rx="1"/><rect x="8" y="8" width="4" height="3" rx="0.5"/><line x1="5" y1="16" x2="15" y2="16"/><path d="M8 8c0-2 1-4 2-5 1 1 2 3 2 5"/></svg>
+      <span>Stove</span>
+    </div>
+    <div class="ip-meta-sep"></div>
+    <div class="ip-meta-item">
+      <svg viewBox="0 0 20 20"><rect x="6" y="5" width="8" height="11" rx="1.5"/><path d="M8 5V4a2 2 0 014 0v1"/><line x1="8" y1="9" x2="12" y2="9"/></svg>
+      <span>340 cal/serving</span>
+    </div>
+    <div class="ip-meta-sep"></div>
+    <div class="ip-meta-item">
+      <svg viewBox="0 0 20 20"><polyline points="2 16 8 6 11 11 13 8 18 16"/><line x1="2" y1="16" x2="18" y2="16"/></svg>
+      <span>Works above 10,000 ft</span>
+    </div>
+  </div>
+
+  <!-- Section C: Tag-style icons -->
+  <p class="ip-section-label">C — Tag-style icons (8px labels, border treatment)</p>
+  <div class="ip-tags">
+    <span class="ip-tag">
+      <svg viewBox="0 0 20 20"><path d="M5 15c1-4 4-7 10-9-1 6-4 9-10 9z"/><line x1="5" y1="15" x2="10" y2="10"/></svg>
+      Vegetarian
+    </span>
+    <span class="ip-tag">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><line x1="5" y1="5" x2="15" y2="15"/><path d="M10 7v3l2 2"/></svg>
+      No Cook
+    </span>
+    <span class="ip-tag">
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><polyline points="10 6 10 10 13 12"/></svg>
+      Quick Prep
+    </span>
+    <span class="ip-tag">
+      <svg viewBox="0 0 20 20"><path d="M10 2c0 4-5 5-5 9a5 5 0 0010 0c0-4-3-5-3-8a4 4 0 01-2-1z"/></svg>
+      Fire Required
+    </span>
+    <span class="ip-tag">
+      <svg viewBox="0 0 20 20"><path d="M5 8h10v5a2 2 0 01-2 2H7a2 2 0 01-2-2V8z"/><line x1="5" y1="8" x2="15" y2="8"/><line x1="3" y1="8" x2="5" y2="8"/><line x1="15" y1="8" x2="17" y2="8"/></svg>
+      Dutch Oven
+    </span>
+    <span class="ip-tag">
+      <svg viewBox="0 0 20 20"><path d="M10 3L5 11a5 5 0 0010 0L10 3z"/></svg>
+      Water-Heavy
+    </span>
+  </div>
+
+  <!-- Section D: Size comparison -->
+  <p class="ip-section-label">D — Icon sizes (12 / 16 / 20 / 28px) — Flame shown</p>
+  <div class="ip-sizes">
+    <div class="ip-size-item">
+      <svg width="12" height="12" viewBox="0 0 20 20" stroke-width="1.5"><path d="M10 2c0 4-5 5-5 9a5 5 0 0010 0c0-4-3-5-3-8a4 4 0 01-2-1z"/></svg>
+      <span>12px</span>
+    </div>
+    <div class="ip-size-item">
+      <svg width="16" height="16" viewBox="0 0 20 20" stroke-width="1.75"><path d="M10 2c0 4-5 5-5 9a5 5 0 0010 0c0-4-3-5-3-8a4 4 0 01-2-1z"/></svg>
+      <span>16px</span>
+    </div>
+    <div class="ip-size-item">
+      <svg width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5"><path d="M10 2c0 4-5 5-5 9a5 5 0 0010 0c0-4-3-5-3-8a4 4 0 01-2-1z"/></svg>
+      <span>20px</span>
+    </div>
+    <div class="ip-size-item">
+      <svg width="28" height="28" viewBox="0 0 20 20" stroke-width="1.25"><path d="M10 2c0 4-5 5-5 9a5 5 0 0010 0c0-4-3-5-3-8a4 4 0 01-2-1z"/></svg>
+      <span>28px</span>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <p class="ip-notes" style="margin-top:18px;">
+    <strong>Usage guidance:</strong> Icons are inline SVG only — no sprite sheet, no font-based icons.
+    All icons use <code>stroke</code>, not <code>fill</code>, for legibility at small sizes.
+    Recommended sizes: 12px (callout inline), 16px (metadata strip), 20px (section accents), 28px+ (decorative).
+    Never use icons as primary navigation or content — they augment scanning, not replace labels.
+    All icons should appear alongside a visible text label except in the metadata strip context.
+  </p>
+
+</div>
+</body>
+</html>
