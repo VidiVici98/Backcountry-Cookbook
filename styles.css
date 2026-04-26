@@ -1560,3 +1560,185 @@ header h1 {
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+/* ============================================================
+   CHAPTER DIVIDER — SIDEBAR LAYOUT VARIANT
+   All styles scoped to .chapter-divider--sidebar-layout.
+   Two-column layout: narrow dark sidebar (left) + parchment
+   main content area (right). Title rotated to run bottom-to-top
+   along the sidebar spine.
+   ============================================================ */
+
+/* Override base chapter-divider-page layout for sidebar variant */
+.page.chapter-divider-page.chapter-divider--sidebar-layout {
+  display: flex;
+  flex-direction: row;
+  background-image: none;
+  overflow: hidden;
+}
+
+/* Disable the decorative border frame from the default layout */
+.page.chapter-divider-page.chapter-divider--sidebar-layout::after {
+  display: none;
+}
+
+/* ── Sidebar: left dark column ── */
+.chapter-divider--sidebar-layout .cds-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: #1a1208;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Faint parchment texture wash over the dark panel */
+.chapter-divider--sidebar-layout .cds-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/parchment.png');
+  background-size: cover;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* Gold top cap rule on the sidebar */
+.chapter-divider--sidebar-layout .cds-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: 36px;
+  right: 36px;
+  height: 1px;
+  background: rgba(200, 168, 112, 0.45);
+}
+
+/* Decorative separator lines (top + bottom of title area) */
+.chapter-divider--sidebar-layout .cds-separator {
+  width: 50%;
+  height: 1px;
+  background: rgba(200, 168, 112, 0.40);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* "Chapter X" small label — vertical tiny-caps near the top */
+.chapter-divider--sidebar-layout .cds-chapter-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: rgba(200, 168, 112, 0.55);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  position: relative;
+  z-index: 1;
+}
+
+/* Wrapper that centres the rotated title within the sidebar */
+.chapter-divider--sidebar-layout .cds-title-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Chapter title rotated to run bottom-to-top (reading upward) */
+.chapter-divider--sidebar-layout .cds-title {
+  font-style: italic;
+  font-weight: normal;
+  font-size: 52px;
+  line-height: 1;
+  color: #f2ede0;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  margin: 0;
+  transform: rotate(-90deg);
+}
+
+/* ── Main content: right parchment panel ── */
+.chapter-divider--sidebar-layout .cds-main {
+  flex: 1;
+  background-color: #f2ede0;
+  background-image: url('/assets/images/parchment.png');
+  background-size: cover;
+  background-position: right center;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Image zone — fills the upper portion of the main area */
+.chapter-divider--sidebar-layout .cds-image-zone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 40px 0;
+}
+
+/* Image container — prevents layout shifts from transparent padding */
+.chapter-divider--sidebar-layout .cds-image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 400px;
+  width: 100%;
+}
+
+/* Hero sketch image */
+.chapter-divider--sidebar-layout .cds-image {
+  max-height: 380px;
+  max-width: 100%;
+  height: auto;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  opacity: 0.82;
+  filter: sepia(15%) contrast(0.92) brightness(1.04);
+}
+
+/* Subtle horizontal rule below the hero image */
+.chapter-divider--sidebar-layout .cds-image-divider {
+  border: none;
+  border-top: 1.5px solid rgba(26, 20, 16, 0.22);
+  width: calc(100% - 80px);
+  margin: 18px auto 0;
+  flex-shrink: 0;
+}
+
+/* Notecard — reuses cd-contents-card visuals, repositioned for this layout */
+.chapter-divider--sidebar-layout .cds-notecard {
+  position: absolute;
+  top: 57%;
+  left: 4%;
+  width: 88%;
+  transform: rotate(2deg);
+}
+
+/* Optional quote — small italic text below the notecard */
+.chapter-divider--sidebar-layout .cds-quote {
+  position: absolute;
+  bottom: 14px;
+  left: 40px;
+  right: 40px;
+  font-style: italic;
+  font-size: 11px;
+  color: rgba(61, 43, 24, 0.55);
+  text-align: center;
+  margin: 0;
+  z-index: 2;
+  line-height: 1.5;
+}
