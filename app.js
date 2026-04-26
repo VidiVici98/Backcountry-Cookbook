@@ -529,6 +529,47 @@ function renderSectionDivider(data) {
   }
   return page;
 }
+function renderChapterDivider(data, derivedItems) {
+  const page = document.createElement('section');
+  page.className = 'page chapter-divider-page';
+  // Large chapter title
+  const titleEl = document.createElement('h1');
+  titleEl.className = 'cd-title';
+  titleEl.textContent = safeString(data.chapter);
+  page.appendChild(titleEl);
+  // Foreground/hero image
+  const imageSrc = safeString(data.image);
+  if (imageSrc) {
+    const img = document.createElement('img');
+    img.className = 'cd-image';
+    img.src = imageSrc;
+    img.alt = safeString(data.chapter);
+    page.appendChild(img);
+  }
+  // "In this chapter:" contents panel
+  // Prefer auto-derived items from manifest; fall back to data.items array.
+  const items = (derivedItems && derivedItems.length > 0)
+    ? derivedItems
+    : normalizeArray(data.items).map(i => safeString(i)).filter(Boolean);
+  if (items.length > 0) {
+    const card = document.createElement('div');
+    card.className = 'cd-contents-card';
+    const label = document.createElement('p');
+    label.className = 'cd-contents-label';
+    label.textContent = 'In this chapter:';
+    card.appendChild(label);
+    const ul = document.createElement('ul');
+    ul.className = 'cd-contents-list';
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = safeString(item);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    page.appendChild(card);
+  }
+  return page;
+}
 function renderContent(data) {
   const PAGE_HEIGHT = 970;
   const SAFETY_BUFFER = 60;
@@ -712,6 +753,7 @@ async function initManifestRender() {
     else if (entry.type === 'content') pageStructure.push({ type: 'content', file: entry.file, title: entry.title });
     else if (entry.type === 'reference') pageStructure.push({ type: 'reference', title: entry.title });
     else if (entry.type === 'section-divider') pageStructure.push({ type: 'section-divider', file: entry.file, title: entry.title });
+    else if (entry.type === 'chapter-divider') pageStructure.push({ type: 'chapter-divider', file: entry.file, title: entry.title });
   }
   book.innerHTML = '';
   const renderedContent = [];
@@ -750,6 +792,22 @@ async function initManifestRender() {
     if (entry.type === 'section-divider') {
       const data = await loadJSON(entry.file);
       if (data) el = renderSectionDivider(data);
+    }
+    if (entry.type === 'chapter-divider') {
+      const data = await loadJSON(entry.file);
+      if (data) {
+        // Derive child entries from the manifest: collect all 'content' entries
+        // that follow this chapter-divider until the next chapter-level boundary.
+        const entryIdx = pageStructure.indexOf(entry);
+        const derivedItems = [];
+        for (let k = entryIdx + 1; k < pageStructure.length; k++) {
+          const next = pageStructure[k];
+          if (next.type === 'chapter-cover' || next.type === 'chapter-divider' ||
+              next.type === 'cover' || next.type === 'section-divider') break;
+          if (next.type === 'content') derivedItems.push(next.title);
+        }
+        el = renderChapterDivider(data, derivedItems);
+      }
     }
     if (el) {
       const pages = getAllPages(el);
@@ -803,7 +861,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
     if (entry.type === 'recipe') continue; // Skip recipes
     if (entry.type === 'continuation') continue; // Skip continuation pages
     if (entry.type === 'reference') continue; // Skip reference
-    if (entry.type === 'chapter-cover' || entry.type === 'section-divider') {
+    if (entry.type === 'chapter-cover' || entry.type === 'section-divider' || entry.type === 'chapter-divider') {
       // Start new chapter
       currentChapter = {
         title: entry.title,

@@ -13,8 +13,8 @@
     "title": "Table of Contents (Page 2)"
   },
   {
-    "type": "chapter-cover",
-    "file": "",
+    "type": "chapter-divider",
+    "file": "data/covers/foundations-chapter.json",
     "title": "Foundations"
   },
   {
