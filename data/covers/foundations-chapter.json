@@ -1,16 +1,7 @@
 {
-  "type": "chapter-divider",
-  "layout": "sidebar",
-  "chapter": "Foundations",
-  "chapterLabel": "Chapter I",
-  "image": "assets/images/foundations.png",
-  "quote": "Great backcountry meals start with a strong foundation.",
-  "items": [
-    "Preface",
-    "How to Use This Book",
-    "Field Cooking Philosophy",
-    "Calorie Density & Meal Design",
-    "Ingredient Sourcing & Storage",
-    "Backcountry Meal Planning"
-  ]
+  "type": "cover",
+  "image": {
+    "src": "assets/images/1-foundation.png",
+    "alt": "Foundations Section Divider"
+  }
 }
