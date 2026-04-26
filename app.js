@@ -586,10 +586,6 @@ function renderChapterDividerSidebarLayout(data, items) {
   if (items.length > 0) {
     const card = document.createElement('div');
     card.className = 'cd-contents-card cds-notecard';
-    const label = document.createElement('p');
-    label.className = 'cd-contents-label';
-    label.textContent = '';
-    card.appendChild(label);
     const ul = document.createElement('ul');
     ul.className = 'cd-contents-list';
     items.forEach(item => {
@@ -598,7 +594,7 @@ function renderChapterDividerSidebarLayout(data, items) {
       ul.appendChild(li);
     });
     card.appendChild(ul);
-    // Folded corner decoration
+    // Folded corner decoration — shared .sd-notecard-corner component class
     const corner = document.createElement('div');
     corner.className = 'sd-notecard-corner';
     card.appendChild(corner);
