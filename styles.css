@@ -935,32 +935,6 @@ header h1 {
   font-size: 16px;
   color: #222;
 }
-/* UNUSED - safe to remove after verification: .ref-grid, .ref-card,
-   .ref-card-title, and .ref-card-value are not present in the reference guide
-   HTML (index.html) and are not created by app.js. Remove unless a card-grid
-   layout is planned for the reference page.
-.ref-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.ref-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 12px;
-  background: hsl(35, 35%, 70%);
-}
-.ref-card-title {
-  font-weight: 600;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-.ref-card-value {
-  font-size: 14px;
-  color: #111827;
-}
-*/
 /* ============================================================
    VARIATION SECTION — WORN PAPER CARD WITH TAPE
    Looks like a handwritten recipe card stuck to the page:
@@ -972,33 +946,29 @@ header h1 {
   position: relative;
   margin: var(--space-lg) 64px var(--space-md) 44px;
   padding: 0;
+  background-color: #f4ecda;   /* Foxed aged paper — slightly more browned than fresh cream */
+  background-image: radial-gradient(
+                      ellipse 110% 105% at 50% 50%,
+                      transparent 52%,
+                      rgba(55,32,5,0.13) 100%
+                    ),/* Edge vignette — worn, handled paper is always darker at the margins */
+                    repeating-linear-gradient(
+                      to bottom,
+                      transparent,
+                      transparent 22px,
+                      rgba(140,105,45,0.17) 22px,
+                      rgba(140,105,45,0.17) 23px
+                    ),    /* Amber printed rules — recipe card ledger lines */
 
-  /* Foxed aged paper — slightly more browned than fresh cream */
-  background-color: #f4ecda;
-  background-image:
-    /* Edge vignette — worn, handled paper is always darker at the margins */
-    radial-gradient(
-      ellipse 110% 105% at 50% 50%,
-      transparent 52%,
-      rgba(55,32,5,0.13) 100%
-    ),
-    /* Amber printed rules — recipe card ledger lines */
-    repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 22px,
-      rgba(140,105,45,0.17) 22px,
-      rgba(140,105,45,0.17) 23px
-    ),
-    /* Diagonal paper-fibre grain — barely perceptible, just enough     
-       to read as physical paper rather than a flat digital surface */
+   
     repeating-linear-gradient(
       128deg,
       transparent,
       transparent 2px,
       rgba(0,0,0,0.014) 2px,
       rgba(0,0,0,0.014) 3px
-    );
+    ); /* Diagonal paper-fibre grain — barely perceptible, just enough     
+       to read as physical paper rather than a flat digital surface */
 
   border: 1px solid rgba(120,90,35,0.26);
   border-top: none; /* tape covers and replaces the top edge */
