@@ -402,14 +402,13 @@ header h1 {
   page-break-inside: avoid;
 }
 .hero img {
-  width: 50%;
-  height: 325px;
+  display: block;
+  width: 100%;
+  height: 300px;
   object-fit: cover;
-  left: 50%;
-  transform: translateX(50%);
+  object-position: center center;
   border: none;
   background: transparent;
-  overflow-x: visible;
 }
 .page.cover-template {
   padding: 0;
