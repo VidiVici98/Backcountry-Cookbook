@@ -1402,34 +1402,7 @@ header h1 {
   --color-callout-warning-bg: hsl(34, 10%, 98%);
   --color-callout-warning-border: #b85c1c;
 }
-/* RENDER STATUS BAR */
-/* UNUSED - safe to remove after verification: app.js calls
-   getElementById('render-status') but no element with id="render-status" exists
-   in index.html. setRenderStatus() silently no-ops. Either add
-   <div id="render-status" class="render-status"> to index.html, or remove these
-   rules and the setRenderStatus() function.
-.render-status {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  padding: 8px 14px;
-  border-radius: 4px;
-  font-family: monospace;
-  font-size: 13px;
-  z-index: 9999;
-  pointer-events: none;
-}
-.render-status--loading {
-  background: #fff3cd;
-  color: #856404;
-  border: 1px solid #ffc107;
-}
-.render-status--ready {
-  background: #d1e7dd;
-  color: #0a3622;
-  border: 1px solid #198754;
-}
-*/
+
 .page-title {
   font-size: var(--step-3);
   font-weight: 700;
@@ -1894,14 +1867,6 @@ header h1 {
 .variation-section + .variation-section {
   margin-top: var(--space-sm);
 }
-/* UNUSED - safe to remove after verification: .continuation-section.force-break
-   is not applied anywhere in app.js. Add the class in renderContinuationPage()
-   when a section must start on a new page.
-.continuation-section.force-break {
-  break-before: page;
-  page-break-before: always;
-}
-*/
 .variation-section .block {
   margin-bottom: var(--space-sm);
 }
