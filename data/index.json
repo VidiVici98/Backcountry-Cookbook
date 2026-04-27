@@ -14,7 +14,6 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/foundations-chapter.json",
     "title": "Foundations"
   },  
   {
@@ -54,7 +53,6 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/camp-kitchens-chapter.json",
     "title": "Camp Kitchens"
   },
   {
@@ -79,7 +77,6 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/make-ahead-chapter.json",
     "title": "Make-Ahead Meals"
   },
   {
@@ -124,7 +121,6 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/stoveless-chapter-sidebar.json",
     "title": "Stoveless Cooking"
   },  
   {
@@ -184,7 +180,6 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/backpacking-stoves-chapter-sidebar.json",
     "title": "Backpacking Stoves"
   },
   {
@@ -324,12 +319,11 @@
   },
   {
     "type": "cover",
-    "file": "data/covers/campfire-cooking.json",
+    "file": "data/covers/campfire-chapter.json",
     "title": "Campfire Cooking"
   },  
   {
     "type": "chapter-divider",
-    "file": "data/covers/campfire-cooking.json",
     "title": "Campfire Cooking"
   },
   {
@@ -409,11 +403,10 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/alternative-chapter.json",
     "title": "Advanced & Alternative Cooking Methods"
   },
   {
-    "type": "chapter-cover",
+    "type": "cover",
     "file": "data/covers/alternative-cooking.json",
     "title": "Advanced & Alternative Cooking Methods"
   },
@@ -439,7 +432,6 @@
   },
   {
     "type": "chapter-divider",
-    "file": "data/covers/water-safety-chapter-sidebar.json",
     "title": "Water Safety"
   },
   {
@@ -464,7 +456,6 @@
   },
     {
     "type": "chapter-divider",
-    "file": "data/covers/appendix.json",
     "title": "Appendix"
   },
     {

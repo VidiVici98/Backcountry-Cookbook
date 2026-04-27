@@ -131,6 +131,12 @@ function renderRecipe(data, template) {
   if (variation && (variation.content || variation.changes)) {
     const variationSection = document.createElement('div');
     variationSection.className = 'variation-section';
+    const tapeEl = document.createElement('img');
+    tapeEl.className = 'variation-tape';
+    tapeEl.src = '/assets/images/tape.png';
+    tapeEl.setAttribute('alt', '');
+    tapeEl.setAttribute('aria-hidden', 'true');
+    variationSection.appendChild(tapeEl);
     const varTitle = document.createElement('h3');
     varTitle.className = 'variation-section-title';
     varTitle.textContent = sanitizeText(variation.title || 'Variation');

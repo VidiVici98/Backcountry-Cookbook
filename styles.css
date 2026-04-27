@@ -346,6 +346,7 @@ ol {
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
+  filter: saturate(1.5) contrast(.75) sepia(20%);
 }
 
 .page-group {
@@ -423,6 +424,7 @@ header h1 {
   width: 816px;
   height: auto;
   transform: translateY(-65px);
+  filter: saturate(.5) contrast(1.25) brightness(1.1);
 }
 /* TITLE OVERLAY */
 .title {
@@ -577,26 +579,137 @@ header h1 {
   content: url("/assets/icons/water.svg");
 }
 
-/* RIGHT SIDE BOX */
+/* ============================================================
+   RIGHT SIDE BOX — PREMIUM LINED NOTECARD
+   Authentic yellow paper stock, vivid ink-blue ruled lines,
+   three spiral-binding hole punches punched through the left
+   margin, red top stripe, red margin rule, circled step numbers
+   in the gutter, and a creased dog-ear corner fold.
+   ============================================================ */
 .right {
-  border: 1px solid #999;
-  padding: 15px;
+  position: relative;
+  border: none;
+  border-top: 6px solid #c0392b;
+  padding: 10px 22px 30px 50px;
   font-size: var(--step-0);
-  background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
-  box-shadow: 1px 3px 4px #666;
-  padding-bottom: 0px;
-  padding-top: 4px;
+  /* Authentic notecard yellow — matches the scanned notecard.png palette */
+  background-color: #fef08a;
+  background-image:
+    /* ① Three spiral-binding holes punched through the left margin.
+          Each circle: transparent core → dark punch rim → soft halo. */
+    radial-gradient(circle at 17px 18px,
+      transparent 4px,
+      rgba(0,0,0,0.30) 4px, rgba(0,0,0,0.12) 6.5px,
+      transparent 8px),
+    radial-gradient(circle at 17px 52px,
+      transparent 4px,
+      rgba(0,0,0,0.30) 4px, rgba(0,0,0,0.12) 6.5px,
+      transparent 8px),
+    radial-gradient(circle at 17px 86px,
+      transparent 4px,
+      rgba(0,0,0,0.30) 4px, rgba(0,0,0,0.12) 6.5px,
+      transparent 8px),
+    /* ② Solid ink-blue ruled lines — matches the notecard.png line colour */
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 25px,
+      #8ab4d4 25px,
+      #8ab4d4 27px
+    ),
+    /* ③ Very subtle diagonal paper grain for tactile depth */
+    repeating-linear-gradient(
+      125deg,
+      transparent,
+      transparent 1.5px,
+      rgba(0,0,0,0.022) 1.5px,
+      rgba(0,0,0,0.022) 2.5px
+    );
+  /* Layered shadow: crisp contact shadow + deep ambient lift +
+     inner highlight along the top edge for a slight paper curl */
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.10),
+    3px 6px 18px rgba(0,0,0,0.36),
+    7px 13px 32px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.45);
+  overflow: hidden;
   margin-top: -21px;
 }
-.right ul {
-  padding-left: 15px;
-  list-style-position: inside;
-  list-style-type: square;
+
+/* Red left-margin rule — the vertical line that separates the
+   binding-hole gutter from the writing area on a real notecard */
+.right::before {
+  content: '';
+  position: absolute;
+  left: 35px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(192,57,43,0.52);
 }
+
+/* Dog-ear corner fold — the crease reveals a slightly darker
+   underside of the paper with a soft cast shadow above it */
+.right::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  /* Fold shadow fades from near the crease to transparent,
+     then the exposed underside is a richer amber-gold */
+  background: linear-gradient(
+    225deg,
+    rgba(0,0,0,0.14) 0%,
+    rgba(0,0,0,0.04) 44%,
+    transparent 50%,
+    #cba820 50%,
+    #e8cc48 100%
+  );
+  box-shadow: -2px -2px 7px rgba(0,0,0,0.16);
+}
+
+.right ul {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: steps;
+  margin: 0;
+}
+
 .right ul li {
-  line-height: 1.7;
+  counter-increment: steps;
+  position: relative;
+  padding-left: 26px;
+  line-height: 1.65;
+  margin-bottom: var(--space-sm);
+  color: #1a1208;
+  padding-top: 2px;
+}
+
+/* Circled step number — sits in the narrow gutter between the
+   red margin rule and the body text, like a teacher's annotation */
+.right ul li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(192,57,43,0.52);
+  border-radius: 50%;
+  background: rgba(192,57,43,0.09);
+  font-size: 9px;
+  font-weight: 700;
+  color: #c0392b;
+  text-align: center;
+  line-height: 14px;
+  font-family: Georgia, serif;
+}
+
+.right ul li:last-child {
   margin-bottom: 0;
-  padding-top: 10px;
 }
 /* NOTE */
 .note {
@@ -796,44 +909,202 @@ header h1 {
 }
 */
 /* ============================================================
-   VARIATION SECTION (inline on recipe page)
+   VARIATION SECTION — WORN PAPER CARD WITH TAPE
+   Looks like a handwritten recipe card stuck to the page:
+   aged foxed cream stock, hand-placed at a slight angle,
+   tape.png anchoring the top edge, deep asymmetric cast shadow
+   (light from upper-left), and amber-ruled paper lines.
    ============================================================ */
 .variation-section {
-  margin: var(--space-md) 100px var(--space-md) 40px;
-  padding: 10px 24px;
-  background: linear-gradient(15deg, hsl(50, 50%, 80%), hsl(45, 50%, 82%), hsl(50, 55%, 80%));
-  box-shadow: 1px 3px 4px #666;
-  border: 1px solid #999;
+  position: relative;
+  margin: var(--space-lg) 64px var(--space-md) 44px;
+  padding: 0;
+
+  /* Foxed aged paper — slightly more browned than fresh cream */
+  background-color: #f4ecda;
+  background-image:
+    /* Edge vignette — worn, handled paper is always darker at the margins */
+    radial-gradient(
+      ellipse 110% 105% at 50% 50%,
+      transparent 52%,
+      rgba(55,32,5,0.13) 100%
+    ),
+    /* Amber printed rules — recipe card ledger lines */
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 22px,
+      rgba(140,105,45,0.17) 22px,
+      rgba(140,105,45,0.17) 23px
+    ),
+    /* Diagonal paper-fibre grain — barely perceptible, just enough     
+       to read as physical paper rather than a flat digital surface */
+    repeating-linear-gradient(
+      128deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.014) 2px,
+      rgba(0,0,0,0.014) 3px
+    );
+
+  border: 1px solid rgba(120,90,35,0.26);
+  border-top: none; /* tape covers and replaces the top edge */
+
+  /* Asymmetric shadow: strong on right/bottom, lighter on the left.
+     This is what makes a physical card feel truly lifted off the page. */
+  box-shadow:
+    -2px 2px 4px rgba(0,0,0,0.10),
+    4px 8px 20px rgba(0,0,0,0.34),
+    10px 18px 44px rgba(0,0,0,0.14),
+    inset 0 0 28px rgba(0,0,0,0.025);
+
+  overflow: visible; /* tape img extends above the card's top edge */
   font-size: var(--step--1, 0.875em);
   line-height: 1.5;
+
+  /* Hand-placed — counter-clockwise lean, pivoting from top-left */
+  transform: rotate(-1.4deg);
+  transform-origin: top left;
+
   break-inside: avoid;
   page-break-inside: avoid;
 }
-.variation-section-title {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-style: italic;
-  font-weight: bold;
-  color: #222;
-  text-shadow: 1px 1px 2px #666;  
-  margin-bottom: 4px;
-  padding-bottom: 4px;
-  border-bottom: 2px groove #66666650;
+
+/* Tape strip anchoring the card to the page.
+   Positioned off-centre so it looks hand-applied, not mechanically
+   centred. Extends 18px above the card border into the page surface. */
+.variation-tape {
+  position: absolute;
+  top: -17px;
+  left: 28%;
+  width: 118px;
+  height: auto;
+  display: block;
+  /* Tilt opposes the card's own rotation slightly — tape applied
+     at a different moment than the card was placed */
+  transform: rotate(3.2deg);
+  transform-origin: center center;
+  /* Faded, slightly cloudy old tape */
+  opacity: 0.86;
+  filter: saturate(0.55) brightness(1.10) contrast(0.95);
+  z-index: 10;
+  pointer-events: none;
 }
+
+/* Inset top shadow — the dark strip just below where the tape
+   holds the card down, simulating the card edge curling slightly */
+.variation-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.07) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Bottom-right crumple shadow — the far corner of a hand-placed card
+   lifts slightly, casting a small crescent shadow beneath it */
+.variation-section::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: -6px;
+  width: 60px;
+  height: 14px;
+  background: radial-gradient(
+    ellipse 80% 100% at 80% 50%,
+    rgba(0,0,0,0.14) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Header band — deep sienna, printed category-tab look */
+.variation-section-title {
+  display: block;
+  background:
+    radial-gradient(
+      ellipse 80% 120% at 50% 50%,
+      hsl(26,52%,36%) 0%,
+      hsl(20,56%,26%) 100%
+    );
+  color: #f0e4cc;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.30em;
+  font-weight: 700;
+  font-style: normal;
+  font-family: Georgia, serif;
+  margin: 0;
+  padding: 9px 18px 8px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.40);
+  border-bottom: 2px solid rgba(210,175,100,0.52);
+  position: relative;
+  z-index: 2;
+}
+
+/* Gold accent rule — letterpress impression under the band */
+.variation-section-title::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(220,185,110,0.52) 20%,
+    rgba(220,185,110,0.52) 80%,
+    transparent
+  );
+  margin-top: 5px;
+  margin-bottom: -1px;
+}
+
 .variation-section-body {
   font-size: 11pt;
   font-style: italic;
-  color: #222;
+  color: #2a1e10;
   margin: 0;
+  padding: 10px 20px 4px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
 }
+
 .variation-section ul {
-  margin-left:30px;
+  margin: 0;
+  padding: 2px 24px 14px 18px;
   list-style: none;
   font-style: italic;
-  color: #353535;
+  color: #2a1e10;
+  font-weight: normal;
+  position: relative;
+  z-index: 2;
+}
+
+.variation-section ul li {
+  position: relative;
+  padding: 3px 0 3px 20px;
+  line-height: 1.55;
+}
+
+.variation-section ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: hsl(22,52%,38%);
+  font-style: normal;
   font-weight: bold;
-  margin-bottom: 0;
+  font-size: 11px;
+  top: 3px;
 }
 .field-guide-link {
   text-align: right;
@@ -1195,34 +1466,162 @@ header h1 {
   margin-left: 30px;
   max-width: var(--max-prose-width);
 }
+/* ============================================================
+   CALLOUTS — PHYSICAL PAPER-SLIP DESIGN
+   Each callout looks like a small annotation card or torn-paper
+   note pressed onto the page: worn paper stock, slight tilt,
+   asymmetric cast shadow, inked label above the text.
+   Left-border is the fast at-a-glance signal for urgency tier.
+   Variants: note (pencil annotation), tip (green slip),
+             warning (urgent red card)
+   ============================================================ */
 .block-callout {
-  padding: 4px 10px;
-  border: 2px dashed #333;
-  box-shadow: 1px 2px 2px #33333380;
+  position: relative;
+  padding: 12px 20px 13px 20px;
+  border: none;
+  border-left: 5px solid #c8a870;
+
+  /* Warm worn paper — faintly foxed, not pure white */
+  background-color: #f6edd8;
+  background-image:
+    /* Diagonal fibre grain — the paper feels physical */
+    repeating-linear-gradient(
+      128deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.013) 2px,
+      rgba(0,0,0,0.013) 3px
+    ),
+    /* Very subtle bottom-edge darkening — worn handling */
+    linear-gradient(
+      to bottom,
+      transparent 70%,
+      rgba(0,0,0,0.04) 100%
+    );
+
+  /* Asymmetric shadow: card sitting on the page, light from upper-left */
+  box-shadow:
+    -1px 1px 2px rgba(0,0,0,0.07),
+    3px 5px 14px rgba(0,0,0,0.20),
+    inset 4px 0 5px rgba(0,0,0,0.04);
+
+  /* Default lean — very subtle, varies per variant */
+  transform: rotate(-0.5deg);
+
   break-inside: avoid;
-  background: linear-gradient(20deg, hsla(25, 30%, 50%, .2) 30%, hsla(30, 25%, 70%, .9));
   page-break-inside: avoid;
   margin-right: 80px;
   margin-left: 60px;
+  margin-bottom: var(--space-md);
+  overflow: hidden;
 }
+
+/* Inked category label — uppercase italic, stamped above body text.
+   A thin ink rule under the label separates it from the content. */
+.block-callout::before {
+  content: 'Note';
+  display: block;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: #b89050;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(184,144,80,0.28);
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+/* No ghost symbol — physical paper notes don't have watermarks */
+.block-callout::after {
+  content: none;
+}
+
 .callout-text {
   margin: 0;
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   font-style: italic;
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  color: #2a1e10;
+  font-family: Georgia, 'Times New Roman', serif;
 }
+
+/* NOTE — barely-there pencil annotation, nearly flat on the page.
+   Minimal shadow, faded border, no rotation — just a soft aside. */
 .callout-note {
   background-color: transparent;
-  border-left-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-left: 2.5px solid rgba(145,120,75,0.36);
+  transform: none;
+  overflow: visible;
 }
+.callout-note::before {
+  color: rgba(100,82,52,0.54);
+  border-bottom-color: rgba(100,82,52,0.16);
+}
+
+/* TRAIL TIP — sage-green notepad paper, leans right slightly.
+   Actionable field advice deserves confident posture. */
 .callout-tip {
-  background-color: transparent;
+  background-color: #e8f0e5;
+  background-image:
+    repeating-linear-gradient(
+      128deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.010) 2px,
+      rgba(0,0,0,0.010) 3px
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 70%,
+      rgba(0,0,0,0.03) 100%
+    );
+  border-left: 5px solid #2a5c38;
+  box-shadow:
+    -1px 1px 2px rgba(0,0,0,0.07),
+    3px 6px 16px rgba(0,0,0,0.22),
+    inset 4px 0 5px rgba(0,0,0,0.04);
+  transform: rotate(0.4deg); /* leans the opposite direction */
 }
+.callout-tip::before {
+  content: 'Trail Tip';
+  color: #2a5c38;
+  border-bottom-color: rgba(42,92,56,0.24);
+}
+
+/* CAUTION — warm red urgent note, leans left for tension.
+   Heaviest shadow, thickest border — it demands to be read. */
 .callout-warning {
-  background-color: hsl(5, 40%, 80%);
-  border-left-color: var(--color-callout-warning-border);
-  border: 2px dashed #111;
+  background-color: #f4e5df;
+  background-image:
+    repeating-linear-gradient(
+      128deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.013) 2px,
+      rgba(0,0,0,0.013) 3px
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 65%,
+      rgba(0,0,0,0.04) 100%
+    );
+  border-left: 7px solid #b0301a;
+  box-shadow:
+    -1px 1px 2px rgba(0,0,0,0.09),
+    4px 7px 20px rgba(0,0,0,0.28),
+    7px 12px 32px rgba(0,0,0,0.10),
+    inset 5px 0 7px rgba(0,0,0,0.05);
+  transform: rotate(-0.8deg);
+}
+.callout-warning::before {
+  content: 'Caution';
+  color: #b0301a;
+  border-bottom-color: rgba(176,48,26,0.26);
+  letter-spacing: 0.40em;
 }
 .block-quote {
   margin: 0 0 var(--space-lg) 0;
