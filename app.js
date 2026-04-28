@@ -141,11 +141,14 @@ function renderRecipe(data, template) {
     varTitle.className = 'variation-section-title';
     varTitle.textContent = sanitizeText(variation.title || 'Variation');
     variationSection.appendChild(varTitle);
+    // Inner safe writing area: all body content goes inside this wrapper
+    const bodyWrapper = document.createElement('div');
+    bodyWrapper.className = 'variation-card-body';
     if (variation.content) {
       const varBody = document.createElement('p');
       varBody.className = 'variation-section-body';
       varBody.textContent = sanitizeText(variation.content);
-      variationSection.appendChild(varBody);
+      bodyWrapper.appendChild(varBody);
     } else if (variation.changes) {
       const changes = variation.changes;
       if (Array.isArray(changes.ingredients) && changes.ingredients.length > 0) {
@@ -164,14 +167,14 @@ function renderRecipe(data, template) {
           }
           ul.appendChild(li);
         });
-        variationSection.appendChild(ul);
+        bodyWrapper.appendChild(ul);
       }
       if (Array.isArray(changes.steps) && changes.steps.length > 0) {
         changes.steps.forEach(step => {
           const p = document.createElement('p');
           p.className = 'variation-section-body';
           p.textContent = sanitizeText(step);
-          variationSection.appendChild(p);
+          bodyWrapper.appendChild(p);
         });
       }
     }
@@ -179,8 +182,9 @@ function renderRecipe(data, template) {
       const noteEl = document.createElement('p');
       noteEl.className = 'variation-section-body';
       noteEl.textContent = sanitizeText(variation.note);
-      variationSection.appendChild(noteEl);
+      bodyWrapper.appendChild(noteEl);
     }
+    variationSection.appendChild(bodyWrapper);
     el.appendChild(variationSection);
   }
   if (hasContinuationContent(data?.continuation)) {
@@ -941,6 +945,20 @@ async function initManifestRender() {
   const allPages = Array.from(book.querySelectorAll('section.page'));
   allPages.forEach((page, idx) => {
     addPageFooter(page, idx + 1);
+  });
+  // Step 6: Calibrate variation card header zones to match the PNG header band.
+  // background-size: 100% 100% means the band (23.1% of image height) is always
+  // 23.1% of the card's rendered height. A fixed pixel value only works at one
+  // specific card height. Instead, derive the correct header height per card:
+  //   headerH / (headerH + bodyH) = 0.231
+  //   → headerH = (0.231 / 0.769) × bodyH = 0.3004 × bodyH
+  // Minimum 38px = 23.1% of the 165px CSS min-height; covers very short cards.
+  book.querySelectorAll('.variation-section').forEach(card => {
+    const body = card.querySelector('.variation-card-body');
+    if (!body) return;
+    const bodyH = body.scrollHeight;
+    const headerH = Math.max(Math.round(bodyH * 0.3004), 38);
+    card.style.setProperty('--vc-header-height', headerH + 'px');
   });
   setRenderStatus('ready');
 }

@@ -12,9 +12,8 @@
 }
 @font-face {
   font-family: 'DoublePica';
-  src: url(/assets/fonts/IMFellDoublePica-Italic.ttf);
+  src: url(/assets/fonts/DoublePica/IMFellDoublePica-Italic.ttf);
 }
-
 /* PRINT MODE */
 @media print {
   :root {
@@ -392,6 +391,11 @@ header h1 {
   break-inside: avoid;
   page-break-after: always;
   page-break-inside: avoid;
+  /* Recipe pages have rich visual content (hero images, structured layout).
+     The page-level sepia filter inherited from .page distorts photos and prevents
+     child elements (variation card, etc.) from rendering their own true colors.
+     The weathered-page.png background still provides texture without the filter. */
+  filter: none;
 }
 .page-continuation {
   break-before: page;
@@ -633,132 +637,37 @@ header h1 {
 }
 
 /* ============================================================
-   RIGHT SIDE BOX — PREMIUM LINED NOTECARD
-   Authentic yellow paper stock, vivid ink-blue ruled lines,
-   three spiral-binding hole punches punched through the left
-   margin, red top stripe, red margin rule, circled step numbers
-   in the gutter, and a creased dog-ear corner fold.
+   RIGHT SIDE BOX — FIELD NOTEBOOK PAGE
+   Warm straw-cream paper, soft amber ruled lines, red margin
+   rule, circled step numbers in the gutter. No fake spiral
+   holes — just honest lined paper from a worn field journal.
    ============================================================ */
 .right {
   position: relative;
   border: none;
-  border-top: 6px solid #c0392b;
-  padding: 10px 22px 30px 50px;
+  padding: 10px 30px 30px 30px;
   font-size: var(--step-0);
-  /* Authentic notecard yellow — matches the scanned notecard.png palette */
-  background-color: #fef08a;
-  background-image:
-    /* ① Three spiral-binding holes punched through the left margin.
-          Each circle: transparent core → dark punch rim → soft halo. */
-    radial-gradient(circle at 17px 18px,
-      transparent 4px,
-      rgba(0,0,0,0.30) 4px, rgba(0,0,0,0.12) 6.5px,
-      transparent 8px),
-    radial-gradient(circle at 17px 52px,
-      transparent 4px,
-      rgba(0,0,0,0.30) 4px, rgba(0,0,0,0.12) 6.5px,
-      transparent 8px),
-    radial-gradient(circle at 17px 86px,
-      transparent 4px,
-      rgba(0,0,0,0.30) 4px, rgba(0,0,0,0.12) 6.5px,
-      transparent 8px),
-    /* ② Solid ink-blue ruled lines — matches the notecard.png line colour */
-    repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 25px,
-      #8ab4d4 25px,
-      #8ab4d4 27px
-    ),
-    /* ③ Very subtle diagonal paper grain for tactile depth */
-    repeating-linear-gradient(
-      125deg,
-      transparent,
-      transparent 1.5px,
-      rgba(0,0,0,0.022) 1.5px,
-      rgba(0,0,0,0.022) 2.5px
-    );
-  /* Layered shadow: crisp contact shadow + deep ambient lift +
-     inner highlight along the top edge for a slight paper curl */
-  box-shadow:
-    0 1px 2px rgba(0,0,0,0.10),
-    3px 6px 18px rgba(0,0,0,0.36),
-    7px 13px 32px rgba(0,0,0,0.18),
-    inset 0 1px 0 rgba(255,255,255,0.45);
   overflow: hidden;
   margin-top: -21px;
+  background-image: url('assets/images/note-paper.png');
+  background-position: center;
+  background-size: 140% 105%;
 }
-
-/* Red left-margin rule — the vertical line that separates the
-   binding-hole gutter from the writing area on a real notecard */
-.right::before {
-  content: '';
-  position: absolute;
-  left: 35px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: rgba(192,57,43,0.52);
-}
-
-/* Dog-ear corner fold — the crease reveals a slightly darker
-   underside of the paper with a soft cast shadow above it */
-.right::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 32px;
-  height: 32px;
-  /* Fold shadow fades from near the crease to transparent,
-     then the exposed underside is a richer amber-gold */
-  background: linear-gradient(
-    225deg,
-    rgba(0,0,0,0.14) 0%,
-    rgba(0,0,0,0.04) 44%,
-    transparent 50%,
-    #cba820 50%,
-    #e8cc48 100%
-  );
-  box-shadow: -2px -2px 7px rgba(0,0,0,0.16);
-}
-
 .right ul {
   padding-left: 0;
   list-style: none;
-  counter-reset: steps;
   margin: 0;
+}
+.right ul li:first-child {
+  padding-right: 40px;
 }
 
 .right ul li {
-  counter-increment: steps;
   position: relative;
-  padding-left: 26px;
+  padding-left: 0px;
   line-height: 1.65;
-  margin-bottom: var(--space-sm);
   color: #1a1208;
   padding-top: 2px;
-}
-
-/* Circled step number — sits in the narrow gutter between the
-   red margin rule and the body text, like a teacher's annotation */
-.right ul li::before {
-  content: counter(steps);
-  position: absolute;
-  left: 2px;
-  top: 4px;
-  width: 17px;
-  height: 17px;
-  box-sizing: border-box;
-  border: 1.5px solid rgba(192,57,43,0.52);
-  border-radius: 50%;
-  background: rgba(192,57,43,0.09);
-  font-size: 9px;
-  font-weight: 700;
-  color: #c0392b;
-  text-align: center;
-  line-height: 14px;
-  font-family: Georgia, serif;
 }
 
 .right ul li:last-child {
@@ -782,44 +691,6 @@ header h1 {
   color:#222;
   text-shadow: 1px 1px 2px #999;
 }
-/* UNUSED - safe to remove after verification: No element with class 'footer'
-   exists in the recipe template HTML or is created by app.js. Remove, or add
-   a .footer div to the recipe template if a footer section is needed.
-.footer {
-  position: absolute;
-  bottom: 15px;
-  width: 100%;
-  font-size: 10px;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 40px;
-}
-*/
-/* UNUSED - safe to remove after verification: .toc-header, .toc-title,
-   .toc-subtitle, and .toc-nav are never used by buildTOC() in app.js. That
-   function renders using only: page-title, toc-section-label, toc-list,
-   toc-item, toc-link, and toc-meta. These four rules can be removed.
-.toc-header {
-  margin-bottom: 0px;
-  padding-bottom: 16px;
-}
-.toc-title {
-  font-size: 32px;
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-.toc-subtitle {
-  font-size: 14px;
-  color: #6b7280;
-  margin-top: 6px;
-}
-.toc-nav {
-  margin-top: 0px;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-*/
 .toc-list {
   list-style: none;
   padding: 0;
@@ -897,7 +768,7 @@ header h1 {
 }
 .ref-section {
   margin-top: 40px;
-  background: hsl(35, 25%, 85%);
+  background: transparent;
 }
 .ref-section h2 {
   font-size: 18px;
@@ -920,6 +791,9 @@ header h1 {
   color: #333;
   font-weight: bold;
 }
+.ref-table td {
+    background: linear-gradient(-2deg, #c1a98595, #bfa68295, #b89f7a95, #bda47f95, #bda68495, #bfa68295, #ba9e7895, #bda37f95);
+}
 .ref-table th {
   font-size: 12px;
   text-align: center;
@@ -928,7 +802,7 @@ header h1 {
   color: #151515;
   text-shadow: 0px 1px 1px #666;
   border: 2px dashed #15151595;
-  background: linear-gradient(15deg, hsl(25, 25%, 70%), hsl(20, 25%, 70%));
+  background: linear-gradient(-2deg, hsla(36, 33%, 40%, 0.584), hsla(35, 32%, 43%, 0.584), hsla(36, 30%, 40%, 0.584), hsla(36, 32%, 42%, 0.584), hsla(36, 30%, 43%, 0.584), hsla(35, 32%, 45%, 0.584), hsla(35, 32%, 41%, 0.584), hsla(35, 32%, 43%, 0.584));
 }
 .ref-note {
   margin-top: 12px;
@@ -936,39 +810,43 @@ header h1 {
   color: #222;
 }
 /* ============================================================
-   VARIATION SECTION — WORN PAPER CARD WITH TAPE
-   Looks like a handwritten recipe card stuck to the page:
-   aged foxed cream stock, hand-placed at a slight angle,
-   tape.png anchoring the top edge, deep asymmetric cast shadow
-   (light from upper-left), and amber-ruled paper lines.
+   VARIATION SECTION SAFE-AREA CUSTOM PROPERTIES
+   Header band occupies ~23% of card height at background-size 100% 100%.
+   These values are calibrated so body text clears the band for typical
+   card heights (160–360px). The header zone is fixed-height; the
+   body wrapper owns horizontal insets and the bottom safe padding.
    ============================================================ */
 .variation-section {
   position: relative;
   margin: var(--space-lg) 64px var(--space-md) 44px;
   padding: 0;
-  background-color: #f4ecda;   /* Foxed aged paper — slightly more browned than fresh cream */
-  background-image: radial-gradient(
-                      ellipse 110% 105% at 50% 50%,
-                      transparent 52%,
-                      rgba(55,32,5,0.13) 100%
-                    ),/* Edge vignette — worn, handled paper is always darker at the margins */
-                    repeating-linear-gradient(
-                      to bottom,
-                      transparent,
-                      transparent 22px,
-                      rgba(140,105,45,0.17) 22px,
-                      rgba(140,105,45,0.17) 23px
-                    ),    /* Amber printed rules — recipe card ledger lines */
 
-   
+  /* Foxed aged paper — slightly more browned than fresh cream */
+  background-color: #f4ecda;
+  background-image:
+    /* Edge vignette — worn, handled paper is always darker at the margins */
+    radial-gradient(
+      ellipse 110% 105% at 50% 50%,
+      transparent 52%,
+      rgba(55,32,5,0.13) 100%
+    ),
+    /* Amber printed rules — recipe card ledger lines */
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 22px,
+      rgba(140,105,45,0.17) 22px,
+      rgba(140,105,45,0.17) 23px
+    ),
+    /* Diagonal paper-fibre grain — barely perceptible, just enough     
+       to read as physical paper rather than a flat digital surface */
     repeating-linear-gradient(
       128deg,
       transparent,
       transparent 2px,
       rgba(0,0,0,0.014) 2px,
       rgba(0,0,0,0.014) 3px
-    ); /* Diagonal paper-fibre grain — barely perceptible, just enough     
-       to read as physical paper rather than a flat digital surface */
+    );
 
   border: 1px solid rgba(120,90,35,0.26);
   border-top: none; /* tape covers and replaces the top edge */
@@ -984,133 +862,70 @@ header h1 {
   overflow: visible; /* tape img extends above the card's top edge */
   font-size: var(--step--1, 0.875em);
   line-height: 1.5;
-
-  /* Hand-placed — counter-clockwise lean, pivoting from top-left */
-  transform: rotate(-1.4deg);
-  transform-origin: top left;
-
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
-/* Tape strip anchoring the card to the page.
-   Positioned off-centre so it looks hand-applied, not mechanically
-   centred. Extends 18px above the card border into the page surface. */
+/* Tape image — suppressed; card image provides its own framing */
 .variation-tape {
-  position: absolute;
-  top: -17px;
-  left: 28%;
-  width: 118px;
-  height: auto;
-  display: block;
-  /* Tilt opposes the card's own rotation slightly — tape applied
-     at a different moment than the card was placed */
-  transform: rotate(3.2deg);
-  transform-origin: center center;
-  /* Faded, slightly cloudy old tape */
-  opacity: 0.86;
-  filter: saturate(0.55) brightness(1.10) contrast(0.95);
-  z-index: 10;
-  pointer-events: none;
+  display: none;
 }
 
-/* Inset top shadow — the dark strip just below where the tape
-   holds the card down, simulating the card edge curling slightly */
-.variation-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,0.07) 0%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Bottom-right crumple shadow — the far corner of a hand-placed card
-   lifts slightly, casting a small crescent shadow beneath it */
+/* Corner fold — cleared */
 .variation-section::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  right: -6px;
-  width: 60px;
-  height: 14px;
-  background: radial-gradient(
-    ellipse 80% 100% at 80% 50%,
-    rgba(0,0,0,0.14) 0%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 0;
+  content: none;
 }
 
-/* Header band — deep sienna, printed category-tab look */
+/* HEADER BAND — fixed-height zone; title is vertically centered here.
+   Height matches the image's brown header band at typical card heights.
+   No background is set here; the PNG background provides the band color. */
 .variation-section-title {
-  display: block;
-  background:
-    radial-gradient(
-      ellipse 80% 120% at 50% 50%,
-      hsl(26,52%,36%) 0%,
-      hsl(20,56%,26%) 100%
-    );
-  color: #f0e4cc;
-  font-size: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.30em;
+  display: flex;
+  align-items: center;
+  height: var(--vc-header-height);
+  margin: 0;
+  padding: 10px var(--vc-inset-h) 0;
+  background: transparent;
+  border-bottom: none;
+  color: #f2e6cc;
+  font-family: Georgia, serif;
+  font-size: 11px;
   font-weight: 700;
   font-style: normal;
-  font-family: Georgia, serif;
-  margin: 0;
-  padding: 9px 18px 8px;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.40);
-  border-bottom: 2px solid rgba(210,175,100,0.52);
-  position: relative;
-  z-index: 2;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.40);
 }
 
-/* Gold accent rule — letterpress impression under the band */
-.variation-section-title::after {
-  content: '';
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(220,185,110,0.52) 20%,
-    rgba(220,185,110,0.52) 80%,
-    transparent
-  );
-  margin-top: 5px;
-  margin-bottom: -1px;
+/* INNER SAFE WRITING AREA — all body content lives here.
+   Starts immediately below the header zone; bottom padding keeps
+   text above the image's curled bottom edge. */
+.variation-card-body {
+  padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
+  box-sizing: border-box;
+    transform: rotate(-2deg) translateX(12px);
+
 }
 
+/* BODY TEXT */
 .variation-section-body {
   font-size: 11pt;
   font-style: italic;
-  color: #2a1e10;
-  margin: 0;
-  padding: 10px 20px 4px;
+  color: #2e2116;
+  margin: 0 0 0px 0;
+  padding: 0;
   line-height: 1.6;
-  position: relative;
-  z-index: 2;
 }
 
+/* CHANGE LIST */
 .variation-section ul {
   margin: 0;
-  padding: 2px 24px 14px 18px;
+  padding: 0;
   list-style: none;
   font-style: italic;
-  color: #2a1e10;
+  color: #2e2116;
   font-weight: normal;
-  position: relative;
-  z-index: 2;
 }
 
 .variation-section ul li {
@@ -1123,7 +938,7 @@ header h1 {
   content: '→';
   position: absolute;
   left: 0;
-  color: hsl(22,52%,38%);
+  color: hsl(22, 52%, 36%);
   font-style: normal;
   font-weight: bold;
   font-size: 11px;
@@ -1157,27 +972,6 @@ header h1 {
   font-style: italic;
   margin: 0;
 }
-/* UNUSED - safe to remove after verification: .field-guide-toc,
-   .field-guide-toc-label, .field-guide-toc-item, and .field-guide-toc-sep are
-   not created by renderContinuationPage() in app.js. The mini inline TOC was
-   apparently removed from the field guide renderer.
-.field-guide-toc {
-  font-size: 11px;
-  color: #555;
-  margin-bottom: 20px;
-  letter-spacing: 0.03em;
-}
-.field-guide-toc-label {
-  font-weight: bold;
-  text-transform: uppercase;
-}
-.field-guide-toc-item {
-  color: #333;
-}
-.field-guide-toc-sep {
-  color: #aaa;
-}
-*/
 .continuation-section {
   margin-top: var(--space-lg);
   margin-bottom: 20px;
@@ -1400,7 +1194,7 @@ header h1 {
   /* --color-callout-tip-bg: hsl(150, 10%, 98%); */
   /* --color-callout-tip-border: #2d7659; */
   --color-callout-warning-bg: hsl(34, 10%, 98%);
-  --color-callout-warning-border: #b85c1c;
+  --color-callout-warning-border: #c02b2b;
 }
 
 .page-title {
@@ -1473,10 +1267,9 @@ header h1 {
    ============================================================ */
 .block-callout {
   position: relative;
-  /* Extra top padding reserves room for the tape overhang */
-  padding: 22px 20px 14px 20px;
+  padding: 12px 20px 13px 20px;
   border: none;
-  border-top: none; /* tape covers and replaces the top edge */
+  border-left: 5px solid #c8a870;
 
   /* Foxed aged cream paper — matches the variation-section palette */
   background-color: #f5edd6;
@@ -1659,47 +1452,33 @@ header h1 {
 /* CAUTION — warm red urgent note, leans hard left for tension.
    Heaviest shadow, boldest label — demands immediate attention. */
 .callout-warning {
-  background-color: #f2e2d8;
+  background-color: #f4e5df;
   background-image:
-    radial-gradient(
-      ellipse 110% 108% at 50% 50%,
-      transparent 48%,
-      rgba(80,20,10,0.10) 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 24px,
-      rgba(176,48,26,0.10) 24px,
-      rgba(176,48,26,0.10) 25px
-    ),
     repeating-linear-gradient(
       128deg,
       transparent,
       transparent 2px,
       rgba(0,0,0,0.013) 2px,
       rgba(0,0,0,0.013) 3px
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 65%,
+      rgba(0,0,0,0.04) 100%
     );
-  border-color: rgba(176,48,26,0.22);
+  border-left: 7px solid #b0301a;
   box-shadow:
-    -2px 2px 4px rgba(0,0,0,0.10),
-    5px 9px 22px rgba(0,0,0,0.36),
-    11px 18px 42px rgba(0,0,0,0.14),
-    inset 0 0 24px rgba(0,0,0,0.03);
-  transform: rotate(-1.1deg);
+    -1px 1px 2px rgba(0,0,0,0.09),
+    4px 7px 20px rgba(0,0,0,0.28),
+    7px 12px 32px rgba(0,0,0,0.10),
+    inset 5px 0 7px rgba(0,0,0,0.05);
+  transform: rotate(-0.8deg);
 }
 .callout-warning::before {
   content: 'Caution';
-  color: #a02818;
-  border-bottom-color: rgba(160,40,24,0.24);
-  letter-spacing: 0.48em;
-}
-/* Warning tape positioned off-left, tilted for tension */
-.callout-warning::after {
-  left: 22%;
-  transform: rotate(-2.8deg);
-  filter: saturate(0.42) brightness(1.08) contrast(0.92) hue-rotate(-10deg);
-  opacity: 0.82;
+  color: #b0301a;
+  border-bottom-color: rgba(176,48,26,0.26);
+  letter-spacing: 0.40em;
 }
 .block-quote {
   margin: 0 0 var(--space-lg) 0;
@@ -1980,7 +1759,7 @@ header h1 {
   box-shadow: 6px 3px 8px rgba(0, 0, 0, 0.85);
 }
 .cd-contents-card::after {
-  content: url(assets/images/tape.png);
+  content: url('assets/images/tape.png');
   top:-70%;
   left: -20%;
   position: absolute;
