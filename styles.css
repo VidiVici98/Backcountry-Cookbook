@@ -386,6 +386,10 @@ header h1 {
   transform: translateY(-65px);
   filter: saturate(.5) contrast(1.25) brightness(1.1);
 }
+.page.cover-template img:first-child {
+  transform: translateY(0);
+  background: transparent;
+}
 /* TITLE OVERLAY */
 .title {
   position: absolute;
