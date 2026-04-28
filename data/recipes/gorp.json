@@ -67,11 +67,7 @@
       "ingredients": [
         {
           "action": "remove",
-          "item": "M&Ms"
-        },
-        {
-          "action": "remove",
-          "item": "Raisins"
+          "item": "M&Ms & Raisins"
         },
         {
           "action": "add",
