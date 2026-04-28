@@ -560,13 +560,10 @@ header h1 {
 .right {
   position: relative;
   border: none;
-  padding: 10px 30px 30px 30px;
-  font-size: var(--step-0);
+  padding: 0px;
+  font-size: 16pt;
   overflow: hidden;
-  margin-top: -21px;
-  background-image: url('assets/images/note-paper.png');
-  background-position: center;
-  background-size: 140% 105%;
+  margin-top: -24px;
 }
 .right ul {
   padding-left: 0;
@@ -579,14 +576,16 @@ header h1 {
 
 .right ul li {
   position: relative;
-  padding-left: 0px;
   line-height: 1.65;
   color: #1a1208;
-  padding-top: 2px;
+  padding: 2px 2px 2px 6px;
+  border-bottom: 2px dashed #c9b45ecc;
 }
 
 .right ul li:last-child {
   margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 6px;
 }
 /* NOTE */
 .note {
@@ -705,7 +704,15 @@ header h1 {
   font-weight: bold;
 }
 .ref-table td {
-    background: linear-gradient(-2deg, #c1a98595, #bfa68295, #b89f7a95, #bda47f95, #bda68495, #bfa68295, #ba9e7895, #bda37f95);
+    background: linear-gradient(-2deg, 
+                                #c1a98585, 
+                                #bfa68285, 
+                                #b8977a88, 
+                                #bda67f95, 
+                                #bda68488, 
+                                #bfa68288, 
+                                #ba9e7898, 
+                                #bda67f95);
 }
 .ref-table th {
   font-size: 12px;
@@ -715,7 +722,15 @@ header h1 {
   color: #151515;
   text-shadow: 0px 1px 1px #666;
   border: 2px dashed #15151595;
-  background: linear-gradient(-2deg, hsla(36, 33%, 40%, 0.584), hsla(35, 32%, 43%, 0.584), hsla(36, 30%, 40%, 0.584), hsla(36, 32%, 42%, 0.584), hsla(36, 30%, 43%, 0.584), hsla(35, 32%, 45%, 0.584), hsla(35, 32%, 41%, 0.584), hsla(35, 32%, 43%, 0.584));
+  background: linear-gradient(-2deg, 
+                                hsla(36, 33%, 32%, 0.584), 
+                                hsla(35, 32%, 32%, 0.584), 
+                                hsla(36, 30%, 33%, 0.584), 
+                                hsla(36, 32%, 27%, 0.584), 
+                                hsla(36, 30%, 33%, 0.584), 
+                                hsla(35, 32%, 30%, 0.584), 
+                                hsla(35, 32%, 28%, 0.584), 
+                                hsla(35, 32%, 27%, 0.584));
 }
 .ref-note {
   margin-top: 12px;
@@ -1365,26 +1380,46 @@ header h1 {
   margin: 10px 20px;
   margin-left: 0;
   overflow: hidden;
-  border: 2px dashed #15151595;
+  border: 2px dashed #333;
+  border-radius: 4px;
 }
 .block-table thead {
     font-weight: bold;
     font-size: 13pt;
-    border: 2px dashed #15151595;
+    border: 2px dashed #333;
 }
 .block-table th,
 .block-table td {
   padding: var(--space-sm) var(--space-md);
   text-align: left;
-  border-right: 2px dashed #15151595;
+  border-right: 2px dashed #333;
 }
 .block-table th {
   font-weight: 700;
   color: #151515;
   page-break-after: avoid;
-  background: linear-gradient(15deg, hsl(25, 25%, 70%), hsl(20, 25%, 70%));
+  background: linear-gradient(-2deg, 
+                                #c1a98585, 
+                                #bfa68285, 
+                                #b8977a88, 
+                                #bda67f95, 
+                                #bda68488, 
+                                #bfa68288, 
+                                #ba9e7898, 
+                                #bda67f95);
   text-align: center;
   text-shadow: 0px 1px 1px #666;
+}
+.block-table td {
+    background: linear-gradient(-2deg, 
+                                hsla(36, 33%, 32%, 0.584), 
+                                hsla(35, 32%, 32%, 0.584), 
+                                hsla(36, 30%, 33%, 0.584), 
+                                hsla(36, 32%, 27%, 0.584), 
+                                hsla(36, 30%, 33%, 0.584), 
+                                hsla(35, 32%, 30%, 0.584), 
+                                hsla(35, 32%, 28%, 0.584), 
+                                hsla(35, 32%, 27%, 0.584));
 }
 .block-grid {
   display: grid;
@@ -1552,7 +1587,14 @@ header h1 {
       text-transform: uppercase;
       color: #1e3a2f;
       font-weight: 700;
-    }
+      background: linear-gradient(23deg,
+                     hsla(156, 5%, 70%, 0.8), 
+                     hsla(140, 10%, 85%, 0.7), 
+                     hsla(150, 5%, 75%, .75)
+                  );
+      box-shadow: inset 0 0 4px rgba(30, 58, 47, 0.5),
+                  2px 4px 12px rgba(30, 58, 47, 0.5);
+                    }
     .ip-tag svg {
       width: 12px;
       height: 12px;
