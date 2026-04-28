@@ -893,18 +893,20 @@ async function initManifestRender() {
       if (data) el = renderSectionDivider(data);
     }
     if (entry.type === 'chapter-divider') {
-      const data = await loadJSON(entry.file);
+      // Derive child entries from the manifest: collect all 'content' entries
+      // that follow this chapter-divider until the next chapter-level boundary.
+      const entryIdx = pageStructure.indexOf(entry);
+      const derivedItems = [];
+      for (let k = entryIdx + 1; k < pageStructure.length; k++) {
+        const next = pageStructure[k];
+        if (next.type === 'chapter-cover' || next.type === 'chapter-divider' ||
+            next.type === 'cover' || next.type === 'section-divider') break;
+        if (next.type === 'content') derivedItems.push(next.title);
+      }
+      const data = entry.file
+        ? await loadJSON(entry.file)
+        : { chapter: entry.title, title: entry.title, items: derivedItems };
       if (data) {
-        // Derive child entries from the manifest: collect all 'content' entries
-        // that follow this chapter-divider until the next chapter-level boundary.
-        const entryIdx = pageStructure.indexOf(entry);
-        const derivedItems = [];
-        for (let k = entryIdx + 1; k < pageStructure.length; k++) {
-          const next = pageStructure[k];
-          if (next.type === 'chapter-cover' || next.type === 'chapter-divider' ||
-              next.type === 'cover' || next.type === 'section-divider') break;
-          if (next.type === 'content') derivedItems.push(next.title);
-        }
         el = renderChapterDivider(data, derivedItems);
       }
     }
