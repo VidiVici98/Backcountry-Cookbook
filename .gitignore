@@ -36,7 +36,7 @@ ehthumbs.db
 .cache/
 
 # Print output (regenerable)
-*.pdf
+/* *.pdf */
 
 # Do NOT ignore (preserve data integrity)
 !data/
