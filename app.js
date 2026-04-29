@@ -113,13 +113,13 @@ function renderRecipe(data, template) {
   }
   const right = el.querySelector('.content .right');
   if (right && data?.content?.right) {
-    const ul = right.querySelector('ul');
-    if (ul && Array.isArray(data.content.right.steps)) {
-      ul.innerHTML = '';
+    const ol = right.querySelector('ol');
+    if (ol && Array.isArray(data.content.right.steps)) {
+      ol.innerHTML = '';
       data.content.right.steps.forEach(s => {
         const li = document.createElement('li');
         li.textContent = safeString(s);
-        ul.appendChild(li);
+        ol.appendChild(li);
       });
     }
     const note = right.querySelector('.note');
