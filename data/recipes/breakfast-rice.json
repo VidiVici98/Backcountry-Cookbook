@@ -78,16 +78,46 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+  {
+    "type": "intro",
+    "text": "Rice is one of the most reliable trail staples, but small changes in water, heat, and timing determine whether it turns out fluffy, sticky, or burnt."
+  },
+  {
+    "type": "section",
+    "heading": "Cooking Method (Low-Failure Process)",
+    "content": "Bring water to a boil, add rice, stir once, then reduce to low heat or remove from direct flame. Cover and let simmer gently or sit in residual heat. Do not stir after the initial mix—this releases starch and causes sticking."
+  },
+  {
+    "type": "list",
+    "variant": "compact",
+    "items": [
+      "Bring water to boil first",
+      "Add rice and stir once",
+      "Reduce heat or remove from flame",
+      "Cover and let cook undisturbed",
+      "Rest 5 minutes after cooking"
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Residual Heat Method (Fuel Saving)",
+    "content": "Rice can finish cooking off heat. After 5–7 minutes of low simmer, remove from flame, keep covered, and let sit 10–15 minutes. This reduces fuel use and prevents burning."
+  },
+  {
+    "type": "table",
+    "headers": ["Step", "Time", "Result"],
+    "rows": [
+      ["Simmer", "5–7 min", "Initial absorption"],
+      ["Off heat rest", "10–15 min", "Finishes cooking"],
+      ["Too short rest", "<10 min", "Firm centers"],
+      ["Too long on heat", ">10 min simmer", "Burn risk"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "If unsure, use slightly less water and add more later—overhydrated rice is harder to fix than slightly undercooked rice."
+  }
     ]
   }
 }

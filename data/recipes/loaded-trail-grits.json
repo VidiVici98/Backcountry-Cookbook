@@ -82,16 +82,48 @@
   },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+  {
+    "type": "intro",
+    "text": "Grits are fast, flexible, and fuel-efficient, but they’re sensitive to ratio and heat. Control liquid, add gradually, and use low heat to avoid clumping or scorching."
+  },
+  {
+    "type": "section",
+    "heading": "Cooking Method (Low-Failure Process)",
+    "content": "Bring liquid to a boil, reduce heat, then slowly add grits while stirring. Keep heat low and stir frequently. Add liquid in small increments to control thickness. Remove from heat slightly early and let sit 2–3 minutes to finish."
+  },
+  {
+    "type": "list",
+    "variant": "compact",
+    "items": [
+      "Boil liquid first",
+      "Reduce heat to low",
+      "Add grits slowly while stirring",
+      "Stir every 30–60 seconds",
+      "Adjust thickness with 30–60 ml liquid at a time"
+    ]
+  },
+  
+
+  {
+    "type": "section",
+    "heading": "Making Grits a Meal",
+    "content": "Plain grits are low in calories. Add fats and protein to increase energy and satiety."
+  },
+  {
+    "type": "table",
+    "headers": ["Add-In", "Amount", "Calories Added", "Effect"],
+    "rows": [
+      ["Butter / oil", "1 tbsp (15 ml)", "+120 kcal", "Richer, smoother"],
+      ["Cheese", "30 g", "+120 kcal", "Creamy, savory"],
+      ["Jerky", "25 g", "+70–100 kcal", "Protein + texture"],
+      ["Peanut butter", "2 tbsp", "+180–200 kcal", "Sweet or savory option"],
+      ["Powdered milk", "30 g", "+120 kcal", "Creamier, more filling"]
+    ]
+  },
+  {
+    "type": "quote",
+    "text": "Control the pour and the heat, and grits become one of the easiest hot meals on trail."
+  }
     ]
   }
 }

@@ -71,16 +71,48 @@
 },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Beef jerky is one of the most reliable trail proteins, but it works best when you treat it as a component—not a standalone food. How you cut it, carry it, and pair it determines whether it’s easy fuel or something you stop wanting to eat."
+      },
+      {
+        "type": "section",
+        "heading": "Jerky Rehydration",
+        "content": "Jerky softens when exposed to hot water or steam. It won’t fully return to fresh meat, but it becomes easier to chew and distributes flavor into the dish."
+      },
+      {
+        "type": "table",
+        "headers": ["Method", "Time", "Result"],
+        "rows": [
+            ["Added to hot soup", "5–10 min", "Softened, flavorful"],
+            ["Covered with hot water", "10–15 min", "More tender, less chewy"],
+            ["Cold soak", "30–60 min", "Softer but still firm"]
+          ]
+        
+      },
+      {
+        "type": "section",
+        "heading": "Storage and Shelf Life",
+        "content": ""
+      },
+      {
+        "type": "table",
+        "headers": ["Condition", "Shelf Life", "Notes"],
+        "rows": [
+            ["Low fat, well dried", "1–2 weeks (trail)", "Most stable"],
+            ["Moderate fat", "5–7 days", "Monitor smell/texture"],
+            ["High fat or soft", "2–4 days", "Spoils faster, use early"]
+          ]
+      },
+      {
+        "type": "callout",
+        "variant": "warning",
+        "text": "Jerky with higher fat or moisture content has a shorter safe window. If it smells off or feels sticky, do not eat it."
+      },
+      {
+        "type": "quote",
+        "text": "Jerky works best when it’s supporting a meal—not fighting to be one."
+      }
     ]
   }
 }

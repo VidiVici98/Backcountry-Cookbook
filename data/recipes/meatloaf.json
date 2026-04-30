@@ -67,21 +67,33 @@
   "quote": "Prepared ahead and dehydrated, this meatloaf meal brings serious comfort to high-mile days.",
   "continuation": {
     "tips": [
-      "Use lean ground beef (90/10 or leaner) \u2014 fat does not dehydrate well and can turn rancid.",
-      "Dehydrate in thin, level layers no more than 1/4 inch thick; score the surface lightly for faster drying.",
-      "Vacuum seal or include an oxygen absorber \u2014 dehydrated meat has a short shelf life without one."
-    ],
-    "tricks": [
-      "Freeze the cooked mixture for 30 minutes before dehydrating \u2014 frozen fat separates and is easier to blot away.",
-      "Test doneness by breaking a piece: fully dehydrated meat snaps cleanly with no soft spots."
-    ],
-    "troubleshooting": [
-      "Rubbery chunks after rehydrating: add 2oz more water and simmer 5 more minutes while stirring.",
-      "Scorching during rehydration: lower heat immediately, stir from the bottom, and add water a little at a time.",
-      "Greasy texture in the bag: too much fat wasn't removed; blot cooked meat heavily before dehydrating next time."
-    ],
-    "notes": [
-      "Dehydrated meatloaf keeps 2\u20133 weeks at room temperature; refrigerate or freeze for trips longer than a week."
+  {
+    "type": "intro",
+    "text": "Dehydrated meatloaf is only as good as how well you remove fat, control thickness, and finish drying. Most failures come from moisture or fat left behind, not the recipe itself."
+  },
+  {
+    "type": "section",
+    "heading": "Prep for Dehydration",
+    "content": "Use lean ground beef (90/10 or leaner) to reduce spoilage risk. After cooking, blot the mixture thoroughly to remove surface fat. For better fat separation, chill or freeze the cooked mixture for ~30 minutes, then blot again before dehydrating."
+  },
+  {
+    "type": "section",
+    "heading": "Storage and Shelf Life",
+    "content": ""
+  },
+  {
+    "type": "table",
+    "headers": ["Storage Method", "Shelf Life", "Notes"],
+    "rows": [
+      ["Sealed (no oxygen control)", "1–2 weeks", "Short-term use only"],
+      ["Vacuum sealed / O2 absorber", "2–3 weeks", "More stable"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "Fat is the limiting factor for shelf life. Even small amounts left in the meat can reduce storage time significantly."
+  }
     ]
   }
 }

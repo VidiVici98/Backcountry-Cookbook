@@ -82,9 +82,7 @@
       "items": [
         "Too thick → uneven cooking, raw centers",
         "Too thin → spreads too much, difficult to flip",
-        "Ideal batter flows slowly but holds shape",
-        "Adjust with small amounts of water at a time",
-        "Let batter rest briefly to fully hydrate"
+        "Ideal batter flows slowly but holds shape"
       ]
     },
     {
@@ -98,7 +96,6 @@
       "items": [
         "Preheat pan, then reduce heat before cooking",
         "Move pan on and off heat to control temperature",
-        "Avoid constant high flame",
         "Cook slower for better results"
       ]
     },
@@ -118,18 +115,9 @@
       ]
     },
     {
-      "type": "section",
-      "heading": "Cooking & Flip Timing",
-      "content": ""
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Wait for bubbles to form and edges to set",
-        "Flip once—avoid repeated flipping",
-        "Pressing pancakes reduces fluffiness"
-      ]
+      "type": "callout",
+      "variant": "tip",
+      "text": "Wait for bubbles to form and edges to set. Flip once—avoid repeated flipping. Pressing pancakes reduces fluffiness"
     }
   ]
 }

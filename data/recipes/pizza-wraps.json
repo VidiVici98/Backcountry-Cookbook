@@ -70,16 +70,45 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      ""
+  {
+    "type": "intro",
+    "text": "Wraps, bread, and crackers all solve the same problem: carrying something easy to eat with other ingredients, but they aren't all created equally."
+  },
+  {
+    "type": "table",
+    "headers": ["Base", "Strengths", "Limitations", "Best Use"],
+    "rows": [
+      ["Tortilla / Wrap", "Flexible, compact, good with wet or dry fillings", "Can tear if overfilled or dried out", "Lunch wraps, burritos, peanut butter builds"],
+      ["Bread", "Soft, familiar, filling texture", "Crushes easily, shorter shelf life", "Short trips, sandwiches, morale food"],
+      ["Crackers", "Shelf-stable, crisp, light", "Breakable, poor with loose fillings", "Spreads, cheese, jerky, snack plates"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "For trail wraps, keep filling in a narrow strip instead of a pile. Long and thin folds cleaner than short and fat."
+  },
+  {
+    "type": "section",
+    "heading": "Comparing Common Wrap Fillings",
+    "content": ""
+  },
+  {
+    "type": "table",
+    "headers": ["Filling", "Calories per oz", "Type"],
+    "rows": [
+      ["Peanut butter", "165–180 kcal", "Fat + protein"],
+      ["Almond butter", "160–175 kcal", "Fat + protein"],
+      ["Olive oil", "240 kcal", "Pure fat"],
+      ["Cheddar cheese", "110–120 kcal"],
+      ["Shelf-stable meat (jerky)", "70–100 kcal", "Protein"],
+      ["Tuna packet", "25–40 kcal", "Lean protein"],
+      ["Nutella / chocolate spread", "150–160 kcal", "Fat + sugar"],
+      ["Pepperoni", "90–110 kcal", "Protein + fat"],
+      ["Honey", "85 kcal", "Sugar"],
+      ["Instant Rice", "140 kcal", "Carb"]
+    ]
+  }
     ]
   }
 }

@@ -74,20 +74,44 @@
   "quote": "These savory buns pack cheeseburger flavor into a warm, hand-held meal that travels well in cold weather.",
   "continuation": {
     "tips": [
-      "Pinch the dough seams firmly and twist the top \u2014 loose seals split open under steam pressure.",
-      "Let filled baozi rest 5 minutes before steaming so the seals set and the dough relaxes slightly."
-    ],
-    "tricks": [
-      "Mix the dough the night before and store in a sealed bag \u2014 a cold overnight rest improves texture.",
-      "Place a small folded cloth at the bottom of the pot to keep the bag off direct heat."
-    ],
-    "troubleshooting": [
-      "Dough dense and gummy: likely overworked \u2014 knead just until smooth, then stop.",
-      "Outside cooked but inside raw: steam was too aggressive; lower heat to a gentle simmer."
-    ],
-    "notes": [
-      "A Dutch oven with a small rack works as an excellent steamer for a larger batch over campfire coals.",
-      "The dough recipe yields 4\u20136 baozi; press leftovers flat to fit in a resealable bag."
+  {
+    "type": "section",
+    "heading": "Sealing and Resting",
+    "content": "Baozi must be sealed tightly to survive steam pressure. Pinch seams firmly and twist closed at the top. After filling, let them rest ~5 minutes so the dough relaxes and the seal sets—this reduces splitting during steaming."
+  },
+  {
+    "type": "section",
+    "heading": "Steaming Setup",
+    "content": "Steam should be steady but not aggressive. Use a barrier (cloth or rack) to keep baozi off direct heat and prevent scorching. Maintain a gentle simmer rather than a rolling boil to ensure even cooking inside and out."
+  },
+  {
+    "type": "table",
+    "headers": ["Setup", "Target", "Failure Result"],
+    "rows": [
+      ["Heat level", "Gentle simmer", "Outside cooked, inside raw"],
+      ["Base layer", "Cloth or rack", "Burning or sticking"],
+      ["Spacing", "Slight gaps between baozi", "Sticking together"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Field Steamers",
+    "content": "You don’t need specialized gear. A pot with a rack or improvised barrier works well. For larger batches, a Dutch oven with a small rack over coals provides stable, even steam."
+  },
+  {
+    "type": "list",
+    "variant": "compact",
+    "items": [
+      "Pot + rack or cloth barrier",
+      "Metal cup or ring as a stand",
+      "Dutch oven with rack for larger batches"
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "If unsure on heat, err on the lower side and extend steaming time slightly—high heat is more likely to ruin the batch than low heat."
+  } 
     ]
   }
 }

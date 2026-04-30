@@ -89,16 +89,29 @@
 },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "section",
+        "heading": "Rehydration (Getting Them Ready to Cook)",
+        "content": "Use ~1 cup (240 ml) water per 1/2 cup dry hashbrowns and soak 10–15 minutes with hot water or 20–30 minutes cold. Drain excess water before cooking—wet potatoes will steam instead of crisp."
+      },
+      {
+        "type": "table",
+        "headers": ["Method", "Water", "Time", "Result"],
+        "rows": [
+            ["Hot soak", "~240 ml per 1/2 cup dry", "10–15 min", "Fast, even hydration"],
+            ["Cold soak", "~240 ml per 1/2 cup dry", "20–30 min", "Works, slightly less even"]
+          ]
+      },
+      {
+        "type": "section",
+        "heading": "Getting Them Crispy in the Field",
+        "content": "Crispiness comes from removing surface moisture and maintaining direct contact with the pan. After soaking, drain thoroughly and let them sit 1–2 minutes if possible. Use at least 1 tbsp (15 ml) oil per pan, spread hashbrowns into a thin, even layer, and avoid stirring for the first 2–3 minutes. Flip once a crust forms. Crowding the pan or stirring too early prevents browning."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "If fuel or time is limited, skip crisping and treat hashbrowns like soft potatoes—mix with fat and seasoning for a faster meal."
+      }
     ]
   }
 }

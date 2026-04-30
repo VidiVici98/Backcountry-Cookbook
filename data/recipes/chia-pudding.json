@@ -85,16 +85,38 @@
   },
   "continuation": {
     "tips": [
-      "Submerge bottles of water in a flowing creekbed to cool the water even on a warm day."
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      ""
+      {
+        "type": "intro",
+        "text": "Most instant pudding mixes are designed for milk, but will still set with water. The result is thinner and less rich because milk adds fat and protein that improve texture."
+      },
+      {
+        "type": "table",
+        "headers": ["Liquid Used", "Set Quality", "Adjustment"],
+        "rows": [
+            ["Milk (standard)", "Full set, creamy", "Use package instructions"],
+            ["Water", "Thinner, lighter", "Reduce liquid by ~10–15%"],
+            ["Water + milk powder", "Near full set", "Best trail substitute"]
+          ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Cook-and-serve pudding mixes require heat to thicken and will not set properly with cold water. Only use instant pudding mixes for no-cook applications."
+    },
+    {
+      "type": "section",
+      "heading": "Using as Frosting, Filling or Spread",
+      "content": "Pudding mix can be used as a base system rather than just a dessert. By reducing liquid and adding fats or powders, it can function as a frosting, filling, or spread."
+    },
+    {
+      "type": "table",
+      "headers": ["Use", "Adjustment", "Result"],
+      "rows": [
+            ["Frosting", "Reduce liquid ~25%, add fat", "Thick, spreadable"],
+            ["Filling", "Reduce liquid ~20%", "Dense, stable"],
+            ["Spread", "Reduce liquid ~30%", "Very thick, holds shape"]
+          ]
+    }
     ]
   }
 }

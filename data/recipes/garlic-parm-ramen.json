@@ -77,16 +77,51 @@
   },
   "continuation": {
     "tips": [
-      ""
-    ],
-    "tricks": [
-      ""
-    ],
-    "troubleshooting": [
-      ""
-    ],
-    "notes": [
-      ""
+      {
+        "type": "intro",
+        "text": "Cold soaking ramen trades heat for time. It works when you want to save fuel or avoid cooking, but texture and timing become the main variables instead of heat."
+      },
+      {
+        "type": "list",
+        "heading": "",
+        "variant": "compact",
+        "items": [
+            "Best for: no-cook setups, short breaks, warm conditions",
+            "Less effective in: cold weather, with thick noodles, or complex add-ins"
+          ]
+      },
+      {
+        "type": "table",
+        "headers": ["Noodle Type", "Water", "Soak Time", "Result"],
+        "rows": [
+            ["Standard ramen (thin)", "300 ml", "25–35 min", "Soft, usable"],
+            ["Thicker noodles", "360 ml", "40–60 min", "Softer, less consistent"],
+            ["Crushed noodles", "240–300 ml", "15–25 min", "Fastest, most reliable"]
+          ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "Crushing noodles before soaking reduces time and improves consistency."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cold soaked ramen won’t fully match hot-cooked texture. The goal is soft enough to eat, not perfect. Smaller pieces and longer soak times improve results."
+      },
+      {
+        "type": "table",
+        "headers": ["Issue", "Cause", "Fix"],
+        "rows": [
+            ["Firm centers", "Soak too short", "Wait longer or crush noodles"],
+            ["Uneven texture", "Large pieces", "Break noodles smaller"],
+            ["Watery", "Too much water", "Drain slightly or use less next time"]
+          ]
+      },
+      {
+        "type": "callout",
+        "variant": "note",
+        "text": "Cold soaking is a tradeoff: you save fuel and effort, but give up texture and speed."
+      }
     ]
   }
 }

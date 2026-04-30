@@ -104,6 +104,112 @@
       ]
     },
     {
+      "type": "intro",
+      "text": "A few grams of seasoning can rescue a flat meal, add variety to repeated staples, and make simple trail food feel intentional. The trick is carrying enough flavor without hauling full containers."
+    },
+    {
+      "type": "section",
+      "heading": "DIY Spice Packets",
+      "content": "Cut plastic straws into short tubes, fill each with a small amount of spice, then melt both ends shut. They are light, portionable, waterproof enough for normal pack use, and easy to scatter across a food bag."
+    },        
+    {
+      "type": "checklist",
+      "items": [
+            "Cut straw sections 2–4 in / 5–10 cm long",
+            "Fill with dry seasoning only",
+            "Leave a little empty space at both ends",
+            "Melt and pinch one end closed before filling",
+            "Seal the second end after filling",
+            "Label with tape or marker"
+          ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Keep heat low and controlled when sealing straws. Melt the plastic just enough to close the end; do not burn it."
+    },
+    {
+      "type": "section",
+      "heading": "What Spices to Carry",
+      "content": ""
+    },
+    {
+      "type": "table",
+      "headers": ["Spice / Seasoning", "Best Use", "Notes"],
+      "rows": [
+            ["Salt", "Everything", "Most important seasoning; carry separately"],
+            ["Black pepper", "Soups, eggs, ramen, potatoes", "High impact for very little weight"],
+            ["Garlic powder", "Ramen, pasta, rice, beans", "More reliable than fresh garlic"],
+            ["Onion powder", "Soups, sauces, starches", "Adds savory depth fast"],
+            ["Chili flakes / cayenne", "Ramen, beans, rice", "Small amount changes the whole meal"],
+            ["Italian seasoning", "Pasta, soups, tomato dishes", "Good all-purpose blend"],
+            ["Curry powder", "Rice, lentils, couscous", "Strong flavor; pack carefully"],
+            ["Taco seasoning", "Rice, beans, wraps", "Useful shortcut blend"],
+            ["Bouillon powder", "Soup, rice, couscous", "Flavor + salt; easy to overdo"],
+            ["Sugar / cinnamon", "Oats, drinks, desserts", "Good for breakfast and morale foods"]
+          ]
+    },
+    {
+      "type": "section",
+      "heading": "Single Spices vs Blends",
+      "content": ""
+    },
+    {
+      "type": "paragraph",
+      "text": "Single spices give more control, but blends are usually better on trail. A small amount of taco seasoning, curry powder, Italian seasoning, or bouillon can turn plain rice, ramen, or potatoes into a complete flavor profile without carrying five separate packets."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+            {
+              "type": "section",
+              "heading": "Single Spices",
+              "content": "Best when you want control or already know the meal needs one specific correction."
+            },
+            {
+              "type": "section",
+              "heading": "Blends",
+              "content": "Best when you want fast flavor with fewer packets and less thinking."
+            }
+          ]
+    },
+    {
+      "type": "section",
+      "heading": "Moisture and Clumping",
+      "content": "Dry spices fail when moisture gets in. Salt, sugar, bouillon, and fine powders clump fastest. Keep packets sealed until use, avoid opening them in rain, and do not store them loose near wet cookware."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable."
+    },
+    {
+      "type": "subsection",
+      "title": "Using Spices Well",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Season lightly at first. Trail foods are often already salty, especially ramen, bouillon, jerky, cheese, and packaged sides. Add seasoning in small amounts, stir, wait, then adjust."
+        },
+        {
+          "type": "table",
+          "headers": ["Problem", "Likely Fix"],
+          "rows": [
+            ["Flat flavor", "Add salt or bouillon"],
+            ["Heavy but bland", "Add acid, pepper, garlic, or chili"],
+            ["Too salty", "Add starch, water, or fat"],
+            ["Too spicy", "Add fat, starch, or sweetness"],
+            ["One-note flavor", "Use a blend instead of one spice"]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "A tiny spice kit weighs almost nothing, but it can make the same trail meal feel new three days in a row."
+    },
+    {
       "type": "quote",
       "text": "Well-prepared ingredients turn field cooking from a challenge into a routine."
     }

@@ -97,22 +97,36 @@
     },
   "continuation": {
     "tips": [
-      "Pre-rinse lentils at home and dry them before packing \u2014 rinsing removes starch that causes foaming.",
-      "Stir every 3\u20134 minutes as the lentils thicken toward the end of cooking to prevent sticking.",
-      "Add a splash of vinegar or lemon juice packet just before serving to balance the sweetness."
-    ],
-    "tricks": [
-      "Boil 2 minutes then insulate the pot in your sleeping bag for 15 minutes \u2014 lentils finish without burning fuel.",
-      "Pack lentils and all seasonings pre-mixed in the same bag \u2014 one bag, nothing to fumble with at camp."
-    ],
-    "troubleshooting": [
-      "Lentils still firm after 15 minutes: they may be old stock \u2014 add 2oz water and simmer 5 more minutes.",
-      "Mixture too soupy: simmer uncovered on low heat, stirring constantly, for 2\u20133 minutes to reduce."
-    ],
-    "notes": [
-      "Fully vegan as written \u2014 no swaps needed.",
-      "Red lentils need no soaking, making this one of the fastest bean-based meals on trail.",
-      "Scales easily: use 1/4 cup lentils and 3oz water per serving."
+      {
+        "type": "section",
+        "heading": "Replacing Meat Texture",
+        "content": "To get closer to the texture of real meat, use a lower water ratio (~1 part lentils : 2–2.5 parts water by volume), avoid over-stirring, and stop cooking once lentils are just tender. Slight undercooking followed by a short rest (2–3 minutes off heat) helps retain structure. Mixing in a small amount of textured ingredients (crumbled jerky, TVP, or coarse grains) can improve bite."
+      },
+      {
+        "type": "table",
+        "headers": ["Approach", "Result", "Notes"],
+        "rows": [
+          ["Higher water + longer cook", "Soft, uniform mash", "Easier but less texture"],
+          ["Lower water + shorter cook", "Thicker, some structure", "Closer to “meaty”"],
+          ["Over-stirring", "Breaks structure", "Leads to mush"]
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Ingredient Substitutions",
+        "content": "Sloppy joes rely on three main elements: tomato base, sweetness, and acidity."
+      },
+      {
+        "type": "table",
+        "headers": ["Function", "Standard", "Trail Substitutes"],
+        "rows": [
+              ["Tomato base", "Tomato sauce/paste", "Tomato paste packets, powdered tomato, ketchup"],
+              ["Sweet", "Brown sugar", "Sugar packets, honey, drink mix"],
+              ["Acid", "Vinegar", "Mustard packets, vinegar packets, hot sauce"],
+              ["Salt/umami", "Worcestershire", "Soy sauce, bouillon, ramen seasoning"],
+              ["Fat (optional)", "Oil or meat fat", "Olive oil, butter powder"]
+         ]
+      }
     ]
   }
 }

@@ -82,16 +82,51 @@
 },
   "continuation": {
     "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
+      {
+        "type": "intro",
+        "text": "Protein bars are most useful when they deliver predictable calories in a form you’ll actually eat. Focus on calorie density, macro balance, and portion size—those determine whether a bar works on trail."
+      },
+      {
+        "type": "section",
+        "title": "Target Nutrition (Per Bar)",
+        "content": ""
+      },
+      {
+        "type": "table",
+        "headers": ["Metric", "Target Range", "Why It Matters"],
+        "rows": [
+            ["Calories", "200–300 kcal", "Enough to matter without being heavy"],
+            ["Protein", "8–15 g", "Supports recovery, slows hunger"],
+            ["Fat", "8–15 g", "Primary calorie source, long energy"],
+            ["Carbs", "15–30 g", "Quick + medium energy"],
+            ["Weight", "50–70 g", "Balances density and portability"]
+          ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "If a bar is under ~180 kcal, it usually won’t sustain you. If it’s over ~350 kcal, it may be too dense to eat consistently."     
+      },
+      {
+        "type": "section",
+        "heading": "Ingredient Ratios (Build Formula)",
+        "content": ""
+      },
+      {
+        "type": "table",
+        "headers": ["Component", "Percent of Total", "Example"],
+        "rows": [
+            ["Dry base", "40–50%", "Oats, ground nuts"],
+            ["Binder", "25–35%", "Nut butter, honey"],
+            ["Add-ins", "15–25%", "Fruit, chocolate, seeds"],
+            ["Protein boost", "5–15%", "Protein powder, powdered milk"]
+          ]
+      },
+      {
+        "type": "callout",
+        "variant": "note",
+        "text": "Bars usually fail when binder drops below ~25% (crumbly) or exceeds ~35% (sticky/soft)."
+      }
     ]
   }
 }
