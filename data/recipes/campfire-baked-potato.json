@@ -13,8 +13,8 @@
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "packedWeight": "~8.5 oz",
+    "cookingTime": "~45min"
   },
   "content": {
     "left": {
@@ -28,12 +28,12 @@
           "item": "Russet Potatoes"
         },
         {
-          "quantity": 3,
-          "unit": "ounces",
-          "item": "Cheddar Cheese"
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Butter"
         },
         {
-          "quantity": 4,
+          "quantity": 2,
           "unit": "tablespoons",
           "item": "Steak Sauce"
         },
@@ -41,33 +41,41 @@
           "quantity": 2,
           "unit": "teaspoons",
           "item": "Salt"
+        },
+        {
+          "quantity": "No",
+          "unit": "",
+          "item": "Water"
         }
       ]
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Pierce potato with a fork to allow steam to escape.",
+        "Wrap potato tightly in aluminum foil.",
+        "Place wrapped potato directly in hot coals, avoiding open flames.",
+        "Turn potato every 10-15 minutes to ensure even cooking.",
+        "Cook for 30-45 minutes, depending on size, until tender when pierced with"
       ],
       "note": ""
     }
   },
-  "quote": "",
+  "quote": "Not the lightest option—but hard to beat when you’ve got time.",
   "variation": {
-    "title": "",
+    "title": "Loaded Baked Potato",
     "changes": {
       "ingredients": [
         {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
+          "item": "Cheddar Cheese, Green Onions & Bacon Bits",
+          "quantity": "",
           "unit": ""
         }
       ],
       "steps": [
-        ""
+        "Open foil, cut potato lengthwise, fluff the inside with a stick or utensil.",
+        "Add cheese, bacon bits, seasoning. Stir lightly so it melts into the potato",
+        "Close foil loosely and place back near coals for 2–3 minutes to warm everything through."
       ]
     },
     "note": ""
@@ -90,21 +98,6 @@
           "Place in hot coals, not open flame",
           "Avoid direct contact with large burning logs",
           "Rotate periodically to prevent hot spots"
-        ]
-      },
-      {
-        "type": "section",
-        "heading": "Adding Ingredients Inside the Foil",
-        "content": "Additional ingredients must cook at similar rates to the potato or be pre-cooked."
-      },
-      {
-        "type": "list",
-        "variant": "compact",
-        "items": [
-          "Use small or thin-cut additions",
-          "Pre-cook dense ingredients when possible",
-          "Avoid adding raw items that require long cook times",
-          "Balance moisture when adding extras"
         ]
       },
       {

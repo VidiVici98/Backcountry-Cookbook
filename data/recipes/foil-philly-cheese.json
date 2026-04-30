@@ -61,10 +61,10 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Add rehydrated meat and vegetables to foil with oil or butter and seasoning. Seal tightly (double-wrap if needed).",
+        "Place on hot coals (no flame) for 8–15 minutes, flipping once.",
+        "Open carefully, add cheese, reseal briefly to melt.",
+        "Eat from foil or load into bread or a tortilla."
       ],
       "note": ""
     }
@@ -87,18 +87,102 @@
     },
     "note": ""
   },
-  "continuation": {
-    "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
-    ]
-  }
+ "continuation": {
+  "tips": [
+    {
+      "type": "intro",
+      "text": "Foil-wrapped meals are one of the simplest ways to turn a coal bed into an oven, skillet, and steamer at the same time. The packet traps heat and moisture around the food, making it especially useful for meat, vegetables, potatoes, cheese, and trail ingredients that need a little help rehydrating without drying out."
+    },
+ {
+      "type": "grid",
+      "columns": 3,
+      "items": [
+        {
+          "type": "list",
+          "heading": "Fast-Cooking Fillings",
+          "variant": "compact",
+          "items": [
+            "Thin-sliced or dried meats",
+            "Dried peppers, Mushrooms and onions"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Longer-Cooking Bases",
+          "variant": "compact",
+          "items": [
+            "Whole potatoes",
+            "Dehydrated hash browns",
+            "Root vegetables"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Best Finishers",
+          "variant": "compact",
+          "items": [
+            "Cheese",
+            "Butter powder",
+            "Oil packets"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Foil Packet Basics",
+      "content": ""
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "list",
+          "heading": "Foil Setup",
+          "variant": "compact",
+          "items": [
+            "Use heavy-duty foil when possible",
+            "Double-wrap standard foil for wet or oily meals",
+            "Leave a little space inside for steam",
+            "Seal edges tightly to prevent leaks"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Heat Control",
+          "variant": "compact",
+          "items": [
+            "Cook over coals, not open flame",
+            "Use a steady coal bed instead of fresh fire",
+            "Flip once for even cooking",
+            "Move packets away from hot spots if edges start scorching"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Moisture Control",
+          "variant": "compact",
+          "items": [
+            "Add oil, butter, or a splash of water before sealing",
+            "Dried vegetables need moisture to soften",
+            "Lean dried meats benefit from added fat",
+            "Avoid overfilling or the packet may steam unevenly"
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Finishing Ingredients",
+          "variant": "compact",
+          "items": [
+            "Add cheese near the end so it melts instead of burns",
+            "Stir in powders after cooking when possible",
+            "Warm tortillas or rolls separately",
+            "Rest briefly before opening to reduce steam burns"
+          ]
+        }
+      ]
+    }
+  ]
+}
 }

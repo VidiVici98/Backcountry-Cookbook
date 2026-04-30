@@ -69,6 +69,35 @@
       ]
     },
     {
+      "type": "section",
+      "heading": "Caloric Density Tables",
+      "content": ""
+    },
+    {
+      "type": "table",
+      "headers": ["Item", "kcal","Protein (g)", "Fat (g)", "Carbs (g)", "Nutrients"],
+      "rows": [
+        ["Beef Jerky", "410", "33", "26", "11", "Iron, Zinc, Sodium"],
+        ["Summer Sausage", "450", "20", "40", "2", "B12, Zinc, Sodium"]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Item", "kcal","Protein (g)", "Fat (g)", "Carbs (g)", "Nutrients"],
+      "rows": [
+        ["Beef Jerky", "410", "33", "26", "11", "Iron, Zinc, Sodium"],
+        ["Summer Sausage", "450", "20", "40", "2", "B12, Zinc, Sodium"],
+        ["Cheddar Cheese", "400", "25", "33", "1", "Calcium, Vitamin A, B12"],
+        ["Peanut Butter", "600", "25", "50", "20", "Vitamin E, Magnesium, Protein"],
+        ["Trail Mix", "500", "10", "30", "50", "Fiber, Iron, Fats"],
+        ["Energy Bar", "250", "10", "8", "35", "B Vitamins, Carbs, Protein"],
+        ["Dehydrated Meal", "600", "20", "15", "80", "Varies by meal"],
+        ["Instant Oatmeal", "150", "5", "3", "27", "Fiber, Iron, B Vitamins"],
+        ["Dried Fruit", "300", "3", "0", "80", "Fiber, Vitamins, Natural Sugars"],
+        ["Nuts", "700", "20", "60", "20", "Healthy Fats, Protein, Fiber"]
+      ]
+    },
+    {
       "type": "callout",
       "variant": "warning",
       "text": "Overplanning complex meals can lead to wasted food and fuel when conditions don’t allow for full preparation."

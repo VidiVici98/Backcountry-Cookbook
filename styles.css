@@ -1,7 +1,6 @@
 /* ============================================================
    1. GLOBAL VARIABLES / TOKENS
    ============================================================ */
-
 :root {
   --base-size: clamp(15px, 1.5vw, 17px);
   --step--1: clamp(0.85rem, 0.82rem + 0.18vw, 0.95rem);
@@ -30,11 +29,9 @@
   --color-text-light: #666;
   --color-border: #ddd;
 }
-
 /* ============================================================
    2. RESET / BASE DOCUMENT RULES
    ============================================================ */
-
 @font-face {
   font-family: 'Estonia';
   src: url(/assets/fonts/Estonia/Estonia-Regular.ttf);
@@ -47,7 +44,6 @@
   font-family: 'DoublePica';
   src: url(/assets/fonts/DoublePica/IMFellDoublePica-Italic.ttf);
 }
-
 body {
   font-family: serif;
   font-size: var(--step-0);
@@ -82,24 +78,19 @@ ol {
   margin-top: 0;
   margin-bottom: var(--space-md);
 }
-
 header h1 {
   margin: 0;
 }
-
 /* ============================================================
    3. PAGE AND PRINT SETUP
    ============================================================ */
-
 @page {
   size: 8.5in 11in;
   margin: 0;
 }
-
 /* ============================================================
    4. CORE LAYOUT CONTAINERS
    ============================================================ */
-
 #book {
   display: flex;
   flex-direction: column;
@@ -126,7 +117,6 @@ header h1 {
 .page-group {
   display: contents;
 }
-
 .page-number {
   position: absolute;
   bottom: 30px;
@@ -141,8 +131,6 @@ header h1 {
   border-left: 2px dashed #66666695;
 }
 .page.recipe {
-  /* **to remove** redundant — .page already sets width: 816px on this element */
-  /* width: 816px; */
   position: relative;
   height: auto;
   min-height: 1056px;
@@ -163,11 +151,9 @@ header h1 {
   page-break-after: always;
   page-break-inside: avoid;
 }
-
 /* ============================================================
    6. REUSABLE UTILITIES
    ============================================================ */
-
 .page-title {
   font-size: var(--step-3);
   font-weight: 700;
@@ -189,11 +175,9 @@ header h1 {
 .block + .block {
   margin-top: 0;
 }
-
 /* ============================================================
    8. RECIPE / CARD COMPONENTS
    ============================================================ */
-
 .hero {
   position: relative;
   break-inside: avoid;
@@ -289,7 +273,10 @@ header h1 {
   justify-content: flex-end;
 }
 .tag-item {
-  background: linear-gradient(15deg, hsl(50, 55%, 75%), hsl(45, 55%, 80%), hsl(50, 60%, 75%));
+  background: linear-gradient(15deg, 
+                                hsl(50, 55%, 75%), 
+                                hsl(45, 55%, 80%), 
+                                hsl(50, 60%, 75%));
   padding: 4px 8px;
   font-size: 24px;
   text-shadow: 1px 1px 1px #111;
@@ -437,26 +424,12 @@ header h1 {
 }
 .note {
   z-index: 100;
-  /* **to remove** duplicate declaration overridden below by margin-top: 12px */
-  /* margin-top: 0; */
   margin-top: 12px;
   margin-left: -25px;
   padding-right: 30px;
   font-size: 11pt;
   font-style: italic;
 }
-.quote {
-  text-align: center;
-  font-style: italic;
-  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; /*Needs custom font from google*/
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.15;
-  padding: 0px 60px;
-  color:#222;
-  text-shadow: 1px 1px 2px #999;
-}
-
 .ip-tag {
   display: inline-flex;
   align-items: center;
@@ -486,12 +459,9 @@ header h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-
 /* ========================================
    BLOCK RENDERER COMPONENTS
    ======================================== */
-
 .block-intro {
   line-height: 1.4;
   margin-left: 30px;
@@ -521,8 +491,8 @@ header h1 {
   padding-left: 30px;
   border-bottom: 3px dashed #66666695;
   margin-top: 30px;
-  /* **suggested update - split the two declarations on this line onto separate lines for readability** */
-  width: max-content;  color: var(--color-text);
+  width: max-content;  
+  color: var(--color-text);
   page-break-after: avoid;
 }
 .block-section .section-content {
@@ -598,7 +568,7 @@ header h1 {
   background-color: transparent;
   background-image: none;
   box-shadow: none;
-  border-left: 2.5px solid rgba(145,120,75,0.36);
+  border-left: 2.5px solid hsla(39, 32%, 43%, 0.36);
   transform: none;
   overflow: visible;
 }
@@ -607,7 +577,7 @@ header h1 {
   border-bottom-color: rgba(100,82,52,0.16);
 }
 .callout-tip {
-  background-color: #e8f0e5;
+  background-color: hsl(104, 27%, 90%);
   background-image:
     repeating-linear-gradient(128deg,
                                 transparent,
@@ -663,7 +633,7 @@ header h1 {
   border-radius: 8px;
   border-top-left-radius: 4px;
   border-bottom-left-radius: 4px;
-  border: 1px groove #151515;
+  border: 1px groove hsla(9, 90%, 40%, 0.5);
 }
 .callout-warning::before {
   content: 'Caution';
@@ -680,15 +650,18 @@ header h1 {
   font-size: .75rem;
   transform: rotate(-0.2deg);
 }
-.block-quote {
-  margin: 0 0 var(--space-lg) 0;
+.block-quote,
+.quote {
+  margin: 0 90px var(--space-lg) 60px;
   padding-left: var(--spacing-lg);
-  border-left: 3px solid var(--color-border);
-  font-size: var(--step-1);
+  border-left: 3px solid hsla(39, 32%, 43%, 0.36);
+  font-size: var(--step-0);
   font-style: italic;
   line-height: var(--line-height-base);
   color: var(--color-text-light);
   max-width: var(--max-prose-width);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 .block-list {
   list-style-type: disc;
@@ -836,11 +809,9 @@ header h1 {
     gap: var(--space-lg);
   }
 }
-
 /* ============================================================
    9. TABLES
    ============================================================ */
-
 .block-table-wrapper {
   overflow-x: hidden;
   margin: 0;
@@ -854,9 +825,7 @@ header h1 {
   font-size: var(--font-size-sm);
   break-inside: avoid;
   page-break-inside: avoid;
-  /* **suggested update - use margin: 10px 20px 10px 0 to consolidate the margin-left: 0 override below** */
-  margin: 10px 20px;
-  margin-left: 0;
+  margin: 10px 20px 10px 0;
   overflow: hidden;
   border-radius: 16px;
   border-right: 1px solid #333333b5;
@@ -867,61 +836,9 @@ header h1 {
     font-size: 13pt;
     border-bottom: 3px groove #33333395;
 }
-.block-table th,
-.block-table td {
-  padding: var(--space-sm) var(--space-md);
-  text-align: left;
-  border-right: 2px dashed #33333395;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05),
-              0 2px 6px rgba(0,0,0,0.08);
-}
-.block-table td:last-child {
-  border-right: none;
-}
-.block-table th:last-child {
-    border-top-right-radius: 30px;
-    border-right: none;
-}
-.block-table th:first-child {
-    border-top-left-radius: 30px;
-}
-.block-table th {
-  font-weight: 700;
-  color: #151515;
-  page-break-after: avoid;
-  text-align: center;
-  text-shadow: 0px 1px 2px #11111195,
-               0px 0px 1px #0f0f0f9d;
-  /* **suggested update - this gradient is identical to .ref-table th; consider extracting to a shared CSS custom property --table-header-gradient** */
-  background: linear-gradient(-2deg, 
-                              hsla(36, 33%, 32%, 0.584), 
-                              hsla(35, 32%, 32%, 0.584), 
-                              hsla(36, 30%, 33%, 0.584), 
-                              hsla(36, 32%, 27%, 0.584), 
-                              hsla(36, 30%, 33%, 0.584), 
-                              hsla(35, 32%, 30%, 0.584), 
-                              hsla(35, 32%, 28%, 0.584), 
-                              hsla(35, 32%, 27%, 0.584)
-                            );
-}
-.block-table td {
-  background: linear-gradient(-2deg, 
-                              #c1a98535, 
-                              #bfa68255, 
-                              #b8977a38, 
-                              #bda67f55, 
-                              #bda68438, 
-                              #bfa68258, 
-                              #ba9e7838, 
-                              #bda67f55
-                            );
-    
-}
-
 /* ============================================================
    10. CHAPTER / FRONT / BACK MATTER PAGES
    ============================================================ */
-
 .toc-list {
   list-style: none;
   padding: 0;
@@ -1006,22 +923,25 @@ header h1 {
   margin-top: 30px;
   letter-spacing: 0.02em;
 }
-
-.ref-table {
+.ref-table,
+.block-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
   border: 2px dashed #15151595;
 }
 .ref-table th,
-.ref-table td {
+.ref-table td,
+.block-table th,
+.block-table td {
   text-align: left;
   padding: 4px 16px;
   border-right: 2px dashed #333;
   color: #333;
   font-weight: bold;
 }
-.ref-table td {
+.ref-table td
+.block-table td {
     background: linear-gradient(-2deg, 
                                 #c1a98585, 
                                 #bfa68285, 
@@ -1032,7 +952,17 @@ header h1 {
                                 #ba9e7898, 
                                 #bda67f95);
 }
-.ref-table th {
+.ref-table th,
+.block-table th {
+  background: linear-gradient(-2deg, 
+                              hsla(36, 33%, 32%, 0.584), 
+                              hsla(35, 32%, 32%, 0.584), 
+                              hsla(36, 30%, 33%, 0.584), 
+                              hsla(36, 32%, 27%, 0.584), 
+                              hsla(36, 30%, 33%, 0.584), 
+                              hsla(35, 32%, 30%, 0.584), 
+                              hsla(35, 32%, 28%, 0.584), 
+                              hsla(35, 32%, 27%, 0.584));
   font-size: 12px;
   text-align: center;
   text-transform: uppercase;
@@ -1040,16 +970,6 @@ header h1 {
   color: #151515;
   text-shadow: 0px 1px 1px #666;
   border: 2px dashed #15151595;
-  /* **suggested update - this gradient is identical to .block-table th; consider extracting to a shared CSS custom property --table-header-gradient** */
-  background: linear-gradient(-2deg, 
-                                hsla(36, 33%, 32%, 0.584), 
-                                hsla(35, 32%, 32%, 0.584), 
-                                hsla(36, 30%, 33%, 0.584), 
-                                hsla(36, 32%, 27%, 0.584), 
-                                hsla(36, 30%, 33%, 0.584), 
-                                hsla(35, 32%, 30%, 0.584), 
-                                hsla(35, 32%, 28%, 0.584), 
-                                hsla(35, 32%, 27%, 0.584));
 }
 .ref-note {
   margin-top: 12px;
@@ -1337,7 +1257,6 @@ header h1 {
   background: linear-gradient(135deg, transparent 50%, #c9b45e 50%);
   box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.22);
 }
-
 /* ============================================================
    CHAPTER DIVIDER PAGE
    All styles scoped to .page.chapter-divider-page.
@@ -1447,7 +1366,6 @@ header h1 {
 .cd-contents-list li:last-child {
   border-bottom: none;
 }
-
 /* ============================================================
    CHAPTER DIVIDER — SIDEBAR LAYOUT VARIANT
    All styles scoped to .chapter-divider--sidebar-layout.
@@ -1589,26 +1507,8 @@ header h1 {
 /* ============================================================
    11. PRINT / PDF OVERRIDES
    ============================================================ */
-
 @media print {
-  :root {
-    --base-size: 12pt;
-    --step--1: 9pt;
-    --step-0: 11pt;
-    --step-1: 13pt;
-    --step-2: 17pt;
-    --step-3: 22pt;
-    --space-xs: 3pt;
-    --space-sm: 6pt;
-    --space-md: 10pt;
-    --space-lg: 16pt;
-    --space-xl: 24pt;
-    --space-xxl: 36pt;
-  }
   body {
-    font-size: 11pt;
-    line-height: 1.5;
-    color: #000;
     margin: 0;
     padding: 0;
     background: none;
@@ -1643,14 +1543,8 @@ header h1 {
     page-break-after: always;
     page-break-inside: auto;
     box-shadow: none !important;
-    filter: none;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    background: linear-gradient(15deg,
-                                 hsl(25, 30%, 50%), 
-                                 hsl(30, 25%, 60%), 
-                                 hsl(35, 35%, 70%)
-                                );
   }
   .page.recipe {
     height: 1056px;
@@ -1673,22 +1567,8 @@ header h1 {
     page-break-inside: avoid;
   }
   .page.recipe .content {
-    gap: var(--space-lg);
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-  .page.recipe .meta {
-    display: grid;
-    grid-template-columns: 1fr;
-    row-gap: var(--space-xs);
-    justify-items: start;
-    text-align: left;
-  }
-  .title {
-    font-size: var(--step-3);
-  }
-  .tag-item {
-    font-size: var(--step--1);
   }
   .hero {
     break-inside: avoid;
@@ -1701,7 +1581,6 @@ header h1 {
   .block-section {
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 14pt;
   }
   .block-table {
     break-inside: avoid;
@@ -1710,11 +1589,8 @@ header h1 {
   .block-callout {
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 12pt;
-    padding: 10pt 14pt;
   }
   .block-grid {
-    grid-template-columns: 1fr;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -1722,54 +1598,26 @@ header h1 {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .block-list {
-    margin: 10pt 0;
-  }
-  .block-list li {
-    margin-bottom: 4pt;
-  }
-  .block-list--compact li {
-    line-height: 1.3;
-    font-size: var(--step--1);
-    margin-bottom: 2pt;
-  }
   .block-list-container {
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 10pt;
   }
   .block-list-heading {
-    font-size: var(--step-0);
-    margin-bottom: 3pt;
     break-after: avoid;
     page-break-after: avoid;
   }
   .block-subsection {
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 14pt;
   }
   .block-subsection-title {
-    font-size: var(--step-1);
-    margin-bottom: 5pt;
     break-after: avoid;
     page-break-after: avoid;
-  }
-  .block-table-wrapper {
-    margin: 8pt 0;
-  }
-  p {
-    margin-bottom: 8pt;
   }
   h1,
   h2,
   h3 {
-    margin-bottom: 6pt;
     break-after: avoid;
-  }
-  .block-table th,
-  .block-table td {
-    padding: 6pt 8pt;
   }
   .variation-section,
   .continuation-section {
@@ -1785,16 +1633,6 @@ header h1 {
   li {
     orphans: 3;
     widows: 3;
-  }
-  .page-number {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    font-size: 9pt;
-    color: #666;
-    padding: 2px 6px;
-    z-index: 100;
-    border-left: 2px dashed #666;
   }
   .page.cover-template {
     padding: 0 !important;
@@ -1820,16 +1658,4 @@ header h1 {
     break-after: avoid;
     page-break-after: avoid;
   }
-  .quick-fix {
-    background: transparent;
-    border-left: 2px solid #c8860a;
-  }
-  .page.page-section-divider {
-    background: hsl(38, 38%, 82%);
-    overflow: hidden;
-  }
-  .page.chapter-divider-page {
-    display: none;
-  }
 }
-
