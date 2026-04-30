@@ -1,4 +1,4 @@
-const { chromium } = crequire("playwright");
+const { chromium } = require("playwright");
 const { PDFDocument } = require("pdf-lib");
 const fs = require("fs");
 const path = require("path");
