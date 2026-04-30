@@ -454,11 +454,11 @@
     "file": "data/content/water/field-hygiene.json",
     "title": "Field Hygiene & Sanitation"
   },
-    {
+  {
     "type": "chapter-divider",
     "title": "Appendix"
   },
-    {
+  {
     "type": "cover",
     "file": "data/covers/appendix.json",
     "title": "Appendix"
