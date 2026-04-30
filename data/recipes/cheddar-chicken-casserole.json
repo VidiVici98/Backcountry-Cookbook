@@ -11,62 +11,74 @@
       "Make-Ahead"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~30min"
+ "meta": {
+  "calories": 1100,
+  "packedWeight": "12–14 oz",
+  "cookingTime": "~25–30 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Medium Pot",
+      "Lid or foil cover",
+      "Stirring utensil"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "pouch",
+        "item": "Chicken"
+      },
+      {
+        "quantity": 0.5,
+        "unit": "cup",
+        "item": "Instant Rice"
+      },
+      {
+        "quantity": 6,
+        "unit": "ounces",
+        "item": "Cheddar Cheese"
+      },
+      {
+        "quantity": 1,
+        "unit": "sleeve",
+        "item": "Crackers"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Medium Pot"
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "pouch",
-          "item": "Chicken"
-        },
-        {
-          "quantity": 6,
-          "unit": "ounces",
-          "item": "Cheddar Cheese"
-        },
-        {
-          "quantity": 1,
-          "unit": "sleeve",
-          "item": "Crackers"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Bring water to a boil and stir in rice, then remove from heat and cover to absorb.",
+      "Add chicken and stir to combine with the rice base.",
+      "Mix in cheddar cheese until melted and cohesive.",
+      "Top with crushed crackers, cover briefly, and let sit to set before serving."
+    ],
+    "note": "Keep heat low once cheese is added. Letting it rest helps the casserole firm up and prevents a soupy texture."
+  }
+},
+"quote": "A real base changes everything—this eats like a meal, not just a mix.",
+"variation": {
+  "title": "Chicken & Potato Casserole",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "substitute",
+        "item": "Instant Rice -> Dehydrated Hash Browns"
+      }
+    ],
+    "steps": [
+      "Soak hash browns briefly before cooking.",
+      "Cook with slightly more water until softened before adding chicken.",
+      "Continue as normal, adding cheese and topping with crackers."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Heavier and more structured than rice, with a more traditional casserole feel."
+},
   "continuation": {
   "tips": [
     {

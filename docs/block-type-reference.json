@@ -1,0 +1,151 @@
+{
+  "_comment": "Reference file: one example of every block type and variant. Use as a schema guide when authoring content pages.",
+  "type": "page",
+  "title": "Block Type Reference",
+  "section": "Reference",
+  "blocks": [
+
+    {
+      "_comment": "intro — Large lead paragraph at the top of a page.",
+      "type": "intro",
+      "text": "This is the intro block. Use it once at the top of a page as the opening statement."
+    },
+
+    {
+      "_comment": "paragraph — Standard body paragraph.",
+      "type": "paragraph",
+      "text": "This is a paragraph block. Use it for general body text throughout a page."
+    },
+
+    {
+      "_comment": "section — Heading with optional body text beneath it.",
+      "type": "section",
+      "heading": "Section Heading",
+      "content": "This is the section body text. The heading field is optional; content field is optional."
+    },
+
+    {
+      "_comment": "subsection — h3-level sub-heading that wraps child blocks.",
+      "type": "subsection",
+      "title": "Subsection Title",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Child block inside a subsection. The content array accepts any block type."
+        }
+      ]
+    },
+
+    {
+      "_comment": "callout (note) — Informational callout.",
+      "type": "callout",
+      "variant": "note",
+      "text": "This is a note callout. Use for supplemental information."
+    },
+
+    {
+      "_comment": "callout (tip) — Positive, action-oriented callout.",
+      "type": "callout",
+      "variant": "tip",
+      "text": "This is a tip callout. Use for helpful suggestions and best practices."
+    },
+
+    {
+      "_comment": "callout (warning) — Cautionary callout.",
+      "type": "callout",
+      "variant": "warning",
+      "text": "This is a warning callout. Use for safety risks or common mistakes."
+    },
+
+    {
+      "_comment": "quote — Pull quote or attributed saying.",
+      "type": "quote",
+      "text": "This is a quote block. Use for pull quotes or memorable one-liners."
+    },
+
+    {
+      "_comment": "list (spaced) — Default spaced bullet list with optional heading.",
+      "type": "list",
+      "variant": "spaced",
+      "heading": "Optional List Heading",
+      "items": [
+        "First list item",
+        "Second list item",
+        "Third list item"
+      ]
+    },
+
+    {
+      "_comment": "list (compact) — Tighter bullet list, no extra spacing between items.",
+      "type": "list",
+      "variant": "compact",
+      "items": [
+        "Compact item one",
+        "Compact item two",
+        "Compact item three"
+      ]
+    },
+
+    {
+      "_comment": "checklist — Interactive-looking checklist with checkbox indicators.",
+      "type": "checklist",
+      "items": [
+        "First checklist item",
+        "Second checklist item",
+        "Third checklist item"
+      ]
+    },
+
+    {
+      "_comment": "table — Tabular data with header row and body rows.",
+      "type": "table",
+      "headers": ["Column A", "Column B", "Column C"],
+      "rows": [
+        ["Row 1, Cell A", "Row 1, Cell B", "Row 1, Cell C"],
+        ["Row 2, Cell A", "Row 2, Cell B", "Row 2, Cell C"]
+      ]
+    },
+
+    {
+      "_comment": "grid (2-column) — Two-column layout. Each item is a full block.",
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Left Column",
+          "content": "Content for the left grid column."
+        },
+        {
+          "type": "section",
+          "heading": "Right Column",
+          "content": "Content for the right grid column."
+        }
+      ]
+    },
+
+    {
+      "_comment": "grid (3-column) — Three-column layout.",
+      "type": "grid",
+      "columns": 3,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Column One",
+          "content": "Content for column one."
+        },
+        {
+          "type": "section",
+          "heading": "Column Two",
+          "content": "Content for column two."
+        },
+        {
+          "type": "section",
+          "heading": "Column Three",
+          "content": "Content for column three."
+        }
+      ]
+    }
+
+  ]
+}

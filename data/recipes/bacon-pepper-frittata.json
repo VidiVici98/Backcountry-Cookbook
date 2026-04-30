@@ -51,28 +51,35 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Add dried peppers and onions to a small amount of water. Let sit 5–10 minutes.",
+        "Combine egg powder with water. Stir in bacon, rehydrated vegetables (drained if needed), and seasoning.",
+        "Pour mixture into foil and cook in a frying pan over medium heat for 5–10 minutes, or until eggs are set. Flip and cook for an additional 2–3 minutes if desired."
       ],
       "note": ""
     }
   },
-  "quote": "",
+  "quote": "Low heat and patience matter more than anything here—rush it and you’ll get rubber instead of a proper set.",
   "variation": {
-    "title": "",
+    "title": "Potato-Bound Frittata",
     "changes": {
       "ingredients": [
         {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "item": "Dehydrated Hashbrowns",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "action": "add",
+          "item": "Water",
+          "quantity": 4,
+          "unit": "ounces"
         }
       ],
       "steps": [
-        ""
+        "Soak hash browns briefly before mixing to soften.",
+        "Mix into egg base with slightly more water.",
+        "Cook longer over low heat until potatoes are tender and eggs are fully set."
       ]
     },
     "note": ""

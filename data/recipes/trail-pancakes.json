@@ -11,61 +11,64 @@
       "One-Pot"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~30min"
+ "meta": {
+  "calories": 900,
+  "packedWeight": "6–8 oz",
+  "cookingTime": "~20–30 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Medium Pot or Bowl",
+      "Frying Pan",
+      "Spatula or utensil"
+    ],
+    "ingredients": [
+      {
+        "quantity": 3,
+        "unit": "ounces",
+        "item": "Pancake Mix"
+      },
+      {
+        "quantity": 1,
+        "unit": "packet",
+        "item": "Carnation Essentials"
+      },
+      {
+        "quantity": 6,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Medium Pot or Bowl",
-        "Frying Pan"
-      ],
-      "ingredients": [
-        {
-          "quantity": 3,
-          "unit": "ounces",
-          "item": "Pancake Mix"
-        },
-        {
-          "quantity": 1,
-          "unit": "packet",
-          "item": "Carnation Essentials"
-        },
-        {
-          "quantity": 6,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Mix pancake mix, drink mix, and water until smooth batter forms.",
+      "Heat lightly oiled pan over moderate heat.",
+      "Pour batter into small rounds and cook until bubbles form and edges set.",
+      "Flip and cook until browned and cooked through."
+    ],
+    "note": "Keep heat moderate—too hot will burn the outside before the inside cooks. Smaller pancakes cook more evenly and are easier to manage."
+  }
+},
+"quote": "Simple batter, steady heat—pancakes don’t need much to come together on the trail.",
+"variation": {
+  "title": "Johnny Cakes",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "substitute",
+        "item": "Pancake Mix -> Corn Flour Mix"
+      }
+    ],
+    "steps": [
+      "Prepare batter slightly thicker than standard pancake mix.",
+      "Cook in smaller portions over moderate heat.",
+      "Allow a bit more time per side to develop structure and slight crisping."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "Johnny Cakes",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "substitute",
-          "item": "Pancake Mix -> Corn Flour Mix"
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Johnny cakes are denser and benefit from slower cooking to avoid a raw center."
+},
  "continuation": {
   "tips": [
     {

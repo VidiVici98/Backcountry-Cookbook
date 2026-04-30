@@ -64,22 +64,29 @@
   },
   "quote": "",
   "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "title": "Hashbrown Shepherd’s Skillet",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "dried ground beef",
+        "quantity": 2,
+        "unit": "oz"
+      },
+      {
+        "action": "add",
+        "item": "water or broth",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Cook beef with added liquid to form a base layer.",
+      "Add hashbrowns on top and allow to absorb moisture.",
+      "Let sit briefly to thicken into a dense, layered meal."
+    ]
+  }
+},
   "continuation": {
     "tips": [
       "Add tips here"

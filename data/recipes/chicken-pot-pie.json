@@ -12,66 +12,67 @@
     ]
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~30min"
+  "calories": 950,
+  "packedWeight": "10–12 oz",
+  "cookingTime": "~30 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Medium Pot"
+    ],
+    "ingredients": [
+      {
+        "quantity": 2,
+        "unit": "pouches",
+        "item": "Chicken"
+      },
+      {
+        "quantity": 2,
+        "unit": "ounces",
+        "item": "Dried Corn"
+      },
+      {
+        "quantity": 1,
+        "unit": "ounce",
+        "item": "Dried Peas"
+      },
+      {
+        "quantity": 8,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Medium Pot"
-      ],
-      "ingredients": [
-        {
-          "quantity": 2,
-          "unit": "pouches",
-          "item": "Chicken"
-        },
-        {
-          "quantity": 2,
-          "unit": "ounces",
-          "item": "Dried Corn"
-        },
-        {
-          "quantity": 1,
-          "unit": "ounce",
-          "item": "Dried Peas"
-        },
-        {
-          "quantity": 8,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Bring water to a boil and add dried corn and peas.",
+      "Simmer until vegetables begin to soften, about 10–15 minutes.",
+      "Add chicken and stir to combine.",
+      "Continue cooking until heated through and liquid reduces slightly."
+    ],
+    "note": "Add more water for a soup-like consistency or cook down further for a thicker, stew-style meal."
+  }
+},
+"quote": "Simple ingredients, steady heat—sometimes that’s all you need to make something worth eating.",
+"variation": {
+  "title": "Chicken & Rice Pot",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "instant rice",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Prepare base as normal, then stir in rice near the end of cooking.",
+      "Cover and let sit briefly to allow rice to absorb liquid and soften."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Transforms the dish into a more filling, structured meal with minimal extra effort."
+},
   "continuation": {
     "tips": [
       "Add tips here"

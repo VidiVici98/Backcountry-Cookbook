@@ -11,74 +11,75 @@
       "No-Cook"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+"meta": {
+  "calories": 1200,
+  "packedWeight": "12–14 oz",
+  "cookingTime": "~10–15 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Mixing bowl",
+      "Spoon or spatula",
+      "Container or foil for setting"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Peanut Butter"
+      },
+      {
+        "quantity": 4,
+        "unit": "scoops",
+        "item": "Whey Protein Powder"
+      },
+      {
+        "quantity": 2,
+        "unit": "cups",
+        "item": "Quick Oats"
+      },
+      {
+        "quantity": 0.5,
+        "unit": "cup",
+        "item": "Chocolate Chips"
+      },
+      {
+        "quantity": 0.25,
+        "unit": "cup",
+        "item": "Honey or Syrup"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "",
-        "",
-        ""
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "pound",
-          "item": "Peanut Butter"
-        },
-        {
-          "quantity": 4,
-          "unit": "scoops",
-          "item": "Whey Protien Powder"
-        },
-        {
-          "quantity": 2,
-          "unit": "cups",
-          "item": "Quick Oats"
-        },
-        {
-          "quantity": 0.5,
-          "unit": "cup",
-          "item": "Chocolate Chips"
-        },
-        {
-          "quantity": 8,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Combine peanut butter and honey until smooth.",
+      "Mix in protein powder and oats until thick and cohesive.",
+      "Fold in chocolate chips.",
+      "Press firmly into a container or shape into bars and let set."
+    ],
+    "note": "Add small amounts of water only if needed to bind. Mixture should be thick and moldable, not wet."
+  }
+},
+"quote": "Pack it once, eat it all week—this is trail fuel you control.",
+"variation": {
+  "title": "No-Bake Crunch Bars",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "crushed nuts or cereal",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Stir in crunchy ingredients before shaping.",
+      "Press slightly thinner to help bars hold together."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Adds texture and improves structure in warm conditions."
+},
   "continuation": {
     "tips": [
       "Add tips here"

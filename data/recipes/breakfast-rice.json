@@ -50,31 +50,31 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Bring rice and water to a brief boil",
+        "Stir in brown sugar and cinnamon, then remove from heat and place in insulated container.",
+        "Let sit 5–10 minutes to finish cooking and thicken, then stir in Carnation Essentials and serve."
       ],
       "note": ""
     }
   },
   "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
+ "variation": {
+      "title": "Crispy Breakfast Rice Cake",
+      "changes": {
+        "ingredients": [
+          {
+            "action": "add",
+            "item": "oil",
+            "quantity": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "steps": [
+          "Cook rice thicker than normal with minimal extra liquid.",
+          "Press into a flat layer after cooking.",
+          "Let bottom crisp in pan or foil over low heat before serving."
+        ]
+      }
   },
   "continuation": {
     "tips": [

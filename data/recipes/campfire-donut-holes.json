@@ -11,74 +11,76 @@
       "Vegetarian"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+"meta": {
+  "calories": 1100,
+  "packedWeight": "12–14 oz",
+  "cookingTime": "~20–30 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Small pot or deep pan",
+      "Heat source (coals or stove)",
+      "Utensil for turning/removing"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Biscuit Mix"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Brown Sugar"
+      },
+      {
+        "quantity": 2,
+        "unit": "teaspoons",
+        "item": "Cinnamon"
+      },
+      {
+        "quantity": 2,
+        "unit": "cups",
+        "item": "Vegetable Oil"
+      },
+      {
+        "quantity": 6,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "",
-        "",
-        ""
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Biscuit Mix"
-        },
-        {
-          "quantity": 1,
-          "unit": "Cup",
-          "item": "Brown Sugar"
-        },
-        {
-          "quantity": 2,
-          "unit": "teaspoons",
-          "item": "Cinnamon"
-        },
-        {
-          "quantity": 2,
-          "unit": "cups",
-          "item": "Vegetable Oil"
-        },
-        {
-          "quantity": 6,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Heat oil in pot over moderate heat (steady, not smoking).",
+      "Mix biscuit dough with water until soft and workable.",
+      "Form small dough balls and carefully place into hot oil.",
+      "Fry, turning occasionally, until golden brown and cooked through, then remove and coat in cinnamon sugar."
+    ],
+    "note": "Maintain steady heat—too hot burns the outside before the inside cooks. Smaller dough pieces cook more evenly."
+  }
+},
+"quote": "Hot oil, simple dough, and a little patience—hard to beat fresh fried food on the trail.",
+"variation": {
+  "title": "Campfire Funnel Bites",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "extra water",
+        "quantity": 2,
+        "unit": "tablespoons"
+      }
+    ],
+    "steps": [
+      "Thin the dough slightly with extra water to make it pourable.",
+      "Drizzle small amounts into hot oil instead of forming balls.",
+      "Fry until crisp and golden, then coat in cinnamon sugar."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Creates irregular, crispy pieces with more surface area and crunch."
+},
   "continuation": {
     "tips": [
       {

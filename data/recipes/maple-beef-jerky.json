@@ -11,63 +11,64 @@
     ]
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+  "calories": 1100,
+  "packedWeight": "8–10 oz",
+  "cookingTime": "~6–10 hrs"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Dehydrator",
+      "Food Processor",
+      "Large Mixing Bowl"
+    ],
+    "ingredients": [
+      {
+        "quantity": 2,
+        "unit": "pounds",
+        "item": "Lean Ground Beef"
+      },
+      {
+        "quantity": 0.25,
+        "unit": "cup",
+        "item": "Maple Syrup"
+      },
+      {
+        "quantity": 1,
+        "unit": "tablespoon",
+        "item": "Salt"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Dehydrator",
-        "Food Processor",
-        "Large Mixing Bowl"
-      ],
-      "ingredients": [
-        {
-          "quantity": 2,
-          "unit": "pounds",
-          "item": "Lean Ground Beef"
-        },
-        {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
-        },
-        {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Mix ground beef, maple syrup, and salt thoroughly until evenly combined.",
+      "Process mixture briefly for a smoother, more uniform texture (optional).",
+      "Form into thin strips or press flat onto dehydrator trays.",
+      "Dehydrate at low temperature until fully dried and firm, checking periodically."
+    ],
+    "note": "Keep strips thin for even drying. Jerky should be dry but slightly flexible, not brittle."
+  }
+},
+"quote": "Sweet, salty, and built to last—real trail food starts before you leave.",
+"variation": {
+  "title": "Maple Pepper Jerky",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "black pepper",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "steps": [
+      "Add black pepper to the mixture before forming strips.",
+      "Continue as normal through forming and dehydrating."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Adds a sharp, contrasting bite to balance the sweetness."
+},
   "continuation": {
     "tips": [
       "Add tips here"

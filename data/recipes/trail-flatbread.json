@@ -11,77 +11,79 @@
       "Advanced"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+ "meta": {
+  "calories": 950,
+  "packedWeight": "10–12 oz",
+  "cookingTime": "~15–20 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Small pan or flat surface",
+      "Stove or coal setup",
+      "Mixing container"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Flour"
+      },
+      {
+        "quantity": 1,
+        "unit": "teaspoon",
+        "item": "Baking Powder"
+      },
+      {
+        "quantity": 2,
+        "unit": "tablespoons",
+        "item": "Dried Onions"
+      },
+      {
+        "quantity": 1,
+        "unit": "teaspoon",
+        "item": "Italian Seasonings"
+      },
+      {
+        "quantity": 4,
+        "unit": "ounces",
+        "item": "Olive Oil"
+      },
+      {
+        "quantity": 4,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "",
-        "",
-        ""
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Flour"
-        },
-        {
-          "quantity": 1,
-          "unit": "teaspoon",
-          "item": "Baking Powder"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Dried Onions"
-        },
-        {
-          "quantity": 1,
-          "unit": "teaspoon",
-          "item": "Italian Seasonings"
-        },
-        {
-          "quantity": 4,
-          "unit": "ounces",
-          "item": "Olive Oil"
-        },
-        {
-          "quantity": 4,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Mix dry ingredients, then add water and oil to form a soft dough.",
+      "Knead briefly until combined and slightly elastic.",
+      "Divide and flatten into thin rounds.",
+      "Cook on a lightly oiled pan or hot surface, flipping once, until lightly browned and cooked through."
+    ],
+    "note": "Keep heat moderate—too hot will burn the outside before the inside cooks. Thinner dough cooks more evenly."
+  }
+},
+"quote": "Simple dough, steady heat, and a little patience—that’s all it takes to turn flour into something worth eating.",
+"variation": {
+  "title": "Cinnamon Bread",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "substitute",
+        "item": "Dried Onions & Italian Seasoning -> Brown Sugar & Cinnamon"
+      }
+    ],
+    "steps": [
+      "Prepare dough as normal using sweet ingredients instead of savory.",
+      "Cook slightly slower to prevent sugar from burning.",
+      "Optionally add a small drizzle of oil or water at the end for a softer finish."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "Cinnamon Bread",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "substitute",
-          "item": "Dried Onions & Italian Seasoning -> Brown Sugar & Cinnamon"
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Watch heat closely—sugar caramelizes quickly and can burn if left unattended."
+},
   "continuation": {
     "tips": [
       "Add tips here"

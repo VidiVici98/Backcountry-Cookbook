@@ -27,7 +27,6 @@
   --line-height-base: 1.6;
   --color-text: #333;
   --color-text-light: #666;
-  --color-border: #ddd;
 }
 /* ============================================================
    2. RESET / BASE DOCUMENT RULES
@@ -530,7 +529,6 @@ header h1 {
     -1px 1px 2px rgba(0,0,0,0.07),
     3px 5px 14px rgba(0,0,0,0.20),
     inset 4px 0 5px rgba(0,0,0,0.04);
-
   transform: rotate(-0.5deg);
   break-inside: avoid;
   page-break-inside: avoid;
@@ -760,7 +758,6 @@ header h1 {
   border-bottom: 2px solid var(--color-text);
   transform: rotate(-45deg);
 }
-
 .block-grid {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns, 1), minmax(0, 1fr));

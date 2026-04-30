@@ -11,68 +11,69 @@
       "Vegetarian"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+ "meta": {
+  "calories": 1050,
+  "packedWeight": "12–14 oz",
+  "cookingTime": "~30–40 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Medium Pot",
+      "Oven Bag"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Cake Mix"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Dehydrated Fruits"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Sugar"
+      },
+      {
+        "quantity": 12,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Medium Pot",
-        "Oven Bag"
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Cake Mix"
-        },
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Dehydrated Fruits"
-        },
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Sugar"
-        },
-        {
-          "quantity": 12,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Add dehydrated fruit and water to oven bag and let sit briefly to begin rehydrating.",
+      "Sprinkle sugar evenly over fruit mixture.",
+      "Dump cake mix evenly on top without stirring.",
+      "Seal bag and cook over low, steady heat until fruit is soft and topping is set."
+    ],
+    "note": "Do not stir layers—this creates the classic soft base with a thicker, cake-like top. Rotate occasionally to prevent hot spots."
+  }
+},
+"quote": "No mixing, no precision—just layer it, cook it, and let it work.",
+"variation": {
+  "title": "Crisp Topping Dump Cake",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "butter or oil",
+        "quantity": 2,
+        "unit": "tablespoons"
+      }
+    ],
+    "steps": [
+      "Drizzle butter or oil over the dry cake mix before cooking.",
+      "Cook uncovered briefly near the end if possible to firm the top layer."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Adds a slightly crisp, richer topping closer to a traditional baked dessert."
+},
   "continuation": {
     "tips": [
       {

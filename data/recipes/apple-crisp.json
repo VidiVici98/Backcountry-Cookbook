@@ -11,72 +11,74 @@
       "Vegetarian"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+ "meta": {
+  "calories": 900,
+  "packedWeight": "9–11 oz",
+  "cookingTime": "~10–15 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Medium Pot"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Quick Oats"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Brown Sugar"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Dehydrated Apple Slices"
+      },
+      {
+        "quantity": 1,
+        "unit": "teaspoon",
+        "item": "Cinnamon"
+      },
+      {
+        "quantity": 6,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Medium Pot"
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Quick Oats"
-        },
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Brown Sugar"
-        },
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Dehydrated Apple Slices"
-        },
-        {
-          "quantity": 1,
-          "unit": "teaspoon",
-          "item": "Cinnamon"
-        },
-        {
-          "quantity": 6,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Bring water to a simmer and add dehydrated apples.",
+      "Cook until apples begin to soften, about 5–8 minutes.",
+      "Stir in oats, brown sugar, and cinnamon.",
+      "Cook until thickened, then let sit briefly to set."
+    ],
+    "note": "For a thicker, dessert-style texture, use slightly less water. Stir less at the end to keep some texture."
+  }
+},
+"quote": "Sweet, simple, and filling—sometimes dessert and breakfast end up being the same thing on the trail.",
+"variation": {
+  "title": "Apple Crisp Crunch",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "crushed granola or nuts",
+        "quantity": 0.25,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Prepare base as normal.",
+      "Sprinkle granola or nuts on top after cooking.",
+      "Let sit briefly without stirring to keep a crunchy topping."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Adds texture contrast, mimicking a traditional crisp topping."
+},
   "continuation": {
     "tips": [
       "Add tips here"

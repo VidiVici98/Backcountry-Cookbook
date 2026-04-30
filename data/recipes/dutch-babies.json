@@ -11,61 +11,64 @@
     ]
   },
   "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+  "calories": 900,
+  "packedWeight": "8–10 oz",
+  "cookingTime": "~15 minutes"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Small skillet or pan",
+      "Stove or coal setup",
+      "Mixing container"
+    ],
+    "ingredients": [
+      {
+        "quantity": 0.5,
+        "unit": "cup",
+        "item": "pancake mix"
+      },
+      {
+        "quantity": 0.33,
+        "unit": "cup",
+        "item": "water"
+      },
+      {
+        "quantity": 1,
+        "unit": "tbsp",
+        "item": "oil or butter"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "",
-        "",
-        ""
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
-        },
-        {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
-        },
-        {
-          "quantity": 1,
-          "unit": "",
-          "item": ""
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
-  },
+  "right": {
+    "steps": [
+      "Preheat skillet with oil or butter over medium heat.",
+      "Mix pancake batter until smooth and slightly thin.",
+      "Pour batter into hot skillet and cover loosely.",
+      "Cook undisturbed until puffed and set, about 8–12 minutes."
+    ],
+    "note": "Works best with steady, moderate heat. Avoid stirring—structure forms as it cooks. Top with sugar, fruit, or syrup if available."
+  }
+},
   "quote": "",
-  "variation": {
-    "title": "Fried Banana Dutch Baby",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "caramelized bananas",
-          "quantity": 0.25,
-          "unit": "cup"
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
+"variation": {
+  "title": "Fried Banana Dutch Baby",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "caramelized bananas",
+        "quantity": 0.25,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Cook bananas in the skillet with a small amount of oil or butter until softened and lightly caramelized.",
+      "Pour batter directly over the bananas while still in the hot pan.",
+      "Cook undisturbed until puffed and set, allowing bananas to embed into the base.",
+      "Optional: flip briefly at the end for light caramelization on both sides."
+    ]
+  },
     "note": ""
   },
   "continuation": {

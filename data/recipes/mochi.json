@@ -5,70 +5,72 @@
       "src": "../assets/images/mochi.png",
       "alt": ""
     },
-    "title": "Mochi",
+    "title": "Red Bean Paste Mochi",
     "tags": [
       "Vegetarian",
       "No-Cook"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+ "meta": {
+  "calories": 1000,
+  "packedWeight": "10–12 oz",
+  "cookingTime": "~15–20 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Small pot or pan",
+      "Stirring utensil",
+      "Heat source"
+    ],
+    "ingredients": [
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Sweet Rice Flour"
+      },
+      {
+        "quantity": 1,
+        "unit": "cup",
+        "item": "Sugar"
+      },
+      {
+        "quantity": 8,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "",
-        "",
-        ""
-      ],
-      "ingredients": [
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Sweet Rice Flour"
-        },
-        {
-          "quantity": 1,
-          "unit": "cup",
-          "item": "Sugar"
-        },
-        {
-          "quantity": 8,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Mix rice flour, sugar, and water until smooth.",
+      "Heat gently, stirring constantly, until thick and sticky.",
+      "Continue cooking until mixture becomes dense and pulls together.",
+      "Remove from heat, shape portions, and allow to cool slightly before serving."
+    ],
+    "note": "Keep heat low and stir continuously to prevent sticking or burning. Texture should be soft and elastic, not dry."
+  }
+},
+"quote": "A little effort turns simple ingredients into something completely different—soft, dense, and surprisingly satisfying.",
+"variation": {
+  "title": "Red Bean Filled Mochi",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "red bean paste",
+        "quantity": 0.25,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Prepare mochi dough as normal and let cool slightly.",
+      "Flatten small portions and place red bean paste in the center.",
+      "Fold and seal dough around filling before serving."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Dust hands lightly with flour or oil to prevent sticking while shaping."
+},
   "continuation": {
     "tips": [
       {

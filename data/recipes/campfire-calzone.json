@@ -11,93 +11,98 @@
       "Make-Ahead"
     ]
   },
-  "meta": {
-    "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~1hr"
+ "meta": {
+  "calories": 1100,
+  "packedWeight": "14–16 oz",
+  "cookingTime": "~45–60 min"
+},
+"content": {
+  "left": {
+    "cookingImplements": [
+      "Dutch Oven",
+      "Mixing container",
+      "Heat-safe utensil or tongs"
+    ],
+    "ingredients": [
+      {
+        "quantity": 6,
+        "unit": "ounces",
+        "item": "Pizza Dough"
+      },
+      {
+        "quantity": 16,
+        "unit": "slices",
+        "item": "Pepperoni"
+      },
+      {
+        "quantity": 3,
+        "unit": "ounces",
+        "item": "Cheddar Cheese"
+      },
+      {
+        "quantity": 3,
+        "unit": "ounces",
+        "item": "Mozzarella Cheese"
+      },
+      {
+        "quantity": 2,
+        "unit": "tablespoons",
+        "item": "Parmesan Cheese"
+      },
+      {
+        "quantity": 2,
+        "unit": "tablespoons",
+        "item": "Bacon Bits"
+      },
+      {
+        "quantity": 3,
+        "unit": "tablespoons",
+        "item": "Powdered Tomato Sauce"
+      },
+      {
+        "quantity": 2,
+        "unit": "ounces",
+        "item": "Water"
+      }
+    ]
   },
-  "content": {
-    "left": {
-      "cookingImplements": [
-        "Dutch Oven"
-      ],
-      "ingredients": [
-        {
-          "quantity": 6,
-          "unit": "ounces",
-          "item": "Pizza Dough"
-        },
-        {
-          "quantity": 16,
-          "unit": "slices",
-          "item": "Pepperoni"
-        },
-        {
-          "quantity": 3,
-          "unit": "ounces",
-          "item": "Cheddar Cheese"
-        },
-        {
-          "quantity": 3,
-          "unit": "ounces",
-          "item": "Mozzerela Cheese"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Parmasean Cheese"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Bacon Bits"
-        },
-        {
-          "quantity": 3,
-          "unit": "tablespoons",
-          "item": "Powdered Tomato Sauce"
-        },
-        {
-          "quantity": 2,
-          "unit": "ounces",
-          "item": "Water"
-        }
-      ]
-    },
-    "right": {
-      "steps": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "note": ""
-    }
+  "right": {
+    "steps": [
+      "Rehydrate tomato sauce powder with water to form a thick sauce.",
+      "Divide and flatten dough into rounds, then add sauce, meats, and cheeses to one side.",
+      "Fold dough over filling and seal edges tightly to form calzones.",
+      "Place in Dutch oven and cook covered over low, even heat, rotating occasionally, until dough is cooked through and lightly browned."
+    ],
+    "note": "Use coals above and below the Dutch oven for even baking. Avoid high heat to prevent burning before the dough cooks through."
+  }
+},
+"quote": "A little extra effort turns simple ingredients into something that actually feels like a meal, not just trail food.",
+"variation": {
+  "title": "Stromboli",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "ham",
+        "quantity": 3,
+        "unit": "ounces"
+      },
+      {
+        "action": "add",
+        "item": "chopped bell peppers",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "steps": [
+      "Roll dough into a rectangle instead of rounds.",
+      "Layer fillings evenly across the surface, leaving edges clear.",
+      "Roll tightly into a log and seal seams.",
+      "Bake in Dutch oven, rotating occasionally, until cooked through and browned."
+    ]
   },
-  "quote": "",
-  "variation": {
-    "title": "Stromboli",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "ham",
-          "quantity": "3",
-          "unit": "cup"
-        },
-        {
-          "action": "add",
-          "item": "chopped bell peppers",
-          "quantity": "2",
-          "unit": "cup"
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
-    "note": ""
-  },
+  "note": "Slice after resting briefly for easier serving and better structure."
+},
   "continuation": {
     "tips": [
       {

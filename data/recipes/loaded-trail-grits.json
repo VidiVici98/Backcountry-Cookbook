@@ -40,30 +40,44 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Bring water to a brief boil, then stir in grits slowly to reduce clumping and reduce heat to low.",
+        "Reduce heat and cook, stirring occasionally, until thickened.",
+        "Stir in cheese, bacon, and any dehydrated vegetables."
       ],
       "note": ""
     }
   },
   "quote": "",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
-    },
+ "variation": {
+  "title": "Grits & Gravy Bowl",
+  "changes": {
+    "ingredients": [
+      {
+        "action": "add",
+        "item": "instant gravy mix",
+        "quantity": 1,
+        "unit": "packet"
+      },
+      {
+        "action": "add",
+        "item": "water",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "action": "add",
+        "item": "sausage crumbles",
+        "quantity": 1,
+        "unit": "oz"
+      }
+    ],
+    "steps": [
+      "Prepare grits slightly thicker than normal.",
+      "Mix gravy separately with hot water until smooth.",
+      "Spoon gravy over grits instead of fully mixing.",
+      "Top with sausage crumbles and let sit briefly before serving."
+    ]
+  },
     "note": ""
   },
   "continuation": {

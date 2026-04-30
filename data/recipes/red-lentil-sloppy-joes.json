@@ -71,23 +71,30 @@
     }
   },
   "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients.",
-  "variation": {
-    "title": "",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
-        }
-      ],
-      "steps": [
-        ""
-      ]
+     "variation": {
+      "title": "Lentil Sloppy Joe Patties",
+      "changes": {
+        "ingredients": [
+          {
+            "action": "add",
+            "item": "instant breadcrumbs or crushed crackers",
+            "quantity": 0.25,
+            "unit": "cup"
+          },
+          {
+            "action": "add",
+            "item": "oil",
+            "quantity": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "steps": [
+          "Cook mixture thicker than normal to reduce moisture.",
+          "Mix in crumbs to bind into a firm consistency.",
+          "Form into patties and cook on foil or pan until lightly crisped on the outside."
+        ]
+      }
     },
-    "note": ""
-  },
   "continuation": {
     "tips": [
       "Pre-rinse lentils at home and dry them before packing \u2014 rinsing removes starch that causes foaming.",
