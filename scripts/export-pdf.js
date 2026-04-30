@@ -1,15 +1,16 @@
-const { chromium } = require("playwright");
+const { chromium } = crequire("playwright");
 const { PDFDocument } = require("pdf-lib");
 const fs = require("fs");
 const path = require("path");
 
 const URL = process.env.PDF_URL || "http://localhost:5500";
 const OUTPUT_DIR = path.join(process.cwd(), "exports");
-const OUTPUT_FILE = path.join(OUTPUT_DIR, "book.pdf");
-const CHUNK_SIZE = Number(process.env.PDF_CHUNK_SIZE || 10);
+const OUTPUT_FILE = path.join(OUTPUT_DIR, process.env.PDF_MAX_PAGES ? `book-pages-1-${process.env.PDF_MAX_PAGES}.pdf` : "book.pdf");
+const CHUNK_SIZE = Number(process.env.PDF_CHUNK_SIZE || 5);
 const MAX_STABILIZE_CHECKS = Number(process.env.PDF_MAX_STABILIZE_CHECKS || 120);
 const STABILIZE_INTERVAL_MS = Number(process.env.PDF_STABILIZE_INTERVAL_MS || 2000);
 const REQUIRED_STABLE_CHECKS = Number(process.env.PDF_REQUIRED_STABLE_CHECKS || 4);
+const MAX_PAGES = process.env.PDF_MAX_PAGES ? Number(process.env.PDF_MAX_PAGES) : null;
 
 async function waitForPageAssets(page) {
   await page.evaluate(async () => {
@@ -98,12 +99,14 @@ async function mergePdfParts(partFiles, outputFile) {
     throw new Error("No printable pages were rendered.");
   }
 
+  const exportPages = MAX_PAGES ? Math.min(totalPages, MAX_PAGES) : totalPages;
   console.log(`Rendered pages: ${totalPages}`);
+  if (MAX_PAGES) console.log(`Limiting export to first ${exportPages} pages.`);
   console.log(`Exporting in chunks of ${CHUNK_SIZE} pages...`);
 
   const partFiles = [];
-  for (let start = 1; start <= totalPages; start += CHUNK_SIZE) {
-    const end = Math.min(start + CHUNK_SIZE - 1, totalPages);
+  for (let start = 1; start <= exportPages; start += CHUNK_SIZE) {
+    const end = Math.min(start + CHUNK_SIZE - 1, exportPages);
     const partFile = path.join(
       OUTPUT_DIR,
       `book.part-${String(start).padStart(3, "0")}-${String(end).padStart(3, "0")}.pdf`
