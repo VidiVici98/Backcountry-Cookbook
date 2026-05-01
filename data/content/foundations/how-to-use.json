@@ -1,6 +1,7 @@
 {
-  "type": "page",
+  "type": "content",
   "title": "How To Use This Book",
+  "section": "Foundations",
   "blocks": [
   {
     "type": "intro",
@@ -20,114 +21,6 @@
       ["Better texture", "Water ratios, soak times, and cooking method sections"],
       ["More reliable prep", "Storage, dehydration, and packing guidance"],
       ["Field fixes", "Troubleshooting tables and warning callouts"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Think in Ingredient Roles",
-    "content": "Most trail recipes can be changed if you understand what each ingredient does. Do not substitute only by name; substitute by function. A meal usually needs some combination of starch, fat, protein, salt, acid, sweetness, texture, and water management."
-  },
-  {
-    "type": "table",
-    "headers": ["Role", "What It Does", "Examples"],
-    "rows": [
-      ["Starch", "Bulk, structure, easy calories", "Rice, oats, tortillas, potatoes, pasta"],
-      ["Fat", "High calories, satiety, mouthfeel", "Oil, nut butter, cheese, butter powder"],
-      ["Protein", "Recovery, chew, meal satisfaction", "Jerky, tuna, lentils, TVP, powdered eggs"],
-      ["Salt / umami", "Makes food taste complete", "Bouillon, soy sauce, cheese, ramen seasoning"],
-      ["Acid", "Cuts heaviness and wakes up flavor", "Vinegar, mustard, lime powder, hot sauce"],
-      ["Texture", "Prevents food fatigue", "Chips, nuts, crackers, seeds, dried vegetables"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Adjust Portions to the Trip",
-    "content": "Do not treat serving sizes as fixed. A low-mileage overnight, a cold-weather route, a high-output day, and a relaxed camp meal all need different amounts of food. Use recipe portions as a baseline, then adjust based on mileage, temperature, body size, appetite, and how much other food you are carrying."
-  },
-  {
-    "type": "table",
-    "headers": ["Situation", "Likely Adjustment"],
-    "rows": [
-      ["Cold weather", "Increase fat and total calories"],
-      ["High mileage", "Increase quick-access snacks and carbs"],
-      ["Low appetite", "Use softer textures, drinks, soups, and smaller portions"],
-      ["Long dry stretches", "Avoid meals that require excess water"],
-      ["Short relaxed trips", "Comfort and variety can matter more than weight"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Use Water Ratios as Controls",
-    "content": "Water is one of the main controls in this book. Too much water turns meals soupy and weak. Too little leaves hard centers, dry powders, or scorched food. When unsure, start with slightly less water, wait, then add more in small amounts."
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "A good field adjustment is 15–30 ml at a time for sauces and thick meals, or 30–60 ml at a time for rice, noodles, oats, potatoes, and dehydrated meals."
-  },
-  {
-    "type": "section",
-    "heading": "Test Dehydrated Meals Before You Trust Them",
-    "content": "Dehydrated meals should be tested at home before a real trip. Drying time, storage life, rehydration time, and final texture vary based on fat content, ingredient size, layer thickness, and how completely the food dried. A small test batch is better than discovering on trail that a meal never fully comes back."
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Confirm the meal dries fully with no soft spots",
-      "Record dry weight per serving",
-      "Test water amount needed to rehydrate",
-      "Test hot soak or cold soak time",
-      "Check final texture after resting",
-      "Adjust seasoning after rehydration, not just before drying"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "For Stoveless Meals, Time Replaces Heat",
-    "content": "Cold soaking, chia, pudding mixes, oats, couscous, ramen, and other stoveless foods depend on enough liquid, enough time, and a container that will not leak. Plan when the soak starts, where the container rides in your pack, and whether the food will still be appealing cold."
-  },
-  {
-    "type": "table",
-    "headers": ["Stoveless Variable", "Why It Matters"],
-    "rows": [
-      ["Container size", "Food expands and needs room to mix"],
-      ["Seal reliability", "Active soaks can leak inside the pack"],
-      ["Start time", "Cold water takes longer than hot water"],
-      ["Water availability", "Soaking may require carrying water earlier"],
-      ["Texture tolerance", "Cold food often feels different than hot food"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "For Cooked Meals, Save Fuel With Method",
-    "content": "Fuel savings usually come from technique more than from the stove itself. Use a lid, block wind safely, match flame size to the pot, avoid unnecessary simmering, and use a cozy when a meal only needs heat plus time."
-  },
-  {
-    "type": "list",
-    "variant": "compact",
-    "items": [
-      "Use a lid whenever possible",
-      "Avoid flames licking up the sides of the pot",
-      "Block wind without overheating the stove",
-      "Boil briefly, then insulate when appropriate",
-      "Use residual heat instead of long simmering"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Troubleshooting Is Part of the System",
-    "content": "Trail cooking is imperfect. Powders clump, tortillas tear, rice sticks, sauces break, eggs overcook, and dehydrated meals sometimes need more time. When something goes wrong, identify the cause and adjust the system instead of blaming the whole recipe."
-  },
-  {
-    "type": "table",
-    "headers": ["Problem", "First Thing to Check"],
-    "rows": [
-      ["Too watery", "Too much starting liquid or not enough rest time"],
-      ["Too dry", "Not enough water or too much evaporation"],
-      ["Burned bottom", "Heat too high or not enough stirring/liquid"],
-      ["Bland", "Salt, fat, acid, or seasoning timing"],
-      ["Poor texture", "Ingredient size, soak time, or water ratio"],
-      ["Not filling", "Calories too low, usually missing fat or carbs"]
     ]
   },
   {

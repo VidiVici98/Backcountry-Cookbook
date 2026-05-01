@@ -38,6 +38,11 @@
   },
   {
     "type": "content",
+    "file": "data/content/foundations/food-safety.json",
+    "title": "Safe Food Preparation & Handling"
+  },
+  {
+    "type": "content",
     "file": "data/content/foundations/calories.json",
     "title": "Calorie Density & Meal Design"
   },
@@ -45,11 +50,6 @@
     "type": "content",
     "file": "data/content/foundations/ingredients.json",
     "title": "Ingredient Sourcing & Storage"
-  },
-  {
-    "type": "content",
-    "file": "data/content/foundations/meal-planning.json",
-    "title": "Backcountry Meal Planning"
   },
   {
     "type": "chapter-divider",
@@ -93,6 +93,11 @@
     "type": "content",
     "file": "data/content/make-ahead/home-dehydration.json",
     "title": "Home Dehydration"
+  },
+  {
+    "type": "content",
+    "file": "data/content/foundations/meal-planning.json",
+    "title": "Backcountry Meal Planning"
   },
   {
     "type": "content",
@@ -187,6 +192,11 @@
     "type": "recipe",
     "file": "data/recipes/ramen-carbonara.json",
     "title": "Ramen Carbonara"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/powdered-custard.json",
+    "title": "Instant Custard"
   },
   {
     "type": "recipe",

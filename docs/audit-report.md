@@ -1,6 +1,6 @@
 # Audit Report
 
-Generated: 2026-05-01T02:48:18.052Z
+Generated: 2026-05-01T07:44:02.143Z
 
 > Run `npm run audit` to regenerate. Rules in `docs/audit-rules.md`.
 
@@ -10,7 +10,7 @@ Generated: 2026-05-01T02:48:18.052Z
 
 | Metric | Value |
 |---|---|
-| Total findings | 132 |
+| Total findings | 147 |
 | Auto-fixed | 0 |
 | Files changed | 0 |
 | Changed files | _none_ |
@@ -22,8 +22,8 @@ Generated: 2026-05-01T02:48:18.052Z
 | css | 12 | 1 | 9 | 2 |
 | js | 1 | 0 | 1 | 0 |
 | html | 3 | 1 | 0 | 2 |
-| json | 57 | 1 | 38 | 18 |
-| asset | 49 | 0 | 6 | 43 |
+| json | 61 | 7 | 38 | 16 |
+| asset | 60 | 1 | 5 | 54 |
 | renderer | 10 | 4 | 4 | 2 |
 
 ---
@@ -101,6 +101,7 @@ Generated: 2026-05-01T02:48:18.052Z
 | Low confidence | `data/recipes/oatmeal.json` | meta.packedWeight is empty — may be intentional for some recipe types | — |
 | High confidence | `data/recipes/oatmeal.json` | content.right.steps — all steps are empty strings | — |
 | Medium confidence | `data/recipes/potato-chowder.json` | hero.image.alt is empty | — |
+| High confidence | `data/recipes/powdered-custard.json` | hero.image.src references missing file: ../assets/images/blank-placeholder.webp | — |
 | Medium confidence | `data/recipes/powdered-custard.json` | hero.image.alt is empty | — |
 | Medium confidence | `data/recipes/protein-bars.json` | hero.image.alt is empty | — |
 | Medium confidence | `data/recipes/ramen-carbonara.json` | hero.image.alt is empty | — |
@@ -113,10 +114,13 @@ Generated: 2026-05-01T02:48:18.052Z
 | Medium confidence | `data/recipes/trail-pancakes.json` | hero.image.alt is empty | — |
 | Medium confidence | `data/recipes/unstuffed-peppers.json` | hero.image.alt is empty | — |
 | Medium confidence | `data/content/backpacking-stoves/backpacking-stoves.json` | Placeholder at blocks[10].text: "Your stove isn’t just gear—it’s your kitchen. Choose it based on how you actually eat, not how you think you should." — looks like unfilled template text | — |
+| High confidence | `data/content/backpacking-stoves/make-alcohol-stove.json` | Unsupported block type "image" at blocks[3].items[1] | — |
+| High confidence | `data/content/backpacking-stoves/make-alcohol-stove.json` | Unsupported block type "image" at blocks[7] | — |
+| High confidence | `data/content/backpacking-stoves/make-alcohol-stove.json` | Unsupported block type "image" at blocks[8] | — |
 | Medium confidence | `data/content/foundations/cook-systems.json` | Placeholder at blocks[0].text: "Your cooking system defines how you eat in the backcountry. It impacts weight, fuel usage, meal complexity, and overall efficiency. The right choice depends on your trip—not on what works best in isolation." — looks like unfilled template text | — |
 | Medium confidence | `data/content/foundations/cook-systems.json` | Placeholder at blocks[4].text: "Your stove is only part of the system—fuel, cookware, and meal design all need to align with it." — looks like unfilled template text | — |
-| Low confidence | `data/content/foundations/how-to-use.json` | Legacy content format: "content" string field instead of "blocks" array | — |
-| Low confidence | `data/content/foundations/preface.json` | Legacy content format: "content" string field instead of "blocks" array | — |
+| High confidence | `data/content/foundations/logistics.json` | Unsupported block type "image" at blocks[8].items[1] | — |
+| High confidence | `data/content/foundations/logistics.json` | Unsupported block type "image" at blocks[26] | — |
 | Low confidence | `data/index.json` | Duplicate manifest title "Foundations" (2 times) | — |
 | Low confidence | `data/index.json` | Duplicate manifest title "Camp Kitchens" (3 times) | — |
 | Low confidence | `data/index.json` | Duplicate manifest title "Make-Ahead Meals" (2 times) | — |
@@ -133,12 +137,17 @@ Generated: 2026-05-01T02:48:18.052Z
 
 | Confidence | Location | Description | Action Taken |
 |---|---|---|---|
-| Medium confidence | `assets/images/note-paper.png` | Asset appears unused: assets/images/note-paper.png | — |
-| Medium confidence | `assets/images/weathered-page.jpg` | Asset appears unused: assets/images/weathered-page.jpg | — |
+| High confidence | `assets/images/blank-placeholder.webp` | Referenced asset not found: assets/images/blank-placeholder.webp | — |
+| Low confidence | `assets/images/baozi (1).png` | Asset appears unused: assets/images/baozi (1).png | — |
+| Low confidence | `assets/images/chicken-casserole (1).png` | Asset appears unused: assets/images/chicken-casserole (1).png | — |
+| Low confidence | `assets/images/chicken-pot-pie (1).png` | Asset appears unused: assets/images/chicken-pot-pie (1).png | — |
+| Low confidence | `assets/images/file_000000000ba071fd9a7877ab7108ec4a.png` | Asset appears unused: assets/images/file_000000000ba071fd9a7877ab7108ec4a.png | — |
+| Low confidence | `assets/images/file_00000000fb8071fdb352db093a0bb1a7.png` | Asset appears unused: assets/images/file_00000000fb8071fdb352db093a0bb1a7.png | — |
+| Medium confidence | `assets/images/insulated-pouch-closed.png` | Asset appears unused: assets/images/insulated-pouch-closed.png | — |
+| Medium confidence | `assets/images/insulated-pouch-multi.png` | Asset appears unused: assets/images/insulated-pouch-multi.png | — |
 | Medium confidence | `assets/fonts/CrimsonPro/CrimsonPro-Italic-VariableFont_wght.ttf` | Asset appears unused: assets/fonts/CrimsonPro/CrimsonPro-Italic-VariableFont_wght.ttf | — |
 | Medium confidence | `assets/fonts/CrimsonPro/CrimsonPro-VariableFont_wght.ttf` | Asset appears unused: assets/fonts/CrimsonPro/CrimsonPro-VariableFont_wght.ttf | — |
 | Medium confidence | `assets/fonts/DoublePica/IMFellDoublePica-Regular.ttf` | Asset appears unused: assets/fonts/DoublePica/IMFellDoublePica-Regular.ttf | — |
-| Medium confidence | `assets/images/weathered-page.jpg` | Same basename with different extensions: assets/images/weathered-page.jpg, assets/images/weathered-page.png | — |
 | Low confidence | `assets/images/1-foundation.png` | Large asset: assets/images/1-foundation.png (3.5 MB) | — |
 | Low confidence | `assets/images/2-kitchen.png` | Large asset: assets/images/2-kitchen.png (3.3 MB) | — |
 | Low confidence | `assets/images/3-make-ahead.png` | Large asset: assets/images/3-make-ahead.png (3.5 MB) | — |
@@ -149,22 +158,29 @@ Generated: 2026-05-01T02:48:18.052Z
 | Low confidence | `assets/images/8-water.png` | Large asset: assets/images/8-water.png (3.4 MB) | — |
 | Low confidence | `assets/images/9-appendix.png` | Large asset: assets/images/9-appendix.png (3.3 MB) | — |
 | Low confidence | `assets/images/apple-crisp.png` | Large asset: assets/images/apple-crisp.png (2.4 MB) | — |
+| Low confidence | `assets/images/baozi (1).png` | Large asset: assets/images/baozi (1).png (2.1 MB) | — |
 | Low confidence | `assets/images/baozi.png` | Large asset: assets/images/baozi.png (2.1 MB) | — |
 | Low confidence | `assets/images/breakfast-quesadillas.png` | Large asset: assets/images/breakfast-quesadillas.png (3.0 MB) | — |
 | Low confidence | `assets/images/calzone.png` | Large asset: assets/images/calzone.png (2.2 MB) | — |
 | Low confidence | `assets/images/chia-pudding.png` | Large asset: assets/images/chia-pudding.png (2.5 MB) | — |
+| Low confidence | `assets/images/chicken-casserole (1).png` | Large asset: assets/images/chicken-casserole (1).png (2.1 MB) | — |
 | Low confidence | `assets/images/chicken-casserole.png` | Large asset: assets/images/chicken-casserole.png (3.0 MB) | — |
+| Low confidence | `assets/images/chicken-pot-pie (1).png` | Large asset: assets/images/chicken-pot-pie (1).png (2.2 MB) | — |
 | Low confidence | `assets/images/chicken-pot-pie.png` | Large asset: assets/images/chicken-pot-pie.png (2.5 MB) | — |
 | Low confidence | `assets/images/chilli.png` | Large asset: assets/images/chilli.png (2.0 MB) | — |
 | Low confidence | `assets/images/donut-holes.png` | Large asset: assets/images/donut-holes.png (2.0 MB) | — |
 | Low confidence | `assets/images/dried-soup.png` | Large asset: assets/images/dried-soup.png (11.8 MB) | — |
 | Low confidence | `assets/images/dutch-baby.png` | Large asset: assets/images/dutch-baby.png (2.5 MB) | — |
+| Low confidence | `assets/images/file_000000000ba071fd9a7877ab7108ec4a.png` | Large asset: assets/images/file_000000000ba071fd9a7877ab7108ec4a.png (2.0 MB) | — |
+| Low confidence | `assets/images/file_00000000fb8071fdb352db093a0bb1a7.png` | Large asset: assets/images/file_00000000fb8071fdb352db093a0bb1a7.png (2.9 MB) | — |
 | Low confidence | `assets/images/flatbread.png` | Large asset: assets/images/flatbread.png (2.5 MB) | — |
 | Low confidence | `assets/images/foil-philly.png` | Large asset: assets/images/foil-philly.png (2.5 MB) | — |
 | Low confidence | `assets/images/french-toast.png` | Large asset: assets/images/french-toast.png (2.1 MB) | — |
 | Low confidence | `assets/images/frittata.png` | Large asset: assets/images/frittata.png (2.3 MB) | — |
 | Low confidence | `assets/images/front-cover.png` | Large asset: assets/images/front-cover.png (5.3 MB) | — |
 | Low confidence | `assets/images/garlic-ramen.png` | Large asset: assets/images/garlic-ramen.png (3.4 MB) | — |
+| Low confidence | `assets/images/insulated-pouch-closed.png` | Large asset: assets/images/insulated-pouch-closed.png (2.0 MB) | — |
+| Low confidence | `assets/images/insulated-pouch-multi.png` | Large asset: assets/images/insulated-pouch-multi.png (2.3 MB) | — |
 | Low confidence | `assets/images/jerky-noodles.png` | Large asset: assets/images/jerky-noodles.png (3.0 MB) | — |
 | Low confidence | `assets/images/meatloaf.png` | Large asset: assets/images/meatloaf.png (2.6 MB) | — |
 | Low confidence | `assets/images/mochi.png` | Large asset: assets/images/mochi.png (2.1 MB) | — |
@@ -180,7 +196,6 @@ Generated: 2026-05-01T02:48:18.052Z
 | Low confidence | `assets/images/thanksgiving.png` | Large asset: assets/images/thanksgiving.png (2.7 MB) | — |
 | Low confidence | `assets/images/trail-bars.png` | Large asset: assets/images/trail-bars.png (2.4 MB) | — |
 | Low confidence | `assets/images/unstuffed-peppers.png` | Large asset: assets/images/unstuffed-peppers.png (3.1 MB) | — |
-| Low confidence | `assets/images/weathered-page.jpg` | Large asset: assets/images/weathered-page.jpg (12.7 MB) | — |
 | Low confidence | `assets/images/weathered-page.png` | Large asset: assets/images/weathered-page.png (14.9 MB) | — |
 
 ---
@@ -217,8 +232,6 @@ The following findings require manual review before any action is taken:
 - **`data/recipes/loaded-trail-grits.json`** — meta.packedWeight is empty — may be intentional for some recipe types
 - **`data/recipes/oatmeal.json`** — meta.packedWeight is empty — may be intentional for some recipe types
 - **`data/recipes/stuffed-french-toast.json`** — meta.packedWeight is empty — may be intentional for some recipe types
-- **`data/content/foundations/how-to-use.json`** — Legacy content format: "content" string field instead of "blocks" array
-- **`data/content/foundations/preface.json`** — Legacy content format: "content" string field instead of "blocks" array
 - **`data/index.json`** — Duplicate manifest title "Foundations" (2 times)
 - **`data/index.json`** — Duplicate manifest title "Camp Kitchens" (3 times)
 - **`data/index.json`** — Duplicate manifest title "Make-Ahead Meals" (2 times)
@@ -228,6 +241,11 @@ The following findings require manual review before any action is taken:
 - **`data/index.json`** — Duplicate manifest title "Advanced & Alternative Cooking Methods" (2 times)
 - **`data/index.json`** — Duplicate manifest title "Water Safety" (2 times)
 - **`data/index.json`** — Duplicate manifest title "Appendix" (2 times)
+- **`assets/images/baozi (1).png`** — Asset appears unused: assets/images/baozi (1).png
+- **`assets/images/chicken-casserole (1).png`** — Asset appears unused: assets/images/chicken-casserole (1).png
+- **`assets/images/chicken-pot-pie (1).png`** — Asset appears unused: assets/images/chicken-pot-pie (1).png
+- **`assets/images/file_000000000ba071fd9a7877ab7108ec4a.png`** — Asset appears unused: assets/images/file_000000000ba071fd9a7877ab7108ec4a.png
+- **`assets/images/file_00000000fb8071fdb352db093a0bb1a7.png`** — Asset appears unused: assets/images/file_00000000fb8071fdb352db093a0bb1a7.png
 - **`assets/images/1-foundation.png`** — Large asset: assets/images/1-foundation.png (3.5 MB)
 - **`assets/images/2-kitchen.png`** — Large asset: assets/images/2-kitchen.png (3.3 MB)
 - **`assets/images/3-make-ahead.png`** — Large asset: assets/images/3-make-ahead.png (3.5 MB)
@@ -238,22 +256,29 @@ The following findings require manual review before any action is taken:
 - **`assets/images/8-water.png`** — Large asset: assets/images/8-water.png (3.4 MB)
 - **`assets/images/9-appendix.png`** — Large asset: assets/images/9-appendix.png (3.3 MB)
 - **`assets/images/apple-crisp.png`** — Large asset: assets/images/apple-crisp.png (2.4 MB)
+- **`assets/images/baozi (1).png`** — Large asset: assets/images/baozi (1).png (2.1 MB)
 - **`assets/images/baozi.png`** — Large asset: assets/images/baozi.png (2.1 MB)
 - **`assets/images/breakfast-quesadillas.png`** — Large asset: assets/images/breakfast-quesadillas.png (3.0 MB)
 - **`assets/images/calzone.png`** — Large asset: assets/images/calzone.png (2.2 MB)
 - **`assets/images/chia-pudding.png`** — Large asset: assets/images/chia-pudding.png (2.5 MB)
+- **`assets/images/chicken-casserole (1).png`** — Large asset: assets/images/chicken-casserole (1).png (2.1 MB)
 - **`assets/images/chicken-casserole.png`** — Large asset: assets/images/chicken-casserole.png (3.0 MB)
+- **`assets/images/chicken-pot-pie (1).png`** — Large asset: assets/images/chicken-pot-pie (1).png (2.2 MB)
 - **`assets/images/chicken-pot-pie.png`** — Large asset: assets/images/chicken-pot-pie.png (2.5 MB)
 - **`assets/images/chilli.png`** — Large asset: assets/images/chilli.png (2.0 MB)
 - **`assets/images/donut-holes.png`** — Large asset: assets/images/donut-holes.png (2.0 MB)
 - **`assets/images/dried-soup.png`** — Large asset: assets/images/dried-soup.png (11.8 MB)
 - **`assets/images/dutch-baby.png`** — Large asset: assets/images/dutch-baby.png (2.5 MB)
+- **`assets/images/file_000000000ba071fd9a7877ab7108ec4a.png`** — Large asset: assets/images/file_000000000ba071fd9a7877ab7108ec4a.png (2.0 MB)
+- **`assets/images/file_00000000fb8071fdb352db093a0bb1a7.png`** — Large asset: assets/images/file_00000000fb8071fdb352db093a0bb1a7.png (2.9 MB)
 - **`assets/images/flatbread.png`** — Large asset: assets/images/flatbread.png (2.5 MB)
 - **`assets/images/foil-philly.png`** — Large asset: assets/images/foil-philly.png (2.5 MB)
 - **`assets/images/french-toast.png`** — Large asset: assets/images/french-toast.png (2.1 MB)
 - **`assets/images/frittata.png`** — Large asset: assets/images/frittata.png (2.3 MB)
 - **`assets/images/front-cover.png`** — Large asset: assets/images/front-cover.png (5.3 MB)
 - **`assets/images/garlic-ramen.png`** — Large asset: assets/images/garlic-ramen.png (3.4 MB)
+- **`assets/images/insulated-pouch-closed.png`** — Large asset: assets/images/insulated-pouch-closed.png (2.0 MB)
+- **`assets/images/insulated-pouch-multi.png`** — Large asset: assets/images/insulated-pouch-multi.png (2.3 MB)
 - **`assets/images/jerky-noodles.png`** — Large asset: assets/images/jerky-noodles.png (3.0 MB)
 - **`assets/images/meatloaf.png`** — Large asset: assets/images/meatloaf.png (2.6 MB)
 - **`assets/images/mochi.png`** — Large asset: assets/images/mochi.png (2.1 MB)
@@ -269,7 +294,6 @@ The following findings require manual review before any action is taken:
 - **`assets/images/thanksgiving.png`** — Large asset: assets/images/thanksgiving.png (2.7 MB)
 - **`assets/images/trail-bars.png`** — Large asset: assets/images/trail-bars.png (2.4 MB)
 - **`assets/images/unstuffed-peppers.png`** — Large asset: assets/images/unstuffed-peppers.png (3.1 MB)
-- **`assets/images/weathered-page.jpg`** — Large asset: assets/images/weathered-page.jpg (12.7 MB)
 - **`assets/images/weathered-page.png`** — Large asset: assets/images/weathered-page.png (14.9 MB)
 - **`app.js`** — .page.chapter-divider-page has display:none in base CSS; sidebar variant overrides with display:flex — intentional but ambiguous
 - **`app.js`** — sanitizeText() is a trivial alias for safeString() with no additional sanitization behaviour
