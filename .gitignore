@@ -35,8 +35,8 @@ ehthumbs.db
 *.temp
 .cache/
 
-# Print output (regenerable)
-/* *.pdf */
+# Print output — ignore intermediate chunk files, retain final book PDF
+exports/book.part-*.pdf
 
 # Do NOT ignore (preserve data integrity)
 !data/
