@@ -35,6 +35,7 @@ function normalizeArray(val) {
   if (Array.isArray(val)) return val;
   return [];
 }
+/* AUDIT: suspected unused function — trivial alias: return safeString(val) with no added sanitization behavior [Medium confidence] — manual review required */
 function sanitizeText(val) {
   return safeString(val);
 }
@@ -52,6 +53,7 @@ function hasContinuationContent(continuation) {
 // -----------------------------
 // RENDERERS
 // -----------------------------
+/* AUDIT: unused parameter — template is accepted but never read inside renderCover(); cover elements always created fresh via createElement [Medium confidence] — manual review required */
 function renderCover(data, template) {
   const el = document.createElement('section');
   el.className = 'page cover-template';
@@ -222,6 +224,7 @@ function renderContinuationSubsection(id, icon, title, items, cssClass) {
 function renderContinuationPage(data, recipeName) {
   if (!hasContinuationContent(data?.continuation)) return null;
   const c = data.continuation;
+  /* AUDIT: unreferenced constant or helper — all FIELD_GUIDE_ICONS values are empty strings; icons never render; constant is vestigial [High confidence] — manual review required */
   const FIELD_GUIDE_ICONS = {
     tips: '',
     tricks: '',
@@ -240,6 +243,7 @@ function renderContinuationPage(data, recipeName) {
   h1.textContent = `${sanitizeText(recipeName)} — Field Guide`;
   header.appendChild(h1);
   inner.appendChild(header);
+  /* AUDIT: supports removed or undocumented structure — sections[] array is built inside renderContinuationPage but never referenced in rendered output [High confidence] — manual review required */
   const sections = [];
   if (normalizeArray(c.tips).length > 0) sections.push({ id: 'fg-tips', label: 'Tips' });
   if (normalizeArray(c.tricks).length > 0) sections.push({ id: 'fg-tricks', label: 'Tricks' });
@@ -478,6 +482,7 @@ function renderGrid(block) {
   }
   return container;
 }
+/* AUDIT: legacy renderer path — zero section-divider entries in data/index.json; CSS sets .page-section-divider { display: none } [High confidence] — manual review required */
 function renderSectionDivider(data) {
   const page = document.createElement('section');
   page.className = 'page page-section-divider';
@@ -781,6 +786,7 @@ function renderContent(data) {
 // MAIN ENGINE
 // -----------------------------
 // Helper: count pages in rendered element
+/* AUDIT: suspected unused function — no call found in active files; initManifestRender uses getAllPages instead [High confidence] — manual review required */
 function countPages(el) {
   if (el.classList && el.classList.contains('page')) {
     return 1;
@@ -821,6 +827,7 @@ function getAllPages(el) {
   }
   return pages;
 }
+/* AUDIT: suspected unused function — targets #render-status which is absent from index.html; always a silent no-op [High confidence] — manual review required */
 function setRenderStatus(state) {
   const el = document.getElementById('render-status');
   if (!el) return;
