@@ -20,25 +20,23 @@
       "type": "grid",
       "columns": 2,
       "items": [
-    {
-      "type": "list",
-      "items": [
-        "Extremely lightweight and compact",
-        "No moving parts or mechanical failure points",
-        "Quiet operation",
-        "Fuel is widely available and easy to store",
-        "Simple construction and field repair"
-      ]
+          {
+            "type": "list",
+            "items": [
+              "Extremely lightweight and compact",
+              "Fuel is widely available and easy to store",
+              "Simple construction and field repair"
+            ]
+          },
+          {
+            "type": "image",
+            "src": "assets/images/alcohol-stove-complete.png",
+            "alt": "soda can stove",
+            "height": "250px",
+            "width": "250px"
+          }
+        ]
     },
-    {
-      "type": "image",
-      "src": "assets/images/alcohol-stove-complete.png",
-      "alt": "soda can stove",
-      "height": "250px",
-      "width": "250px"
-    }
-  ]
-},
     {
       "type": "callout",
       "variant": "note",

@@ -50,16 +50,25 @@
     {
       "type": "section",
       "heading": "Save Fuel With An Insulated Pot Cozy",
-      "content": ""
+      "content": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This saves fuel, reduces scorching, and makes many trail meals easier to manage."
     },
     {
-      "type": "intro",
-      "text": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This saves fuel, reduces scorching, and makes many trail meals easier to manage."
-    },
+      "type": "grid",
+      "columns": "2",
+      "items": [
     {
       "type": "paragraph",
       "text": "Most dehydrated or quick-cook meals do not need constant heat. They need hot water plus time. A cozy slows heat loss so rice, pasta, potatoes, couscous, ramen, dehydrated sauces, and freezer-bag meals can finish softening without burning fuel."
     },
+    {
+      "type": "image",
+      "src": "assets/images/insulated-pouch.png",
+      "alt": "",
+      "height": "",
+      "width": "250px"
+    }
+  ]
+},
     {
       "type": "table",
       "headers": ["Meal Type", "Stove Time", "Cozy Time", "Notes"],
@@ -200,15 +209,136 @@
     "variant": "warning",
     "text": "Never use a cozy over active flame or on a hot burner. Remove the pot from heat first. Reflective insulation and tape can melt, shrink, or release fumes if overheated."
   },
-    {
-      "type": "section",
-      "heading": "System Weight vs Total Carry Weight",
-      "content": "A heavier stove system can sometimes reduce total pack weight if it improves fuel efficiency over a long trip. Conversely, an ultralight setup may require carrying more fuel depending on usage."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
+  {
+    "type": "section",
+    "heading": "Backpacking Stove Windscreens",
+    "content": "A windscreen improves fuel efficiency by keeping wind from stripping heat away from the stove and pot. Used correctly, it shortens boil times, saves fuel, and makes cooking more consistent. Used incorrectly, it can overheat fuel canisters or restrict airflow."
+  },
+  {
+    "type": "image",
+    "src": "assets/images/windscreen.png",
+    "alt": "",
+    "height": "250px",
+    "width": ""
+  },
+  {
+    "type": "section",
+    "heading": "Why Windscreens Save Fuel",
+    "content": "Wind pushes flame and hot gases away from the pot before they transfer heat. A windscreen creates a calmer pocket around the stove so more heat reaches the cookware instead of being lost sideways."
+  },
+  {
+    "type": "table",
+    "headers": ["Condition", "Effect on Cooking", "Windscreen Benefit"],
+    "rows": [
+      ["Calm air", "Normal boil time", "Small fuel savings"],
+      ["Light wind", "Longer boil, uneven flame", "Moderate savings"],
+      ["Steady wind", "Major heat loss", "Large savings"],
+      ["Gusts", "Flame instability", "More consistent cooking"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Safe Clearance and Airflow",
+    "content": "A windscreen should block wind without trapping dangerous heat. Leave at least 2–3 cm of gap around the pot and stove for airflow, and keep the screen open enough that combustion stays clean. If the flame turns weak, yellow, or sooty, airflow is too restricted."
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "Do not fully wrap a canister stove with a tight windscreen. Trapped heat can overheat the fuel canister. Use a partial screen, keep the canister outside the shielded area when possible, and check canister temperature often."
+  },
+  {
+    "type": "section",
+    "heading": "Making a Basic Foil Windscreen",
+    "content": "A simple windscreen can be made from heavy-duty aluminum foil, disposable oven liner, or thin flashing. It should be tall enough to block the burner area and reach partway up the pot, but not so tall that it traps all heat around the fuel source."
+  },
+  {
+    "type": "checklist",
+    "items": [
+      "Cut foil or thin aluminum long enough to wrap around 2/3–3/4 of the pot",
+      "Height should reach from ground level to halfway up the pot",
+      "Punch small intake holes along the lower edge",
+      "Leave a 5–8 cm open gap for airflow and access",
+      "Round sharp corners and fold edges over for durability",
+      "Test at home before relying on it in the field"
+    ]
+  },
+  {
+    "type": "table",
+    "headers": ["Dimension", "Target", "Reason"],
+    "rows": [
+      ["Coverage", "2/3–3/4 around stove", "Blocks wind without fully trapping heat"],
+      ["Pot gap", "2–3 cm", "Allows airflow and prevents overheating"],
+      ["Open side", "5–8 cm", "Ventilation and stove access"],
+      ["Bottom holes", "Every 3–5 cm", "Feeds combustion air"],
+      ["Height", "Burner to mid-pot", "Shields flame path"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Using a Windscreen Correctly",
+    "content": "Set the screen on the windward side so it blocks incoming air while leaving an outlet on the downwind side. Keep the stove level, maintain airflow, and watch the flame. The goal is a steady blue flame under the pot, not a sealed cooking chamber."
+  },
+  {
+    "type": "table",
+    "headers": ["Flame Behavior", "Meaning", "Adjustment"],
+    "rows": [
+      ["Steady blue flame", "Good airflow", "No change"],
+      ["Flame pushed sideways", "Wind still reaching burner", "Rotate or tighten screen slightly"],
+      ["Yellow flame", "Poor airflow", "Open screen or add intake gap"],
+      ["Soot on pot", "Incomplete combustion", "Increase airflow"],
+      ["Canister getting warm", "Heat trapped", "Remove screen or widen gap immediately"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Stove Type Matters",
+    "content": "Not all stoves use windscreens the same way. Alcohol and solid-fuel stoves benefit the most from close windscreens. Upright canister stoves require the most caution because the fuel canister sits close to the heat."
+  },
+  {
+    "type": "table",
+    "headers": ["Stove Type", "Windscreen Use", "Notes"],
+    "rows": [
+      ["Alcohol stove", "Close screen useful", "Needs wind protection for reliable boil"],
+      ["Solid fuel stove", "Close screen useful", "Improves weak flame performance"],
+      ["Remote canister stove", "Usually safe with care", "Canister sits away from burner"],
+      ["Upright canister stove", "Partial screen only", "Avoid trapping heat around canister"],
+      ["Integrated stove system", "Often built-in", "Extra screens may block airflow"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Fuel Efficiency Habits",
+    "content": "A windscreen helps most when paired with good cooking habits. Use a lid, keep flame matched to pot size, avoid oversized flames licking up the sides, and remove the pot from heat as soon as boiling is reached if the meal can finish in a cozy."
+  },
+  {
+    "type": "list",
+    "variant": "compact",
+    "items": [
+      "Use a lid whenever possible",
+      "Center the pot over the flame",
+      "Keep flame under the pot, not around the sides",
+      "Block wind before lighting the stove",
+      "Combine windscreen use with a pot cozy for maximum savings"
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "The best windscreen is not the tightest one—it is the one that blocks wind while still letting the stove breathe."
+  },
+  {
+    "type": "quote",
+    "text": "You save fuel by controlling the air, not by smothering the flame."
+  },
+  {
+    "type": "section",
+    "heading": "System Weight vs Total Carry Weight",
+    "content": "A heavier stove system can sometimes reduce total pack weight if it improves fuel efficiency over a long trip. Conversely, an ultralight setup may require carrying more fuel depending on usage."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
         {
           "type": "section",
           "heading": "Short Trips (1–3 Days)",
@@ -220,26 +350,26 @@
           "content": "Efficiency becomes more important. Fuel savings compound over time and can outweigh heavier gear."
         }
       ]
-    },
-    {
-      "type": "section",
-      "heading": "When to Prioritize Each Approach",
-      "content": "Choosing the right balance depends on your trip conditions and personal priorities."
-    },
-    {
-      "type": "checklist",
-      "items": [
+  },
+  {
+    "type": "section",
+    "heading": "When to Prioritize Each Approach",
+    "content": "Choosing the right balance depends on your trip conditions and personal priorities."
+  },
+  {
+    "type": "checklist",
+    "items": [
         "Prioritize lightweight systems for fast-paced or high-mileage trips",
         "Prioritize efficiency for long-duration or fuel-limited routes",
         "Prioritize capability when cooking is part of the experience",
         "Adjust based on weather, elevation, and wind exposure",
         "Match your system to your least forgiving constraint"
       ]
-    },
-    {
-      "type": "callout",
-      "variant": "warning",
-      "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem."
-    }
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem."
+  }
   ]
 }
