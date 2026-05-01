@@ -320,6 +320,8 @@ function renderBlock(block) {
       return renderTable(block);
     case 'grid':
       return renderGrid(block);
+    case 'image':
+      return renderImage(block);
     case 'subsection':
       return renderSubsection(block);
     default:
@@ -479,6 +481,23 @@ function renderGrid(block) {
         container.appendChild(column);
       }
     });
+  }
+  return container;
+}
+function renderImage(block) {
+  const container = document.createElement('figure');
+  container.className = 'block block-image';
+  const img = document.createElement('img');
+  img.src = safeString(block.src);
+  img.alt = safeString(block.alt);
+  if (block.width) img.style.width = safeString(block.width);
+  if (block.height) img.style.height = safeString(block.height);
+  container.appendChild(img);
+  if (block.caption) {
+    const caption = document.createElement('figcaption');
+    caption.className = 'image-caption';
+    caption.textContent = safeString(block.caption);
+    container.appendChild(caption);
   }
   return container;
 }

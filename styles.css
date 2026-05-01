@@ -12,34 +12,10 @@
   --space-sm: calc(var(--base-size) * 0.5);
   --space-md: calc(var(--base-size) * 0.85);
   --space-lg: calc(var(--base-size) * 1.2);
-  /* AUDIT: auto-commented — CSS custom property "--space-xl" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --space-xl: calc(var(--base-size) * 1.8); */
-  /* END AUDIT */
-  /* AUDIT: auto-commented — CSS custom property "--space-xxl" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --space-xxl: calc(var(--base-size) * 2.5); */
-  /* END AUDIT */
   --max-prose-width: 80ch;
-  /* AUDIT: auto-commented — CSS custom property "--spacing-xs" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --spacing-xs: 0.25rem; */
-  /* END AUDIT */
-  /* AUDIT: auto-commented — CSS custom property "--spacing-sm" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --spacing-sm: 0.5rem; */
-  /* END AUDIT */
-  /* AUDIT: auto-commented — CSS custom property "--spacing-md" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --spacing-md: 1rem; */
-  /* END AUDIT */
   --spacing-lg: 1.5rem;
-  /* AUDIT: auto-commented — CSS custom property "--spacing-xl" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --spacing-xl: 2rem; */
-  /* END AUDIT */
-  /* AUDIT: auto-commented — CSS custom property "--spacing-xxl" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --spacing-xxl: 3rem; */
-  /* END AUDIT */
   --font-size-base: 1rem;
   --font-size-sm: 0.875rem;
-  /* AUDIT: auto-commented — CSS custom property "--font-size-lg" defined in :root but not referenced via var() in any active file [High confidence] */
-  /* --font-size-lg: 1.125rem; */
-  /* END AUDIT */
   --line-height-base: 1.6;
   --color-text: #333;
   --color-text-light: #666;
@@ -823,7 +799,27 @@ header h1 {
   }
 }
 /* ============================================================
-   9. TABLES
+   9. IMAGES
+   ============================================================ */
+.block-image {
+  margin: 0 0 var(--space-lg) 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.block-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.image-caption {
+  font-size: var(--step--1, 0.875em);
+  color: var(--color-muted, #666);
+  text-align: center;
+  margin-top: var(--space-xs);
+  font-style: italic;
+}
+/* ============================================================
+   10. TABLES
    ============================================================ */
 .block-table-wrapper {
   overflow-x: hidden;

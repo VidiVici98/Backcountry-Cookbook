@@ -49,6 +49,159 @@
     },
     {
       "type": "section",
+      "heading": "Save Fuel With An Insulated Pot Cozy",
+      "content": ""
+    },
+    {
+      "type": "intro",
+      "text": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This saves fuel, reduces scorching, and makes many trail meals easier to manage."
+    },
+    {
+      "type": "paragraph",
+      "text": "Most dehydrated or quick-cook meals do not need constant heat. They need hot water plus time. A cozy slows heat loss so rice, pasta, potatoes, couscous, ramen, dehydrated sauces, and freezer-bag meals can finish softening without burning fuel."
+    },
+    {
+      "type": "table",
+      "headers": ["Meal Type", "Stove Time", "Cozy Time", "Notes"],
+      "rows": [
+        ["Instant rice", "Boil water only", "5–10 min", "Very reliable"],
+        ["Couscous", "Boil water only", "5 min", "One of the best cozy meals"],
+        ["Instant potatoes", "Boil water only", "2–5 min", "Stir before sealing"],
+        ["Ramen", "1–2 min boil", "5–8 min", "Better texture than cold soak"],
+        ["Small pasta", "3–5 min boil", "8–12 min", "Works best with tiny shapes"],
+        ["Dehydrated meals", "Boil water only", "10–20 min", "Stir halfway if possible"],
+        ["Regular rice", "5–7 min simmer", "10–15 min", "Saves fuel but needs patience"]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "DIY Pot Cozy Materials",
+      "content": "Reflective insulation, closed-cell foam, or insulated mailer material all work. The goal is trapped air plus a heat-reflective layer. Avoid materials that melt easily against a hot pot, and never put a cozy near active flame."
+    },
+    {
+      "type": "table",
+      "headers": ["Material", "Strengths", "Limitations"],
+      "rows": [
+                ["Reflective bubble insulation", "Light, easy to tape, good insulation", "Can melt if overheated"],
+                ["Closed-cell foam", "Durable, good insulation", "Bulkier, less heat reflective"],
+                ["Insulated food mailer", "Cheap/free, easy to cut", "Less durable"],
+                ["Foil tape", "Strong seams, heat resistant", "Sharp edges if messy"],
+                ["Duct tape", "Easy to use", "Softens with heat over time"]
+              ]
+    },
+    {
+      "type": "section",
+      "heading": "Making Your Own Pot Cozy",
+      "content": "Build the cozy to fit the pot with a small amount of clearance. It should slide on easily but not leave large air gaps. Make a bottom disk, side wall, and lid cap. Tape seams on both sides if possible. Leave the handles accessible or cut small notches so the cozy does not interfere with lifting the pot."
+    },
+    {
+      "type": "checklist",
+      "items": [
+                "Measure pot diameter and height",
+                "Cut one bottom disk",
+                "Cut one side wall strip tall enough to cover the pot body",
+                "Wrap side wall around pot with slight clearance",
+                "Tape vertical seam securely",
+                "Tape bottom disk to side wall",
+                "Cut a separate lid cap or top cover",
+                "Add handle notches if needed",
+                "Test fit before field use"
+              ]
+    },
+    {
+      "type": "section",
+      "heading": "Flap-Top Pouch Construction",
+      "content": "A flap-top pouch is better for freezer-bag meals or zipper bags. It should be flat enough to hold a meal bag upright, wide enough for stirring, and tall enough that the flap folds over the top. The flap matters because most heat escapes upward."
+    },
+    {
+    "type": "table",
+    "headers": ["Part", "Target", "Why It Matters"],
+    "rows": [
+      ["Pouch width", "Bag width + 1–2 cm", "Easy insertion without excess air gap"],
+      ["Pouch height", "Bag height + 2–4 cm", "Supports bag and allows fold-over"],
+      ["Flap length", "8–12 cm", "Covers top opening where heat escapes"],
+      ["Bottom shape", "Slight gusset or loose fold", "Helps bag stand upright"],
+      ["Closure", "Fold, clip, or Velcro", "Keeps flap sealed during soak"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "How to Use a Cozy",
+    "content": "Bring water or the meal to a boil, stir thoroughly, turn the stove off, then immediately insulate. Do not keep the cozy on while the stove is burning. Let the food sit covered for the full hydration time, then stir and check texture before eating."
+  },
+  {
+    "type": "list",
+    "variant": "compact",
+    "heading": "Basic Method",
+    "items": [
+      "Boil water or bring meal to a brief simmer",
+      "Stir well before insulating",
+      "Remove pot from flame",
+      "Place pot or bag inside cozy",
+      "Cover the top completely",
+      "Wait 5–20 minutes depending on food",
+      "Stir, check texture, and add small amounts of water if needed"
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Fuel Savings",
+    "content": "A cozy saves the most fuel on foods that normally require simmering. Instead of burning fuel for the full cook time, you use the stove only to reach boiling temperature, then let insulation finish the work."
+  },
+  {
+    "type": "table",
+    "headers": ["Cooking Style", "Typical Fuel Use", "Best For"],
+    "rows": [
+      ["Full simmer", "Highest", "Foods needing active reduction or browning"],
+      ["Boil + cozy", "Low", "Dehydrated meals, rice, couscous, noodles"],
+      ["Boil water only", "Lowest hot method", "Instant foods and freezer-bag meals"],
+      ["Cold soak", "None", "Meals designed for no heat"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Water and Texture Control",
+    "content": "Cozy cooking is less forgiving of too much water because there is little evaporation after the stove is off. Start with slightly less liquid than a stovetop simmer and add more later in small amounts. If a meal is too firm, add 15–30 ml hot water, reseal, and wait a few more minutes."
+  },
+  {
+    "type": "table",
+    "headers": ["Result", "Cause", "Fix"],
+    "rows": [
+      ["Too watery", "Too much starting liquid", "Use less next time; let sit uncovered briefly"],
+      ["Still firm", "Not enough time or water", "Add 15–30 ml hot water and reseal"],
+      ["Uneven texture", "Not stirred before sealing", "Stir thoroughly before cozy time"],
+      ["Lukewarm meal", "Too much heat loss", "Improve top flap/lid insulation"],
+      ["Scorched bottom", "Cooked too long before cozy", "Switch to earlier off-heat finish"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Best Meals for Cozy Cooking",
+    "content": "The best cozy meals are thin, small, or already partially cooked. Large pasta, raw beans, thick stews, and foods that need browning are poor fits. A cozy finishes hydration; it does not replace real cooking for ingredients that need long heat exposure."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
+      {
+        "type": "section",
+        "heading": "Works Well",
+        "content": "Instant rice, couscous, ramen, instant potatoes, dehydrated soups, freezer-bag meals, small pasta, oats, grits, and dehydrated sauces."
+      },
+      {
+        "type": "section",
+        "heading": "Works Poorly",
+        "content": "Large pasta, raw lentils or beans, foods needing browning, thick reductions, dense chunks, and anything that must be held at a boil for safety or texture."
+      }
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "Never use a cozy over active flame or on a hot burner. Remove the pot from heat first. Reflective insulation and tape can melt, shrink, or release fumes if overheated."
+  },
+    {
+      "type": "section",
       "heading": "System Weight vs Total Carry Weight",
       "content": "A heavier stove system can sometimes reduce total pack weight if it improves fuel efficiency over a long trip. Conversely, an ultralight setup may require carrying more fuel depending on usage."
     },
@@ -87,10 +240,6 @@
       "type": "callout",
       "variant": "warning",
       "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem."
-    },
-    {
-      "type": "quote",
-      "text": "You’re not choosing the best system—you’re choosing what you’re willing to give up."
     }
   ]
 }

@@ -17,6 +17,10 @@
       "content": "Alcohol stoves are popular for minimalist and ultralight setups due to their simplicity and low weight."
     },
     {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+    {
       "type": "list",
       "items": [
         "Extremely lightweight and compact",
@@ -27,27 +31,18 @@
       ]
     },
     {
+      "type": "image",
+      "src": "assets/images/alcohol-stove-complete.png",
+      "alt": "soda can stove",
+      "height": "250px",
+      "width": "250px"
+    }
+  ]
+},
+    {
       "type": "callout",
       "variant": "note",
       "text": "Alcohol stoves are best suited for boiling water and simple meals rather than complex cooking."
-    },
-    {
-      "type": "section",
-      "heading": "Materials and Tools",
-      "content": "You can build a functional alcohol stove using common, easily sourced materials."
-    },
-    {
-      "type": "table",
-      "headers": ["Category", "Items"],
-      "rows": [
-        ["Materials", "2 aluminum cans (soda or beer)"],
-        ["Materials", "Denatured alcohol or HEET (yellow bottle)"],
-        ["Materials (Optional)", "Fiberglass insulation or carbon felt"],
-        ["Tools", "Utility knife or razor blade"],
-        ["Tools", "Scissors"],
-        ["Tools", "Push pin or small nail"],
-        ["Tools", "Marker and ruler"]
-      ]
     },
     {
       "type": "section",
@@ -63,6 +58,20 @@
         "Add wicking material if desired",
         "Press the two halves together tightly to seal"
       ]
+    },
+    {
+      "type": "image",
+      "src": "assets/images/alcohol-stove-cuts.png",
+      "alt": "",
+      "height": "250px",
+      "width": ""
+    },
+    {
+      "type": "image",
+      "src": "assets/images/alcohol-stove-jets.png",
+      "alt": "",
+      "height": "250px",
+      "width": ""
     },
     {
       "type": "section",
