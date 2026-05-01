@@ -169,7 +169,9 @@ After the workflow completes, go to the **Summary** tab of the workflow run and 
 
 ## Optimization Details
 
-Optimization uses Ghostscript's `pdfwrite` device with the following settings:
+Optimization uses Ghostscript's `pdfwrite` device. When `optimize` is enabled, Ghostscript handles both **merging and optimization in a single pass**, which is highly memory-efficient (no multi-GB in-memory buffers). When Ghostscript is not installed, `pdf-lib` performs the merge and the optimization step is skipped with a warning.
+
+Settings applied during optimization:
 
 - **JPEG quality:** Controlled by `optimizeQuality` (default `85`)
 - **Color image resolution:** 150 DPI (Bicubic downsampling)

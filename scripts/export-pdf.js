@@ -42,7 +42,43 @@ const OPTIMIZE_QUALITY = cfg("PDF_OPTIMIZE_QUALITY", "optimizeQuality", 85, Numb
 const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", MAX_PAGES ? `book-pages-1-${MAX_PAGES}.pdf` : "book.pdf");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
 
-function optimizePdf(inputFile, quality) {
+function gsImageArgs(quality) {
+  return [
+    `-dJPEGQ=${quality}`,
+    "-dColorImageDownsampleType=/Bicubic",
+    "-dColorImageResolution=150",
+    "-dGrayImageDownsampleType=/Bicubic",
+    "-dGrayImageResolution=150",
+    "-dMonoImageDownsampleType=/Bicubic",
+    "-dMonoImageResolution=150",
+  ];
+}
+
+function mergeWithGhostscript(partFiles, outputFile, optimize, quality) {
+  const gsArgs = [
+    "-dBATCH",
+    "-dNOPAUSE",
+    "-dQUIET",
+    "-sDEVICE=pdfwrite",
+    "-dCompatibilityLevel=1.5",
+  ];
+  if (optimize) gsArgs.push(...gsImageArgs(quality));
+  gsArgs.push(`-sOutputFile=${outputFile}`, ...partFiles);
+
+  const result = spawnSync("gs", gsArgs, { stdio: "pipe" });
+
+  if (result.error) {
+    if (result.error.code === "ENOENT") return false;
+    throw new Error(`Ghostscript error: ${result.error.message}`);
+  }
+  if (result.status !== 0) {
+    const stderr = result.stderr ? result.stderr.toString().trim() : "";
+    throw new Error(`Ghostscript failed (exit ${result.status})${stderr ? `: ${stderr}` : ""}`);
+  }
+  return true;
+}
+
+function optimizePdfInPlace(inputFile, quality) {
   const tempFile = inputFile.replace(/\.pdf$/i, ".optimizing.pdf");
 
   const gsArgs = [
@@ -51,13 +87,7 @@ function optimizePdf(inputFile, quality) {
     "-dQUIET",
     "-sDEVICE=pdfwrite",
     "-dCompatibilityLevel=1.5",
-    `-dJPEGQ=${quality}`,
-    "-dColorImageDownsampleType=/Bicubic",
-    "-dColorImageResolution=150",
-    "-dGrayImageDownsampleType=/Bicubic",
-    "-dGrayImageResolution=150",
-    "-dMonoImageDownsampleType=/Bicubic",
-    "-dMonoImageResolution=150",
+    ...gsImageArgs(quality),
     `-sOutputFile=${tempFile}`,
     inputFile,
   ];
@@ -149,7 +179,17 @@ async function mergePdfParts(partFiles, outputFile) {
   }
 
   const mergedBytes = await mergedPdf.save();
-  fs.writeFileSync(outputFile, mergedBytes);
+
+  // Write in chunks to support merged files larger than the 2 GB writeFileSync limit
+  const WRITE_CHUNK = 256 * 1024 * 1024; // 256 MB
+  const fd = fs.openSync(outputFile, "w");
+  try {
+    for (let i = 0; i < mergedBytes.length; i += WRITE_CHUNK) {
+      fs.writeSync(fd, mergedBytes, i, Math.min(WRITE_CHUNK, mergedBytes.length - i));
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 (async () => {
@@ -188,27 +228,68 @@ async function mergePdfParts(partFiles, outputFile) {
   console.log(`Exporting in chunks of ${CHUNK_SIZE} pages...`);
 
   const partFiles = [];
-  for (let start = 1; start <= exportPages; start += CHUNK_SIZE) {
-    const end = Math.min(start + CHUNK_SIZE - 1, exportPages);
+  let actualLastPage = exportPages;
+  for (let start = 1; start <= actualLastPage; start += CHUNK_SIZE) {
+    let end = Math.min(start + CHUNK_SIZE - 1, actualLastPage);
     const partFile = path.join(
       OUTPUT_DIR,
       `book.part-${String(start).padStart(3, "0")}-${String(end).padStart(3, "0")}.pdf`
     );
-    console.log(`Exporting pages ${start}-${end}...`);
-    await page.pdf({
-      path: partFile,
-      printBackground: true,
-      preferCSSPageSize: true,
-      pageRanges: `${start}-${end}`,
-      timeout: 0,
-    });
+
+    let exported = false;
+    while (!exported && end >= start) {
+      console.log(`Exporting pages ${start}-${end}...`);
+      try {
+        await page.pdf({
+          path: partFile,
+          printBackground: true,
+          preferCSSPageSize: true,
+          pageRanges: `${start}-${end}`,
+          timeout: 0,
+        });
+        exported = true;
+      } catch (err) {
+        if (err.message && err.message.includes("Page range exceeds page count")) {
+          console.warn(`Page range ${start}-${end} out of bounds — reducing end to ${end - 1}`);
+          end -= 1;
+        } else {
+          throw err;
+        }
+      }
+    }
+
+    if (!exported) {
+      console.warn(`Page ${start} is beyond print range — stopping export at page ${start - 1}.`);
+      actualLastPage = start - 1;
+      break;
+    }
     partFiles.push(partFile);
   }
 
   await browser.close();
 
-  console.log("Merging chunked PDFs...");
-  await mergePdfParts(partFiles, OUTPUT_FILE);
+  if (partFiles.length === 0) {
+    throw new Error("No pages were exported.");
+  }
+
+  console.log(`Merging ${partFiles.length} chunk(s)...`);
+  let mergedViaGs = false;
+  if (OPTIMIZE) {
+    console.log(`Merging and optimizing with Ghostscript at ${OPTIMIZE_QUALITY}% quality...`);
+    mergedViaGs = mergeWithGhostscript(partFiles, OUTPUT_FILE, true, OPTIMIZE_QUALITY);
+    if (!mergedViaGs) {
+      console.warn("Ghostscript not found — falling back to pdf-lib for merge.");
+      console.warn("Install Ghostscript to enable optimization: https://www.ghostscript.com/");
+    }
+  }
+
+  if (!mergedViaGs) {
+    await mergePdfParts(partFiles, OUTPUT_FILE);
+    if (OPTIMIZE) {
+      console.log(`Optimizing PDF at ${OPTIMIZE_QUALITY}% quality...`);
+      optimizePdfInPlace(OUTPUT_FILE, OPTIMIZE_QUALITY);
+    }
+  }
 
   if (DELETE_CHUNKS) {
     partFiles.forEach((file) => {
@@ -220,9 +301,9 @@ async function mergePdfParts(partFiles, outputFile) {
     });
   }
 
-  if (OPTIMIZE) {
-    console.log(`Optimizing PDF at ${OPTIMIZE_QUALITY}% quality...`);
-    optimizePdf(OUTPUT_FILE, OPTIMIZE_QUALITY);
+  if (mergedViaGs) {
+    const finalSize = fs.statSync(OUTPUT_FILE).size;
+    console.log(`Final PDF: ${(finalSize / 1024 / 1024).toFixed(2)} MB`);
   }
 
   console.log(`Done: ${OUTPUT_FILE}`);
