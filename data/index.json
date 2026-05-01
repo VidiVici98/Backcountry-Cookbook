@@ -136,11 +136,6 @@
   {
     "type": "content",
     "file": "data/content/stoveless/stoveless-weight-savings.json",
-    "title": "Stoveless Cooking Weight Savings"
-  },
-  {
-    "type": "content",
-    "file": "data/content/stoveless/stoveless-weight-savings.json",
     "title": "Stoveless Weight Savings Breakdown"
   },
   {
@@ -494,7 +489,23 @@
     "title": "Appendix"
   },
   {
-    "type": "reference",
-    "title": "Reference Guide"
+    "type": "content",
+    "file": "data/content/appendix/rehydration-ratios.json",
+    "title": "Rehydration Ratios"
+  },
+  {
+    "type": "content",
+    "file": "data/content/appendix/caloric-density.json",
+    "title": "Caloric Density Comparison Tables"
+  },
+  {
+    "type": "content",
+    "file": "data/content/appendix/food-safety-reference.json",
+    "title": "Food Safety Reference"
+  },
+  {
+    "type": "content",
+    "file": "data/content/appendix/measurement-conversions.json",
+    "title": "Measurement Conversion Tables"
   }
 ]

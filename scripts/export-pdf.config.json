@@ -8,6 +8,6 @@
   "stabilizeIntervalMs": 2000,
   "requiredStableChecks": 4,
   "deleteChunks": true,
-  "optimize": true,
+  "optimize": false,
   "optimizeQuality": 85
 }

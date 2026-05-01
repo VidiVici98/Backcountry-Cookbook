@@ -1,0 +1,40 @@
+  {
+  "type": "content",
+  "title": "Food Safety Reference",
+  "section": "Appendix",
+  "blocks": [
+    {
+    "type": "intro",
+    "text": "Use a food thermometer for risky foods. Color, steam, and texture are not reliable safety checks."
+  },
+  {
+    "type": "table",
+    "headers": ["Food", "Minimum Internal Temp", "Notes"],
+    "rows": [
+      ["Poultry / chicken / turkey", "165°F / 74°C", "Includes ground poultry"],
+      ["Ground beef / pork / lamb", "160°F / 71°C", "Applies to ground meat mixtures"],
+      ["Whole cuts beef / pork / lamb", "145°F / 63°C + 3 min rest", "Steaks, chops, roasts"],
+      ["Fish / seafood", "145°F / 63°C", "Check thickest part"],
+      ["Egg dishes", "160°F / 71°C", "Frittatas, scrambles, egg-heavy meals"],
+      ["Leftovers / reheated food", "165°F / 74°C", "Reheat fully before eating"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Cold Holding, Hot Holding, and the Danger Zone",
+    "content": "Perishable food should be kept cold or hot. Time in the danger zone is cumulative, not reset by wishful thinking."
+  },
+  {
+    "type": "table",
+    "headers": ["Condition", "Measured Limit", "Field Use"],
+    "rows": [
+      ["Cold holding", "≤40°F / 4°C", "Cooler food must stay cold"],
+      ["Hot holding", "≥140°F / 60°C", "Food must stay hot, not lukewarm"],
+      ["Danger zone", "40–140°F / 4–60°C", "Bacteria grow faster in this range"],
+      ["Room/outdoor holding", "Max 2 hours", "Discard risky food after this"],
+      ["Hot weather holding", "Max 1 hour above 90°F / 32°C", "Shorter safe window"],
+      ["Reheat leftovers", "165°F / 74°C", "Warm is not enough"]
+    ]
+  }
+]
+}

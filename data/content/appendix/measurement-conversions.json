@@ -1,0 +1,38 @@
+ {
+  "type": "content",
+  "title": "Measurement Conversion Tables",
+  "section": "Appendix",
+  "blocks": [
+    {
+    "type": "intro",
+    "text": "Use this page when converting recipe amounts, water ratios, portion sizes, and field measurements."
+  },
+  {
+    "type": "table",
+    "headers": ["US Measure", "Metric Equivalent", "Notes"],
+    "rows": [
+      ["1 tsp", "4.93 ml", "Often rounded to 5 ml"],
+      ["1 tbsp", "14.79 ml", "Often rounded to 15 ml"],
+      ["1 fl oz", "29.57 ml", "Often rounded to 30 ml"],
+      ["1 cup", "236 ml", "Often rounded to 240 ml"],
+      ["1 pint", "473 ml", "2 cups"],
+      ["1 quart", "946 ml", "4 cups"],
+      ["1 liter", "1000 ml", "About 4.23 cups"],
+      ["1 oz weight", "28.35 g", "Dry weight conversion"],
+      ["1 lb", "453.6 g", "16 oz"],
+      ["1 kg", "2.205 lb", "1000 g"]
+    ]
+  },
+  {
+    "type": "table",
+    "headers": ["Water Volume", "Water Weight", "Trail Meaning"],
+    "rows": [
+      ["250 ml", "250 g / 8.8 oz", "Small meal adjustment or drink"],
+      ["500 ml", "500 g / 1.1 lb", "Common cook/soak amount"],
+      ["750 ml", "750 g / 1.65 lb", "Large meal or dry stretch reserve"],
+      ["1 liter", "1 kg / 2.2 lb", "Major pack weight penalty"],
+      ["2 liters", "2 kg / 4.4 lb", "Long water carry impact"]
+    ]
+  }
+]
+ }
