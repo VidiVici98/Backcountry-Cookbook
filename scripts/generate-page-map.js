@@ -69,6 +69,7 @@ function buildEntryPageId(entry) {
     case "chapter-divider": return `chapter--${generateSlug(entry.title || "")}`;
     case "toc":             return "toc";
     case "reference":       return "reference";
+    case "index":           return `index--${entryFileSlug(entry)}`;
     case "section-divider": return `section--${entryFileSlug(entry)}`;
     case "continuation":    return `recipe--${entryFileSlug(entry)}--field-guide`;
     default:                return `page--${entryFileSlug(entry)}`;
@@ -86,6 +87,7 @@ function bookmarkInfo(entry) {
     case "chapter-divider": return { inBookmarks: true,  depth: 1 };
     case "cover":           return { inBookmarks: false, depth: 2 }; // chapter image cover — skipped; chapter-divider is the nav target
     case "content":         return { inBookmarks: true,  depth: 2 };
+    case "index":           return { inBookmarks: true,  depth: 1 }; // index pages — top-level bookmarks
     case "recipe":          return { inBookmarks: true,  depth: 2 };
     case "reference":       return { inBookmarks: true,  depth: 1 };
     case "continuation":    return { inBookmarks: false, depth: 2 }; // field-guide continuations excluded

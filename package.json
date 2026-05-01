@@ -8,6 +8,7 @@
     "process:recipe-images": "node scripts/process-recipe-images.js",
     "export:pdf": "node scripts/export-pdf.js",
     "generate:page-map": "node scripts/generate-page-map.js",
+    "generate:indexes": "node scripts/generate-indexes.js",
     "apply:metadata": "node scripts/apply-pdf-metadata.js",
     "apply:metadata:print": "node scripts/apply-pdf-metadata.js --profile=print",
     "apply:metadata:digital": "node scripts/apply-pdf-metadata.js --profile=digital",

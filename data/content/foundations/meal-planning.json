@@ -78,14 +78,6 @@
       "headers": ["Item", "kcal","Protein (g)", "Fat (g)", "Carbs (g)", "Nutrients"],
       "rows": [
         ["Beef Jerky", "410", "33", "26", "11", "Iron, Zinc, Sodium"],
-        ["Summer Sausage", "450", "20", "40", "2", "B12, Zinc, Sodium"]
-      ]
-    },
-    {
-      "type": "table",
-      "headers": ["Item", "kcal","Protein (g)", "Fat (g)", "Carbs (g)", "Nutrients"],
-      "rows": [
-        ["Beef Jerky", "410", "33", "26", "11", "Iron, Zinc, Sodium"],
         ["Summer Sausage", "450", "20", "40", "2", "B12, Zinc, Sodium"],
         ["Cheddar Cheese", "400", "25", "33", "1", "Calcium, Vitamin A, B12"],
         ["Peanut Butter", "600", "25", "50", "20", "Vitamin E, Magnesium, Protein"],

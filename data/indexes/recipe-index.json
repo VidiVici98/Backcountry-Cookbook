@@ -1,0 +1,258 @@
+{
+  "type": "content",
+  "title": "Recipe Index",
+  "generated": true,
+  "generatedAt": "2026-05-01",
+  "pageMapSource": "reports/pdf-page-map.json",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "All recipes in this book, listed alphabetically. Page numbers reflect the print layout at time of last index generation."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Recipe",
+        "Chapter",
+        "Page"
+      ],
+      "rows": [
+        [
+          "Almost Instant Cheesecake",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Bacon Bell Pepper Frittata",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Bean Burrito",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Breakfast Quesadillas",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Breakfast Rice",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Campfire Baked Muffins",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Campfire Baked Potato",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Campfire Calzone",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Campfire Donut Holes",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Campsite Dump Cake",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Cheddar Chicken Casserole",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Cheeseburger Baozi",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Cheesy Taco Hashbrowns",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Chia Pudding",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Chicken Pot Pie",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Cinnamon Rolls",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Classic Chili Mac",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Cold Soak Smoothie",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Dehydrated Soup",
+          "Make-Ahead Meals",
+          "—"
+        ],
+        [
+          "DIY Trail Mix",
+          "Make-Ahead Meals",
+          "—"
+        ],
+        [
+          "Dutch Baby Pancakes",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Dutch Oven Lasagna",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Foil Philly Cheese",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Garlic Parmesan Ramen",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Hearty Potato Chowder",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Instant Custard",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Jerky Noodles",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Loaded Trail Grits",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Maple Beef Jerky",
+          "Make-Ahead Meals",
+          "—"
+        ],
+        [
+          "Meatloaf",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Mochi",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "One-Pot Thanksgiving",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Pina Colada Energy Balls",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Pizza Wraps",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Protein Bars",
+          "Make-Ahead Meals",
+          "—"
+        ],
+        [
+          "Ramen Carbonara",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Ramen Pad Thai",
+          "Stoveless Cooking",
+          "—"
+        ],
+        [
+          "Red Lentil Sloppy Joes",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Simple Apple Crisp",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Simple Shepherd's Pie",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Steamed Bread Pudding",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Stuffed French Toast",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Trail Flatbread",
+          "Campfire Cooking",
+          "—"
+        ],
+        [
+          "Trail Fudge",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Trail Oatmeal",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Trail Pancakes",
+          "Backpacking Stoves",
+          "—"
+        ],
+        [
+          "Unstuffed Peppers",
+          "Backpacking Stoves",
+          "—"
+        ]
+      ]
+    }
+  ]
+}

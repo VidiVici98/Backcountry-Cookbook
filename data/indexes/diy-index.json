@@ -1,0 +1,34 @@
+{
+  "type": "content",
+  "title": "DIY & Field Projects",
+  "generated": true,
+  "generatedAt": "2026-05-01",
+  "pageMapSource": "reports/pdf-page-map.json",
+  "blocks": [
+    {
+      "type": "table",
+      "headers": [
+        "Project",
+        "Chapter",
+        "Page"
+      ],
+      "rows": [
+        [
+          "Insulated Pot Cozy",
+          "Foundations",
+          "—"
+        ],
+        [
+          "Backpacking Stove Windscreen",
+          "Foundations",
+          "—"
+        ],
+        [
+          "DIY Alcohol Stove",
+          "Backpacking Stoves",
+          "—"
+        ]
+      ]
+    }
+  ]
+}

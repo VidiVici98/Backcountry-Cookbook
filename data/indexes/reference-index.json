@@ -1,0 +1,63 @@
+{
+  "type": "content",
+  "title": "Reference & Quick Lookup",
+  "generated": true,
+  "generatedAt": "2026-05-01",
+  "pageMapSource": "reports/pdf-page-map.json",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": "Charts, tables, conversion guides, and field reference sheets. Use these pages for quick in-field lookups without reading full chapters."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Reference",
+        "Chapter",
+        "Page"
+      ],
+      "rows": [
+        [
+          "Safe Food Preparation & Handling",
+          "Foundations",
+          "—"
+        ],
+        [
+          "Calorie Density & Meal Design",
+          "Foundations",
+          "—"
+        ],
+        [
+          "Understanding Waterborne Illnesses",
+          "Water Safety",
+          "—"
+        ],
+        [
+          "Water Treatment Methods",
+          "Water Safety",
+          "—"
+        ],
+        [
+          "Rehydration Ratios",
+          "Appendix",
+          "—"
+        ],
+        [
+          "Caloric Density Comparison Tables",
+          "Appendix",
+          "—"
+        ],
+        [
+          "Food Safety Reference",
+          "Appendix",
+          "—"
+        ],
+        [
+          "Measurement Conversion Tables",
+          "Appendix",
+          "—"
+        ]
+      ]
+    }
+  ]
+}

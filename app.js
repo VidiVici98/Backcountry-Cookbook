@@ -67,6 +67,7 @@ function buildEntryPageId(entry) {
     case 'chapter-divider': return `chapter--${generateSlug(entry.title || '')}`;
     case 'toc':             return 'toc';
     case 'reference':       return 'reference';
+    case 'index':           return `index--${entryFileSlug(entry)}`;
     case 'section-divider': return `section--${entryFileSlug(entry)}`;
     case 'continuation':    return `recipe--${entryFileSlug(entry)}--field-guide`;
     default:                return `page--${entryFileSlug(entry)}`;
@@ -951,6 +952,7 @@ async function initManifestRender() {
     else if (entry.type === 'toc') pageStructure.push({ type: 'toc', title: entry.title });
     else if (entry.type === 'recipe') pageStructure.push({ type: 'recipe', file: entry.file, title: entry.title });
     else if (entry.type === 'content') pageStructure.push({ type: 'content', file: entry.file, title: entry.title });
+    else if (entry.type === 'index')   pageStructure.push({ type: 'index',   file: entry.file, title: entry.title });
     else if (entry.type === 'reference') pageStructure.push({ type: 'reference', title: entry.title });
     else if (entry.type === 'section-divider') pageStructure.push({ type: 'section-divider', file: entry.file, title: entry.title });
     else if (entry.type === 'chapter-divider') pageStructure.push({ type: 'chapter-divider', file: entry.file, title: entry.title });
@@ -982,7 +984,7 @@ async function initManifestRender() {
         }
       }
     }
-    if (entry.type === 'content') {
+    if (entry.type === 'content' || entry.type === 'index') {
       const data = await loadJSON(entry.file);
       if (data) el = renderContent(data);
     }
@@ -1096,6 +1098,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
     if (entry.type === 'recipe') continue; // Skip recipes
     if (entry.type === 'continuation') continue; // Skip continuation pages
     if (entry.type === 'reference') continue; // Skip reference
+    if (entry.type === 'index') continue; // Skip generated index pages (kept out of TOC by design)
     if (entry.type === 'chapter-cover' || entry.type === 'section-divider' || entry.type === 'chapter-divider') {
       // Start new chapter
       currentChapter = {

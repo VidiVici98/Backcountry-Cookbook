@@ -48,6 +48,11 @@
   },
   {
     "type": "content",
+    "file": "data/content/foundations/pest-prevention.json",
+    "title": "Keeping Pests Out Of Your Food"
+  },
+  {
+    "type": "content",
     "file": "data/content/foundations/ingredients.json",
     "title": "Ingredient Sourcing & Storage"
   },
@@ -343,14 +348,14 @@
     "title": "Trail Fudge"
   },
   {
+    "type": "chapter-divider",
+    "title": "Campfire Cooking"
+  },
+  {
     "type": "cover",
     "file": "data/covers/campfire-chapter.json",
     "title": "Campfire Cooking"
   },  
-  {
-    "type": "chapter-divider",
-    "title": "Campfire Cooking"
-  },
   {
     "type": "content",
     "file": "data/content/fire-cooking/fire-safety.json",
@@ -507,5 +512,20 @@
     "type": "content",
     "file": "data/content/appendix/measurement-conversions.json",
     "title": "Measurement Conversion Tables"
+  },
+  {
+    "type": "index",
+    "file": "data/indexes/recipe-index.json",
+    "title": "Recipe Index"
+  },
+  {
+    "type": "index",
+    "file": "data/indexes/diy-index.json",
+    "title": "DIY & Field Projects"
+  },
+  {
+    "type": "index",
+    "file": "data/indexes/reference-index.json",
+    "title": "Reference & Quick Lookup"
   }
 ]
