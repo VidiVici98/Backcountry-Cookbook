@@ -8,6 +8,13 @@
     "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, keep raw foods away from ready-to-eat foods, cook risky foods hot enough, and keep perishable foods out of the danger zone."
   },
   {
+    "type": "image",
+    "src": "assets/images/food-temp-graphic.png",
+    "alt": "",
+    "height": "",
+    "width": "400px"
+  },
+  {
     "type": "section",
     "heading": "The Four Rules That Matter Most",
     "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. Plan the system before the meal starts, not after raw food is already open."
