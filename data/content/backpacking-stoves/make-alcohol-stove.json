@@ -8,10 +8,6 @@
       "text": "A DIY alcohol stove is one of the simplest and lightest cooking solutions you can build. With just a few materials, you can create a reliable stove capable of boiling water efficiently in most backcountry conditions."
     },
     {
-      "type": "paragraph",
-      "text": "Alcohol stoves trade speed and control for simplicity, weight savings, and mechanical reliability. Understanding how to build and use one properly ensures consistent performance and safe operation in the field."
-    },
-    {
       "type": "section",
       "heading": "Why Use an Alcohol Stove",
       "content": "Alcohol stoves are popular for minimalist and ultralight setups due to their simplicity and low weight."
@@ -32,8 +28,8 @@
             "type": "image",
             "src": "assets/images/alcohol-stove-complete.png",
             "alt": "soda can stove",
-            "height": "250px",
-            "width": "250px"
+            "height": "200px",
+            "width": "200px"
           }
         ]
     },
@@ -42,6 +38,11 @@
       "variant": "note",
       "text": "Alcohol stoves are best suited for boiling water and simple meals rather than complex cooking."
     },
+   {
+      "type": "section",
+      "heading": "How It Works",
+      "content": "The stove operates by heating fuel inside the chamber until it vaporizes and exits through the jet holes, where it ignites as a ring of flame."
+    },
     {
       "type": "section",
       "heading": "Build Process Overview",
@@ -49,6 +50,7 @@
     },
     {
       "type": "checklist",
+      "variant": "compact",
       "items": [
         "Cut two can bottoms to equal height (about 1–1.5 inches)",
         "Punch evenly spaced jet holes around the rim of one piece",
@@ -61,20 +63,15 @@
       "type": "image",
       "src": "assets/images/alcohol-stove-cuts.png",
       "alt": "",
-      "height": "250px",
+      "height": "200px",
       "width": ""
     },
     {
       "type": "image",
       "src": "assets/images/alcohol-stove-jets.png",
       "alt": "",
-      "height": "250px",
+      "height": "200px",
       "width": ""
-    },
-    {
-      "type": "section",
-      "heading": "How It Works",
-      "content": "The stove operates by heating fuel inside the chamber until it vaporizes and exits through the jet holes, where it ignites as a ring of flame."
     },
     {
       "type": "paragraph",
@@ -108,70 +105,9 @@
       ]
     },
     {
-      "type": "section",
-      "heading": "System Integration",
-      "content": "An alcohol stove works best as part of a complete, balanced cooking system."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "section",
-          "heading": "Windscreen",
-          "content": "Essential for efficiency. Even light wind significantly reduces performance."
-        },
-        {
-          "type": "section",
-          "heading": "Pot Stand",
-          "content": "Keeps cookware at the correct height and allows airflow for proper combustion."
-        },
-        {
-          "type": "section",
-          "heading": "Cookware",
-          "content": "Lightweight pots with lids improve heat retention and reduce fuel use."
-        },
-        {
-          "type": "section",
-          "heading": "Fuel Storage",
-          "content": "Use leak-proof bottles and measure fuel to avoid waste."
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Limitations",
-      "content": "Understanding the constraints of alcohol stoves helps prevent poor system choices."
-    },
-    {
-      "type": "list",
-      "items": [
-        "Slower boil times compared to canister stoves",
-        "No flame control or simmer capability",
-        "Reduced performance in cold temperatures",
-        "Sensitive to wind without protection",
-        "Requires careful fuel planning"
-      ]
-    },
-    {
       "type": "callout",
       "variant": "warning",
       "text": "Never use alcohol stoves in areas with fire restrictions that prohibit open flames. Always follow local regulations."
-    },
-    {
-      "type": "section",
-      "heading": "Practical Use Tips",
-      "content": "Small adjustments in setup and technique make a significant difference in performance."
-    },
-    {
-      "type": "checklist",
-      "items": [
-        "Use a windscreen in all conditions",
-        "Measure fuel instead of guessing",
-        "Pre-warm fuel in cold environments",
-        "Use a lid on your pot to reduce boil time",
-        "Allow the stove to cool completely before refueling"
-      ]
     },
     {
       "type": "quote",
