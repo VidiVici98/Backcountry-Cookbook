@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/calzone.png",
-      "alt": ""
+      "alt": "Sketch of calzone with bite taken out of it."
     },
     "title": "Campfire Calzone",
     "tags": [

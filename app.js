@@ -39,6 +39,47 @@ function normalizeArray(val) {
 function sanitizeText(val) {
   return safeString(val);
 }
+// -----------------------------
+// STABLE ID / SLUG UTILITIES
+// -----------------------------
+// Generate a URL-safe slug from any string.
+function generateSlug(str) {
+  return String(str)
+    .toLowerCase()
+    .replace(/['']/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+// Derive a base slug from a manifest entry's file path, or fall back to title.
+function entryFileSlug(entry) {
+  if (entry.file) {
+    return entry.file.replace(/\\/g, '/').split('/').pop().replace(/\.json$/i, '');
+  }
+  return generateSlug(entry.title || '');
+}
+// Build a namespaced page ID for a manifest entry (before deduplication).
+function buildEntryPageId(entry) {
+  switch (entry.type) {
+    case 'recipe':          return `recipe--${entryFileSlug(entry)}`;
+    case 'content':         return `content--${entryFileSlug(entry)}`;
+    case 'cover':
+    case 'chapter-cover':   return `cover--${entryFileSlug(entry)}`;
+    case 'chapter-divider': return `chapter--${generateSlug(entry.title || '')}`;
+    case 'toc':             return 'toc';
+    case 'reference':       return 'reference';
+    case 'section-divider': return `section--${entryFileSlug(entry)}`;
+    case 'continuation':    return `recipe--${entryFileSlug(entry)}--field-guide`;
+    default:                return `page--${entryFileSlug(entry)}`;
+  }
+}
+// Assign stable DOM ids to an array of .page elements.
+// First page gets baseId; subsequent pages get baseId--p2, --p3, …
+function assignPageIds(pages, baseId) {
+  if (!baseId) return;
+  pages.forEach((page, i) => {
+    page.id = i === 0 ? baseId : `${baseId}--p${i + 1}`;
+  });
+}
 function hasContinuationContent(continuation) {
   if (!continuation) return false;
   const { tips, tricks, troubleshooting, substitutions, notes } = continuation;
@@ -93,9 +134,18 @@ function renderRecipe(data, template) {
   }
   if (data?.meta) {
     const spans = el.querySelectorAll('.meta span');
-    if (spans[0]) spans[0].innerHTML = `<strong>${safeString(data.meta.calories)} cal</strong>`;
-    if (spans[1]) spans[1].innerHTML = `<strong>${safeString(data.meta.packedWeight)}</strong>`;
-    if (spans[2]) spans[2].innerHTML = `<strong>${safeString(data.meta.cookingTime)}</strong>`;
+    if (spans[0]) {
+      spans[0].innerHTML = `<strong>${safeString(data.meta.calories)} cal</strong>`;
+      spans[0].setAttribute('aria-label', `Calories: ${safeString(data.meta.calories)} cal`);
+    }
+    if (spans[1]) {
+      spans[1].innerHTML = `<strong>${safeString(data.meta.packedWeight)}</strong>`;
+      spans[1].setAttribute('aria-label', `Packed weight: ${safeString(data.meta.packedWeight)}`);
+    }
+    if (spans[2]) {
+      spans[2].innerHTML = `<strong>${safeString(data.meta.cookingTime)}</strong>`;
+      spans[2].setAttribute('aria-label', `Cooking time: ${safeString(data.meta.cookingTime)}`);
+    }
   }
   const left = el.querySelector('.content .left');
   if (left && data?.content?.left) {
@@ -201,6 +251,12 @@ function renderContinuationSubsection(id, icon, title, items, cssClass) {
   const section = document.createElement('section');
   section.className = `continuation-section ${cssClass}`;
   section.id = id;
+  if (title) {
+    const heading = document.createElement('h2');
+    heading.className = 'continuation-section-heading';
+    heading.textContent = safeString(title);
+    section.appendChild(heading);
+  }
   // Items can be plain strings or block objects — render in order,
   // grouping consecutive strings into a single <ul>.
   let currentUl = null;
@@ -344,6 +400,7 @@ function renderParagraph(block) {
 function renderSection(block) {
   const container = document.createElement('section');
   container.className = 'block block-section';
+  if (block.id) container.id = safeString(block.id);
   if (block.heading) {
     const heading = document.createElement('h2');
     heading.className = 'section-heading';
@@ -362,6 +419,14 @@ function renderCallout(block) {
   const container = document.createElement('div');
   const variant = block.variant || 'note';
   container.className = `block block-callout callout-${variant}`;
+  // The callout type label is rendered visually via CSS ::before, which may not
+  // survive into PDF tag trees. This sr-only span ensures AT and PDFs see it.
+  const CALLOUT_LABELS = { note: 'Note', tip: 'Trail Tip', warning: 'Caution' };
+  const labelText = CALLOUT_LABELS[variant] || 'Note';
+  const labelEl = document.createElement('span');
+  labelEl.className = 'sr-only';
+  labelEl.textContent = labelText + ': ';
+  container.appendChild(labelEl);
   const inner = document.createElement('p');
   inner.className = 'callout-text';
   inner.textContent = safeString(block.text);
@@ -399,6 +464,7 @@ function renderList(block) {
 function renderSubsection(block) {
   const container = document.createElement('div');
   container.className = 'block block-subsection';
+  if (block.id) container.id = safeString(block.id);
   if (block.title) {
     const heading = document.createElement('h3');
     heading.className = 'block-subsection-title';
@@ -422,7 +488,7 @@ function renderChecklist(block) {
       li.className = 'checklist-item';
       const checkbox = document.createElement('span');
       checkbox.className = 'checkbox';
-      checkbox.setAttribute('aria-label', 'checkbox');
+      checkbox.setAttribute('aria-hidden', 'true');
       const text = document.createElement('span');
       text.textContent = safeString(item);
       li.appendChild(checkbox);
@@ -442,6 +508,7 @@ function renderTable(block) {
     const headerRow = document.createElement('tr');
     block.headers.forEach(header => {
       const th = document.createElement('th');
+      th.setAttribute('scope', 'col');
       th.textContent = safeString(header);
       headerRow.appendChild(th);
     });
@@ -505,9 +572,10 @@ function renderImage(block) {
 function renderSectionDivider(data) {
   const page = document.createElement('section');
   page.className = 'page page-section-divider';
-  // Dark vignette overlay
+  // Dark vignette overlay (decorative)
   const vignette = document.createElement('div');
   vignette.className = 'sd-vignette';
+  vignette.setAttribute('aria-hidden', 'true');
   page.appendChild(vignette);
   // Rounded frame
   const frame = document.createElement('div');
@@ -555,9 +623,10 @@ function renderSectionDivider(data) {
       });
       card.appendChild(ul);
     }
-    // Folded corner at bottom-right
+    // Folded corner at bottom-right (decorative)
     const corner = document.createElement('div');
     corner.className = 'sd-notecard-corner';
+    corner.setAttribute('aria-hidden', 'true');
     card.appendChild(corner);
     page.appendChild(card);
   }
@@ -580,6 +649,7 @@ function renderChapterDividerSidebarLayout(data, items) {
   // Decorative separator (top)
   const sep1 = document.createElement('div');
   sep1.className = 'cds-separator';
+  sep1.setAttribute('aria-hidden', 'true');
   sidebar.appendChild(sep1);
   // Title wrap with rotated chapter title
   const titleWrap = document.createElement('div');
@@ -592,6 +662,7 @@ function renderChapterDividerSidebarLayout(data, items) {
   // Decorative separator (bottom)
   const sep2 = document.createElement('div');
   sep2.className = 'cds-separator';
+  sep2.setAttribute('aria-hidden', 'true');
   sidebar.appendChild(sep2);
   page.appendChild(sidebar);
   // Main content area (right parchment panel)
@@ -628,9 +699,10 @@ function renderChapterDividerSidebarLayout(data, items) {
       ul.appendChild(li);
     });
     card.appendChild(ul);
-    // Folded corner decoration — shared .sd-notecard-corner component class
+    // Folded corner decoration — shared .sd-notecard-corner component class (decorative)
     const corner = document.createElement('div');
     corner.className = 'sd-notecard-corner';
+    corner.setAttribute('aria-hidden', 'true');
     card.appendChild(corner);
     main.appendChild(card);
   }
@@ -818,6 +890,9 @@ function addPageFooter(page, pageNum) {
   if (!footer) {
     footer = document.createElement('div');
     footer.className = 'page-number';
+    // Page number is a visual navigation aid; hide from AT/PDF tag tree to
+    // avoid disrupting reading order in screen readers and PDF viewers.
+    footer.setAttribute('aria-hidden', 'true');
     page.appendChild(footer);
   }
   footer.textContent = pageNum;
@@ -941,6 +1016,21 @@ async function initManifestRender() {
       renderedContent.push({ entry, pages });
     }
   }
+  // Step 1b: Assign stable page IDs; detect and log duplicate slugs
+  const entryIdMap = new Map(); // entry object → stable base id
+  const _usedPageIds = new Set();
+  for (const { entry, pages } of renderedContent) {
+    let baseId = buildEntryPageId(entry);
+    if (_usedPageIds.has(baseId)) {
+      let n = 2;
+      while (_usedPageIds.has(`${baseId}--${n}`)) n++;
+      console.warn(`[IDs] Duplicate page ID "${baseId}" for "${entry.title}" (${entry.file || entry.type}) — assigned "${baseId}--${n}"`);
+      baseId = `${baseId}--${n}`;
+    }
+    _usedPageIds.add(baseId);
+    entryIdMap.set(entry, baseId);
+    assignPageIds(pages, baseId);
+  }
   // Step 2: Build page map with actual page numbers
   const pageMap = [];
   let pageNum = 1;
@@ -955,7 +1045,11 @@ async function initManifestRender() {
     }
   }
   // Step 3: Generate TOC with accurate page numbers
-  const tocPages = buildTOC(pageStructure, entryToPageMap, pageNum);
+  const tocPages = buildTOC(pageStructure, entryToPageMap, pageNum, entryIdMap);
+  // Assign stable ids to TOC pages
+  tocPages.forEach((page, i) => {
+    page.id = i === 0 ? 'toc' : `toc--p${i + 1}`;
+  });
   // Step 4: Assemble final book
   book.innerHTML = '';
   // Add first rendered item (front cover) if it's a cover type
@@ -991,7 +1085,7 @@ async function initManifestRender() {
   setRenderStatus('ready');
 }
 // Build dynamic table of contents with proper pagination
-function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
+function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
   // Build hierarchical TOC: chapter-covers as parents, content as children
   const chapters = [];
   let currentChapter = null;
@@ -1007,6 +1101,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
       currentChapter = {
         title: entry.title,
         pageNum: entryToPageMap[entry.title],
+        id: entryIdMap ? entryIdMap.get(entry) : null,
         items: []
       };
       chapters.push(currentChapter);
@@ -1014,7 +1109,8 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
       // Add content to current chapter
       currentChapter.items.push({
         title: entry.title,
-        pageNum: entryToPageMap[entry.title]
+        pageNum: entryToPageMap[entry.title],
+        id: entryIdMap ? entryIdMap.get(entry) : null
       });
     }
   }
@@ -1085,7 +1181,15 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
     sectionDiv.style.pageBreakInside = 'avoid';
     const sectionLabel = document.createElement('div');
     sectionLabel.className = 'toc-section-label';
-    sectionLabel.textContent = chapter.title;
+    if (chapter.id) {
+      const a = document.createElement('a');
+      a.href = `#${chapter.id}`;
+      a.className = 'toc-anchor';
+      a.textContent = chapter.title;
+      sectionLabel.appendChild(a);
+    } else {
+      sectionLabel.textContent = chapter.title;
+    }
     sectionDiv.appendChild(sectionLabel);
     const list = document.createElement('ol');
     list.className = 'toc-list';
@@ -1096,7 +1200,15 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum) {
       li.className = 'toc-item';
       const link = document.createElement('span');
       link.className = 'toc-link';
-      link.textContent = item.title;
+      if (item.id) {
+        const a = document.createElement('a');
+        a.href = `#${item.id}`;
+        a.className = 'toc-anchor';
+        a.textContent = item.title;
+        link.appendChild(a);
+      } else {
+        link.textContent = item.title;
+      }
       const meta = document.createElement('span');
       meta.className = 'toc-meta';
       meta.textContent = item.pageNum;

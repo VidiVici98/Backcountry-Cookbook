@@ -145,6 +145,18 @@ header h1 {
 /* ============================================================
    6. REUSABLE UTILITIES
    ============================================================ */
+/* Visually hidden but available to assistive technology and PDF tag trees */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .page-title {
   font-size: var(--step-3);
   font-weight: 700;
@@ -880,6 +892,11 @@ header h1 {
   color: #111827;
   font-weight: 500;
   transition: color 0.15s ease;
+}
+/* Anchor wrapper inside TOC links — inherits color/decoration from parent */
+.toc-anchor {
+  color: inherit;
+  text-decoration: inherit;
 }
 .toc-meta {
   font-size: 12px;

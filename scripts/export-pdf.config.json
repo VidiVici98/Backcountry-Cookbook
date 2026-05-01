@@ -3,7 +3,7 @@
   "outputDir": "exports",
   "outputFile": "book.pdf",
   "chunkSize": 5,
-  "maxPages": null,
+  "maxPages": 20,
   "maxStabilizeChecks": 120,
   "stabilizeIntervalMs": 2000,
   "requiredStableChecks": 4,

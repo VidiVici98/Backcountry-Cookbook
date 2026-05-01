@@ -1,0 +1,64 @@
+{
+"book": {
+        "title": "Ultimate Guide To Backcountry Cooking",
+        "subtitle": "Trail-tested recipes, camp cooking methods, and field food systems",
+        "author": "Bryan G. Hickman",
+        "publisher": "",
+        "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
+        "edition": "First Edition",
+        "version": "1.0.0",
+        "language": "en-US"
+        },
+"pdf": {
+        "title": "Ultimate Guide To Backcountry Cooking",
+        "author": "Bryan G. Hickman",
+        "subject": "Backpacking recipes, trail cooking methods, and backcountry food planning.",
+        "keywords": [
+                "backpacking",
+                "trail cooking",
+                "camping recipes",
+                "backcountry cooking",
+                "dehydrated meals",
+                "hiking food",
+                "camp food",
+                "outdoor cooking",
+                "field cooking",
+                "meal planning"
+            ],
+        "creator": "",
+        "producer": "",
+        "displayTitle": true
+        },
+"profiles": {
+        "print": {
+                "title": "Ultimate Guide To Backcountry Cooking - Print Edition",
+                "subject": "Print-ready edition of the Ultimate Guide To Backcountry Cooking.",
+                "keywords": [
+                        "backpacking",
+                        "trail cooking",
+                        "camping recipes",
+                        "print edition"
+                    ],
+                "versionSuffix": "print"
+                },
+        "digital": {
+                "title": "Ultimate Guide To Backcountry Cooking - Digital PDF Edition",
+                "subject": "Digital PDF edition of the Ultimate Guide To Backcountry Cooking with trail recipes and backcountry cooking references.",
+                "keywords": [
+                        "backpacking",
+                        "trail cooking",
+                        "camping recipes",
+                        "digital cookbook",
+                        "PDF cookbook"
+                    ],
+                "versionSuffix": "digital"
+                }
+            },
+"build": {
+        "metadataDate": "2026-05-01",
+        "applyMetadata": true,
+        "verifyAfterWrite": true,
+        "preserveOriginalExport": true,
+        "applyBookmarks": true
+    }
+}
