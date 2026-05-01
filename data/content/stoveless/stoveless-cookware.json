@@ -1,0 +1,226 @@
+{
+  "type": "page",
+  "title": "Stoveless Cookware",
+  "blocks": [
+  {
+    "type": "intro",
+    "text": "Stoveless gear is less about cooking and more about soaking, mixing, sealing, eating, and cleaning without heat. The right container matters because it becomes your pot, bowl, storage, shaker, and sometimes your bear-bag liability all at once."
+  },
+  {
+    "type": "section",
+    "heading": "What Stoveless Gear Actually Needs to Do",
+    "content": "A stoveless setup has to hold liquid securely, allow enough room for food to expand, resist leaks inside the pack, and be easy to eat from. Heat resistance matters less than seal reliability, shape, durability, and cleanup."
+  },
+  {
+    "type": "table",
+    "headers": ["Need", "Why It Matters", "What To Look For"],
+    "rows": [
+      ["Leak resistance", "Soaked meals ride in your pack", "Screw lid, gasket, or proven zip seal"],
+      ["Expansion room", "Dry food swells as it hydrates", "At least 25–50% headspace"],
+      ["Easy stirring", "Cold water mixes poorly", "Wide mouth opening"],
+      ["Easy cleaning", "No boiling water to loosen residue", "Smooth interior, rounded corners"],
+      ["Odor control", "Food residue attracts animals", "Tight lid, easy rinse, separate trash bag"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Cold Soak Jars",
+    "content": "A screw-top jar is the most reliable cold-soak container. It is rigid, reusable, easy to eat from, and less likely to leak than a soft bag. The tradeoff is bulk: a jar takes the same pack space whether it is full or empty."
+  },
+  {
+    "type": "table",
+    "headers": ["Container", "Typical Capacity", "Strengths", "Limitations"],
+    "rows": [
+      ["Talenti-style jar", "450–500 ml", "Wide mouth, easy eating, common cold-soak choice", "Bulky, threads can hold food residue"],
+      ["Peanut butter jar", "450–750 ml", "Durable, cheap, large opening", "Can retain smell, heavier than bags"],
+      ["Small screw-top food jar", "250–350 ml", "Good for sauces, chia, pudding, small meals", "Too small for swelling meals"],
+      ["Wide-mouth Nalgene canister", "500–1000 ml", "Very durable, reliable lid", "Heavier, more expensive"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "For most solo cold-soak meals, 500 ml is the practical minimum. Go larger if the meal includes rice, couscous, ramen, beans, oats, or anything that swells significantly."
+  },
+  {
+    "type": "section",
+    "heading": "Bags for Rehydration",
+    "content": "Bags save space and reduce cleanup, but they are less forgiving. They can puncture, tip over, fail at the seal, or become hard to eat from. They work best for meals that hydrate cleanly and do not require aggressive stirring."
+  },
+  {
+    "type": "table",
+    "headers": ["Bag Type", "Best Use", "Risk"],
+    "rows": [
+      ["Freezer zip bag", "Single meals, oats, couscous, instant potatoes", "Seal failure or puncture"],
+      ["Reusable silicone bag", "Repeated soaking and mixing", "Heavier, harder to dry"],
+      ["Mylar meal pouch", "Prepacked dehydrated meals", "Great insulation, awkward to clean/reuse"],
+      ["Thin sandwich bag", "Dry storage only", "Not reliable for soaking"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "Do not trust a soaking bag loose inside your pack. If using bags, place the active soak bag inside a second containment layer, such as a jar, odor bag, or outer zip bag."
+  },
+  {
+    "type": "section",
+    "heading": "Jar vs Bag Decision",
+    "content": "Use a jar when leak risk, stirring, or repeated meals matter. Use bags when pack volume and cleanup matter more. A hybrid system works well: dry meals packed in bags, then rehydrated in one reusable jar."
+  },
+  {
+    "type": "table",
+    "headers": ["Priority", "Better Choice", "Reason"],
+    "rows": [
+      ["Lowest leak risk", "Jar", "Rigid body and screw lid"],
+      ["Lowest packed volume", "Bag", "Collapses when empty"],
+      ["Best eating experience", "Jar", "Stable, wide opening"],
+      ["Least cleanup", "Bag", "Can be packed out after use"],
+      ["Best long-trip system", "Hybrid", "Bags portion meals; jar handles soaking"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Sizing for Expansion",
+    "content": "Cold-soaked foods need extra space. A container filled to the brim with dry food and water will be hard to stir and more likely to leak. Leave headspace so the food can expand and the contents can be shaken or stirred."
+  },
+  {
+    "type": "table",
+    "headers": ["Food Type", "Dry Amount", "Minimum Container Size", "Notes"],
+    "rows": [
+      ["Chia / pudding", "30–60 g dry", "350–500 ml", "Needs shaking space to prevent clumps"],
+      ["Oats", "60–90 g dry", "500 ml", "Swells heavily"],
+      ["Couscous", "75–100 g dry", "500 ml", "Fast, reliable soak"],
+      ["Ramen", "1 block crushed", "500–700 ml", "Crushed noodles fit better"],
+      ["Instant rice / potatoes", "75–100 g dry", "500–700 ml", "Thickens fast; leave stirring room"],
+      ["Bean or lentil mixes", "75–100 g dry", "700+ ml", "Needs more water and time"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Shaking, Stirring, and Mixing",
+    "content": "Cold water does not dissolve powders or hydrate starches as aggressively as hot water. Wide-mouth containers make stirring easier, while sealed jars allow shaking. Powders should be mixed early, then mixed again after 2–5 minutes before clumps set."
+  },
+  {
+    "type": "table",
+    "headers": ["Ingredient", "Mixing Problem", "Best Fix"],
+    "rows": [
+      ["Protein powder", "Clumps and sticks to corners", "Add water first, shake hard, rest, shake again"],
+      ["Instant pudding", "Sets around dry pockets", "Mix immediately and again after 1–2 minutes"],
+      ["Powdered milk", "Foams or clumps", "Use small water amount first to make slurry"],
+      ["Nut butter", "Won’t disperse evenly", "Mash with small amount of water before full mix"],
+      ["Instant potatoes", "Turns thick suddenly", "Add powder gradually or stir aggressively"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Carry Position While Soaking",
+    "content": "Active soaking is different from carrying sealed dry food. Place the container upright whenever possible, outside fragile gear, and away from insulation or clothing. If it leaks, the damage should be annoying—not trip-ruining."
+  },
+  {
+    "type": "checklist",
+    "items": [
+      "Confirm lid or seal before packing",
+      "Leave headspace for expansion",
+      "Keep active soak container upright",
+      "Use secondary containment for bags",
+      "Do not pack active soaks against sleeping gear",
+      "Check threads and seal area for food debris"
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Utensils and Small Tools",
+    "content": "Stoveless kits do not need much, but a few small items make the system work better. A long spoon, small scraper, and reliable water measuring method are more useful than extra cookware."
+  },
+  {
+    "type": "table",
+    "headers": ["Item", "Why It Helps", "Worth Carrying?"],
+    "rows": [
+      ["Long-handled spoon", "Reaches jar/bag corners", "Yes"],
+      ["Small silicone scraper", "Reduces food waste and cleanup", "Optional but useful"],
+      ["Marked bottle or jar", "Measures soak water accurately", "Yes"],
+      ["Tiny spice/oil containers", "Improves cold meals", "Yes"],
+      ["Separate mixing cup", "Useful for drinks and powders", "Optional"],
+      ["Bowl", "Usually redundant if jar is wide-mouth", "Usually no"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Measuring Water Without a Cup",
+    "content": "Stoveless meals are more sensitive to water ratio because there is no simmering to evaporate excess liquid. Mark your jar or bottle at common amounts so you can add water accurately without a measuring cup."
+  },
+  {
+    "type": "table",
+    "headers": ["Mark", "Amount", "Useful For"],
+    "rows": [
+      ["1/4 cup", "60 ml", "Fixing thick meals, sauces, pudding adjustments"],
+      ["1/2 cup", "120 ml", "Oats, potatoes, small drink mixes"],
+      ["1 cup", "240 ml", "Most solo soak meals"],
+      ["1 1/2 cups", "360 ml", "Ramen, rice, larger meals"],
+      ["2 cups", "480 ml", "Large cold-soak meals"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Cleanup Without Hot Water",
+    "content": "Without hot water, sticky fats, nut butters, dairy powders, and starches cling more aggressively. The best cleanup strategy is to eat everything, scrape the container, add a small amount of water, shake, drink or pack out the rinse responsibly, then wipe dry."
+  },
+  {
+    "type": "table",
+    "headers": ["Residue Type", "Problem", "Best Cleanup"],
+    "rows": [
+      ["Nut butter / oil", "Coats walls", "Scrape first, then shake with small water"],
+      ["Instant potatoes", "Thick paste in corners", "Add water immediately before it dries"],
+      ["Pudding / dairy", "Sticky and odor-heavy", "Rinse early, seal trash well"],
+      ["Ramen seasoning", "Smell lingers", "Wipe threads and lid carefully"],
+      ["Chia", "Gel sticks everywhere", "Rinse before it dries"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Jar threads are the sneaky failure point. Food in the threads can cause leaks, odors, and stuck lids. Wipe them before sealing."
+  },
+  {
+    "type": "section",
+    "heading": "Odor and Food Storage",
+    "content": "Stoveless containers often hold food longer because meals may soak while hiking. That makes odor control more important. Treat the soak jar as food storage, not just cookware, and secure it the same way you secure the rest of your smellables."
+  },
+  {
+    "type": "list",
+    "variant": "compact",
+    "items": [
+      "Store soak jars with food items overnight",
+      "Do not leave residue in containers near camp",
+      "Pack used bags and wrappers in odor-resistant storage",
+      "Avoid soaking strong-smelling meals longer than necessary",
+      "Clean lids and threads before putting containers in the pack"
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "A Minimal Stoveless Kit",
+    "content": "A practical solo setup can be very small: one wide-mouth cold-soak jar, a long spoon, meal bags for dry portions, a small trash/odor bag, and marked water measurements on the jar or bottle. Add small oil, spice, or condiment containers only if they improve meals enough to justify the hassle."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
+      {
+        "type": "section",
+        "heading": "Core Kit",
+        "content": "500–700 ml wide-mouth jar, long spoon, dry meal bags, odor/trash bag, marked water bottle or marked jar."
+      },
+      {
+        "type": "section",
+        "heading": "Useful Add-Ons",
+        "content": "Tiny oil bottle, straw spice packets, silicone scraper, backup freezer bag, small drink-mix bottle."
+      }
+    ]
+  },
+  {
+    "type": "quote",
+    "text": "A stoveless kit is not a kitchen without a stove—it is a soaking and mixing system that has to stay sealed in your pack."
+  }
+]
+}

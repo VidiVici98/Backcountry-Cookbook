@@ -129,6 +129,26 @@
     "title": "Stoveless Cooking"
   },
   {
+    "type": "content",
+    "file": "data/content/stoveless/stoveless-weight-savings.json",
+    "title": "Stoveless Cooking Weight Savings"
+  },
+  {
+    "type": "content",
+    "file": "data/content/stoveless/stoveless-weight-savings.json",
+    "title": "Stoveless Weight Savings Breakdown"
+  },
+  {
+    "type": "content",
+    "file": "data/content/stoveless/stoveless-cookware.json",
+    "title": "Stoveless Cookware Options"
+  },
+  {
+    "type": "content",
+    "file": "data/content/stoveless/stoveless-food.json",
+    "title": "Stoveless Food Selection"
+  },
+  {
     "type": "recipe",
     "file": "data/recipes/pina-colada-energy-balls.json",
     "title": "Pina Colada Energy Balls"

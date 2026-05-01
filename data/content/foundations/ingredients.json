@@ -103,6 +103,140 @@
         "Test your storage setup before extended trips"
       ]
     },
+     {
+    "type": "section",
+    "heading": "Dietary Restrictions on Trail",
+    "content": "Restricted diets work best when planned by function, not by direct substitution. Every meal still needs calories, protein, fat, salt, and enough variety to stay edible over multiple days. The goal is not just making a recipe “allowed”—it still has to carry well, fuel the trip, and be safe to eat."
+  },
+  {
+    "type": "table",
+    "headers": ["Need", "Standard Option", "Restricted-Diet Alternatives"],
+    "rows": [
+      ["High-calorie fat", "Cheese, butter, salami", "Olive oil, coconut oil, nut butter, seed butter"],
+      ["Protein", "Jerky, tuna, powdered eggs", "TVP, lentils, beans, soy curls, pea protein, nuts/seeds"],
+      ["Meal base", "Wheat pasta, tortillas, ramen", "Rice, potatoes, corn tortillas, gluten-free pasta, instant rice"],
+      ["Creaminess", "Milk powder, cheese", "Coconut milk powder, oat milk powder, cashew powder, olive oil"],
+      ["Savory depth", "Bouillon, cheese, cured meat", "Miso powder, soy sauce/tamari, nutritional yeast, mushroom powder"],
+      ["Snack calories", "Bars, trail mix", "Allergen-safe bars, dried fruit, seeds, roasted chickpeas, rice cakes + spreads"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Nutrition and Weight Tradeoffs",
+    "content": "Some restricted-diet swaps are lighter, while others are bulkier or lower in calories. Protein substitutes especially vary a lot. Check calories per 100 g and protein per 100 g so the food plan still meets the trip’s energy needs."
+  },
+  {
+    "type": "table",
+    "headers": ["Food", "Calories / 100 g", "Protein / 100 g", "Notes"],
+    "rows": [
+      ["Jerky", "250–350 kcal", "30–45 g", "High protein, low fat unless paired"],
+      ["TVP", "330–360 kcal", "45–55 g", "Light, cheap, strong vegetarian protein"],
+      ["Lentils, dry", "330–360 kcal", "24–26 g", "Good protein, needs water/time"],
+      ["Peanut butter", "580–650 kcal", "22–26 g", "High calorie, common allergen"],
+      ["Sunflower seed butter", "580–620 kcal", "18–22 g", "Nut-free alternative"],
+      ["Hard cheese", "380–430 kcal", "22–28 g", "Good density, not dairy-free"],
+      ["Olive oil", "884 kcal", "0 g", "Best calorie boost, no protein"],
+      ["Instant rice", "350–370 kcal", "6–8 g", "Good base, needs protein/fat added"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Allergy Food Safety",
+    "content": "Food allergies require more than ingredient swaps. Trail meals are often repackaged, shared, eaten with dirty hands, and prepared in small spaces where cross-contact is easy. Label clearly, keep allergen-safe food separate, and avoid mystery bulk-bin ingredients when consequences are serious."
+  },
+  {
+    "type": "checklist",
+    "items": [
+      "Label every repackaged meal and snack",
+      "Keep allergen-safe meals in separate bags or containers",
+      "Avoid shared scoops, bulk bins, and unlabeled homemade mixes when risk is high",
+      "Pack a dedicated spoon or utensil if cross-contact matters",
+      "Wash or wipe hands before handling safe food",
+      "Do not rely on smell or appearance to identify allergens",
+      "Carry emergency medication if prescribed and keep it accessible"
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "For severe allergies, “may contain” and shared-equipment warnings matter. Repackaging does not remove cross-contact risk—write the original allergen information down before discarding packaging."
+  },
+  {
+    "type": "section",
+    "heading": "Vegetarian and Vegan Trail Proteins",
+    "content": "Vegetarian meals are easiest when protein is built into the meal instead of treated as an afterthought. TVP, lentils, beans, soy curls, nuts, seeds, and protein powders can all work, but they differ in water use, texture, and prep time."
+  },
+  {
+    "type": "table",
+    "headers": ["Protein", "Best Use", "Water / Prep Notes"],
+    "rows": [
+      ["TVP", "Sauces, chili, sloppy joe mixes, ramen", "Rehydrates quickly with hot water; cold soak takes longer"],
+      ["Red lentils", "Curries, thick sauces, soups", "Cook faster than whole lentils but can turn mushy"],
+      ["Dehydrated beans", "Burritos, bowls, soups", "Use instant/refried-style for best field performance"],
+      ["Soy curls", "Stir-fry style meals, wraps, rice bowls", "Needs seasoning and rehydration time"],
+      ["Nut/seed butter", "Wraps, oats, sauces", "High calorie; not enough protein alone for some plans"],
+      ["Pea/soy protein powder", "Drinks, oats, bars", "Can clump; mix with water first"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Gluten-Free and Wheat-Free Swaps",
+    "content": "Gluten-free trail planning is usually easiest when meals are built around rice, potatoes, corn, oats labeled gluten-free, and beans. The harder part is hidden wheat in seasoning packets, soy sauce, bouillon, ramen, gravy mixes, and flavored snack foods."
+  },
+  {
+    "type": "table",
+    "headers": ["Common Wheat Item", "Better Swap", "Watch For"],
+    "rows": [
+      ["Ramen noodles", "Rice noodles, gluten-free ramen", "Seasoning packet may still contain wheat"],
+      ["Flour tortillas", "Corn tortillas, rice wraps", "Corn tortillas crack more easily"],
+      ["Couscous", "Instant rice, quinoa flakes", "Couscous is wheat"],
+      ["Soy sauce", "Tamari labeled gluten-free", "Regular soy sauce usually contains wheat"],
+      ["Gravy mix", "Cornstarch-based sauce mix", "Wheat flour thickener"],
+      ["Oats", "Certified gluten-free oats", "Cross-contact in processing"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Dairy-Free Alternatives",
+    "content": "Dairy often provides fat, salt, creaminess, and protein, so removing it means replacing more than just flavor. Coconut milk powder, olive oil, nut or seed butter, nutritional yeast, and dairy-free protein powders can fill different parts of that role."
+  },
+  {
+    "type": "table",
+    "headers": ["Dairy Role", "Dairy Ingredient", "Dairy-Free Alternative"],
+    "rows": [
+      ["Creaminess", "Milk powder", "Coconut milk powder, oat milk powder"],
+      ["Fat", "Butter, cheese", "Olive oil, coconut oil, nut butter"],
+      ["Savory flavor", "Parmesan, cheddar", "Nutritional yeast, miso powder, mushroom powder"],
+      ["Protein", "Whey, cheese", "Pea protein, soy protein, TVP"],
+      ["Sauce body", "Cream sauce", "Nut butter slurry, coconut powder, instant potatoes"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Low-Sodium, High-Calorie, and Other Nuances",
+    "content": "Some restrictions create tradeoffs that are easy to miss. Low-sodium meals can taste flat and may not replace electrolytes. Low-fat diets are harder to make calorie-dense. High-protein plans often need more water. Diabetic-friendly planning depends heavily on timing, carbohydrate type, and personal medical guidance."
+  },
+  {
+    "type": "table",
+    "headers": ["Restriction", "Main Trail Challenge", "Planning Adjustment"],
+    "rows": [
+      ["Low sodium", "Packaged foods are often salty, but sweat losses may be high", "Choose unsalted bases and season intentionally"],
+      ["Low fat", "Harder to reach calories without bulk", "Use carbs more deliberately and increase meal frequency"],
+      ["High protein", "Protein foods can be dry, chewy, or water-heavy", "Pair with sauces, fats, and easy carbs"],
+      ["Nut-free", "Many dense trail foods rely on nuts", "Use seed butter, cheese, oil, coconut, safe bars"],
+      ["Vegan", "Calories and savory depth can be harder", "Use oil, TVP, lentils, nutritional yeast, miso, coconut powder"],
+      ["Blood sugar management", "Snack timing and carb load matter", "Plan predictable portions and follow personal medical guidance"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "note",
+    "text": "Restricted diets often fail from missing calories, not missing options. After swapping ingredients, re-check the meal’s calories, protein, fat, and water needs."
+  },
+  {
+    "type": "quote",
+    "text": "A good substitution replaces the job of the ingredient, not just its name."
+    },
     {
       "type": "intro",
       "text": "A few grams of seasoning can rescue a flat meal, add variety to repeated staples, and make simple trail food feel intentional. The trick is carrying enough flavor without hauling full containers."

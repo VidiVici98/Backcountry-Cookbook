@@ -1,9 +1,86 @@
 {
-  "id": "preface",
+  "type": "page",
   "title": "Preface",
-  "content": "This guide compiles field-tested cooking systems and recipes developed over seasons of backcountry travel.",
-  "footer": {
-    "book": "Ultimate Guide to Backcountry Cooking",
-    "page_number": null
+  "blocks": [
+  {
+    "type": "intro",
+    "text": "This book is not just a collection of trail recipes. It is a practical field guide for building meals that work under real backcountry constraints: limited fuel, limited water, changing weather, pack weight, food fatigue, and tired end-of-day decision-making."
+  },
+  {
+    "type": "section",
+    "heading": "Why This Book Exists",
+    "content": "Most backpacking food advice falls into two traps: it is either too vague to be useful, or too rigid to survive real conditions. A meal that works perfectly at home can fail on trail if it takes too much fuel, uses too much water, packs poorly, creates a cleanup problem, or simply stops sounding good after a few hard miles."
+  },
+  {
+    "type": "section",
+    "heading": "Recipes as Systems",
+    "content": "Each recipe in this book is a starting point, but the larger goal is to teach the system behind it. A ramen recipe might teach sauce control. A wrap recipe might teach packing and calorie density. A dehydrated meal might teach water ratios and rehydration. The food matters, but the technique behind the food matters more."
+  },
+  {
+    "type": "table",
+    "headers": ["What the Recipe Gives You", "What the Follow-Up Teaches"],
+    "rows": [
+      ["A specific meal", "The larger method behind it"],
+      ["Ingredients and steps", "How to adjust for conditions"],
+      ["A working baseline", "How to troubleshoot failures"],
+      ["A finished example", "How to build your own variations"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "The Real Backcountry Variables",
+    "content": "Backcountry cooking is not controlled kitchen cooking. Your stove may run too hot, your water may be scarce, your fuel may be limited, your appetite may be low, and your patience may be gone. This book focuses on the variables that actually change outcomes in the field."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
+      {
+        "type": "section",
+        "heading": "Field Constraints",
+        "content": "Fuel, water, weather, cookware, pack volume, cleanup, spoilage risk, and time."
+      },
+      {
+        "type": "section",
+        "heading": "Food Constraints",
+        "content": "Calories, texture, appetite, rehydration, salt balance, fat content, and food fatigue."
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "What Makes a Good Trail Meal",
+    "content": "A good trail meal is not just tasty. It has to pack well, deliver enough energy, use a reasonable amount of water and fuel, cook or soak reliably, and still sound edible when you are tired. The best meal is the one that fits the situation, not the one that looks best on paper."
+  },
+  {
+    "type": "table",
+    "headers": ["Meal Quality", "What It Means on Trail"],
+    "rows": [
+      ["Efficient", "Uses reasonable fuel, water, weight, and time"],
+      ["Reliable", "Works without precise kitchen conditions"],
+      ["Adaptable", "Can be adjusted with common substitutions"],
+      ["Worth eating", "Still appealing when tired, cold, hot, or low appetite"],
+      ["Recoverable", "Can be fixed if too dry, wet, bland, thick, or underhydrated"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "How to Read the Numbers",
+    "content": "Weights, calories, water ratios, soak times, and fuel estimates are included to give useful planning baselines. They are not meant to be treated as perfect constants. Ingredient brands, altitude, temperature, stove type, wind, pot shape, and personal appetite all change the final result."
+  },
+  {
+    "type": "callout",
+    "variant": "note",
+    "text": "Use the numbers as starting points. The goal is not perfect math; the goal is fewer surprises in the field."
+  },
+  {
+    "type": "section",
+    "heading": "Why the Continuation Pages Matter",
+    "content": "The pages after recipes are where the book becomes more than instructions. They explain the principles that make the recipe useful: how to rehydrate, how to build calories, how to avoid burning, how to pack ingredients, how to save fuel, how to cold soak, how to troubleshoot texture, and how to turn one idea into many meals."
+  },
+  {
+    "type": "quote",
+    "text": "The goal is not to memorize trail meals. The goal is to understand food well enough to make it work when conditions change."
   }
+]
 }

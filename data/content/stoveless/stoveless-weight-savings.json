@@ -1,0 +1,170 @@
+{
+  "type": "page",
+  "title": "Stoveless Weight Savings",
+  "blocks": [
+  {
+    "type": "intro",
+    "text": "Stoveless backpacking can save real weight, but the math is not as simple as “no stove = lighter pack.” You remove stove, fuel, and sometimes a cook pot, but you may add water weight, different food weight, or less efficient meal choices. The useful question is not whether stoveless is lighter in theory—it is whether it is lighter for this route, this food plan, and this water situation."
+  },
+  {
+    "type": "section",
+    "heading": "The Weight You Actually Remove",
+    "content": "A stove system has both fixed weight and consumable weight. The fixed weight is the stove, pot, windscreen, lighter, and any accessories. The consumable weight is fuel. Going stoveless removes most or all of that, but the real savings depend on what you would have carried in the first place."
+  },
+  {
+    "type": "table",
+    "headers": ["Item", "Typical Weight", "Notes"],
+    "rows": [
+      ["Small canister stove", "25–85 g", "Tiny burners are lighter; regulated or wider burners weigh more"],
+      ["Alcohol stove", "10–30 g", "Very light stove body, but fuel use can be higher"],
+      ["550–750 ml titanium pot", "80–140 g", "Often still useful even without cooking"],
+      ["Fuel canister, small full", "200–230 g", "Includes canister + ~100 g fuel"],
+      ["Fuel canister, small empty", "90–110 g", "Dead weight once fuel is used"],
+      ["Mini lighter", "10–20 g", "Often carried anyway for emergency fire"],
+      ["Windscreen / cozy", "20–60 g", "Depends on setup and material"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Fuel Use Per Meal",
+    "content": "Fuel use depends on stove type, wind, water temperature, pot efficiency, volume heated, and whether you boil hard or only heat enough to rehydrate. A canister stove often uses about 5–10 g of fuel to boil 500 ml water in decent conditions. Alcohol systems commonly use about 15–25 ml of alcohol for a similar boil. Simmering, wind, cold water, or inefficient pots increase those numbers quickly."
+  },
+  {
+    "type": "table",
+    "headers": ["Task", "Canister Fuel", "Alcohol Fuel", "Best Use"],
+    "rows": [
+      ["Heat 250 ml water", "3–5 g", "8–12 ml", "Small drink, oatmeal, partial rehydrate"],
+      ["Boil 500 ml water", "5–10 g", "15–25 ml", "Most solo dehydrated meals"],
+      ["Boil 750 ml water", "8–14 g", "25–35 ml", "Large meal or two drinks"],
+      ["Simmer 5 min after boil", "+3–6 g", "+8–15 ml", "Rice, pasta, thick meals"],
+      ["Simmer 10 min after boil", "+6–12 g", "+15–30 ml", "Fuel-expensive meals"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "note",
+    "text": "These are planning numbers, not guarantees. Wind, cold water, wide-open flame, and no lid can easily double fuel use."
+  },
+  {
+    "type": "section",
+    "heading": "What Changes Fuel Use",
+    "content": "The biggest fuel savings usually come from boiling less water, using a lid, blocking wind safely, and using a cozy instead of simmering. Stove choice matters, but technique often matters just as much."
+  },
+  {
+    "type": "table",
+    "headers": ["Factor", "Typical Effect", "What To Do"],
+    "rows": [
+      ["No lid", "+20–40% fuel", "Use a lid or foil cover"],
+      ["Light wind", "+25–50% fuel", "Use a safe windscreen or natural wind block"],
+      ["Strong wind", "+50–100%+ fuel", "Move location or shield before lighting"],
+      ["Cold water", "+10–30% fuel", "Warm bottle in sun or jacket when practical"],
+      ["Hard rolling boil", "+10–25% fuel", "Turn down once boiling"],
+      ["Simmering instead of cozy rest", "+3–12 g per meal", "Boil, insulate, wait"],
+      ["Wide flame up pot sides", "Wasted fuel", "Lower flame to match pot base"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Canister Math: The Useful Version",
+    "content": "A small 100 g fuel canister does not mean you get 100 g of useful carried weight. The full canister weighs about 200–230 g, and the empty canister still weighs about 90–110 g. That empty metal shell is carried the entire trip, so short trips are often where canister systems look worst on paper."
+  },
+  {
+    "type": "table",
+    "headers": ["Use Rate", "100 g Fuel Canister Provides", "Practical Meaning"],
+    "rows": [
+      ["5 g fuel / meal", "~20 hot meals", "Efficient boil-only cooking"],
+      ["8 g fuel / meal", "~12 hot meals", "Typical solo hot meal planning"],
+      ["10 g fuel / meal", "~10 hot meals", "Less efficient or larger water volumes"],
+      ["15 g fuel / meal", "~6 hot meals", "Wind, simmering, or inefficient cooking"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Alcohol Fuel Math",
+    "content": "Alcohol stoves can have very light hardware, but the fuel is less energy-dense than canister fuel. For short trips, alcohol can be extremely competitive because you can carry only the amount needed. For longer trips or frequent cooking, the fuel weight can catch up."
+  },
+  {
+    "type": "table",
+    "headers": ["Alcohol Carried", "Approx. Weight", "Typical Meals"],
+    "rows": [
+      ["60 ml / 2 fl oz", "~47 g fuel", "2–4 small boils"],
+      ["120 ml / 4 fl oz", "~95 g fuel", "4–8 small boils"],
+      ["240 ml / 8 fl oz", "~190 g fuel", "8–16 small boils"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Water Weight Can Erase Stove Savings",
+    "content": "One liter of water weighs 1,000 g / 2.2 lb. That matters because a stoveless system may require soaking meals earlier or carrying water through dry stretches instead of collecting and boiling near camp. If dropping your stove saves 300–450 g, carrying even half a liter of extra water for long stretches can erase most of that savings."
+  },
+  {
+    "type": "table",
+    "headers": ["Extra Water Carried", "Weight Added", "What It Cancels Out"],
+    "rows": [
+      ["250 ml", "250 g / 8.8 oz", "A small stove + lighter"],
+      ["500 ml", "500 g / 17.6 oz", "Most ultralight cook kits"],
+      ["1 liter", "1,000 g / 2.2 lb", "More than nearly any solo stove setup"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Break-Even Thinking",
+    "content": "The break-even point is where stove weight plus fuel weight equals the extra weight or inconvenience of going stoveless. If you have frequent water, calorie-dense no-cook foods, and short trip length, stoveless usually wins. If you must carry extra water or need hot meals to eat enough, the advantage shrinks or disappears."
+  },
+  {
+    "type": "table",
+    "headers": ["Scenario", "Likely Winner", "Why"],
+    "rows": [
+      ["1–3 days, frequent water, no hot meals needed", "Stoveless", "Stove/fuel weight is hard to justify"],
+      ["1–3 days, alcohol stove, one hot meal/day", "Close", "Alcohol can be very light when fuel is measured"],
+      ["4–6 days, two hot meals/day, canister stove", "Depends", "Fuel use becomes meaningful but comfort improves"],
+      ["Long dry stretches requiring extra soak water", "Stove system", "Water weight can erase savings"],
+      ["Cold/wet trip where hot meals improve intake", "Stove system", "Food eaten matters more than theoretical grams"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Food Weight and Calorie Density",
+    "content": "Stoveless can work very well when the food is calorie-dense: nut butters, tortillas, bars, trail mix, cheese, oils, and dry snacks often land around 450–650 kcal per 100 g. Problems show up when no-cook meals become bulky, low-fat, or too repetitive. A lighter kitchen does not help if the food plan causes under-eating."
+  },
+  {
+    "type": "table",
+    "headers": ["Food Type", "Typical Calories / 100 g", "Stoveless Use"],
+    "rows": [
+      ["Nut butter", "580–650 kcal", "Excellent calorie density"],
+      ["Trail mix", "450–600 kcal", "Excellent snack system"],
+      ["Tortillas", "280–330 kcal", "Good base, moderate density"],
+      ["Protein bars", "350–500 kcal", "Convenient, varies widely"],
+      ["Jerky", "250–350 kcal", "Protein-heavy, not very calorie-dense alone"],
+      ["Instant rice / potatoes, dry", "350–380 kcal", "Good density, usually needs water"],
+      ["Fresh fruit", "50–100 kcal", "Heavy for the calories"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "The Real Question",
+    "content": "Stoveless is most efficient when it removes a stove system without forcing major changes elsewhere. The moment it makes you carry extra water, pack bulky low-calorie foods, or eat less than you need, the math changes. A good stoveless plan should save weight, reduce hassle, and still get enough calories into you day after day."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
+      {
+        "type": "section",
+        "heading": "Stoveless Use Case",
+        "content": "Water is frequent, the trip is short to moderate, meals are calorie-dense, weather is mild, and you are happy eating cold or assembled foods."
+      },
+      {
+        "type": "section",
+        "heading": "Cooking Use Case",
+        "content": "Water is scarce, conditions are cold, meals require real rehydration, morale depends on hot food, or a warm meal helps you eat enough."
+      }
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "The fastest back-of-pack estimate: compare the stove system you would carry against any extra water or food weight stoveless forces you to carry. If the stove kit saves 350 g but you carry 500 ml extra water, the weight advantage is already gone."
+  }
+]
+}
