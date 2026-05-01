@@ -31,8 +31,6 @@ function cfg(envKey, configKey, defaultValue, transform) {
 
 const PDF_URL = cfg("PDF_URL", "url", "http://localhost:5500");
 const OUTPUT_DIR = path.join(process.cwd(), cfg("PDF_OUTPUT_DIR", "outputDir", "exports"));
-const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", process.env.PDF_MAX_PAGES ? `book-pages-1-${process.env.PDF_MAX_PAGES}.pdf` : "book.pdf");
-const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
 const CHUNK_SIZE = cfg("PDF_CHUNK_SIZE", "chunkSize", 5, Number);
 const MAX_STABILIZE_CHECKS = cfg("PDF_MAX_STABILIZE_CHECKS", "maxStabilizeChecks", 120, Number);
 const STABILIZE_INTERVAL_MS = cfg("PDF_STABILIZE_INTERVAL_MS", "stabilizeIntervalMs", 2000, Number);
@@ -41,6 +39,8 @@ const MAX_PAGES = cfg("PDF_MAX_PAGES", "maxPages", null, (v) => (v === "null" ||
 const DELETE_CHUNKS = cfg("PDF_DELETE_CHUNKS", "deleteChunks", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE = cfg("PDF_OPTIMIZE", "optimize", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE_QUALITY = cfg("PDF_OPTIMIZE_QUALITY", "optimizeQuality", 85, Number);
+const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", MAX_PAGES ? `book-pages-1-${MAX_PAGES}.pdf` : "book.pdf");
+const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
 
 function optimizePdf(inputFile, quality) {
   const tempFile = inputFile.replace(/\.pdf$/i, ".optimizing.pdf");
@@ -77,7 +77,9 @@ function optimizePdf(inputFile, quality) {
   if (result.status !== 0) {
     const stderr = result.stderr ? result.stderr.toString().trim() : "";
     console.warn(`Ghostscript exited with code ${result.status}${stderr ? `: ${stderr}` : ""}`);
-    try { fs.unlinkSync(tempFile); } catch (_) {}
+    try { fs.unlinkSync(tempFile); } catch (cleanupErr) {
+      console.warn(`Could not remove temp file: ${tempFile}: ${cleanupErr.message}`);
+    }
     return false;
   }
 

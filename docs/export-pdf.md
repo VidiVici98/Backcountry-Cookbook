@@ -114,7 +114,7 @@ PDF_CHUNK_SIZE=10 npm run export:pdf
 
 ## Remote Execution (GitHub Actions)
 
-The repository includes a [`export-pdf` workflow](./.github/workflows/export-pdf.yml) that runs the full export pipeline on a GitHub-hosted runner.
+The repository includes a [`export-pdf` workflow](../.github/workflows/export-pdf.yml) that runs the full export pipeline on a GitHub-hosted runner.
 
 ### Triggering the workflow
 
