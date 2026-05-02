@@ -1,6 +1,7 @@
 {
-  "type": "page",
+  "type": "content",
   "title": "Preface",
+  "section": "Foundations",
   "blocks": [
   {
     "type": "intro",

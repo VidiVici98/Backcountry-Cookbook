@@ -934,14 +934,58 @@ function setRenderStatus(state) {
     el.className = 'render-status render-status--loading';
   }
 }
+// Guard: prevent live-reload or other re-invocations from running a second render.
+let _bookRenderStarted = false;
 async function initManifestRender() {
+  if (_bookRenderStarted) {
+    console.warn('[Render] Duplicate initManifestRender call ignored (live-reload guard).');
+    return;
+  }
+  _bookRenderStarted = true;
+  // Signal used by the export script to know rendering is complete.
+  // Set false at entry so the export can detect a clean start.
+  window.bookRenderComplete = false;
+  // Diagnostic object collected during render; readable via page.evaluate().
+  window.bookDiagnostics = {
+    manifestEntries: 0,
+    filesAttempted: [],
+    filesLoaded: [],
+    filesFailed: [],
+    entriesSkipped: [],
+    unsupportedTypes: [],
+    unsupportedBlockTypes: [],
+    duplicateIds: [],
+    missingFields: [],
+    totalDomPages: 0,
+    renderStartedAt: Date.now(),
+    renderFinishedAt: null,
+  };
   setRenderStatus('loading');
   const manifest = await loadManifest();
-  if (!manifest.length) return;
+  window.bookDiagnostics.manifestEntries = manifest.length;
+  if (!manifest.length) {
+    console.error('[Render] Manifest is empty — no pages to render.');
+    window.bookRenderComplete = true;
+    return;
+  }
   const book = document.getElementById('book');
   const recipeTemplate = document.querySelector('section.page.recipe[style*="display: none"]');
   const coverTemplate = document.querySelector('section.page.cover-template');
-  if (!book || !recipeTemplate || !coverTemplate) return;
+  if (!book) {
+    console.error('[Render] #book element not found — cannot render.');
+    window.bookRenderComplete = true;
+    return;
+  }
+  if (!recipeTemplate) {
+    console.error('[Render] Recipe template not found (selector: section.page.recipe[style*="display: none"]) — cannot render recipes.');
+    window.bookRenderComplete = true;
+    return;
+  }
+  if (!coverTemplate) {
+    console.error('[Render] Cover template not found — cannot render covers.');
+    window.bookRenderComplete = true;
+    return;
+  }
   const reference = document.querySelector('#reference-guide');
   const referenceCopy = reference ? reference.cloneNode(true) : null;
   // Build page structure from manifest
@@ -956,7 +1000,13 @@ async function initManifestRender() {
     else if (entry.type === 'reference') pageStructure.push({ type: 'reference', title: entry.title });
     else if (entry.type === 'section-divider') pageStructure.push({ type: 'section-divider', file: entry.file, title: entry.title });
     else if (entry.type === 'chapter-divider') pageStructure.push({ type: 'chapter-divider', file: entry.file, title: entry.title });
+    else {
+      const msg = `[Render] Unsupported manifest entry type: "${entry.type}" for "${entry.title || '(no title)'}"`;
+      console.warn(msg);
+      window.bookDiagnostics.unsupportedTypes.push({ type: entry.type, title: entry.title });
+    }
   }
+  console.log(`[Render] Manifest: ${manifest.length} entries → ${pageStructure.length} in page structure.`);
   book.innerHTML = '';
   const renderedContent = [];
   // Step 1: Render all content (skip TOC for now)
@@ -964,12 +1014,21 @@ async function initManifestRender() {
     if (entry.type === 'toc') continue; // Skip TOC entries for now
     let el = null;
     if (entry.type === 'cover' || entry.type === 'chapter-cover') {
-      const data = await loadJSON(entry.file);
-      if (data) el = renderCover(data, coverTemplate);
-    }
-    if (entry.type === 'recipe') {
+      window.bookDiagnostics.filesAttempted.push(entry.file);
       const data = await loadJSON(entry.file);
       if (data) {
+        window.bookDiagnostics.filesLoaded.push(entry.file);
+        el = renderCover(data, coverTemplate);
+      } else {
+        window.bookDiagnostics.filesFailed.push(entry.file);
+        console.error(`[Render] Failed to load cover: ${entry.file}`);
+      }
+    }
+    if (entry.type === 'recipe') {
+      window.bookDiagnostics.filesAttempted.push(entry.file);
+      const data = await loadJSON(entry.file);
+      if (data) {
+        window.bookDiagnostics.filesLoaded.push(entry.file);
         el = renderRecipe(data, recipeTemplate);
         const recipeName = data?.hero?.title || entry.title || 'Recipe';
         const continuationEl = renderContinuationPage(data, recipeName);
@@ -982,18 +1041,52 @@ async function initManifestRender() {
           });
           continue;
         }
+      } else {
+        window.bookDiagnostics.filesFailed.push(entry.file);
+        console.error(`[Render] Failed to load recipe: ${entry.file}`);
+        window.bookDiagnostics.entriesSkipped.push({ title: entry.title, file: entry.file, reason: 'JSON load failed' });
       }
     }
     if (entry.type === 'content' || entry.type === 'index') {
+      window.bookDiagnostics.filesAttempted.push(entry.file);
       const data = await loadJSON(entry.file);
-      if (data) el = renderContent(data);
+      if (data) {
+        window.bookDiagnostics.filesLoaded.push(entry.file);
+        // Validate blocks
+        const blocks = data.blocks || [];
+        const SUPPORTED_BLOCK_TYPES = new Set(['intro','paragraph','section','callout','quote','list','checklist','table','grid','image','subsection']);
+        blocks.forEach((b, i) => {
+          if (!b || typeof b !== 'object') {
+            window.bookDiagnostics.missingFields.push({ file: entry.file, block: i, issue: 'non-object block' });
+            console.warn(`[Render] ${entry.file}: block[${i}] is not an object`);
+          } else if (!b.type) {
+            window.bookDiagnostics.missingFields.push({ file: entry.file, block: i, issue: 'missing type' });
+            console.warn(`[Render] ${entry.file}: block[${i}] missing "type" field`);
+          } else if (!SUPPORTED_BLOCK_TYPES.has(b.type)) {
+            window.bookDiagnostics.unsupportedBlockTypes.push({ file: entry.file, block: i, type: b.type });
+            console.warn(`[Render] ${entry.file}: block[${i}] unsupported type "${b.type}"`);
+          }
+        });
+        el = renderContent(data);
+      } else {
+        window.bookDiagnostics.filesFailed.push(entry.file);
+        console.error(`[Render] Failed to load content: ${entry.file}`);
+        window.bookDiagnostics.entriesSkipped.push({ title: entry.title, file: entry.file, reason: 'JSON load failed' });
+      }
     }
     if (entry.type === 'reference') {
       el = referenceCopy;
     }
     if (entry.type === 'section-divider') {
+      window.bookDiagnostics.filesAttempted.push(entry.file);
       const data = await loadJSON(entry.file);
-      if (data) el = renderSectionDivider(data);
+      if (data) {
+        window.bookDiagnostics.filesLoaded.push(entry.file);
+        el = renderSectionDivider(data);
+      } else {
+        window.bookDiagnostics.filesFailed.push(entry.file);
+        console.error(`[Render] Failed to load section-divider: ${entry.file}`);
+      }
     }
     if (entry.type === 'chapter-divider') {
       // Derive child entries from the manifest: collect all 'content' entries
@@ -1006,9 +1099,15 @@ async function initManifestRender() {
             next.type === 'cover' || next.type === 'section-divider') break;
         if (next.type === 'content') derivedItems.push(next.title);
       }
-      const data = entry.file
-        ? await loadJSON(entry.file)
-        : { chapter: entry.title, title: entry.title, items: derivedItems };
+      let data;
+      if (entry.file) {
+        window.bookDiagnostics.filesAttempted.push(entry.file);
+        data = await loadJSON(entry.file);
+        if (data) window.bookDiagnostics.filesLoaded.push(entry.file);
+        else { window.bookDiagnostics.filesFailed.push(entry.file); console.error(`[Render] Failed to load chapter-divider: ${entry.file}`); }
+      } else {
+        data = { chapter: entry.title, title: entry.title, items: derivedItems };
+      }
       if (data) {
         el = renderChapterDivider(data, derivedItems);
       }
@@ -1016,6 +1115,13 @@ async function initManifestRender() {
     if (el) {
       const pages = getAllPages(el);
       renderedContent.push({ entry, pages });
+    } else if (entry.type !== 'toc' && entry.type !== 'reference') {
+      window.bookDiagnostics.entriesSkipped.push({
+        title: entry.title,
+        file: entry.file || null,
+        type: entry.type,
+        reason: 'no element rendered',
+      });
     }
   }
   // Step 1b: Assign stable page IDs; detect and log duplicate slugs
@@ -1026,7 +1132,9 @@ async function initManifestRender() {
     if (_usedPageIds.has(baseId)) {
       let n = 2;
       while (_usedPageIds.has(`${baseId}--${n}`)) n++;
-      console.warn(`[IDs] Duplicate page ID "${baseId}" for "${entry.title}" (${entry.file || entry.type}) — assigned "${baseId}--${n}"`);
+      const msg = `[IDs] Duplicate page ID "${baseId}" for "${entry.title}" (${entry.file || entry.type}) — assigned "${baseId}--${n}"`;
+      console.warn(msg);
+      window.bookDiagnostics.duplicateIds.push({ id: baseId, title: entry.title, assigned: `${baseId}--${n}` });
       baseId = `${baseId}--${n}`;
     }
     _usedPageIds.add(baseId);
@@ -1084,6 +1192,30 @@ async function initManifestRender() {
     const headerH = Math.max(Math.round(bodyH * 0.3004), 38);
     card.style.setProperty('--vc-header-height', headerH + 'px');
   });
+  // Step 7: Finalize diagnostics and signal render complete.
+  const finalPageCount = book.querySelectorAll('section.page').length;
+  window.bookDiagnostics.totalDomPages = finalPageCount;
+  window.bookDiagnostics.renderFinishedAt = Date.now();
+  const elapsed = ((window.bookDiagnostics.renderFinishedAt - window.bookDiagnostics.renderStartedAt) / 1000).toFixed(1);
+  console.log(`[Render] Complete: ${finalPageCount} DOM pages in ${elapsed}s`);
+  console.log(`[Render] Files loaded: ${window.bookDiagnostics.filesLoaded.length}, failed: ${window.bookDiagnostics.filesFailed.length}`);
+  if (window.bookDiagnostics.filesFailed.length > 0) {
+    console.error('[Render] Failed files:', window.bookDiagnostics.filesFailed);
+  }
+  if (window.bookDiagnostics.entriesSkipped.length > 0) {
+    console.warn('[Render] Skipped entries:', window.bookDiagnostics.entriesSkipped);
+  }
+  if (window.bookDiagnostics.duplicateIds.length > 0) {
+    console.warn('[Render] Duplicate IDs:', window.bookDiagnostics.duplicateIds);
+  }
+  if (window.bookDiagnostics.missingFields.length > 0) {
+    console.warn('[Render] Blocks with missing fields:', window.bookDiagnostics.missingFields);
+  }
+  if (window.bookDiagnostics.unsupportedBlockTypes.length > 0) {
+    console.warn('[Render] Unsupported block types:', window.bookDiagnostics.unsupportedBlockTypes);
+  }
+  // Signal to the export script that rendering is fully complete.
+  window.bookRenderComplete = true;
   setRenderStatus('ready');
 }
 // Build dynamic table of contents with proper pagination

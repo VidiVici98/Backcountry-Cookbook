@@ -3,11 +3,14 @@
   "outputDir": "exports",
   "outputFile": "book.pdf",
   "chunkSize": 5,
-  "maxPages": 20,
+  "maxPages": null,
   "maxStabilizeChecks": 120,
   "stabilizeIntervalMs": 2000,
   "requiredStableChecks": 4,
   "deleteChunks": true,
-  "optimize": false,
-  "optimizeQuality": 85
+  "optimize": true,
+  "optimizeQuality": 85,
+  "startOwnServer": true,
+  "exportServerPort": 5501,
+  "singlePass": false
 }
