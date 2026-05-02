@@ -205,6 +205,9 @@ header h1 {
   position: relative;
   background: transparent;
 }
+.page.cover-template .page-number {
+  display: none;
+}
 .page.cover-template:first-child {
     box-shadow: none;
 }
