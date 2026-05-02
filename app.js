@@ -1038,6 +1038,13 @@ async function initManifestRender() {
   let pageNum = 1;
   const entryToPageMap = {}; // Maps entry title to starting page number
   for (const { entry, pages } of renderedContent) {
+    if (entry.type === 'chapter-divider') {
+      // Chapter dividers are display:none — excluded from page numbering.
+      // Map to pageNum (which will be assigned to the next visible page) so
+      // TOC links point forward correctly.
+      entryToPageMap[entry.title] = pageNum;
+      continue;
+    }
     if (entry.type !== 'continuation') {
       entryToPageMap[entry.title] = pageNum;
     }
@@ -1066,9 +1073,16 @@ async function initManifestRender() {
     pages.forEach(page => book.appendChild(page));
   }
   // Step 5: Number all pages
+  // Chapter-divider pages are display:none and excluded from PDF — no footer assigned.
+  // Cover pages are counted but their page-number footer is hidden via CSS.
   const allPages = Array.from(book.querySelectorAll('section.page'));
-  allPages.forEach((page, idx) => {
-    addPageFooter(page, idx + 1);
+  let sequentialPageNum = 1;
+  allPages.forEach((page) => {
+    if (page.classList.contains('chapter-divider-page')) {
+      return; // Not counted, no footer
+    }
+    addPageFooter(page, sequentialPageNum);
+    sequentialPageNum++;
   });
   // Step 6: Calibrate variation card header zones to match the PNG header band.
   // background-size: 100% 100% means the band (23.1% of image height) is always

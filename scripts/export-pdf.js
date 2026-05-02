@@ -149,8 +149,10 @@ async function waitForStablePageCount(page) {
   let stableChecks = 0;
 
   for (let i = 0; i < MAX_STABILIZE_CHECKS; i += 1) {
-    const count = await page.evaluate(
-      () => document.querySelectorAll("section.page").length
+    const count = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("section.page")).filter(
+        (p) => getComputedStyle(p).display !== "none"
+      ).length
     );
 
     if (count > 0 && count === previous) {
@@ -164,7 +166,11 @@ async function waitForStablePageCount(page) {
     await page.waitForTimeout(STABILIZE_INTERVAL_MS);
   }
 
-  return await page.evaluate(() => document.querySelectorAll("section.page").length);
+  return await page.evaluate(() =>
+    Array.from(document.querySelectorAll("section.page")).filter(
+      (p) => getComputedStyle(p).display !== "none"
+    ).length
+  );
 }
 
 async function mergePdfParts(partFiles, outputFile) {
@@ -223,7 +229,7 @@ async function mergePdfParts(partFiles, outputFile) {
   }
 
   const exportPages = MAX_PAGES ? Math.min(totalPages, MAX_PAGES) : totalPages;
-  console.log(`Rendered pages: ${totalPages}`);
+  console.log(`Rendered pages (visible): ${totalPages}`);
   if (MAX_PAGES) console.log(`Limiting export to first ${exportPages} pages.`);
   console.log(`Exporting in chunks of ${CHUNK_SIZE} pages...`);
 
@@ -237,7 +243,8 @@ async function mergePdfParts(partFiles, outputFile) {
     );
 
     let exported = false;
-    while (!exported && end >= start) {
+    let singlePageFailed = false;
+    while (!exported && !singlePageFailed && end >= start) {
       console.log(`Exporting pages ${start}-${end}...`);
       try {
         await page.pdf({
@@ -249,21 +256,33 @@ async function mergePdfParts(partFiles, outputFile) {
         });
         exported = true;
       } catch (err) {
-        if (err.message && err.message.includes("Page range exceeds page count")) {
+        const msg = err.message || "";
+        if (msg.includes("Page range exceeds page count")) {
           console.warn(`Page range ${start}-${end} out of bounds — reducing end to ${end - 1}`);
           end -= 1;
+        } else if (msg.includes("Printing failed") || msg.includes("Protocol error")) {
+          if (end === start) {
+            console.warn(`Page ${start} failed to print (PDF engine error) — skipping page ${start}.`);
+            singlePageFailed = true;
+          } else {
+            const mid = Math.floor((start + end) / 2);
+            console.warn(`PDF engine error for pages ${start}-${end} — halving range to ${start}-${mid}`);
+            end = mid;
+          }
         } else {
           throw err;
         }
       }
     }
 
-    if (!exported) {
+    if (!exported && !singlePageFailed) {
       console.warn(`Page ${start} is beyond print range — stopping export at page ${start - 1}.`);
       actualLastPage = start - 1;
       break;
     }
-    partFiles.push(partFile);
+    if (exported) {
+      partFiles.push(partFile);
+    }
   }
 
   await browser.close();
