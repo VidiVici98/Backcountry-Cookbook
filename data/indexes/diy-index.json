@@ -2,9 +2,13 @@
   "type": "content",
   "title": "DIY & Field Projects",
   "generated": true,
-  "generatedAt": "2026-05-01",
+  "generatedAt": "2026-05-02",
   "pageMapSource": "reports/pdf-page-map.json",
   "blocks": [
+    {
+      "type": "intro",
+      "text": "Build-it-yourself projects, field construction guides, and hands-on preparation techniques for the backcountry kitchen."
+    },
     {
       "type": "table",
       "headers": [
@@ -14,21 +18,36 @@
       ],
       "rows": [
         [
-          "Insulated Pot Cozy",
-          "Foundations",
-          "—"
-        ],
-        [
-          "Backpacking Stove Windscreen",
-          "Foundations",
-          "—"
+          "Home Dehydration",
+          "Make-Ahead Meals",
+          "67"
         ],
         [
           "DIY Alcohol Stove",
           "Backpacking Stoves",
-          "—"
+          "132"
+        ],
+        [
+          "Smoking & Drying",
+          "Advanced & Alternative Cooking Methods",
+          "224"
+        ],
+        [
+          "Field Dehydration",
+          "Advanced & Alternative Cooking Methods",
+          "228"
+        ],
+        [
+          "Sprouts & Microgreens",
+          "Advanced & Alternative Cooking Methods",
+          "230"
         ]
       ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See reports/index-candidates.md for details and how to tag them for future index versions."
     }
   ]
 }

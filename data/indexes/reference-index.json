@@ -2,7 +2,7 @@
   "type": "content",
   "title": "Reference & Quick Lookup",
   "generated": true,
-  "generatedAt": "2026-05-01",
+  "generatedAt": "2026-05-02",
   "pageMapSource": "reports/pdf-page-map.json",
   "blocks": [
     {
@@ -20,42 +20,42 @@
         [
           "Safe Food Preparation & Handling",
           "Foundations",
-          "—"
+          "15"
         ],
         [
           "Calorie Density & Meal Design",
           "Foundations",
-          "—"
+          "25"
         ],
         [
           "Understanding Waterborne Illnesses",
           "Water Safety",
-          "—"
+          "234"
         ],
         [
           "Water Treatment Methods",
           "Water Safety",
-          "—"
+          "236"
         ],
         [
           "Rehydration Ratios",
           "Appendix",
-          "—"
+          "242"
         ],
         [
           "Caloric Density Comparison Tables",
           "Appendix",
-          "—"
+          "243"
         ],
         [
           "Food Safety Reference",
           "Appendix",
-          "—"
+          "245"
         ],
         [
           "Measurement Conversion Tables",
           "Appendix",
-          "—"
+          "246"
         ]
       ]
     }
