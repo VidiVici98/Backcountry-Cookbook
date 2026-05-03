@@ -13,17 +13,6 @@
     "content": "If you just need a meal, start with the recipe. If you want to understand how to adapt it, read the follow-up material. Many recipes are paired with sections on water ratios, fuel savings, shelf stability, calorie density, texture control, substitutions, or field fixes."
   },
   {
-    "type": "table",
-    "headers": ["If You Need", "Look For"],
-    "rows": [
-      ["A quick meal idea", "Recipe ingredients and steps"],
-      ["A lighter food plan", "Calorie density, stoveless, and fuel-saving notes"],
-      ["Better texture", "Water ratios, soak times, and cooking method sections"],
-      ["More reliable prep", "Storage, dehydration, and packing guidance"],
-      ["Field fixes", "Troubleshooting tables and warning callouts"]
-    ]
-  },
-  {
     "type": "section",
     "heading": "Use the Book Like a Working Manual",
     "content": "Write notes, change ingredients, mark what worked, and adjust recipes after each trip. The best version of any trail meal is the one that fits your gear, appetite, route, water access, weather, and tolerance for cleanup."

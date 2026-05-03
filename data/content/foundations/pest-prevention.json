@@ -3,10 +3,9 @@
   "title": "Pest Prevention",
   "section": "Foundations",
   "blocks": [
-{
-      "type": "section",
-      "heading": "Bear / Critter Safety vs Human Food Safety",
-      "content": "Food safety has two sides outdoors: keeping food safe for you to eat, and keeping food away from animals. Human food safety is about germs, temperature, cross-contamination, and spoilage. Bear and critter safety is about odor, access, storage, and keeping animals from learning that campsites mean food."
+    {
+      "type": "intro",
+      "text": "Food safety has two sides outdoors: keeping food safe for you to eat, and keeping food away from animals. Human food safety is about germs, temperature, cross-contamination, and spoilage. Bear and critter safety is about odor, access, storage, and keeping animals from learning that campsites mean food."
     },
     {
       "type": "grid",
@@ -143,22 +142,6 @@
       "Strain and pack out food scraps where required",
       "Store cookware with food if it still smells",
       "Check pockets for wrappers before bed"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Cold-Soak and Snack Systems",
-    "content": "Stoveless meals can create extra odor risk because food may soak while hiking, ride in a pack, or sit in a jar longer than cooked meals. Use leakproof containers, clean threads before packing, and treat active soak jars as food storage."
-  },
-  {
-    "type": "table",
-    "headers": ["Stoveless Item", "Risk", "Control"],
-    "rows": [
-      ["Cold-soak jar", "Leaks or food smell in pack", "Use screw lid, leave headspace, wipe threads"],
-      ["Snack bag", "Easy to forget in pocket", "Return to food bag after eating"],
-      ["Nut butter packet", "Strong odor and residue", "Pack out sealed trash"],
-      ["Drink mix bottle", "Sweet smell in cap/threads", "Rinse or store with food"],
-      ["Used freezer bag meal", "Strong residue smell", "Seal in trash/odor bag"]
     ]
   },
   {

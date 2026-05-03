@@ -288,34 +288,6 @@ function buildDIYIndexPage(diyEntries, generatedAt) {
     ],
   };
 }
-
-function buildReferenceIndexPage(refEntries, generatedAt) {
-  const rows = refEntries.map(e => [
-    e.title,
-    e.chapter || "—",
-    e.pageNumber != null ? String(e.pageNumber) : "—",
-  ]);
-
-  return {
-    type:          "content",
-    title:         "Reference & Quick Lookup",
-    generated:     true,
-    generatedAt,
-    pageMapSource: "reports/pdf-page-map.json",
-    blocks: [
-      {
-        type: "intro",
-        text: "Charts, tables, conversion guides, and field reference sheets. Use these pages for quick in-field lookups without reading full chapters.",
-      },
-      {
-        type:    "table",
-        headers: ["Reference", "Chapter", "Page"],
-        rows,
-      },
-    ],
-  };
-}
-
 // ---------------------------------------------------------------------------
 // Build index-candidates.md
 // ---------------------------------------------------------------------------

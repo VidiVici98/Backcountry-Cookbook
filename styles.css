@@ -713,6 +713,8 @@ header h1 {
   margin: 0 0 var(--space-lg) 0;
   break-inside: avoid;
   page-break-inside: avoid;
+  justify-items:center;
+  text-align: center;
 }
 .block-subsection-title {
   font-size: var(--step-1);

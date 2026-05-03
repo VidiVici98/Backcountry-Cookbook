@@ -8,13 +8,6 @@
     "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, keep raw foods away from ready-to-eat foods, cook risky foods hot enough, and keep perishable foods out of the danger zone."
   },
   {
-    "type": "image",
-    "src": "assets/images/food-temp-graphic.png",
-    "alt": "",
-    "height": "",
-    "width": "400px"
-  },
-  {
     "type": "section",
     "heading": "The Four Rules That Matter Most",
     "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. Plan the system before the meal starts, not after raw food is already open."
@@ -24,24 +17,72 @@
     "columns": 2,
     "items": [
       {
-        "type": "section",
-        "heading": "Clean",
-        "content": "Wash or sanitize hands before food prep, before eating, after bathroom use, after handling raw meat, and after touching trash, pets, soil, or dirty gear."
+        "type": "subsection",
+        "title": "",
+        "content": [
+          {
+            "type": "image",
+            "src": "assets/images/food-safety-handwashing.png",
+            "alt": "Hands being washed with a bar of soap covered in suds",
+            "height": "150px",
+            "width": "150px"  
+          },
+          {
+            "type": "paragraph",
+            "text": "Wash or sanitize hands before food prep, before eating, after bathroom use, after handling raw meat, and after touching trash, pets, soil, or dirty gear."
+          }
+        ]
       },
       {
-        "type": "section",
-        "heading": "Separate",
-        "content": "Keep raw meat, poultry, seafood, eggs, and their juices away from foods that are already cooked or eaten raw."
+        "type": "subsection",
+        "title": "",
+        "content": [
+            {
+              "type": "image",
+              "src": "assets/images/cross-contamination.png",
+              "alt": "Cross-contamination illustration",
+              "height":"150px",
+              "width":""
+            },
+            {
+              "type": "paragraph",
+              "text": "Keep raw meat and eggs away from ready-to-eat foods. Use separate utensils, cutting surfaces, and storage for raw items. Wash everything that touches raw food before it touches anything else."
+            }
+          ]
       },
       {
-        "type": "section",
-        "heading": "Cook",
-        "content": "Use a thermometer when cooking risky foods. Color, firmness, and steam are not reliable safety checks."
+        "type": "subsection",
+        "title": "",
+        "content": [
+        {
+          "type": "image",
+          "src": "assets/images/internal-temp.png",
+          "alt": "Digital food thermometer sticking out from steak reading 165°F",
+          "height":"150px",
+          "width":""
+        },
+        {
+          "type": "paragraph",
+          "text": "Use a thermometer when cooking risky foods. Color, firmness, and steam are not reliable safety checks."
+        }
+        ]
       },
       {
-        "type": "section",
-        "heading": "Chill",
-        "content": "Keep perishable foods cold before cooking and do not let cooked leftovers sit around camp."
+        "type": "subsection",
+        "title": "",
+        "content": [
+            {
+              "type": "image",
+              "src": "assets/images/perishables.png",
+              "alt": "Cooler with raw meat stored below ready-to-eat foods",
+              "height":"150px",
+              "width":""
+            },
+            {
+              "type": "paragraph",
+              "text": "Keep perishable foods cold before cooking and do not let cooked leftovers sit around camp."
+            }  
+          ]
       }
     ]
   },

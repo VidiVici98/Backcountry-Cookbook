@@ -43,6 +43,13 @@
       ]
     },
     {
+      "type": "image",
+      "src": "assets/images/canister-fuel-estimation.png",
+      "alt": "Graph showing fuel consumption estimates for canister stoves based on meal type",
+      "height": "500px",
+      "width": ""
+    },
+    {
       "type": "callout",
       "variant": "note",
       "text": "A lighter stove is not always a lighter system. Fuel efficiency and trip length can make a heavier stove the better choice overall."

@@ -49,32 +49,6 @@
     },
     {
       "type": "section",
-      "heading": "Efficiency vs. Experience",
-      "content": "Some trips demand strict efficiency, while others benefit from comfort and enjoyment. Understanding when to prioritize each is key."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "section",
-          "heading": "Efficiency-Focused",
-          "content": "Minimal cooking, fast meals, and strict fuel control. Ideal for long-distance or high-output trips."
-        },
-        {
-          "type": "section",
-          "heading": "Experience-Focused",
-          "content": "Richer meals, more cooking techniques, and higher morale. Ideal for basecamps or shorter trips."
-        }
-      ]
-    },
-    {
-      "type": "callout",
-      "variant": "warning",
-      "text": "Overcomplicating your food system is one of the fastest ways to waste fuel and time in the field."
-    },
-    {
-      "type": "section",
       "heading": "Adaptability",
       "content": "Conditions change. Weather, fatigue, and unexpected delays all impact your ability to cook. Your system should be flexible enough to handle those shifts."
     },

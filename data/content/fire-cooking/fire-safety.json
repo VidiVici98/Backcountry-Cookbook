@@ -81,24 +81,72 @@
       "columns": 2,
       "items": [
         {
-          "type": "section",
-          "heading": "Minimize Impact",
-          "content": "Use the smallest effective fire and avoid unnecessary burn scars or resource depletion."
+          "type": "subsection",
+          "title": "",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/fire-scorches.png",
+              "alt": "Photo showing a fire-scorched area",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Use the smallest effective fire and avoid unnecessary burn scars or resource depletion."
+            }
+          ]
         },
         {
-          "type": "section",
-          "heading": "Respect Conditions",
-          "content": "Adapt your cooking system to weather, dryness, and regional fire sensitivity."
+          "type": "subsection",
+          "title": "",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/dry-grass.png",
+              "alt": "Sketch of dry, drought affected grass clump",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Adapt your cooking system to weather, dryness, and regional fire sensitivity."
+            }
+          ]
         },
         {
-          "type": "section",
-          "heading": "Preserve Sites",
-          "content": "Leave fire rings clean, restored, and indistinguishable from natural surroundings."
+          "type": "subsection",
+          "title": "",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/restored-forest.png",
+              "alt": "Sketch of a clean and maintained trail through the woods",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Leave fire rings clean, restored, and indistinguishable from natural surroundings."
+            }
+          ]
         },
         {
-          "type": "section",
-          "heading": "Protect Others",
-          "content": "Avoid smoke drift into campsites, trails, or shared areas whenever possible."
+          "type": "subsection",
+          "title": "",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/smokey-fire.png",
+              "alt": "Sketch of a fire with pluming smoke drifting into the air",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Avoid smoke drift into campsites, trails, or shared areas whenever possible."
+            }
+          ]
         }
       ]
     },
@@ -106,10 +154,6 @@
       "type": "callout",
       "variant": "tip",
       "text": "The most ethical fire is often the one you decide not to light."
-    },
-    {
-      "type": "quote",
-      "text": "A responsible fire leaves no trace—only memories, not marks."
     }
   ]
 }

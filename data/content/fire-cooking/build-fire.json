@@ -56,25 +56,73 @@
       "columns": 2,
       "items": [
         {
-          "type": "section",
-          "heading": "Teepee Fire",
-          "content": "Fast ignition and strong flame. Good for starting but less efficient for sustained cooking."
+          "type": "subsection",
+          "title": "Teepee Fire",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/teepee-fire.png",
+              "alt": "Sketch of a teepee fire structure with sticks leaning against each other in a cone shape",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Classic and easy to build. Provides good airflow and strong initial flame, but can be unstable for cooking if not managed carefully."
+            }
+          ]
         },
         {
-          "type": "section",
-          "heading": "Log Cabin Fire",
-          "content": "Stable structure with good airflow. Produces steady heat and consistent burn."
+          "type": "subsection",
+          "title": "Log Cabin Fire",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/log-cabin-fire.png",
+              "alt": "Sketch of a log cabin fire structure with logs stacked in a square shape",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Stable structure with good airflow. Produces steady heat and consistent burn."
+            }
+          ]
         },
         {
-          "type": "section",
-          "heading": "Dakota Fire Hole",
-          "content": "Efficient and wind-resistant. Burns hot with minimal fuel and low visibility."
+          "type": "subsection",
+          "title": "Dakota Fire Hole",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/dakota-fire.png",
+              "alt": "Sketch of a Dakota fire hole structure with a hidden underground fire pit",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Efficient and wind-resistant. Burns hot with minimal fuel and low visibility."
+            }
+          ]
         },
         {
-          "type": "section",
-          "heading": "Coal Bed Fire",
-          "content": "Built for cooking. Focuses on producing coals rather than flame for even heat."
-        }
+          "type": "subsection",
+          "title": "Smoldering Coal Bed",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/coal-bed-fire.png",
+              "alt": "Sketch of a coal bed fire structure with a flat bed of coals",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Built for cooking. Focuses on producing coals rather than flame for even heat."
+            }
+          ]
+        }   
       ]
     },
     {
@@ -106,10 +154,6 @@
       "type": "callout",
       "variant": "warning",
       "text": "Uncontrolled fires waste fuel, cook unevenly, and increase risk. Always build with intention and maintain control throughout the burn."
-    },
-    {
-      "type": "quote",
-      "text": "Good fire isn’t about making flames—it’s about making heat you can use."
     }
   ]
 }

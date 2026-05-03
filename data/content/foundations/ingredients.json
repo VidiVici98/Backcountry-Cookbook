@@ -69,27 +69,6 @@
     },
     {
       "type": "section",
-      "heading": "Packaging Strategies",
-      "content": "Efficient packaging reduces weight, improves access, and protects food from damage."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "section",
-          "heading": "Individual Meal Packs",
-          "content": "Pre-portion ingredients for each meal. Simplifies cooking and prevents overuse of supplies."
-        },
-        {
-          "type": "section",
-          "heading": "Bulk Storage",
-          "content": "Carry larger quantities for flexibility, but requires more careful rationing and handling."
-        }
-      ]
-    },
-    {
-      "type": "section",
       "heading": "Practical Storage Tips",
       "content": "Small adjustments in storage approach can significantly improve reliability and efficiency."
     },
@@ -234,21 +213,17 @@
     "text": "Restricted diets often fail from missing calories, not missing options. After swapping ingredients, re-check the meal’s calories, protein, fat, and water needs."
   },
   {
-    "type": "quote",
-    "text": "A good substitution replaces the job of the ingredient, not just its name."
-    },
-    {
-      "type": "intro",
-      "text": "A few grams of seasoning can rescue a flat meal, add variety to repeated staples, and make simple trail food feel intentional. The trick is carrying enough flavor without hauling full containers."
-    },
-    {
+    "type": "intro",
+    "text": "A few grams of seasoning can rescue a flat meal, add variety to repeated staples, and make simple trail food feel intentional. The trick is carrying enough flavor without hauling full containers."
+  },
+  {
       "type": "section",
       "heading": "DIY Spice Packets",
       "content": "Cut plastic straws into short tubes, fill each with a small amount of spice, then melt both ends shut. They are light, portionable, waterproof enough for normal pack use, and easy to scatter across a food bag."
-    },        
-    {
-      "type": "checklist",
-      "items": [
+  },        
+  {
+    "type": "checklist",
+    "items": [
             "Cut straw sections 2–4 in / 5–10 cm long",
             "Fill with dry seasoning only",
             "Leave a little empty space at both ends",
@@ -256,21 +231,21 @@
             "Seal the second end after filling",
             "Label with tape or marker"
           ]
-    },
-    {
-      "type": "callout",
-      "variant": "warning",
-      "text": "Keep heat low and controlled when sealing straws. Melt the plastic just enough to close the end; do not burn it."
-    },
-    {
-      "type": "section",
-      "heading": "What Spices to Carry",
-      "content": ""
-    },
-    {
-      "type": "table",
-      "headers": ["Spice / Seasoning", "Best Use", "Notes"],
-      "rows": [
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "Keep heat low and controlled when sealing straws. Melt the plastic just enough to close the end; do not burn it."
+  },
+  {
+    "type": "section",
+    "heading": "What Spices to Carry",
+    "content": ""
+  },
+  {
+    "type": "table",
+    "headers": ["Spice / Seasoning", "Best Use", "Notes"],
+    "rows": [
             ["Salt", "Everything", "Most important seasoning; carry separately"],
             ["Black pepper", "Soups, eggs, ramen, potatoes", "High impact for very little weight"],
             ["Garlic powder", "Ramen, pasta, rice, beans", "More reliable than fresh garlic"],
@@ -282,20 +257,20 @@
             ["Bouillon powder", "Soup, rice, couscous", "Flavor + salt; easy to overdo"],
             ["Sugar / cinnamon", "Oats, drinks, desserts", "Good for breakfast and morale foods"]
           ]
-    },
-    {
+  },
+  {
       "type": "section",
       "heading": "Single Spices vs Blends",
       "content": ""
-    },
-    {
-      "type": "paragraph",
-      "text": "Single spices give more control, but blends are usually better on trail. A small amount of taco seasoning, curry powder, Italian seasoning, or bouillon can turn plain rice, ramen, or potatoes into a complete flavor profile without carrying five separate packets."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
+  },
+  {
+    "type": "paragraph",
+    "text": "Single spices give more control, but blends are usually better on trail. A small amount of taco seasoning, curry powder, Italian seasoning, or bouillon can turn plain rice, ramen, or potatoes into a complete flavor profile without carrying five separate packets."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
             {
               "type": "section",
               "heading": "Single Spices",
@@ -307,21 +282,21 @@
               "content": "Best when you want fast flavor with fewer packets and less thinking."
             }
           ]
-    },
-    {
-      "type": "section",
-      "heading": "Moisture and Clumping",
-      "content": "Dry spices fail when moisture gets in. Salt, sugar, bouillon, and fine powders clump fastest. Keep packets sealed until use, avoid opening them in rain, and do not store them loose near wet cookware."
-    },
-    {
-      "type": "callout",
-      "variant": "tip",
-      "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable."
-    },
-    {
-      "type": "subsection",
-      "title": "Using Spices Well",
-      "content": [
+  },
+  {
+    "type": "section",
+    "heading": "Moisture and Clumping",
+    "content": "Dry spices fail when moisture gets in. Salt, sugar, bouillon, and fine powders clump fastest. Keep packets sealed until use, avoid opening them in rain, and do not store them loose near wet cookware."
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable."
+  },
+  {
+    "type": "subsection",
+    "title": "Using Spices Well",
+    "content": [
         {
           "type": "paragraph",
           "text": "Season lightly at first. Trail foods are often already salty, especially ramen, bouillon, jerky, cheese, and packaged sides. Add seasoning in small amounts, stir, wait, then adjust."
