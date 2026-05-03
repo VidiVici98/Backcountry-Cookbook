@@ -6,12 +6,12 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, keep raw foods away from ready-to-eat foods, cook risky foods hot enough, and keep perishable foods out of the danger zone."
+      "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, **keep raw foods away from ready-to-eat foods**, **cook risky foods hot enough**, and **keep perishable foods out of the danger zone**."
     },
     {
       "type": "section",
       "heading": "The Four Rules That Matter Most",
-      "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. Plan the system before the meal starts, not after raw food is already open.",
+      "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. **Plan the system before the meal starts**, not after raw food is already open.",
       "id": "food-safety--the-four-rules-that-matter-most"
     },
     {
@@ -67,7 +67,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Use a thermometer when cooking risky foods. Color, firmness, and steam are not reliable safety checks."
+              "text": "**Use a thermometer** when cooking risky foods. Color, firmness, and steam are **not reliable safety checks**."
             }
           ],
           "id": "food-safety--subsection-3"
@@ -142,7 +142,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "You cannot reliably see, smell, or taste unsafe bacteria. Food can look normal and still make you sick.",
+      "text": "**You cannot reliably see, smell, or taste unsafe bacteria.** Food can look normal and **still make you sick**.",
       "id": "food-safety--callout-warning-1"
     },
     {
@@ -244,7 +244,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Prep order matters: ready-to-eat foods first, raw meat last. That one habit prevents a lot of camp kitchen problems.",
+      "text": "**Prep order matters: ready-to-eat foods first, raw meat last.** That one habit prevents a lot of camp kitchen problems.",
       "id": "food-safety--callout-tip-1"
     },
     {
@@ -297,7 +297,7 @@
     {
       "type": "section",
       "heading": "Holding Temps and the Danger Zone",
-      "content": "Perishable food should not sit in the danger zone for long. Keep cold food at or below 40°F / 4°C and hot food at or above 140°F / 60°C. If food has been sitting between those temperatures for more than 2 hours, throw it out. If the weather is above 90°F / 32°C, the limit drops to 1 hour.",
+      "content": "Perishable food should not sit in the danger zone for long. Keep cold food **at or below 40°F / 4°C** and hot food **at or above 140°F / 60°C**. If food has been sitting between those temperatures for **more than 2 hours, throw it out**. If the weather is **above 90°F / 32°C, the limit drops to 1 hour**.",
       "id": "food-safety--holding-temps-and-the-danger-zone"
     },
     {
@@ -339,7 +339,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "A pot cozy helps finish cooking and save fuel, but it is not a refrigerator or long-term hot holder. Do not use it to keep risky food warm for hours.",
+      "text": "A pot cozy helps finish cooking and save fuel, but it is **not a refrigerator or long-term hot holder**. **Do not use it to keep risky food warm for hours.**",
       "id": "food-safety--callout-warning-2"
     },
     {
@@ -401,7 +401,7 @@
         {
           "type": "section",
           "heading": "Cold-Soak Meals",
-          "content": "Use filtered, purified, or otherwise treated water before soaking. Cold soaking does not make unsafe water safe.",
+          "content": "Use filtered, purified, or otherwise treated water before soaking. **Cold soaking does not make unsafe water safe.**",
           "id": "food-safety--cold-soak-meals"
         }
       ]
@@ -475,7 +475,7 @@
     {
       "type": "section",
       "heading": "Leftovers and Batch Cooking",
-      "content": "Leftovers are harder to manage outdoors because cooling is slow and refrigeration may not exist. Cook only what you plan to eat unless you can cool and store food safely. Rice, pasta, meat, eggs, and dairy-heavy meals should not sit around camp as casual leftovers.",
+      "content": "Leftovers are harder to manage outdoors because cooling is slow and refrigeration may not exist. **Cook only what you plan to eat** unless you can cool and store food safely. Rice, pasta, meat, eggs, and dairy-heavy meals should not sit around camp as casual leftovers.",
       "id": "food-safety--leftovers-and-batch-cooking"
     },
     {

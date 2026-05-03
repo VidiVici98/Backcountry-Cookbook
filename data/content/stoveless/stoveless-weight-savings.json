@@ -111,7 +111,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "These are planning numbers, not guarantees. Wind, cold water, wide-open flame, and no lid can easily double fuel use.",
+      "text": "These are *planning numbers, not guarantees*. Wind, cold water, wide-open flame, and **no lid can easily double fuel use**.",
       "id": "stoveless-weight-savings--callout-note-1"
     },
     {
@@ -238,7 +238,7 @@
     {
       "type": "section",
       "heading": "Water Weight Can Erase Stove Savings",
-      "content": "One liter of water weighs 1,000 g / 2.2 lb. That matters because a stoveless system may require soaking meals earlier or carrying water through dry stretches instead of collecting and boiling near camp. If dropping your stove saves 300–450 g, carrying even half a liter of extra water for long stretches can erase most of that savings.",
+      "content": "One liter of water weighs **1,000 g / 2.2 lb**. That matters because a stoveless system may require soaking meals earlier or carrying water through dry stretches instead of collecting and boiling near camp. If dropping your stove saves **300–450 g**, carrying even **half a liter of extra water** for long stretches can erase most of that savings.",
       "id": "stoveless-weight-savings--water-weight-can-erase-stove-savings"
     },
     {
@@ -312,7 +312,7 @@
     {
       "type": "section",
       "heading": "Food Weight and Calorie Density",
-      "content": "Stoveless can work very well when the food is calorie-dense: nut butters, tortillas, bars, trail mix, cheese, oils, and dry snacks often land around 450–650 kcal per 100 g. Problems show up when no-cook meals become bulky, low-fat, or too repetitive. A lighter kitchen does not help if the food plan causes under-eating.",
+      "content": "Stoveless can work very well when the food is calorie-dense: nut butters, tortillas, bars, trail mix, cheese, oils, and dry snacks often land around 450–650 kcal per 100 g. Problems show up when no-cook meals become bulky, low-fat, or too repetitive. **A lighter kitchen does not help if the food plan causes under-eating.**",
       "id": "stoveless-weight-savings--food-weight-and-calorie-density"
     },
     {
@@ -388,7 +388,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The fastest back-of-pack estimate: compare the stove system you would carry against any extra water or food weight stoveless forces you to carry. If the stove kit saves 350 g but you carry 500 ml extra water, the weight advantage is already gone.",
+      "text": "The fastest back-of-pack estimate: compare the stove system you would carry against any extra water or food weight stoveless forces you to carry. If the stove kit saves **350 g** but you carry **500 ml extra water**, the weight advantage is **already gone**.",
       "id": "stoveless-weight-savings--callout-tip-1"
     }
   ]

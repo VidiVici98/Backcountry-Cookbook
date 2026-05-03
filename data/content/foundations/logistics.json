@@ -79,7 +79,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The fastest way to reduce fuel weight is not a better stove—it’s choosing meals that require less cooking.",
+      "text": "**The fastest way to reduce fuel weight is not a better stove**—it’s **choosing meals that require less cooking**.",
       "id": "logistics--callout-tip-1"
     },
     {
@@ -108,7 +108,7 @@
     {
       "type": "section",
       "heading": "How to Use a Cozy",
-      "content": "Bring water or the meal to a boil, stir thoroughly, turn the stove off, then immediately insulate. Do not keep the cozy on while the stove is burning. Let the food sit covered for the full hydration time, then stir and check texture before eating.",
+      "content": "Bring water or the meal to a boil, stir thoroughly, **turn the stove off**, then **immediately insulate**. **Do not keep the cozy on while the stove is burning.** Let the food sit covered for the full hydration time, then stir and check texture before eating.",
       "id": "logistics--how-to-use-a-cozy"
     },
     {
@@ -172,7 +172,7 @@
       "items": [
         "Boil water or bring meal to a brief simmer",
         "Stir well before insulating",
-        "Remove pot from flame",
+        "**Remove pot from flame**",
         "Place pot or bag inside cozy",
         "Cover the top completely",
         "Wait 5–20 minutes depending on food",
@@ -320,7 +320,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Never use a cozy over active flame or on a hot burner. Remove the pot from heat first. Reflective insulation and tape can melt, shrink, or release fumes if overheated.",
+      "text": "***Never use a cozy over active flame or on a hot burner.*** **Remove the pot from heat first.** Reflective insulation and tape can melt, shrink, or release fumes if overheated.",
       "id": "logistics--callout-warning-1"
     },
     {
@@ -376,13 +376,13 @@
     {
       "type": "section",
       "heading": "Safe Clearance and Airflow",
-      "content": "A windscreen should block wind without trapping dangerous heat. Leave at least 2–3 cm of gap around the pot and stove for airflow, and keep the screen open enough that combustion stays clean. If the flame turns weak, yellow, or sooty, airflow is too restricted.",
+      "content": "A windscreen should block wind without trapping dangerous heat. **Leave at least 2–3 cm of gap** around the pot and stove for airflow, and keep the screen open enough that combustion stays clean. If the flame turns **weak, yellow, or sooty**, **airflow is too restricted**.",
       "id": "logistics--safe-clearance-and-airflow"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Do not fully wrap a canister stove with a tight windscreen. Trapped heat can overheat the fuel canister. Use a partial screen, keep the canister outside the shielded area when possible, and check canister temperature often.",
+      "text": "**Do not fully wrap a canister stove with a tight windscreen.** **Trapped heat can overheat the fuel canister.** Use a partial screen, keep the canister outside the shielded area when possible, and **check canister temperature often**.",
       "id": "logistics--callout-warning-2"
     },
     {
@@ -533,10 +533,10 @@
       "type": "list",
       "variant": "compact",
       "items": [
-        "Use a lid whenever possible",
+        "**Use a lid whenever possible**",
         "Center the pot over the flame",
         "Keep flame under the pot, not around the sides",
-        "Block wind before lighting the stove",
+        "**Block wind before lighting the stove**",
         "Combine windscreen use with a pot cozy for maximum savings"
       ],
       "id": "logistics--list-3"
@@ -591,7 +591,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem.",
+      "text": "**Inefficient systems don’t just waste fuel**—they reduce margin for error. **Running out of fuel in cold or wet conditions can quickly become a serious problem.**",
       "id": "logistics--callout-warning-3"
     }
   ]

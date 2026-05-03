@@ -9,7 +9,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Not all environments allow campfires, and even where they are permitted, conditions can change quickly due to weather, fire danger levels, or local restrictions. Responsible fire use means knowing when not to light a fire at all."
+      "text": "Not all environments allow campfires, and even where they are permitted, conditions can change quickly due to weather, fire danger levels, or local restrictions. Responsible fire use means **knowing when not to light a fire at all**."
     },
     {
       "type": "section",
@@ -31,7 +31,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Ignorance of fire restrictions is not an excuse. Illegal fires can lead to fines, area closures, or serious wildfire consequences.",
+      "text": "***Ignorance of fire restrictions is not an excuse.*** Illegal fires can lead to **fines, area closures, or serious wildfire consequences**.",
       "id": "fire-safety--callout-warning-1"
     },
     {
@@ -46,8 +46,8 @@
         "Use established fire rings when available",
         "Keep fires small and controlled",
         "Burn only natural, local wood when permitted",
-        "Reduce fire to ash before leaving site",
-        "Ensure all embers are fully extinguished"
+        "**Reduce fire to ash** before leaving site",
+        "**Ensure all embers are fully extinguished**"
       ],
       "id": "fire-safety--checklist-1"
     },
@@ -62,9 +62,9 @@
       "items": [
         "Clear a wide area of flammable material before lighting",
         "Keep water or extinguishing material nearby at all times",
-        "Never leave a fire unattended",
+        "**Never leave a fire unattended**",
         "Monitor wind conditions continuously",
-        "Fully extinguish with water, stir ash, and repeat until cold"
+        "**Fully extinguish** with water, stir ash, and **repeat until cold**"
       ],
       "id": "fire-safety--list-2"
     },
@@ -191,7 +191,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The most ethical fire is often the one you decide not to light.",
+      "text": "The most ethical fire is often **the one you decide not to light**.",
       "id": "fire-safety--callout-tip-1"
     }
   ]

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Use a food thermometer for risky foods. Color, steam, and texture are not reliable safety checks."
+      "text": "**Use a food thermometer** for risky foods. **Color, steam, and texture are not reliable safety checks.**"
     },
     {
       "type": "table",
@@ -52,7 +52,7 @@
     {
       "type": "section",
       "heading": "Cold Holding, Hot Holding, and the Danger Zone",
-      "content": "Perishable food should be kept cold or hot. Time in the danger zone is cumulative, not reset by wishful thinking.",
+      "content": "**Perishable food should be kept cold or hot.** Time in the danger zone is cumulative, **not reset by wishful thinking**.",
       "id": "food-safety-reference--cold-holding-hot-holding-and-the-danger-zone"
     },
     {

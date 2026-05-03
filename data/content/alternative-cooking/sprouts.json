@@ -30,11 +30,11 @@
     {
       "type": "list",
       "items": [
-        "Soak seeds in clean water for 6–12 hours",
+        "Soak seeds in **clean water** for **6–12 hours**",
         "Drain and rinse thoroughly",
         "Keep seeds moist but not submerged",
-        "Rinse 1–2 times daily",
-        "Allow airflow to prevent mold growth"
+        "Rinse **1–2 times daily**",
+        "**Allow airflow** to prevent mold growth"
       ],
       "id": "sprouts-and-microgreens--list-1"
     },
@@ -47,18 +47,18 @@
     {
       "type": "checklist",
       "items": [
-        "Use treated or filtered water for rinsing",
+        "**Use treated or filtered water** for rinsing",
         "Store sprouts in breathable container or mesh bag",
         "Avoid high heat environments that accelerate spoilage",
-        "Inspect daily for mold or off odors",
-        "Discard immediately if contamination is suspected"
+        "**Inspect daily** for mold or off odors",
+        "**Discard immediately** if contamination is suspected"
       ],
       "id": "sprouts-and-microgreens--checklist-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Sprouts can spoil quickly in warm or unsanitary conditions. When in doubt, discard them.",
+      "text": "Sprouts can **spoil quickly** in warm or unsanitary conditions. **When in doubt, discard them.**",
       "id": "sprouts-and-microgreens--callout-warning-1"
     }
   ]

@@ -5,7 +5,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "A cooking fire is not just about flame—it is about control. Proper structure, fuel selection, and heat management determine whether your fire cooks efficiently or wastes time, fuel, and effort."
+      "text": "A cooking fire is not just about flame—it is about **control**. **Proper structure, fuel selection, and heat management** determine whether your fire cooks efficiently or wastes time, fuel, and effort."
     },
     {
       "type": "paragraph",
@@ -14,7 +14,7 @@
     {
       "type": "section",
       "heading": "Fire Building Fundamentals",
-      "content": "Every reliable fire follows the same progression: ignition, growth, and stabilization. Skipping or rushing stages leads to weak or unstable fires.",
+      "content": "Every reliable fire follows the same progression: ignition, growth, and stabilization. **Skipping or rushing stages** leads to weak or unstable fires.",
       "id": "build-fire--fire-building-fundamentals"
     },
     {
@@ -31,7 +31,7 @@
     {
       "type": "section",
       "heading": "Material Selection",
-      "content": "Choosing the right materials is more important than the ignition method. Poor fuel selection leads to weak fires regardless of technique.",
+      "content": "**Choosing the right materials is more important than the ignition method.** Poor fuel selection leads to weak fires regardless of technique.",
       "id": "build-fire--material-selection"
     },
     {
@@ -144,7 +144,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "If your tinder isn’t dry enough to ignite easily, nothing else matters. Fix your materials before trying again.",
+      "text": "If your **tinder isn’t dry enough** to ignite easily, **nothing else matters**. Fix your materials before trying again.",
       "id": "build-fire--callout-tip-1"
     },
     {
@@ -240,7 +240,7 @@
     {
       "type": "list",
       "items": [
-        "Let the fire burn down to coals before cooking",
+        "**Let the fire burn down to coals** before cooking",
         "Spread coals for even heat distribution",
         "Add fuel gradually to maintain temperature",
         "Use distance from heat to control intensity",
@@ -251,7 +251,7 @@
     {
       "type": "checklist",
       "items": [
-        "Dry tinder prepared before ignition",
+        "**Dry tinder prepared** before ignition",
         "Kindling staged and ready",
         "Fuel wood sized and accessible",
         "Fire structure planned before lighting",
@@ -262,7 +262,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Uncontrolled fires waste fuel, cook unevenly, and increase risk. Always build with intention and maintain control throughout the burn.",
+      "text": "**Uncontrolled fires waste fuel, cook unevenly, and increase risk.** Always build **with intention** and **maintain control** throughout the burn.",
       "id": "build-fire--callout-warning-1"
     }
   ]

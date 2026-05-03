@@ -10,7 +10,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Choosing a stove is not about picking the most powerful or the lightest option in isolation—it is about selecting a system that matches your cooking style. Boil-only setups prioritize speed and simplicity, while simmer-capable stoves allow for more complex meals like sauces, fried foods, and multi-step recipes."
+      "text": "Choosing a stove is not about picking the most powerful or the lightest option in isolation—it is about selecting a system that matches your cooking style. **Boil-only setups** prioritize speed and simplicity, while **simmer-capable stoves** allow for more complex meals like sauces, fried foods, and multi-step recipes."
     },
     {
       "type": "section",
@@ -81,7 +81,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "A lighter stove is not always a lighter system. Fuel efficiency and trip length can make a heavier stove the better choice overall.",
+      "text": "**A lighter stove is not always a lighter system.** Fuel efficiency and trip length can make a heavier stove the better choice overall.",
       "id": "backpacking-stoves--callout-note-1"
     },
     {
@@ -111,7 +111,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Wind is one of the biggest performance killers. Even a powerful stove can fail without proper shielding or positioning.",
+      "text": "**Wind is one of the biggest performance killers.** Even a powerful stove can fail **without proper shielding or positioning**.",
       "id": "backpacking-stoves--callout-warning-1"
     },
     {
@@ -122,11 +122,11 @@
     {
       "type": "checklist",
       "items": [
-        "Test your stove before every trip",
+        "**Test your stove before every trip**",
         "Carry a reliable ignition source backup",
-        "Understand fuel consumption for your cooking style",
+        "**Understand fuel consumption** for your cooking style",
         "Practice setup and breakdown until it’s second nature",
-        "Know your stove’s limitations in wind and cold"
+        "**Know your stove’s limitations in wind and cold**"
       ],
       "id": "backpacking-stoves--checklist-1"
     }

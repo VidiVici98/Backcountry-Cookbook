@@ -123,7 +123,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Follow local food-storage rules. Some areas require approved bear canisters, and a bear hang or odor-proof bag may not be legal or adequate.",
+      "text": "**Follow local food-storage rules.** Some areas **require approved bear canisters**, and a bear hang or odor-proof bag may not be legal or adequate.",
       "id": "pest-prevention--callout-warning-1"
     },
     {
@@ -161,13 +161,13 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Think in triangles: sleep in one spot, cook in another, and store food in a third. The goal is to avoid making your sleeping area smell like dinner.",
+      "text": "Think in **triangles**: sleep in one spot, cook in another, and store food in a third. **The goal is to avoid making your sleeping area smell like dinner.**",
       "id": "pest-prevention--callout-tip-1"
     },
     {
       "type": "section",
       "heading": "Bear Hang Basics",
-      "content": "A bear hang only works if the bag is actually out of reach. Poor hangs can be worse than no plan because they teach animals to investigate camps. If you cannot make a proper hang, use a canister or approved alternative instead.",
+      "content": "A bear hang **only works if the bag is actually out of reach**. Poor hangs can be worse than no plan because they teach animals to investigate camps. **If you cannot make a proper hang, use a canister or approved alternative instead.**",
       "id": "pest-prevention--bear-hang-basics"
     },
     {
@@ -186,10 +186,10 @@
           "variant": "",
           "heading": "",
           "items": [
-            "Look for a sturdy branch at least 18 ft high, extending far enough from the trunk to keep the bag away from climbing animals.",
+            "Look for a sturdy branch **at least 18 ft high**, extending far enough from the trunk to keep the bag away from climbing animals.",
             "Attach a throw bag or small weighted sack to the rope. Use enough weight to carry the line over the branch, but not so much that it becomes dangerous to throw.",
             "Throw the line over the branch. Aim for a point that lets the finished food bag hang about 6 ft from the trunk and 6 ft below the branch.",
-            "Hoist the food bag upward. Pull the free end of the rope until the bag rises to about 12 ft above the ground.",
+            "Hoist the food bag upward. Pull the free end of the rope until the bag rises to **about 12 ft above the ground**.",
             "Set the toggle or stick. Tie a small sturdy stick onto the rope so it acts as a stopper. This prevents the bag from sliding back down when the rope is released."
           ],
           "marginLeft": "-80px",
@@ -249,7 +249,7 @@
     {
       "type": "checklist",
       "items": [
-        "Pack all food, trash, and scented items before sleeping",
+        "**Pack all food, trash, and scented items before sleeping**",
         "Wipe spills from bottles, jars, and pot lids",
         "Do not store snacks in tent pockets",
         "Do not leave food unattended during breaks",
@@ -298,7 +298,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Never feed wildlife intentionally, and do not leave food behind. A fed animal can become aggressive, damage gear, endanger future campers, and may be killed by land managers.",
+      "text": "***Never feed wildlife intentionally***, and **do not leave food behind**. A fed animal can become aggressive, damage gear, endanger future campers, and may be killed by land managers.",
       "id": "pest-prevention--callout-warning-2"
     }
   ]

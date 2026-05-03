@@ -36,7 +36,7 @@
         "Low temperature smoke exposure",
         "Requires pre-dried or cured food",
         "Best for fish, jerky, and some plant materials",
-        "Does not fully cook food—requires prior safety preparation"
+        "Does not fully cook food—**requires prior safety preparation**"
       ],
       "id": "smoking-and-drying-techniques--list-2"
     },
@@ -66,7 +66,7 @@
       "type": "list",
       "items": [
         "Pre-dry food before smoking when possible",
-        "Maintain airflow to prevent spoilage",
+        "**Maintain airflow** to prevent spoilage",
         "Rotate pieces for even exposure",
         "Avoid contamination from insects or debris"
       ],
@@ -75,7 +75,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Improper smoking or insufficient drying can lead to spoilage or unsafe food storage. Ensure full preservation before long-term packing.",
+      "text": "**Improper smoking** or **insufficient drying** can lead to spoilage or unsafe food storage. **Ensure full preservation** before long-term packing.",
       "id": "smoking-and-drying-techniques--callout-warning-1"
     }
   ]

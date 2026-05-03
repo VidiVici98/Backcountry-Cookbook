@@ -32,7 +32,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Plan for conditions, not expectations. Weather, fatigue, and delays will change how and when you eat.",
+      "text": "**Plan for conditions, not expectations.** Weather, fatigue, and delays will change how and when you eat.",
       "id": "meal-planning--callout-note-1"
     },
     {
@@ -204,7 +204,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Overplanning complex meals can lead to wasted food and fuel when conditions don’t allow for full preparation.",
+      "text": "**Overplanning complex meals** can lead to wasted food and fuel when conditions don’t allow for full preparation.",
       "id": "meal-planning--callout-warning-1"
     },
     {
@@ -216,10 +216,10 @@
     {
       "type": "list",
       "items": [
-        "Include meals that can be skipped, combined, or delayed",
+        "**Include meals that can be skipped, combined, or delayed**",
         "Carry extra snacks to cover increased energy demands",
         "Use interchangeable ingredients across multiple meals",
-        "Plan at least one low-effort meal per day",
+        "**Plan at least one low-effort meal per day**",
         "Adjust portions based on daily output and appetite"
       ],
       "id": "meal-planning--list-2"
@@ -243,7 +243,7 @@
     },
     {
       "type": "quote",
-      "text": "A solid meal plan doesn’t just feed you—it removes decisions when you’re tired, cold, or under pressure.",
+      "text": "A solid meal plan doesn’t just feed you—**it removes decisions when you’re tired, cold, or under pressure**.",
       "id": "meal-planning--quote-1"
     },
   {
@@ -283,7 +283,7 @@
   {
     "type": "callout",
     "variant": "tip",
-    "text": "Plan mail drops from your normal pace, not your best pace. A box with one extra day of food is annoying; a box that assumes perfect mileage can become a problem."
+    "text": "**Plan mail drops from your normal pace, not your best pace.** A box with one extra day of food is annoying; a box that assumes perfect mileage can become a problem."
   },
   {
     "type": "section",
@@ -359,7 +359,7 @@
   {
     "type": "callout",
     "variant": "note",
-    "text": "Before shipping, price the actual box by weight and size. Flat Rate is not automatically cheapest; it is best when the box is dense enough to beat normal weight-and-distance pricing."
+    "text": "Before shipping, **price the actual box by weight and size**. **Flat Rate is not automatically cheapest**; it is best when the box is dense enough to beat normal weight-and-distance pricing."
   },
   {
     "type": "section",

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Untreated backcountry water can carry harmful pathogens that lead to serious illness. Understanding risks and treatment methods is essential for safe field travel."
+      "text": "**Untreated backcountry water** can carry harmful pathogens that lead to serious illness. Understanding risks and treatment methods is essential for safe field travel."
     },
     {
       "type": "paragraph",
-      "text": "Even clear, cold, fast-moving water can contain microscopic organisms. Contamination often comes from wildlife, upstream human activity, and environmental runoff."
+      "text": "**Even clear, cold, fast-moving water** can contain microscopic organisms. Contamination often comes from wildlife, upstream human activity, and environmental runoff."
     },
     {
       "type": "section",
@@ -48,7 +48,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Even a small amount of contaminated water can cause illness. Always treat water unless you are certain of its safety.",
+      "text": "**Even a small amount of contaminated water** can cause illness. **Always treat water** unless you are certain of its safety.",
       "id": "waterborne-illness-risks--callout-warning-1"
     },
     {
@@ -60,10 +60,10 @@
     {
       "type": "checklist",
       "items": [
-        "Filter water using a 0.1–0.2 micron filter",
-        "Boil water for at least 1 minute (longer at high altitude)",
+        "**Filter water using a 0.1–0.2 micron filter**",
+        "**Boil water for at least 1 minute** (longer at high altitude)",
         "Use chemical treatment (chlorine dioxide or iodine)",
-        "Avoid collecting water downstream from trails or camps",
+        "**Avoid collecting water downstream from trails or camps**",
         "Source water from moving streams when possible"
       ],
       "id": "waterborne-illness-risks--checklist-1"

@@ -44,7 +44,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Pre-cooking before dehydration often improves rehydration consistency compared to raw dehydration.",
+      "text": "**Pre-cooking before dehydration** often improves rehydration consistency compared to raw dehydration.",
       "id": "home-dehydration-systems--callout-note-1"
     },
     {
@@ -73,16 +73,16 @@
       "type": "list",
       "items": [
         "Uniform particle size improves consistency",
-        "Fats slow rehydration and may require adjustments",
+        "**Fats slow rehydration** and may require adjustments",
         "Sauces should be fully integrated before drying",
-        "Over-drying can increase rehydration time"
+        "**Over-drying can increase rehydration time**"
       ],
       "id": "home-dehydration-systems--list-4"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Inconsistent dehydration leads to unpredictable field meals. Uniformity matters more than speed.",
+      "text": "**Inconsistent dehydration leads to unpredictable field meals.** *Uniformity matters more than speed.*",
       "id": "home-dehydration-systems--callout-warning-1"
     },
     {
@@ -96,7 +96,7 @@
       "items": [
         "Standardize portion sizes for packing efficiency",
         "Group ingredients by rehydration time",
-        "Design meals around a single hydration event when possible",
+        "**Design meals around a single hydration event** when possible",
         "Separate high-fat components when necessary"
       ],
       "id": "home-dehydration-systems--list-5"

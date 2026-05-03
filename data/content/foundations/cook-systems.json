@@ -62,7 +62,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Your stove is only part of the system—fuel, cookware, and meal design all need to align with it.",
+      "text": "Your stove is only part of the system—**fuel, cookware, and meal design all need to align with it**.",
       "id": "cook-systems--callout-note-1"
     },
     {
@@ -121,7 +121,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Do not rely on a system that depends on conditions you cannot guarantee—especially weather or fire availability.",
+      "text": "**Do not rely on a system that depends on conditions you cannot guarantee**—especially weather or fire availability.",
       "id": "cook-systems--callout-warning-1"
     },
     {
@@ -150,11 +150,11 @@
     {
       "type": "checklist",
       "items": [
-        "Test your full cooking system before the trip",
+        "**Test your full cooking system** before the trip",
         "Understand your fuel consumption under expected conditions",
         "Ensure compatibility between stove, pot, and wind protection",
-        "Carry backup ignition or alternative cooking options",
-        "Choose a system you can operate easily when tired or stressed"
+        "**Carry backup ignition** or alternative cooking options",
+        "**Choose a system you can operate easily when tired or stressed**"
       ],
       "id": "cook-systems--checklist-1"
     },

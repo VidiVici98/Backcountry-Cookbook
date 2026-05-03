@@ -10,7 +10,7 @@
     },
     {
       "type": "paragraph",
-      "text": "A system that works at sea level in calm conditions can become inefficient or unreliable in high-altitude, cold, or windy environments. Adjusting expectations and technique is essential for consistent results."
+      "text": "A system that works at sea level in calm conditions can become **inefficient or unreliable in high-altitude, cold, or windy environments**. Adjusting expectations and technique is essential for consistent results."
     },
     {
       "type": "section",
@@ -69,7 +69,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Wind can double fuel consumption or completely prevent efficient boiling if not properly managed.",
+      "text": "Wind can **double fuel consumption** or **completely prevent efficient boiling** if not properly managed.",
       "id": "environment-considerations--callout-warning-1"
     },
     {
@@ -81,9 +81,9 @@
     {
       "type": "list",
       "items": [
-        "Water boils at lower temperatures, increasing cooking times",
+        "Water boils at **lower temperatures**, increasing cooking times",
         "Stoves may burn less efficiently due to reduced oxygen",
-        "Fuel consumption increases for the same meals",
+        "**Fuel consumption increases** for the same meals",
         "Dehydration rehydration takes longer",
         "Some foods require adjusted cooking methods or times"
       ],
@@ -99,7 +99,7 @@
       "type": "checklist",
       "items": [
         "Plan for melting snow or ice if necessary",
-        "Carry extra fuel for water production",
+        "**Carry extra fuel** for water production",
         "Protect water containers from freezing",
         "Account for longer boil times in planning",
         "Pre-filter or pre-treat water when possible"
@@ -145,7 +145,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "In harsh conditions, simplicity beats versatility. The fewer variables in your cooking system, the more reliable it becomes.",
+      "text": "In harsh conditions, **simplicity beats versatility**. The fewer variables in your cooking system, **the more reliable it becomes**.",
       "id": "environment-considerations--callout-tip-1"
     },
     {

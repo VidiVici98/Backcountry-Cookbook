@@ -11,7 +11,7 @@
     {
       "type": "section",
       "heading": "Boiling",
-      "content": "Boiling is one of the most reliable methods for neutralizing pathogens when performed correctly.",
+      "content": "**Boiling is one of the most reliable methods** for neutralizing pathogens when performed correctly.",
       "id": "water-treatment-methods--boiling"
     },
     {
@@ -27,7 +27,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Bring water to a rolling boil; do not rely on brief simmering.",
+      "text": "Bring water to a **rolling boil**; **do not rely on brief simmering**.",
       "id": "water-treatment-methods--callout-note-1"
     },
     {
@@ -49,8 +49,8 @@
       "items": [
         "Fast and convenient for group use",
         "Effective against bacteria and protozoa",
-        "Does not reliably remove viruses unless advanced system is used",
-        "Requires maintenance and can clog in silty water"
+        "**Does not reliably remove viruses** unless advanced system is used",
+        "Requires maintenance and **can clog in silty water**"
       ],
       "id": "water-treatment-methods--list-2"
     },
@@ -81,7 +81,7 @@
       "items": [
         "Lightweight and inexpensive",
         "Effective against most bacteria and viruses",
-        "Longer wait times required (30–120 minutes typical)",
+        "**Longer wait times required (30–120 minutes typical)**",
         "Can leave taste or require neutralizing additives"
       ],
       "id": "water-treatment-methods--list-4"
@@ -89,7 +89,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Use multiple methods in high-risk environments for redundancy, especially in unknown water sources.",
+      "text": "**Use multiple methods** in high-risk environments for redundancy, especially in unknown water sources.",
       "id": "water-treatment-methods--callout-tip-1"
     }
   ]
