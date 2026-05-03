@@ -6,10 +6,6 @@
   "pageMapSource": "reports/pdf-page-map.json",
   "blocks": [
     {
-      "type": "intro",
-      "text": "All recipes in this book, listed alphabetically. Page numbers reflect the print layout at time of last index generation."
-    },
-    {
       "type": "table",
       "headers": [
         "Recipe",
@@ -116,7 +112,17 @@
           "DIY Trail Mix",
           "Make-Ahead Meals",
           "82"
-        ],
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Recipe",
+        "Chapter",
+        "Page"
+      ],
+      "rows": [
         [
           "Dutch Baby Pancakes",
           "Campfire Cooking",

@@ -31,6 +31,73 @@
       "content": "Choosing the right materials is more important than the ignition method. Poor fuel selection leads to weak fires regardless of technique."
     },
     {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/images/tinder.png",
+          "alt": "",
+          "height": "150px",
+          "width": ""
+        },
+        {
+          "type": "list",
+          "heading": "Tinder",
+          "variant": "compact",
+          "items": [ "Tinder size: mostly hair-thin to matchstick-thin fibers; avoid chunks.",
+                     "Bundle size: at least a loose handful; softball-sized is safer for wet/cold conditions.",
+                     "Fiber length: aim for 2–6 inch strands so it catches, holds flame, and feeds kindling."
+                    ]
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "list",
+          "heading": "Kindling",
+          "variant": "compact",
+          "items": [ 
+                      "Kindling size range: start with pencil-lead/toothpick size, then pencil size, then finger size.",
+                      "Length: roughly 4–8 inches is easiest to control; longer sticks can be awkward in a small cooking fire.",
+                      "Bundle size: gather at least two full handfuls before lighting tinder; more in damp weather."
+                    ]
+        },
+        {
+          "type": "image",
+          "src": "assets/images/kindling.png",
+          "alt": "",
+          "height": "150px",
+          "width": ""
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/images/fuel-wood.png",
+          "alt": "",
+          "height": "150px",
+          "width": ""
+        },
+        {
+          "type": "list",
+          "heading": "Fuel Wood",
+          "variant": "compact",
+          "items": [ 
+                      "Fuel wood size range: thumb-thick to wrist-thick pieces for a small cooking fire; forearm-thick only for longer coal-building fires.",
+                      "Length: about 8–16 inches works well; short enough to fit under the pot, long enough to manage safely."
+                    ]
+        }
+      ]
+    },
+    {
       "type": "table",
       "headers": ["Material Type", "Characteristics", "Best Use"],
       "rows": [

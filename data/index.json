@@ -2,24 +2,25 @@
   {
     "type": "chapter-cover",
     "file": "data/covers/cookbook-front.json",
-    "title": "Backcountry Cookbook"
+    "title": "Ultimate Guide To Backcountry Cooking"
   },
   {
     "type": "toc",
     "title": "Table of Contents (Page 1)"
   },
   {
-    "type": "toc",
-    "title": "Table of Contents (Page 2)"
+    "type": "content",
+    "file": "data/content/foundations/copyright.json",
+    "title": "Copyright"
   },
   {
     "type": "chapter-divider",
-    "title": "Foundations"
+    "title": "Foundations of Backcountry Cooking"
   },  
   {
     "type": "cover",
     "file": "data/covers/foundations-chapter.json",
-    "title": "Foundations"
+    "title": "Foundations of Backcountry Cooking"
   },
   {
     "type": "content",

@@ -39,6 +39,21 @@ function normalizeArray(val) {
 function sanitizeText(val) {
   return safeString(val);
 }
+function applyBlockLayout(el, block) {
+if (!el || !block) return el;
+if (block.marginTop) el.style.marginTop = safeString(block.marginTop);
+if (block.marginBottom) el.style.marginBottom = safeString(block.marginBottom);
+if (block.marginLeft) el.style.marginLeft = safeString(block.marginLeft);
+if (block.marginRight) el.style.marginRight = safeString(block.marginRight);
+if (block.width) el.style.width = safeString(block.width);
+if (block.maxWidth) el.style.maxWidth = safeString(block.maxWidth);
+if (block.minHeight) el.style.minHeight = safeString(block.minHeight);
+if (block.align === 'center') {
+el.style.marginLeft = 'auto';
+el.style.marginRight = 'auto';
+}
+return el;
+}
 // -----------------------------
 // STABLE ID / SLUG UTILITIES
 // -----------------------------
@@ -357,34 +372,50 @@ function renderContinuationPage(data, recipeName) {
 // BLOCK RENDERERS
 // ========================================
 function renderBlock(block) {
-  if (!block || !block.type) return null;
-  switch (block.type) {
-    case 'intro':
-      return renderIntro(block);
-    case 'paragraph':
-      return renderParagraph(block);
-    case 'section':
-      return renderSection(block);
-    case 'callout':
-      return renderCallout(block);
-    case 'quote':
-      return renderQuote(block);
-    case 'list':
-      return renderList(block);
-    case 'checklist':
-      return renderChecklist(block);
-    case 'table':
-      return renderTable(block);
-    case 'grid':
-      return renderGrid(block);
-    case 'image':
-      return renderImage(block);
-    case 'subsection':
-      return renderSubsection(block);
-    default:
-      console.warn(`Unknown block type: ${block.type}`);
-      return null;
-  }
+if (!block || !block.type) return null;
+let el = null;
+switch (block.type) {
+case 'intro':
+el = renderIntro(block);
+break;
+case 'paragraph':
+el = renderParagraph(block);
+break;
+case 'section':
+el = renderSection(block);
+break;
+case 'callout':
+el = renderCallout(block);
+break;
+case 'quote':
+el = renderQuote(block);
+break;
+case 'list':
+el = renderList(block);
+break;
+case 'checklist':
+el = renderChecklist(block);
+break;
+case 'table':
+el = renderTable(block);
+break;
+case 'grid':
+el = renderGrid(block);
+break;
+case 'image':
+el = renderImage(block);
+break;
+case 'subsection':
+el = renderSubsection(block);
+break;
+case 'spacer':
+el = renderSpacer(block);
+break;
+default:
+console.warn(`Unknown block type: ${block.type}`);
+return null;
+}
+return applyBlockLayout(el, block);
 }
 function renderIntro(block) {
   const el = document.createElement('p');
@@ -568,6 +599,14 @@ function renderImage(block) {
     container.appendChild(caption);
   }
   return container;
+}
+function renderSpacer(block) {
+const el = document.createElement('div');
+el.className = 'block block-spacer';
+el.setAttribute('aria-hidden', 'true');
+el.style.height = safeString(block.height || '16px');
+if (block.width) el.style.width = safeString(block.width);
+return el;
 }
 /* AUDIT: legacy renderer path — zero section-divider entries in data/index.json; CSS sets .page-section-divider { display: none } [High confidence] — manual review required */
 function renderSectionDivider(data) {
@@ -891,12 +930,21 @@ function addPageFooter(page, pageNum) {
   if (!footer) {
     footer = document.createElement('div');
     footer.className = 'page-number';
-    // Page number is a visual navigation aid; hide from AT/PDF tag tree to
-    // avoid disrupting reading order in screen readers and PDF viewers.
     footer.setAttribute('aria-hidden', 'true');
     page.appendChild(footer);
   }
-  footer.textContent = pageNum;
+  const section = page.dataset.section || '';
+  footer.innerHTML = '';
+  if (section) {
+    const sectionEl = document.createElement('span');
+    sectionEl.className = 'page-footer-section';
+    sectionEl.textContent = section;
+    footer.appendChild(sectionEl);
+  }
+  const numberEl = document.createElement('span');
+  numberEl.className = 'page-footer-number';
+  numberEl.textContent = pageNum;
+  footer.appendChild(numberEl);
 }
 // Helper: get all page elements from a rendering result
 function getAllPages(el) {
@@ -1021,6 +1069,7 @@ async function initManifestRender() {
   // Step 1b: Assign stable page IDs; detect and log duplicate slugs
   const entryIdMap = new Map(); // entry object → stable base id
   const _usedPageIds = new Set();
+  let currentSectionTitle = '';
   for (const { entry, pages } of renderedContent) {
     let baseId = buildEntryPageId(entry);
     if (_usedPageIds.has(baseId)) {
@@ -1029,6 +1078,16 @@ async function initManifestRender() {
       console.warn(`[IDs] Duplicate page ID "${baseId}" for "${entry.title}" (${entry.file || entry.type}) — assigned "${baseId}--${n}"`);
       baseId = `${baseId}--${n}`;
     }
+    if (
+  entry.type === 'chapter-cover' ||
+  entry.type === 'chapter-divider' ||
+  entry.type === 'section-divider'
+) {
+  currentSectionTitle = entry.title;
+}
+pages.forEach(page => {
+  page.dataset.section = currentSectionTitle;
+});
     _usedPageIds.add(baseId);
     entryIdMap.set(entry, baseId);
     assignPageIds(pages, baseId);
@@ -1055,7 +1114,6 @@ async function initManifestRender() {
   }
   // Step 3: Generate TOC with accurate page numbers
   const tocPages = buildTOC(pageStructure, entryToPageMap, pageNum, entryIdMap);
-
   // Apply TOC page offset: entryToPageMap was built before TOC pages were
   // inserted into the book. Every page number (except the front cover at 1)
   // is short by tocPages.length. Patch the rendered .toc-meta text directly.

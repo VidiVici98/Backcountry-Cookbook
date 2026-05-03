@@ -8,20 +8,6 @@
       "text": "Sprouts and microgreens are one of the few ways to introduce fresh, living food into a backcountry diet. They require minimal space, water, and equipment while providing high nutritional value and texture variety."
     },
     {
-      "type": "section",
-      "heading": "Why Grow Fresh Greens",
-      "content": "Long-duration field travel often leads to monotonous, shelf-stable diets. Sprouts help restore freshness and micronutrient diversity."
-    },
-    {
-      "type": "list",
-      "items": [
-        "High in vitamins and enzymes",
-        "Fast growth cycle (2–5 days typical)",
-        "No soil required for sprouts",
-        "Minimal equipment needed"
-      ]
-    },
-    {
       "type": "callout",
       "variant": "note",
       "text": "Sprouts are especially useful on long trips where fresh produce is unavailable for extended periods."
@@ -32,14 +18,21 @@
       "content": "Sprouting relies on controlled hydration and airflow to trigger germination without soil."
     },
     {
-      "type": "list",
-      "items": [
-        "Soak seeds in clean water for 6–12 hours",
-        "Drain and rinse thoroughly",
-        "Keep seeds moist but not submerged",
-        "Rinse 1–2 times daily",
-        "Allow airflow to prevent mold growth"
-      ]
+            "type": "image",
+            "src": "assets/images/sprouts.png",
+            "alt": "A simple sprouting setup using a jar and coffee filter secured by a rubber band for a lid.",
+            "height": "250px",
+            "width": ""
+    },
+    {
+            "type": "list",
+            "items": [
+              "Soak seeds in clean water for 6–12 hours",
+              "Drain and rinse thoroughly",
+              "Keep seeds moist but not submerged",
+              "Rinse 1–2 times daily",
+              "Allow airflow to prevent mold growth"
+            ]
     },
     {
       "type": "section",
@@ -60,10 +53,6 @@
       "type": "callout",
       "variant": "warning",
       "text": "Sprouts can spoil quickly in warm or unsanitary conditions. When in doubt, discard them."
-    },
-    {
-      "type": "quote",
-      "text": "Fresh food in the field is less about luxury and more about maintaining physiological and mental balance over time."
     }
   ]
 }

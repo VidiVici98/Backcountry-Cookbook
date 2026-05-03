@@ -1,0 +1,30 @@
+{
+  "id": "copyright",
+  "title": "Copyright & Disclaimer",
+  "section": "Foundations",
+  "blocks": [  
+  {
+    "type": "section",
+    "heading": "",
+    "content": "This book is for educational and informational purposes only. Outdoor cooking, food storage, fire use, water treatment, food preservation, and wilderness travel involve risk. Always follow local laws, fire restrictions, land-management rules, food-safety guidance, and your own best judgment. The author and publisher make no guarantee that any recipe, method, or technique will be suitable for every person, trip, climate, stove, ingredient brand, or backcountry condition.",
+    "marginTop": "120px", 
+    "marginBottom": "100px", 
+    "align": "center"
+  },
+  {
+    "type": "callout",
+    "variant": "warning",
+    "text": "The recipes and techniques in this book may involve allergens, perishable foods, dehydration, rehydration, raw ingredients, or outdoor food handling. Readers are responsible for verifying ingredients, checking labels, preventing cross-contamination, cooking foods to safe temperatures, and determining whether a recipe is appropriate for their needs."
+  },
+    {
+    "type": "section",
+    "heading": "",
+    "content": "Copyright © 2026 Bryan G.Hickman | All rights reserved.",
+    "marginTop": "120px"
+  },
+  {
+    "type": "paragraph",
+    "text": "No part of this book may be reproduced, distributed, sold, or transmitted in any form without prior written permission, except for brief quotations used in reviews or commentary.",
+    "align": "center"}
+  ]
+}

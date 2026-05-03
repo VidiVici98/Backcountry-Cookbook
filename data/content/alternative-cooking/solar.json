@@ -13,7 +13,15 @@
       "content": "Solar cookers concentrate or trap sunlight to generate heat sufficient for slow cooking and warming food over extended periods."
     },
     {
+      "type": "image",
+      "src": "assets/images/solar-oven.png",
+      "alt": "A simple solar cooker setup using reflective panels.",
+      "height": "200px",
+      "width": ""
+    },
+    {
       "type": "list",
+      "variant": "compact",
       "items": [
         "Uses reflective surfaces or insulated enclosures",
         "Relies entirely on consistent sunlight exposure",
