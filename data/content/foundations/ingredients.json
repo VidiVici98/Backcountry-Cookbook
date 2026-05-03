@@ -220,7 +220,19 @@
       "type": "section",
       "heading": "DIY Spice Packets",
       "content": "Cut plastic straws into short tubes, fill each with a small amount of spice, then melt both ends shut. They are light, portionable, waterproof enough for normal pack use, and easy to scatter across a food bag."
-  },        
+  },
+  {
+    "type": "grid",
+    "columns": "2",
+    "items": [
+            {
+    "type": "image",
+    "src": "assets/images/spice-straws.png",
+    "alt": "DIY spice packets made from cut and sealed plastic straws",
+    "height": "200px",
+    "width": "",
+    "marginLeft": "50px"
+  },
   {
     "type": "checklist",
     "items": [
@@ -230,7 +242,10 @@
             "Melt and pinch one end closed before filling",
             "Seal the second end after filling",
             "Label with tape or marker"
-          ]
+          ],
+          "marginLeft": "-100px"
+        }
+      ]
   },
   {
     "type": "callout",

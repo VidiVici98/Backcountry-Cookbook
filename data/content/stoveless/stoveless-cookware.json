@@ -48,6 +48,12 @@
     "content": "Bags save space and reduce cleanup, but they are less forgiving. They can puncture, tip over, fail at the seal, or become hard to eat from. They work best for meals that hydrate cleanly and do not require aggressive stirring."
   },
   {
+    "type": "image",
+    "src": "assets/images/ziploc-cold-soak.png",
+    "alt": "A freezer bag with a meal soaking inside",
+    "height": "300px"
+  },
+  {
     "type": "table",
     "headers": ["Bag Type", "Best Use", "Risk"],
     "rows": [
