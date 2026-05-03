@@ -39,6 +39,50 @@ function normalizeArray(val) {
 function sanitizeText(val) {
   return safeString(val);
 }
+
+function appendInlineFormattedText(parent, value) {
+  const text = safeString(value);
+  const pattern = /(\*\*\*.+?\*\*\*|\*\*.+?\*\*|\*.+?\*)/g;
+  let lastIndex = 0;
+
+  text.replace(pattern, (match, _unused, index) => {
+    if (index > lastIndex) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex, index)));
+    }
+
+    let node;
+
+    if (match.startsWith('***') && match.endsWith('***')) {
+      const strong = document.createElement('strong');
+      const em = document.createElement('em');
+      em.textContent = match.slice(3, -3);
+      strong.appendChild(em);
+      node = strong;
+    } else if (match.startsWith('**') && match.endsWith('**')) {
+      node = document.createElement('strong');
+      node.textContent = match.slice(2, -2);
+    } else {
+      node = document.createElement('em');
+      node.textContent = match.slice(1, -1);
+    }
+
+    parent.appendChild(node);
+    lastIndex = index + match.length;
+    return match;
+  });
+
+  if (lastIndex < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+
+  return parent;
+}
+
+function setInlineFormattedText(parent, value) {
+  parent.textContent = '';
+  return appendInlineFormattedText(parent, value);
+}
+
 function applyBlockLayout(el, block) {
 if (!el || !block) return el;
 if (block.marginTop) el.style.marginTop = safeString(block.marginTop);
@@ -420,13 +464,12 @@ return applyBlockLayout(el, block);
 function renderIntro(block) {
   const el = document.createElement('p');
   el.className = 'block block-intro';
-  el.textContent = safeString(block.text);
-  return el;
+setInlineFormattedText(el, block.text);  return el;
 }
 function renderParagraph(block) {
   const el = document.createElement('p');
   el.className = 'block block-paragraph';
-  el.textContent = safeString(block.text);
+  setInlineFormattedText(el, block.text);
   return el;
 }
 function renderSection(block) {
@@ -442,7 +485,7 @@ function renderSection(block) {
   if (block.content) {
     const content = document.createElement('p');
     content.className = 'section-content';
-    content.textContent = safeString(block.content);
+    setInlineFormattedText(content, block.content);
     container.appendChild(content);
   }
   return container;
@@ -453,16 +496,28 @@ function renderCallout(block) {
   container.className = `block block-callout callout-${variant}`;
   // The callout type label is rendered visually via CSS ::before, which may not
   // survive into PDF tag trees. This sr-only span ensures AT and PDFs see it.
-  const CALLOUT_LABELS = { note: 'Note', tip: 'Trail Tip', warning: 'Caution' };
+const CALLOUT_LABELS = {
+  note: 'Note',
+  tip: 'Trail Tip',
+  warning: 'Caution',
+  copyright: 'Copyright'
+};
   const labelText = CALLOUT_LABELS[variant] || 'Note';
   const labelEl = document.createElement('span');
   labelEl.className = 'sr-only';
   labelEl.textContent = labelText + ': ';
   container.appendChild(labelEl);
-  const inner = document.createElement('p');
-  inner.className = 'callout-text';
-  inner.textContent = safeString(block.text);
-  container.appendChild(inner);
+  if (block.title) {
+  const title = document.createElement('div');
+  title.className = 'callout-title';
+  title.textContent = safeString(block.title);
+  container.appendChild(title);
+}
+
+const inner = document.createElement('p');
+inner.className = 'callout-text';
+setInlineFormattedText(inner, block.text);
+container.appendChild(inner);
   return container;
 }
 function renderQuote(block) {
@@ -486,7 +541,7 @@ function renderList(block) {
   if (Array.isArray(block.items)) {
     block.items.forEach(item => {
       const li = document.createElement('li');
-      li.textContent = safeString(item);
+      setInlineFormattedText(li, item);
       ul.appendChild(li);
     });
   }
@@ -522,7 +577,7 @@ function renderChecklist(block) {
       checkbox.className = 'checkbox';
       checkbox.setAttribute('aria-hidden', 'true');
       const text = document.createElement('span');
-      text.textContent = safeString(item);
+      setInlineFormattedText(text, item);
       li.appendChild(checkbox);
       li.appendChild(text);
       ul.appendChild(li);
@@ -554,7 +609,7 @@ function renderTable(block) {
       if (Array.isArray(rowData)) {
         rowData.forEach(cell => {
           const td = document.createElement('td');
-          td.textContent = safeString(cell);
+          setInlineFormattedText(td, cell);
           tr.appendChild(td);
         });
       }
@@ -1130,19 +1185,21 @@ pages.forEach(page => {
   tocPages.forEach((page, i) => {
     page.id = i === 0 ? 'toc' : `toc--p${i + 1}`;
   });
-  // Step 4: Assemble final book
-  book.innerHTML = '';
-  // Add first rendered item (front cover) if it's a cover type
-  if (renderedContent.length > 0 && (renderedContent[0].entry.type === 'cover' || renderedContent[0].entry.type === 'chapter-cover')) {
-    renderedContent[0].pages.forEach(page => book.appendChild(page));
-    renderedContent.shift();
-  }
-  // Add TOC pages
-  tocPages.forEach(tocPage => book.appendChild(tocPage));
-  // Add remaining content
-  for (const { pages } of renderedContent) {
-    pages.forEach(page => book.appendChild(page));
-  }
+// Step 4: Assemble final book
+book.innerHTML = '';
+const tocIndex = pageStructure.findIndex(entry => entry.type === 'toc');
+let tocInserted = false;
+for (const item of renderedContent) {
+const itemIndex = pageStructure.indexOf(item.entry);
+if (!tocInserted && tocIndex !== -1 && itemIndex > tocIndex) {
+tocPages.forEach(tocPage => book.appendChild(tocPage));
+tocInserted = true;
+}
+item.pages.forEach(page => book.appendChild(page));
+}
+if (!tocInserted) {
+tocPages.forEach(tocPage => book.appendChild(tocPage));
+}
   // Step 5: Number all pages
   // Chapter-divider pages are display:none and excluded from PDF — no footer assigned.
   // Cover pages are counted in the sequence but their footer is not rendered.

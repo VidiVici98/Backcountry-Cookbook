@@ -593,47 +593,6 @@
       "variant": "tip",
       "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable.",
       "id": "ingredients--callout-tip-1"
-    },
-    {
-      "type": "subsection",
-      "title": "Using Spices Well",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "Season lightly at first. Trail foods are often already salty, especially ramen, bouillon, jerky, cheese, and packaged sides. Add seasoning in small amounts, stir, wait, then adjust."
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Problem",
-            "Likely Fix"
-          ],
-          "rows": [
-            [
-              "Flat flavor",
-              "Add salt or bouillon"
-            ],
-            [
-              "Heavy but bland",
-              "Add acid, pepper, garlic, or chili"
-            ],
-            [
-              "Too salty",
-              "Add starch, water, or fat"
-            ],
-            [
-              "Too spicy",
-              "Add fat, starch, or sweetness"
-            ],
-            [
-              "One-note flavor",
-              "Use a blend instead of one spice"
-            ]
-          ],
-          "id": "ingredients--table-9"
-        }
-      ],
-      "id": "ingredients--using-spices-well"
     }
   ]
 }

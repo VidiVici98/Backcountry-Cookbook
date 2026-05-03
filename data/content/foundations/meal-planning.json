@@ -2,7 +2,7 @@
   "type": "content",
   "title": "Backcountry Meal Planning",
   "id": "meal-planning",
-  "section": "Foundations",
+  "section": "Make-Ahead Meals",
   "blocks": [
     {
       "type": "intro",
@@ -245,6 +245,182 @@
       "type": "quote",
       "text": "A solid meal plan doesn’t just feed you—it removes decisions when you’re tired, cold, or under pressure.",
       "id": "meal-planning--quote-1"
-    }
+    },
+  {
+    "type": "section",
+    "heading": "Mail Drops and Resupply Boxes",
+    "content": "Mail drops are resupply boxes you send ahead to post offices, hostels, outfitters, motels, or other trail-town pickup points. They are most useful when town food is expensive, limited, far from trail, or difficult to match to your diet."
+  },
+  {
+    "type": "section",
+    "heading": "Planning the Drop Points",
+    "content": "Pick mail drop locations by distance, pace, terrain, town access, store quality, and pickup reliability. Start with your expected miles per day, then calculate how many food days are needed between pickup points. Add a buffer day if terrain, weather, injury, or town timing could slow you down."
+  },
+  {
+    "type": "table",
+    "headers": ["Planning Factor", "What to Check", "Why It Matters"],
+    "rows": [
+      ["Miles per day", "Your realistic average, not best day", "Controls how much food goes in each box"],
+      ["Distance between stops", "Trail miles, not road miles", "Determines food days needed"],
+      ["Town access", "Walk, shuttle, hitch, hostel pickup", "A close post office is not useful if access is bad"],
+      ["Store quality", "Full grocery vs gas station", "Weak stores are better mail-drop candidates"],
+      ["Post office hours", "Weekend/holiday closures", "Can trap your box when you arrive"],
+      ["Route difficulty", "Climbs, heat, snow, injury risk", "Adds buffer food needs"]
+    ]
+  },
+  {
+    "type": "table",
+    "headers": ["Distance to Next Resupply", "Average Pace", "Food Days Needed"],
+    "rows": [
+      ["40 miles", "10 mi/day", "4 days + buffer"],
+      ["40 miles", "15 mi/day", "3 days + buffer"],
+      ["70 miles", "10 mi/day", "7 days + buffer"],
+      ["70 miles", "15 mi/day", "5 days + buffer"],
+      ["100 miles", "15 mi/day", "7 days + buffer"],
+      ["100 miles", "20 mi/day", "5 days + buffer"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "tip",
+    "text": "Plan mail drops from your normal pace, not your best pace. A box with one extra day of food is annoying; a box that assumes perfect mileage can become a problem."
+  },
+  {
+    "type": "section",
+    "heading": "Choosing Where to Send a Box",
+    "content": "Do not send boxes everywhere just because you can. Use them where they solve a real problem: poor resupply, high prices, dietary restrictions, remote trail sections, specialty gear, medications, or homemade dehydrated meals."
+  },
+  {
+    "type": "grid",
+    "columns": 2,
+    "items": [
+      {
+        "type": "section",
+        "heading": "Good Mail Drop Stops",
+        "content": "Small trail towns, remote sections, expensive resort areas, places with weak grocery access, or sections where dietary needs are hard to meet."
+      },
+      {
+        "type": "section",
+        "heading": "Better Town Resupply Stops",
+        "content": "Large towns, easy shuttles, full grocery stores, flexible timelines, or places where you want fresh food and variety."
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "What Goes in the Box",
+    "content": "Pack the box around the exact section ahead. Include food, maps or notes if needed, hygiene items, medication, repair items, replacement gear, batteries, drink mixes, and anything the next stretch specifically requires."
+  },
+  {
+    "type": "checklist",
+    "items": [
+      "Food for the next section plus planned buffer",
+      "High-calorie snacks and emergency food",
+      "Electrolytes, drink mixes, coffee, or tea",
+      "Medications and personal care items",
+      "Repair items, batteries, filters, or small gear",
+      "Seasonal swaps like gloves, socks, or warmer layers",
+      "Written note with next stop, mileage, and box contents"
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Packing Strategy That Actually Helps",
+    "content": "The goal is not just fitting items in the box. The goal is making the box easy to audit, easy to unpack, and hard to mess up when tired. Group by purpose, label clearly, and make sure the first thing you see tells you what section the box covers."
+  },
+  {
+    "type": "table",
+    "headers": ["Box Element", "Useful Detail", "Why"],
+    "rows": [
+      ["Outside label", "Name, pickup location, ETA, return address", "Helps the location identify and hold it"],
+      ["Inside note", "Section mileage and next resupply", "Prevents confusion during repack"],
+      ["Meal labels", "Meal name, water amount, cook/soak time", "Avoids guessing later"],
+      ["Zip bags", "Group snacks, dinners, breakfast, non-food", "Speeds sorting"],
+      ["Inventory list", "Quick contents checklist", "Catches missing items before shipping"],
+      ["Trash bag", "Included in every box", "Easy to forget, always useful"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Shipping Method and Cost",
+    "content": "Shipping choice depends on weight, box size, speed, and how predictable the pickup date is. Regional Rate boxes were discontinued, so compare current USPS options like Ground Advantage, Priority Mail, and Flat Rate. Flat Rate is often useful for dense/heavy boxes; regular weight-and-zone pricing may be cheaper for lighter boxes."
+  },
+  {
+    "type": "table",
+    "headers": ["Shipping Option", "Best For", "Watch For"],
+    "rows": [
+      ["USPS Ground Advantage", "Lower-cost non-urgent boxes", "Slower; timing matters"],
+      ["USPS Priority Mail", "Faster predictable resupply", "Costs more than ground"],
+      ["Priority Mail Flat Rate", "Dense heavy boxes", "Not always cheapest for light boxes"],
+      ["UPS / FedEx", "Businesses, hostels, outfitters", "May not deliver to post offices"],
+      ["Hand-off / support person", "Flexible timing", "Only reliable if the person actually ships on time"]
+    ]
+  },
+  {
+    "type": "callout",
+    "variant": "note",
+    "text": "Before shipping, price the actual box by weight and size. Flat Rate is not automatically cheapest; it is best when the box is dense enough to beat normal weight-and-distance pricing."
+  },
+  {
+    "type": "section",
+    "heading": "General Delivery and Pickup Timing",
+    "content": "Post offices may accept General Delivery packages, but you need the correct location, correct name, ID, and pickup timing. USPS General Delivery mail is commonly held up to 30 days, while Hold for Pickup packages may have shorter pickup windows. Always check the specific office and its hours."
+  },
+  {
+    "type": "table",
+    "headers": ["Pickup Issue", "Planning Fix"],
+    "rows": [
+      ["Arriving on Sunday/holiday", "Check hours before choosing the stop"],
+      ["Different name on ID", "Ship to the exact name on your ID"],
+      ["Box arrives too early", "Know the hold window"],
+      ["Box arrives late", "Track shipment before leaving previous town"],
+      ["Wrong post office", "Verify ZIP and office location"],
+      ["Business hold location", "Call first and ask permission"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "What to Do When Things Go Wrong",
+    "content": "Mail drops fail when boxes arrive late, get sent to the wrong place, contain the wrong food, or no longer match your pace. Build backup options into the plan instead of assuming every package will line up perfectly."
+  },
+  {
+    "type": "table",
+    "headers": ["Problem", "Immediate Move", "Prevention"],
+    "rows": [
+      ["Box is late", "Buy enough town food to move on or wait if necessary", "Ship earlier and track before arrival"],
+      ["Box is at wrong location", "Call USPS/business and ask about forwarding", "Verify address and ZIP before shipping"],
+      ["Too much food", "Mail excess forward or use hiker box if appropriate", "Pack by realistic mileage"],
+      ["Too little food", "Supplement in town", "Add one buffer day to remote sections"],
+      ["Food fatigue", "Swap or donate repeats, buy variety", "Do not make every box identical"],
+      ["Support person missed shipment", "Have emergency town resupply plan", "Pre-label boxes and set ship dates early"]
+    ]
+  },
+  {
+    "type": "section",
+    "heading": "Mail Drops vs Buying in Town",
+    "content": "A mixed system is usually strongest. Send boxes where they solve a problem, and buy in town where flexibility matters. Too many boxes can lock you into food you no longer want, mileage you are no longer hiking, and pickup locations that no longer fit the trip."
+  },
+  {
+    "type": "table",
+    "headers": ["Use Mail Drops When", "Buy in Town When"],
+    "rows": [
+      ["Diet restrictions are hard to meet", "Full grocery store is nearby"],
+      ["Town prices are high", "You want fresh food"],
+      ["You made bulk dehydrated meals", "Your appetite has changed"],
+      ["The trail section is remote", "Your schedule is uncertain"],
+      ["You need specific supplies", "Common items are easy to find"]
+    ]
+  },
+  {
+    "type": "image",
+    "src": "assets/images/mail-drop-map.png",
+    "alt": "Trail map with mileage between mail drop towns, town resupply stops, and food days marked",
+    "height": "300px",
+    "align": "center"  
+  },
+  {
+    "type": "quote",
+    "text": "Mail drops are best when they solve a specific resupply problem—not when they replace every town stop by default."
+  }
   ]
 }

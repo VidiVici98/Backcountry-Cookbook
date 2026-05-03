@@ -37,6 +37,14 @@
       "id": "water-treatment-methods--filtration"
     },
     {
+      "type": "image",
+      "src": "assets/images/water-filters.png",
+      "alt": "A portable water filter in use",
+      "id": "water-treatment-methods--image-1",
+      "height": "250px",
+      "width": ""
+    },
+    {
       "type": "list",
       "items": [
         "Fast and convenient for group use",
