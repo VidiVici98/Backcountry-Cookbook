@@ -10,7 +10,8 @@
     {
       "type": "section",
       "heading": "Hand Hygiene",
-      "content": "Clean hands are the first barrier against foodborne illness and water contamination in camp environments."
+      "content": "Clean hands are the first barrier against foodborne illness and water contamination in camp environments.",
+      "id": "field-hygiene-practices--hand-hygiene"
     },
     {
       "type": "list",
@@ -19,17 +20,20 @@
         "Use biodegradable soap and water when available",
         "Use alcohol-based sanitizer when water is limited",
         "Clean hands after handling waste or fuel"
-      ]
+      ],
+      "id": "field-hygiene-practices--list-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Do not assume clean-looking hands are safe hands. Invisible contamination is the primary risk."
+      "text": "Do not assume clean-looking hands are safe hands. Invisible contamination is the primary risk.",
+      "id": "field-hygiene-practices--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Food Storage",
-      "content": "Proper food storage prevents spoilage, wildlife encounters, and cross-contamination."
+      "content": "Proper food storage prevents spoilage, wildlife encounters, and cross-contamination.",
+      "id": "field-hygiene-practices--food-storage"
     },
     {
       "type": "list",
@@ -38,12 +42,14 @@
         "Separate raw and ready-to-eat ingredients",
         "Store food away from sleeping areas",
         "Use bear-resistant containers where required"
-      ]
+      ],
+      "id": "field-hygiene-practices--list-2"
     },
     {
       "type": "section",
       "heading": "Cooking Area Sanitation",
-      "content": "Maintaining a clean cooking area reduces contamination and improves efficiency during meal preparation."
+      "content": "Maintaining a clean cooking area reduces contamination and improves efficiency during meal preparation.",
+      "id": "field-hygiene-practices--cooking-area-sanitation"
     },
     {
       "type": "list",
@@ -52,12 +58,14 @@
         "Wipe surfaces before and after cooking when possible",
         "Avoid placing food directly on unclean surfaces",
         "Keep utensils organized and off the ground"
-      ]
+      ],
+      "id": "field-hygiene-practices--list-3"
     },
     {
       "type": "section",
       "heading": "Waste Disposal",
-      "content": "Proper waste management prevents wildlife attraction and environmental contamination."
+      "content": "Proper waste management prevents wildlife attraction and environmental contamination.",
+      "id": "field-hygiene-practices--waste-disposal"
     },
     {
       "type": "list",
@@ -66,11 +74,13 @@
         "Dispose of food scraps according to Leave No Trace principles",
         "Strain dishwater before dispersal",
         "Keep waste sealed and away from camp"
-      ]
+      ],
+      "id": "field-hygiene-practices--list-4"
     },
     {
       "type": "quote",
-      "text": "Good field hygiene is not convenience—it is discipline under constraint."
+      "text": "Good field hygiene is not convenience—it is discipline under constraint.",
+      "id": "field-hygiene-practices--quote-1"
     }
   ]
 }

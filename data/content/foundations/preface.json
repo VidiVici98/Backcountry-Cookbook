@@ -2,35 +2,40 @@
   "type": "page",
   "title": "Preface",
   "blocks": [
-  {
-    "type": "intro",
-    "text": "This book is not just a collection of trail recipes. It is a practical field guide for building meals that work under real backcountry constraints: limited fuel, limited water, changing weather, pack weight, food fatigue, and tired end-of-day decision-making."
-  },
-  {
-    "type": "section",
-    "heading": "Why This Book Exists",
-    "content": "Most backpacking food advice falls into two traps: it is either too vague to be useful, or too rigid to survive real conditions. A meal that works perfectly at home can fail on trail if it takes too much fuel, uses too much water, packs poorly, creates a cleanup problem, or simply stops sounding good after a few hard miles."
-  },
-  {
-    "type": "section",
-    "heading": "The Real Backcountry Variables",
-    "content": "Backcountry cooking is not controlled kitchen cooking. Your stove may run too hot, your water may be scarce, your fuel may be limited, your appetite may be low, and your patience may be gone. This book focuses on the variables that actually change outcomes in the field."
-  },
-  {
-    "type": "grid",
-    "columns": 2,
-    "items": [
-      {
-        "type": "section",
-        "heading": "Field Constraints",
-        "content": "Fuel, water, weather, cookware, pack volume, cleanup, spoilage risk, and time."
-      },
-      {
-        "type": "section",
-        "heading": "Food Constraints",
-        "content": "Calories, texture, appetite, rehydration, salt balance, fat content, and food fatigue."
-      }
-    ]
-  }
-]
+    {
+      "type": "intro",
+      "text": "This book is not just a collection of trail recipes. It is a practical field guide for building meals that work under real backcountry constraints: limited fuel, limited water, changing weather, pack weight, food fatigue, and tired end-of-day decision-making."
+    },
+    {
+      "type": "section",
+      "heading": "Why This Book Exists",
+      "content": "Most backpacking food advice falls into two traps: it is either too vague to be useful, or too rigid to survive real conditions. A meal that works perfectly at home can fail on trail if it takes too much fuel, uses too much water, packs poorly, creates a cleanup problem, or simply stops sounding good after a few hard miles.",
+      "id": "preface--why-this-book-exists"
+    },
+    {
+      "type": "section",
+      "heading": "The Real Backcountry Variables",
+      "content": "Backcountry cooking is not controlled kitchen cooking. Your stove may run too hot, your water may be scarce, your fuel may be limited, your appetite may be low, and your patience may be gone. This book focuses on the variables that actually change outcomes in the field.",
+      "id": "preface--the-real-backcountry-variables"
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Field Constraints",
+          "content": "Fuel, water, weather, cookware, pack volume, cleanup, spoilage risk, and time.",
+          "id": "preface--field-constraints"
+        },
+        {
+          "type": "section",
+          "heading": "Food Constraints",
+          "content": "Calories, texture, appetite, rehydration, salt balance, fat content, and food fatigue.",
+          "id": "preface--food-constraints"
+        }
+      ]
+    }
+  ],
+  "id": "preface"
 }

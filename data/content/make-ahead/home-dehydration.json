@@ -10,7 +10,8 @@
     {
       "type": "section",
       "heading": "Purpose of Dehydration",
-      "content": "Dehydration reduces water content in food to dramatically lower weight, extend shelf life, and improve field usability."
+      "content": "Dehydration reduces water content in food to dramatically lower weight, extend shelf life, and improve field usability.",
+      "id": "home-dehydration-systems--purpose-of-dehydration"
     },
     {
       "type": "list",
@@ -19,12 +20,14 @@
         "Extend storage life without refrigeration",
         "Enable fast rehydration in the field",
         "Standardize meal components for system-based cooking"
-      ]
+      ],
+      "id": "home-dehydration-systems--list-1"
     },
     {
       "type": "section",
       "heading": "What Works Well for Dehydration",
-      "content": "Not all foods behave equally when dehydrated. Successful systems rely on predictable rehydration and stable texture behavior."
+      "content": "Not all foods behave equally when dehydrated. Successful systems rely on predictable rehydration and stable texture behavior.",
+      "id": "home-dehydration-systems--what-works-well-for-dehydration"
     },
     {
       "type": "list",
@@ -34,17 +37,20 @@
         "Cooked vegetable mixtures",
         "Sauces and stews with uniform composition",
         "Pureed or blended flavor bases"
-      ]
+      ],
+      "id": "home-dehydration-systems--list-2"
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Pre-cooking before dehydration often improves rehydration consistency compared to raw dehydration."
+      "text": "Pre-cooking before dehydration often improves rehydration consistency compared to raw dehydration.",
+      "id": "home-dehydration-systems--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Dehydration Methods",
-      "content": "Different methods vary in speed, control, and equipment requirements."
+      "content": "Different methods vary in speed, control, and equipment requirements.",
+      "id": "home-dehydration-systems--dehydration-methods"
     },
     {
       "type": "list",
@@ -53,12 +59,14 @@
         "Oven dehydration (accessible but less efficient)",
         "Air drying (low-tech, environment dependent)",
         "Hybrid approaches for batch optimization"
-      ]
+      ],
+      "id": "home-dehydration-systems--list-3"
     },
     {
       "type": "section",
       "heading": "Rehydration Behavior",
-      "content": "Understanding how foods rehydrate is critical to field performance and meal reliability."
+      "content": "Understanding how foods rehydrate is critical to field performance and meal reliability.",
+      "id": "home-dehydration-systems--rehydration-behavior"
     },
     {
       "type": "list",
@@ -67,17 +75,20 @@
         "Fats slow rehydration and may require adjustments",
         "Sauces should be fully integrated before drying",
         "Over-drying can increase rehydration time"
-      ]
+      ],
+      "id": "home-dehydration-systems--list-4"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Inconsistent dehydration leads to unpredictable field meals. Uniformity matters more than speed."
+      "text": "Inconsistent dehydration leads to unpredictable field meals. Uniformity matters more than speed.",
+      "id": "home-dehydration-systems--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "System Integration",
-      "content": "Dehydrated components should be designed as interchangeable modules within a larger meal architecture."
+      "content": "Dehydrated components should be designed as interchangeable modules within a larger meal architecture.",
+      "id": "home-dehydration-systems--system-integration"
     },
     {
       "type": "list",
@@ -86,11 +97,13 @@
         "Group ingredients by rehydration time",
         "Design meals around a single hydration event when possible",
         "Separate high-fat components when necessary"
-      ]
+      ],
+      "id": "home-dehydration-systems--list-5"
     },
     {
       "type": "quote",
-      "text": "Dehydration is not preservation—it is pre-processing for field execution."
+      "text": "Dehydration is not preservation—it is pre-processing for field execution.",
+      "id": "home-dehydration-systems--quote-1"
     }
   ]
 }

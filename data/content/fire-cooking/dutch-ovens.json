@@ -13,7 +13,8 @@
     {
       "type": "section",
       "heading": "Why Dutch Ovens Work",
-      "content": "Cast iron retains and distributes heat evenly, making it ideal for cooking that requires stability over time rather than quick bursts of heat."
+      "content": "Cast iron retains and distributes heat evenly, making it ideal for cooking that requires stability over time rather than quick bursts of heat.",
+      "id": "dutch-ovens--why-dutch-ovens-work"
     },
     {
       "type": "list",
@@ -23,33 +24,62 @@
         "Ability to bake, roast, and braise",
         "Works directly over coals or open fire",
         "Durable and field-reliable under harsh conditions"
-      ]
+      ],
+      "id": "dutch-ovens--list-1"
     },
     {
       "type": "section",
       "heading": "Heat Management Principles",
-      "content": "Successful fire baking depends on controlling heat from both directions. The balance between top and bottom heat determines cooking results."
+      "content": "Successful fire baking depends on controlling heat from both directions. The balance between top and bottom heat determines cooking results.",
+      "id": "dutch-ovens--heat-management-principles"
     },
     {
       "type": "table",
-      "headers": ["Heat Source", "Function", "Effect on Food"],
+      "headers": [
+        "Heat Source",
+        "Function",
+        "Effect on Food"
+      ],
       "rows": [
-        ["Bottom Heat", "Coals beneath oven", "Browning, crust formation"],
-        ["Top Heat", "Coals on lid", "Even baking, top crust development"],
-        ["Radiant Heat", "Surrounding fire", "Overall temperature stability"],
-        ["Insulated Heat", "Lid seal and cast iron", "Moisture retention, slow cook"],
-        ["Direct Flame (limited use)", "Brief exposure", "Preheating or rapid adjustments"]
-      ]
+        [
+          "Bottom Heat",
+          "Coals beneath oven",
+          "Browning, crust formation"
+        ],
+        [
+          "Top Heat",
+          "Coals on lid",
+          "Even baking, top crust development"
+        ],
+        [
+          "Radiant Heat",
+          "Surrounding fire",
+          "Overall temperature stability"
+        ],
+        [
+          "Insulated Heat",
+          "Lid seal and cast iron",
+          "Moisture retention, slow cook"
+        ],
+        [
+          "Direct Flame (limited use)",
+          "Brief exposure",
+          "Preheating or rapid adjustments"
+        ]
+      ],
+      "id": "dutch-ovens--table-1"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "A good rule of thumb: more coals on the lid than under the oven for baking applications like bread or desserts."
+      "text": "A good rule of thumb: more coals on the lid than under the oven for baking applications like bread or desserts.",
+      "id": "dutch-ovens--callout-tip-1"
     },
     {
       "type": "section",
       "heading": "Common Dutch Oven Applications",
-      "content": "Dutch ovens are versatile tools that extend far beyond simple baking."
+      "content": "Dutch ovens are versatile tools that extend far beyond simple baking.",
+      "id": "dutch-ovens--common-dutch-oven-applications"
     },
     {
       "type": "grid",
@@ -58,29 +88,34 @@
         {
           "type": "section",
           "heading": "Breads",
-          "content": "Even heat and steam retention produce crusty, evenly baked loaves."
+          "content": "Even heat and steam retention produce crusty, evenly baked loaves.",
+          "id": "dutch-ovens--breads"
         },
         {
           "type": "section",
           "heading": "Desserts",
-          "content": "Cakes, cobblers, and sweet bakes benefit from controlled top heat."
+          "content": "Cakes, cobblers, and sweet bakes benefit from controlled top heat.",
+          "id": "dutch-ovens--desserts"
         },
         {
           "type": "section",
           "heading": "Braising",
-          "content": "Slow cooking tough cuts of meat into tender, flavorful meals."
+          "content": "Slow cooking tough cuts of meat into tender, flavorful meals.",
+          "id": "dutch-ovens--braising"
         },
         {
           "type": "section",
           "heading": "One-Pot Meals",
-          "content": "Stews, chili, and mixed dishes cooked entirely in a single vessel."
+          "content": "Stews, chili, and mixed dishes cooked entirely in a single vessel.",
+          "id": "dutch-ovens--one-pot-meals"
         }
       ]
     },
     {
       "type": "section",
       "heading": "Coal Placement Strategy",
-      "content": "Coal placement is the primary control mechanism for temperature regulation in fire baking."
+      "content": "Coal placement is the primary control mechanism for temperature regulation in fire baking.",
+      "id": "dutch-ovens--coal-placement-strategy"
     },
     {
       "type": "list",
@@ -90,7 +125,8 @@
         "Rotate oven periodically for even heat exposure",
         "Adjust coal quantity based on ambient temperature",
         "Reposition coals to prevent hot spots"
-      ]
+      ],
+      "id": "dutch-ovens--list-2"
     },
     {
       "type": "checklist",
@@ -100,16 +136,20 @@
         "Stable fire base or coal bed prepared",
         "Lid lifter or safe handling tool available",
         "Wind conditions assessed and managed"
-      ]
+      ],
+      "id": "dutch-ovens--checklist-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Uneven coal distribution is the most common cause of burnt bottoms or undercooked centers in Dutch oven cooking."
+      "text": "Uneven coal distribution is the most common cause of burnt bottoms or undercooked centers in Dutch oven cooking.",
+      "id": "dutch-ovens--callout-warning-1"
     },
     {
       "type": "quote",
-      "text": "Fire baking is not about heat—it’s about balance."
+      "text": "Fire baking is not about heat—it’s about balance.",
+      "id": "dutch-ovens--quote-1"
     }
-  ]
+  ],
+  "id": "dutch-ovens"
 }

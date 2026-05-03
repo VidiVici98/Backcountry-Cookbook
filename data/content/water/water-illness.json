@@ -14,7 +14,8 @@
     {
       "type": "section",
       "heading": "Common Waterborne Pathogens",
-      "content": "Backcountry water sources may contain protozoa, bacteria, and viruses depending on location and exposure risk."
+      "content": "Backcountry water sources may contain protozoa, bacteria, and viruses depending on location and exposure risk.",
+      "id": "waterborne-illness-risks--common-waterborne-pathogens"
     },
     {
       "type": "list",
@@ -23,12 +24,14 @@
         "Cryptosporidium (highly resistant protozoa)",
         "E. coli (bacterial contamination from fecal matter)",
         "Norovirus (highly contagious viral illness in some regions)"
-      ]
+      ],
+      "id": "waterborne-illness-risks--list-1"
     },
     {
       "type": "section",
       "heading": "Symptoms of Infection",
-      "content": "Symptoms typically appear within hours to days depending on pathogen type and exposure level."
+      "content": "Symptoms typically appear within hours to days depending on pathogen type and exposure level.",
+      "id": "waterborne-illness-risks--symptoms-of-infection"
     },
     {
       "type": "list",
@@ -38,17 +41,20 @@
         "Abdominal cramping",
         "Fatigue and dehydration",
         "Fever in some bacterial infections"
-      ]
+      ],
+      "id": "waterborne-illness-risks--list-2"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Even a small amount of contaminated water can cause illness. Always treat water unless you are certain of its safety."
+      "text": "Even a small amount of contaminated water can cause illness. Always treat water unless you are certain of its safety.",
+      "id": "waterborne-illness-risks--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Prevention Methods",
-      "content": "Multiple redundant strategies reduce risk in remote environments."
+      "content": "Multiple redundant strategies reduce risk in remote environments.",
+      "id": "waterborne-illness-risks--prevention-methods"
     },
     {
       "type": "checklist",
@@ -58,11 +64,13 @@
         "Use chemical treatment (chlorine dioxide or iodine)",
         "Avoid collecting water downstream from trails or camps",
         "Source water from moving streams when possible"
-      ]
+      ],
+      "id": "waterborne-illness-risks--checklist-1"
     },
     {
       "type": "quote",
-      "text": "The safest water in the backcountry is the water you’ve treated yourself."
+      "text": "The safest water in the backcountry is the water you’ve treated yourself.",
+      "id": "waterborne-illness-risks--quote-1"
     }
   ]
 }

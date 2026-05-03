@@ -14,7 +14,8 @@
     {
       "type": "section",
       "heading": "Sourcing for the Field",
-      "content": "Not all ingredients are suitable for backpacking. Prioritize items that are stable, lightweight, and compatible with your cooking system."
+      "content": "Not all ingredients are suitable for backpacking. Prioritize items that are stable, lightweight, and compatible with your cooking system.",
+      "id": "ingredients--sourcing-for-the-field"
     },
     {
       "type": "list",
@@ -24,33 +25,62 @@
         "Select ingredients that require minimal prep or cooking time",
         "Avoid items with fragile packaging or high spoilage risk",
         "Standardize ingredients across multiple recipes for efficiency"
-      ]
+      ],
+      "id": "ingredients--list-1"
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Store-bought items often contain excess packaging—repackaging at home reduces weight and improves pack organization."
+      "text": "Store-bought items often contain excess packaging—repackaging at home reduces weight and improves pack organization.",
+      "id": "ingredients--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Shelf Life Considerations",
-      "content": "Understanding how long food lasts under varying conditions helps prevent spoilage and waste."
+      "content": "Understanding how long food lasts under varying conditions helps prevent spoilage and waste.",
+      "id": "ingredients--shelf-life-considerations"
     },
     {
       "type": "table",
-      "headers": ["Category", "Shelf Stability", "Notes"],
+      "headers": [
+        "Category",
+        "Shelf Stability",
+        "Notes"
+      ],
       "rows": [
-        ["Dehydrated Foods", "High", "Long shelf life if kept dry"],
-        ["Freeze-Dried", "Very High", "Lightweight and stable but costly"],
-        ["Fresh Ingredients", "Low", "Short lifespan, best for early-trip use"],
-        ["Fats & Oils", "Moderate", "Can go rancid if exposed to heat and air"],
-        ["Cooked/Prepared", "Low", "Requires careful handling and quick use"]
-      ]
+        [
+          "Dehydrated Foods",
+          "High",
+          "Long shelf life if kept dry"
+        ],
+        [
+          "Freeze-Dried",
+          "Very High",
+          "Lightweight and stable but costly"
+        ],
+        [
+          "Fresh Ingredients",
+          "Low",
+          "Short lifespan, best for early-trip use"
+        ],
+        [
+          "Fats & Oils",
+          "Moderate",
+          "Can go rancid if exposed to heat and air"
+        ],
+        [
+          "Cooked/Prepared",
+          "Low",
+          "Requires careful handling and quick use"
+        ]
+      ],
+      "id": "ingredients--table-1"
     },
     {
       "type": "section",
       "heading": "Moisture & Contamination Control",
-      "content": "Moisture is one of the biggest threats to food stability in the field. Controlling exposure is critical."
+      "content": "Moisture is one of the biggest threats to food stability in the field. Controlling exposure is critical.",
+      "id": "ingredients--moisture-contamination-control"
     },
     {
       "type": "list",
@@ -60,17 +90,20 @@
         "Separate wet and dry components until cooking",
         "Avoid repeated opening of bulk storage bags",
         "Protect food from insects and environmental exposure"
-      ]
+      ],
+      "id": "ingredients--list-2"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Once moisture enters a dry ingredient, shelf life drops rapidly and spoilage risk increases."
+      "text": "Once moisture enters a dry ingredient, shelf life drops rapidly and spoilage risk increases.",
+      "id": "ingredients--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Practical Storage Tips",
-      "content": "Small adjustments in storage approach can significantly improve reliability and efficiency."
+      "content": "Small adjustments in storage approach can significantly improve reliability and efficiency.",
+      "id": "ingredients--practical-storage-tips"
     },
     {
       "type": "checklist",
@@ -80,162 +113,361 @@
         "Store frequently used items in easy-access locations",
         "Keep a consistent organization system inside your pack",
         "Test your storage setup before extended trips"
-      ]
+      ],
+      "id": "ingredients--checklist-1"
     },
-     {
-    "type": "section",
-    "heading": "Dietary Restrictions on Trail",
-    "content": "Restricted diets work best when planned by function, not by direct substitution. Every meal still needs calories, protein, fat, salt, and enough variety to stay edible over multiple days. The goal is not just making a recipe “allowed”—it still has to carry well, fuel the trip, and be safe to eat."
-  },
-  {
-    "type": "table",
-    "headers": ["Need", "Standard Option", "Restricted-Diet Alternatives"],
-    "rows": [
-      ["High-calorie fat", "Cheese, butter, salami", "Olive oil, coconut oil, nut butter, seed butter"],
-      ["Protein", "Jerky, tuna, powdered eggs", "TVP, lentils, beans, soy curls, pea protein, nuts/seeds"],
-      ["Meal base", "Wheat pasta, tortillas, ramen", "Rice, potatoes, corn tortillas, gluten-free pasta, instant rice"],
-      ["Creaminess", "Milk powder, cheese", "Coconut milk powder, oat milk powder, cashew powder, olive oil"],
-      ["Savory depth", "Bouillon, cheese, cured meat", "Miso powder, soy sauce/tamari, nutritional yeast, mushroom powder"],
-      ["Snack calories", "Bars, trail mix", "Allergen-safe bars, dried fruit, seeds, roasted chickpeas, rice cakes + spreads"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Nutrition and Weight Tradeoffs",
-    "content": "Some restricted-diet swaps are lighter, while others are bulkier or lower in calories. Protein substitutes especially vary a lot. Check calories per 100 g and protein per 100 g so the food plan still meets the trip’s energy needs."
-  },
-  {
-    "type": "table",
-    "headers": ["Food", "Calories / 100 g", "Protein / 100 g", "Notes"],
-    "rows": [
-      ["Jerky", "250–350 kcal", "30–45 g", "High protein, low fat unless paired"],
-      ["TVP", "330–360 kcal", "45–55 g", "Light, cheap, strong vegetarian protein"],
-      ["Lentils, dry", "330–360 kcal", "24–26 g", "Good protein, needs water/time"],
-      ["Peanut butter", "580–650 kcal", "22–26 g", "High calorie, common allergen"],
-      ["Sunflower seed butter", "580–620 kcal", "18–22 g", "Nut-free alternative"],
-      ["Hard cheese", "380–430 kcal", "22–28 g", "Good density, not dairy-free"],
-      ["Olive oil", "884 kcal", "0 g", "Best calorie boost, no protein"],
-      ["Instant rice", "350–370 kcal", "6–8 g", "Good base, needs protein/fat added"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Allergy Food Safety",
-    "content": "Food allergies require more than ingredient swaps. Trail meals are often repackaged, shared, eaten with dirty hands, and prepared in small spaces where cross-contact is easy. Label clearly, keep allergen-safe food separate, and avoid mystery bulk-bin ingredients when consequences are serious."
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Label every repackaged meal and snack",
-      "Keep allergen-safe meals in separate bags or containers",
-      "Avoid shared scoops, bulk bins, and unlabeled homemade mixes when risk is high",
-      "Pack a dedicated spoon or utensil if cross-contact matters",
-      "Wash or wipe hands before handling safe food",
-      "Do not rely on smell or appearance to identify allergens",
-      "Carry emergency medication if prescribed and keep it accessible"
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "For severe allergies, “may contain” and shared-equipment warnings matter. Repackaging does not remove cross-contact risk—write the original allergen information down before discarding packaging."
-  },
-  {
-    "type": "section",
-    "heading": "Vegetarian and Vegan Trail Proteins",
-    "content": "Vegetarian meals are easiest when protein is built into the meal instead of treated as an afterthought. TVP, lentils, beans, soy curls, nuts, seeds, and protein powders can all work, but they differ in water use, texture, and prep time."
-  },
-  {
-    "type": "table",
-    "headers": ["Protein", "Best Use", "Water / Prep Notes"],
-    "rows": [
-      ["TVP", "Sauces, chili, sloppy joe mixes, ramen", "Rehydrates quickly with hot water; cold soak takes longer"],
-      ["Red lentils", "Curries, thick sauces, soups", "Cook faster than whole lentils but can turn mushy"],
-      ["Dehydrated beans", "Burritos, bowls, soups", "Use instant/refried-style for best field performance"],
-      ["Soy curls", "Stir-fry style meals, wraps, rice bowls", "Needs seasoning and rehydration time"],
-      ["Nut/seed butter", "Wraps, oats, sauces", "High calorie; not enough protein alone for some plans"],
-      ["Pea/soy protein powder", "Drinks, oats, bars", "Can clump; mix with water first"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Gluten-Free and Wheat-Free Swaps",
-    "content": "Gluten-free trail planning is usually easiest when meals are built around rice, potatoes, corn, oats labeled gluten-free, and beans. The harder part is hidden wheat in seasoning packets, soy sauce, bouillon, ramen, gravy mixes, and flavored snack foods."
-  },
-  {
-    "type": "table",
-    "headers": ["Common Wheat Item", "Better Swap", "Watch For"],
-    "rows": [
-      ["Ramen noodles", "Rice noodles, gluten-free ramen", "Seasoning packet may still contain wheat"],
-      ["Flour tortillas", "Corn tortillas, rice wraps", "Corn tortillas crack more easily"],
-      ["Couscous", "Instant rice, quinoa flakes", "Couscous is wheat"],
-      ["Soy sauce", "Tamari labeled gluten-free", "Regular soy sauce usually contains wheat"],
-      ["Gravy mix", "Cornstarch-based sauce mix", "Wheat flour thickener"],
-      ["Oats", "Certified gluten-free oats", "Cross-contact in processing"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Dairy-Free Alternatives",
-    "content": "Dairy often provides fat, salt, creaminess, and protein, so removing it means replacing more than just flavor. Coconut milk powder, olive oil, nut or seed butter, nutritional yeast, and dairy-free protein powders can fill different parts of that role."
-  },
-  {
-    "type": "table",
-    "headers": ["Dairy Role", "Dairy Ingredient", "Dairy-Free Alternative"],
-    "rows": [
-      ["Creaminess", "Milk powder", "Coconut milk powder, oat milk powder"],
-      ["Fat", "Butter, cheese", "Olive oil, coconut oil, nut butter"],
-      ["Savory flavor", "Parmesan, cheddar", "Nutritional yeast, miso powder, mushroom powder"],
-      ["Protein", "Whey, cheese", "Pea protein, soy protein, TVP"],
-      ["Sauce body", "Cream sauce", "Nut butter slurry, coconut powder, instant potatoes"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Low-Sodium, High-Calorie, and Other Nuances",
-    "content": "Some restrictions create tradeoffs that are easy to miss. Low-sodium meals can taste flat and may not replace electrolytes. Low-fat diets are harder to make calorie-dense. High-protein plans often need more water. Diabetic-friendly planning depends heavily on timing, carbohydrate type, and personal medical guidance."
-  },
-  {
-    "type": "table",
-    "headers": ["Restriction", "Main Trail Challenge", "Planning Adjustment"],
-    "rows": [
-      ["Low sodium", "Packaged foods are often salty, but sweat losses may be high", "Choose unsalted bases and season intentionally"],
-      ["Low fat", "Harder to reach calories without bulk", "Use carbs more deliberately and increase meal frequency"],
-      ["High protein", "Protein foods can be dry, chewy, or water-heavy", "Pair with sauces, fats, and easy carbs"],
-      ["Nut-free", "Many dense trail foods rely on nuts", "Use seed butter, cheese, oil, coconut, safe bars"],
-      ["Vegan", "Calories and savory depth can be harder", "Use oil, TVP, lentils, nutritional yeast, miso, coconut powder"],
-      ["Blood sugar management", "Snack timing and carb load matter", "Plan predictable portions and follow personal medical guidance"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "note",
-    "text": "Restricted diets often fail from missing calories, not missing options. After swapping ingredients, re-check the meal’s calories, protein, fat, and water needs."
-  },
-  {
-    "type": "intro",
-    "text": "A few grams of seasoning can rescue a flat meal, add variety to repeated staples, and make simple trail food feel intentional. The trick is carrying enough flavor without hauling full containers."
-  },
-  {
+    {
+      "type": "section",
+      "heading": "Dietary Restrictions on Trail",
+      "content": "Restricted diets work best when planned by function, not by direct substitution. Every meal still needs calories, protein, fat, salt, and enough variety to stay edible over multiple days. The goal is not just making a recipe “allowed”—it still has to carry well, fuel the trip, and be safe to eat.",
+      "id": "ingredients--dietary-restrictions-on-trail"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Need",
+        "Standard Option",
+        "Restricted-Diet Alternatives"
+      ],
+      "rows": [
+        [
+          "High-calorie fat",
+          "Cheese, butter, salami",
+          "Olive oil, coconut oil, nut butter, seed butter"
+        ],
+        [
+          "Protein",
+          "Jerky, tuna, powdered eggs",
+          "TVP, lentils, beans, soy curls, pea protein, nuts/seeds"
+        ],
+        [
+          "Meal base",
+          "Wheat pasta, tortillas, ramen",
+          "Rice, potatoes, corn tortillas, gluten-free pasta, instant rice"
+        ],
+        [
+          "Creaminess",
+          "Milk powder, cheese",
+          "Coconut milk powder, oat milk powder, cashew powder, olive oil"
+        ],
+        [
+          "Savory depth",
+          "Bouillon, cheese, cured meat",
+          "Miso powder, soy sauce/tamari, nutritional yeast, mushroom powder"
+        ],
+        [
+          "Snack calories",
+          "Bars, trail mix",
+          "Allergen-safe bars, dried fruit, seeds, roasted chickpeas, rice cakes + spreads"
+        ]
+      ],
+      "id": "ingredients--table-2"
+    },
+    {
+      "type": "section",
+      "heading": "Nutrition and Weight Tradeoffs",
+      "content": "Some restricted-diet swaps are lighter, while others are bulkier or lower in calories. Protein substitutes especially vary a lot. Check calories per 100 g and protein per 100 g so the food plan still meets the trip’s energy needs.",
+      "id": "ingredients--nutrition-and-weight-tradeoffs"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Calories / 100 g",
+        "Protein / 100 g",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Jerky",
+          "250–350 kcal",
+          "30–45 g",
+          "High protein, low fat unless paired"
+        ],
+        [
+          "TVP",
+          "330–360 kcal",
+          "45–55 g",
+          "Light, cheap, strong vegetarian protein"
+        ],
+        [
+          "Lentils, dry",
+          "330–360 kcal",
+          "24–26 g",
+          "Good protein, needs water/time"
+        ],
+        [
+          "Peanut butter",
+          "580–650 kcal",
+          "22–26 g",
+          "High calorie, common allergen"
+        ],
+        [
+          "Sunflower seed butter",
+          "580–620 kcal",
+          "18–22 g",
+          "Nut-free alternative"
+        ],
+        [
+          "Hard cheese",
+          "380–430 kcal",
+          "22–28 g",
+          "Good density, not dairy-free"
+        ],
+        [
+          "Olive oil",
+          "884 kcal",
+          "0 g",
+          "Best calorie boost, no protein"
+        ],
+        [
+          "Instant rice",
+          "350–370 kcal",
+          "6–8 g",
+          "Good base, needs protein/fat added"
+        ]
+      ],
+      "id": "ingredients--table-3"
+    },
+    {
+      "type": "section",
+      "heading": "Allergy Food Safety",
+      "content": "Food allergies require more than ingredient swaps. Trail meals are often repackaged, shared, eaten with dirty hands, and prepared in small spaces where cross-contact is easy. Label clearly, keep allergen-safe food separate, and avoid mystery bulk-bin ingredients when consequences are serious.",
+      "id": "ingredients--allergy-food-safety"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Label every repackaged meal and snack",
+        "Keep allergen-safe meals in separate bags or containers",
+        "Avoid shared scoops, bulk bins, and unlabeled homemade mixes when risk is high",
+        "Pack a dedicated spoon or utensil if cross-contact matters",
+        "Wash or wipe hands before handling safe food",
+        "Do not rely on smell or appearance to identify allergens",
+        "Carry emergency medication if prescribed and keep it accessible"
+      ],
+      "id": "ingredients--checklist-2"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "For severe allergies, “may contain” and shared-equipment warnings matter. Repackaging does not remove cross-contact risk—write the original allergen information down before discarding packaging.",
+      "id": "ingredients--callout-warning-2"
+    },
+    {
+      "type": "section",
+      "heading": "Vegetarian and Vegan Trail Proteins",
+      "content": "Vegetarian meals are easiest when protein is built into the meal instead of treated as an afterthought. TVP, lentils, beans, soy curls, nuts, seeds, and protein powders can all work, but they differ in water use, texture, and prep time.",
+      "id": "ingredients--vegetarian-and-vegan-trail-proteins"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Protein",
+        "Best Use",
+        "Water / Prep Notes"
+      ],
+      "rows": [
+        [
+          "TVP",
+          "Sauces, chili, sloppy joe mixes, ramen",
+          "Rehydrates quickly with hot water; cold soak takes longer"
+        ],
+        [
+          "Red lentils",
+          "Curries, thick sauces, soups",
+          "Cook faster than whole lentils but can turn mushy"
+        ],
+        [
+          "Dehydrated beans",
+          "Burritos, bowls, soups",
+          "Use instant/refried-style for best field performance"
+        ],
+        [
+          "Soy curls",
+          "Stir-fry style meals, wraps, rice bowls",
+          "Needs seasoning and rehydration time"
+        ],
+        [
+          "Nut/seed butter",
+          "Wraps, oats, sauces",
+          "High calorie; not enough protein alone for some plans"
+        ],
+        [
+          "Pea/soy protein powder",
+          "Drinks, oats, bars",
+          "Can clump; mix with water first"
+        ]
+      ],
+      "id": "ingredients--table-4"
+    },
+    {
+      "type": "section",
+      "heading": "Gluten-Free and Wheat-Free Swaps",
+      "content": "Gluten-free trail planning is usually easiest when meals are built around rice, potatoes, corn, oats labeled gluten-free, and beans. The harder part is hidden wheat in seasoning packets, soy sauce, bouillon, ramen, gravy mixes, and flavored snack foods.",
+      "id": "ingredients--gluten-free-and-wheat-free-swaps"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Common Wheat Item",
+        "Better Swap",
+        "Watch For"
+      ],
+      "rows": [
+        [
+          "Ramen noodles",
+          "Rice noodles, gluten-free ramen",
+          "Seasoning packet may still contain wheat"
+        ],
+        [
+          "Flour tortillas",
+          "Corn tortillas, rice wraps",
+          "Corn tortillas crack more easily"
+        ],
+        [
+          "Couscous",
+          "Instant rice, quinoa flakes",
+          "Couscous is wheat"
+        ],
+        [
+          "Soy sauce",
+          "Tamari labeled gluten-free",
+          "Regular soy sauce usually contains wheat"
+        ],
+        [
+          "Gravy mix",
+          "Cornstarch-based sauce mix",
+          "Wheat flour thickener"
+        ],
+        [
+          "Oats",
+          "Certified gluten-free oats",
+          "Cross-contact in processing"
+        ]
+      ],
+      "id": "ingredients--table-5"
+    },
+    {
+      "type": "section",
+      "heading": "Dairy-Free Alternatives",
+      "content": "Dairy often provides fat, salt, creaminess, and protein, so removing it means replacing more than just flavor. Coconut milk powder, olive oil, nut or seed butter, nutritional yeast, and dairy-free protein powders can fill different parts of that role.",
+      "id": "ingredients--dairy-free-alternatives"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Dairy Role",
+        "Dairy Ingredient",
+        "Dairy-Free Alternative"
+      ],
+      "rows": [
+        [
+          "Creaminess",
+          "Milk powder",
+          "Coconut milk powder, oat milk powder"
+        ],
+        [
+          "Fat",
+          "Butter, cheese",
+          "Olive oil, coconut oil, nut butter"
+        ],
+        [
+          "Savory flavor",
+          "Parmesan, cheddar",
+          "Nutritional yeast, miso powder, mushroom powder"
+        ],
+        [
+          "Protein",
+          "Whey, cheese",
+          "Pea protein, soy protein, TVP"
+        ],
+        [
+          "Sauce body",
+          "Cream sauce",
+          "Nut butter slurry, coconut powder, instant potatoes"
+        ]
+      ],
+      "id": "ingredients--table-6"
+    },
+    {
+      "type": "section",
+      "heading": "Low-Sodium, High-Calorie, and Other Nuances",
+      "content": "Some restrictions create tradeoffs that are easy to miss. Low-sodium meals can taste flat and may not replace electrolytes. Low-fat diets are harder to make calorie-dense. High-protein plans often need more water. Diabetic-friendly planning depends heavily on timing, carbohydrate type, and personal medical guidance.",
+      "id": "ingredients--low-sodium-high-calorie-and-other-nuances"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Restriction",
+        "Main Trail Challenge",
+        "Planning Adjustment"
+      ],
+      "rows": [
+        [
+          "Low sodium",
+          "Packaged foods are often salty, but sweat losses may be high",
+          "Choose unsalted bases and season intentionally"
+        ],
+        [
+          "Low fat",
+          "Harder to reach calories without bulk",
+          "Use carbs more deliberately and increase meal frequency"
+        ],
+        [
+          "High protein",
+          "Protein foods can be dry, chewy, or water-heavy",
+          "Pair with sauces, fats, and easy carbs"
+        ],
+        [
+          "Nut-free",
+          "Many dense trail foods rely on nuts",
+          "Use seed butter, cheese, oil, coconut, safe bars"
+        ],
+        [
+          "Vegan",
+          "Calories and savory depth can be harder",
+          "Use oil, TVP, lentils, nutritional yeast, miso, coconut powder"
+        ],
+        [
+          "Blood sugar management",
+          "Snack timing and carb load matter",
+          "Plan predictable portions and follow personal medical guidance"
+        ]
+      ],
+      "id": "ingredients--table-7"
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Restricted diets often fail from missing calories, not missing options. After swapping ingredients, re-check the meal’s calories, protein, fat, and water needs.",
+      "id": "ingredients--callout-note-2"
+    },
+    {
+      "type": "intro",
+      "text": "A few grams of seasoning can rescue a flat meal, add variety to repeated staples, and make simple trail food feel intentional. The trick is carrying enough flavor without hauling full containers."
+    },
+    {
       "type": "section",
       "heading": "DIY Spice Packets",
-      "content": "Cut plastic straws into short tubes, fill each with a small amount of spice, then melt both ends shut. They are light, portionable, waterproof enough for normal pack use, and easy to scatter across a food bag."
-  },
-  {
-    "type": "grid",
-    "columns": "2",
-    "items": [
-            {
-    "type": "image",
-    "src": "assets/images/spice-straws.png",
-    "alt": "DIY spice packets made from cut and sealed plastic straws",
-    "height": "200px",
-    "width": "",
-    "marginLeft": "50px"
-  },
-  {
-    "type": "checklist",
-    "items": [
+      "content": "Cut plastic straws into short tubes, fill each with a small amount of spice, then melt both ends shut. They are light, portionable, waterproof enough for normal pack use, and easy to scatter across a food bag.",
+      "id": "ingredients--diy-spice-packets"
+    },
+    {
+      "type": "grid",
+      "columns": "2",
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/images/spice-straws.png",
+          "alt": "DIY spice packets made from cut and sealed plastic straws",
+          "height": "200px",
+          "width": "",
+          "marginLeft": "50px"
+        },
+        {
+          "type": "checklist",
+          "items": [
             "Cut straw sections 2–4 in / 5–10 cm long",
             "Fill with dry seasoning only",
             "Leave a little empty space at both ends",
@@ -243,91 +475,165 @@
             "Seal the second end after filling",
             "Label with tape or marker"
           ],
-          "marginLeft": "-100px"
+          "marginLeft": "-100px",
+          "id": "ingredients--checklist-3"
         }
       ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "Keep heat low and controlled when sealing straws. Melt the plastic just enough to close the end; do not burn it."
-  },
-  {
-    "type": "section",
-    "heading": "What Spices to Carry",
-    "content": ""
-  },
-  {
-    "type": "table",
-    "headers": ["Spice / Seasoning", "Best Use", "Notes"],
-    "rows": [
-            ["Salt", "Everything", "Most important seasoning; carry separately"],
-            ["Black pepper", "Soups, eggs, ramen, potatoes", "High impact for very little weight"],
-            ["Garlic powder", "Ramen, pasta, rice, beans", "More reliable than fresh garlic"],
-            ["Onion powder", "Soups, sauces, starches", "Adds savory depth fast"],
-            ["Chili flakes / cayenne", "Ramen, beans, rice", "Small amount changes the whole meal"],
-            ["Italian seasoning", "Pasta, soups, tomato dishes", "Good all-purpose blend"],
-            ["Curry powder", "Rice, lentils, couscous", "Strong flavor; pack carefully"],
-            ["Taco seasoning", "Rice, beans, wraps", "Useful shortcut blend"],
-            ["Bouillon powder", "Soup, rice, couscous", "Flavor + salt; easy to overdo"],
-            ["Sugar / cinnamon", "Oats, drinks, desserts", "Good for breakfast and morale foods"]
-          ]
-  },
-  {
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Keep heat low and controlled when sealing straws. Melt the plastic just enough to close the end; do not burn it.",
+      "id": "ingredients--callout-warning-3"
+    },
+    {
+      "type": "section",
+      "heading": "What Spices to Carry",
+      "content": "",
+      "id": "ingredients--what-spices-to-carry"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Spice / Seasoning",
+        "Best Use",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Salt",
+          "Everything",
+          "Most important seasoning; carry separately"
+        ],
+        [
+          "Black pepper",
+          "Soups, eggs, ramen, potatoes",
+          "High impact for very little weight"
+        ],
+        [
+          "Garlic powder",
+          "Ramen, pasta, rice, beans",
+          "More reliable than fresh garlic"
+        ],
+        [
+          "Onion powder",
+          "Soups, sauces, starches",
+          "Adds savory depth fast"
+        ],
+        [
+          "Chili flakes / cayenne",
+          "Ramen, beans, rice",
+          "Small amount changes the whole meal"
+        ],
+        [
+          "Italian seasoning",
+          "Pasta, soups, tomato dishes",
+          "Good all-purpose blend"
+        ],
+        [
+          "Curry powder",
+          "Rice, lentils, couscous",
+          "Strong flavor; pack carefully"
+        ],
+        [
+          "Taco seasoning",
+          "Rice, beans, wraps",
+          "Useful shortcut blend"
+        ],
+        [
+          "Bouillon powder",
+          "Soup, rice, couscous",
+          "Flavor + salt; easy to overdo"
+        ],
+        [
+          "Sugar / cinnamon",
+          "Oats, drinks, desserts",
+          "Good for breakfast and morale foods"
+        ]
+      ],
+      "id": "ingredients--table-8"
+    },
+    {
       "type": "section",
       "heading": "Single Spices vs Blends",
-      "content": ""
-  },
-  {
-    "type": "paragraph",
-    "text": "Single spices give more control, but blends are usually better on trail. A small amount of taco seasoning, curry powder, Italian seasoning, or bouillon can turn plain rice, ramen, or potatoes into a complete flavor profile without carrying five separate packets."
-  },
-  {
-    "type": "grid",
-    "columns": 2,
-    "items": [
-            {
-              "type": "section",
-              "heading": "Single Spices",
-              "content": "Best when you want control or already know the meal needs one specific correction."
-            },
-            {
-              "type": "section",
-              "heading": "Blends",
-              "content": "Best when you want fast flavor with fewer packets and less thinking."
-            }
-          ]
-  },
-  {
-    "type": "section",
-    "heading": "Moisture and Clumping",
-    "content": "Dry spices fail when moisture gets in. Salt, sugar, bouillon, and fine powders clump fastest. Keep packets sealed until use, avoid opening them in rain, and do not store them loose near wet cookware."
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable."
-  },
-  {
-    "type": "subsection",
-    "title": "Using Spices Well",
-    "content": [
+      "content": "",
+      "id": "ingredients--single-spices-vs-blends"
+    },
+    {
+      "type": "paragraph",
+      "text": "Single spices give more control, but blends are usually better on trail. A small amount of taco seasoning, curry powder, Italian seasoning, or bouillon can turn plain rice, ramen, or potatoes into a complete flavor profile without carrying five separate packets."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Single Spices",
+          "content": "Best when you want control or already know the meal needs one specific correction.",
+          "id": "ingredients--single-spices"
+        },
+        {
+          "type": "section",
+          "heading": "Blends",
+          "content": "Best when you want fast flavor with fewer packets and less thinking.",
+          "id": "ingredients--blends"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Moisture and Clumping",
+      "content": "Dry spices fail when moisture gets in. Salt, sugar, bouillon, and fine powders clump fastest. Keep packets sealed until use, avoid opening them in rain, and do not store them loose near wet cookware.",
+      "id": "ingredients--moisture-and-clumping"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable.",
+      "id": "ingredients--callout-tip-1"
+    },
+    {
+      "type": "subsection",
+      "title": "Using Spices Well",
+      "content": [
         {
           "type": "paragraph",
           "text": "Season lightly at first. Trail foods are often already salty, especially ramen, bouillon, jerky, cheese, and packaged sides. Add seasoning in small amounts, stir, wait, then adjust."
         },
         {
           "type": "table",
-          "headers": ["Problem", "Likely Fix"],
+          "headers": [
+            "Problem",
+            "Likely Fix"
+          ],
           "rows": [
-            ["Flat flavor", "Add salt or bouillon"],
-            ["Heavy but bland", "Add acid, pepper, garlic, or chili"],
-            ["Too salty", "Add starch, water, or fat"],
-            ["Too spicy", "Add fat, starch, or sweetness"],
-            ["One-note flavor", "Use a blend instead of one spice"]
-          ]
+            [
+              "Flat flavor",
+              "Add salt or bouillon"
+            ],
+            [
+              "Heavy but bland",
+              "Add acid, pepper, garlic, or chili"
+            ],
+            [
+              "Too salty",
+              "Add starch, water, or fat"
+            ],
+            [
+              "Too spicy",
+              "Add fat, starch, or sweetness"
+            ],
+            [
+              "One-note flavor",
+              "Use a blend instead of one spice"
+            ]
+          ],
+          "id": "ingredients--table-9"
         }
-      ]
+      ],
+      "id": "ingredients--using-spices-well"
     }
-  ]
+  ],
+  "id": "ingredients"
 }

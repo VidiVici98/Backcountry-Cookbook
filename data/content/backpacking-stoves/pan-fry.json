@@ -12,12 +12,14 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Pan frying is one of the easiest ways to waste fuel and burn food. Heat management is critical—too much heat and you scorch, too little and you never develop proper browning."
+      "text": "Pan frying is one of the easiest ways to waste fuel and burn food. Heat management is critical—too much heat and you scorch, too little and you never develop proper browning.",
+      "id": "pan-fry--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "What Frying Adds",
-      "content": "Frying applies direct heat through a cooking surface, allowing moisture to evaporate while developing flavor through browning. This creates contrast in texture that cannot be achieved through boiling or simmering alone."
+      "content": "Frying applies direct heat through a cooking surface, allowing moisture to evaporate while developing flavor through browning. This creates contrast in texture that cannot be achieved through boiling or simmering alone.",
+      "id": "pan-fry--what-frying-adds"
     },
     {
       "type": "list",
@@ -27,32 +29,57 @@
         "Ability to cook fresh ingredients effectively",
         "Greater control over final consistency",
         "More satisfying meals with minimal ingredient changes"
-      ]
+      ],
+      "id": "pan-fry--list-1"
     },
     {
       "type": "section",
       "heading": "When to Use It",
-      "content": "Pan frying is best used when texture matters or when working with ingredients that benefit from direct heat."
+      "content": "Pan frying is best used when texture matters or when working with ingredients that benefit from direct heat.",
+      "id": "pan-fry--when-to-use-it"
     },
     {
       "type": "table",
-      "headers": ["Use Case", "Examples", "Why Frying Matters"],
+      "headers": [
+        "Use Case",
+        "Examples",
+        "Why Frying Matters"
+      ],
       "rows": [
-        ["Flatbreads", "Tortillas, wraps", "Adds warmth and slight crisping"],
-        ["Protein", "Spam, sausage, rehydrated meats", "Improves flavor and texture"],
-        ["Mixed dishes", "Hash-style meals", "Combines ingredients while developing browning"],
-        ["Breakfast", "Eggs, pancakes", "Requires surface cooking rather than boiling"]
-      ]
+        [
+          "Flatbreads",
+          "Tortillas, wraps",
+          "Adds warmth and slight crisping"
+        ],
+        [
+          "Protein",
+          "Spam, sausage, rehydrated meats",
+          "Improves flavor and texture"
+        ],
+        [
+          "Mixed dishes",
+          "Hash-style meals",
+          "Combines ingredients while developing browning"
+        ],
+        [
+          "Breakfast",
+          "Eggs, pancakes",
+          "Requires surface cooking rather than boiling"
+        ]
+      ],
+      "id": "pan-fry--table-1"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Use a small amount of oil and let the pan fully heat before adding food. This prevents sticking and improves browning."
+      "text": "Use a small amount of oil and let the pan fully heat before adding food. This prevents sticking and improves browning.",
+      "id": "pan-fry--callout-tip-1"
     },
     {
       "type": "section",
       "heading": "Basic Frying Method",
-      "content": "Pan frying is about controlled direct heat. You are managing both the stove output and the contact between food and the pan."
+      "content": "Pan frying is about controlled direct heat. You are managing both the stove output and the contact between food and the pan.",
+      "id": "pan-fry--basic-frying-method"
     },
     {
       "type": "checklist",
@@ -63,7 +90,8 @@
         "Avoid overcrowding the pan",
         "Turn or stir food as needed to prevent burning",
         "Adjust heat continuously to maintain control"
-      ]
+      ],
+      "id": "pan-fry--checklist-1"
     },
     {
       "type": "grid",
@@ -72,19 +100,22 @@
         {
           "type": "section",
           "heading": "Gear Considerations",
-          "content": "Pan frying requires a stable stove and suitable cookware. Thin or uneven pans can create hot spots, making it harder to control cooking and increasing the risk of burning."
+          "content": "Pan frying requires a stable stove and suitable cookware. Thin or uneven pans can create hot spots, making it harder to control cooking and increasing the risk of burning.",
+          "id": "pan-fry--gear-considerations"
         },
         {
           "type": "section",
           "heading": "Fuel Impact",
-          "content": "Frying often uses more fuel than boil-only methods due to sustained heat and longer cook times. Efficient technique and proper heat control can reduce unnecessary consumption."
+          "content": "Frying often uses more fuel than boil-only methods due to sustained heat and longer cook times. Efficient technique and proper heat control can reduce unnecessary consumption.",
+          "id": "pan-fry--fuel-impact"
         }
       ]
     },
     {
       "type": "section",
       "heading": "Common Mistakes",
-      "content": "Most frying problems come from poor heat management or improper preparation."
+      "content": "Most frying problems come from poor heat management or improper preparation.",
+      "id": "pan-fry--common-mistakes"
     },
     {
       "type": "list",
@@ -94,15 +125,18 @@
         "Cooking at consistently high heat",
         "Overcrowding the pan, preventing browning",
         "Not adjusting heat as conditions change"
-      ]
+      ],
+      "id": "pan-fry--list-2"
     },
     {
       "type": "quote",
-      "text": "Frying rewards patience. Let the heat do the work instead of forcing it."
+      "text": "Frying rewards patience. Let the heat do the work instead of forcing it.",
+      "id": "pan-fry--quote-1"
     },
     {
       "type": "paragraph",
       "text": "Pan frying is not always necessary, but it is one of the most effective ways to elevate simple backcountry meals. When used strategically, it adds variety, improves morale, and makes better use of both packaged and fresh ingredients."
     }
-  ]
+  ],
+  "id": "pan-fry"
 }

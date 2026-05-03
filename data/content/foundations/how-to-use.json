@@ -3,23 +3,27 @@
   "title": "How To Use This Book",
   "section": "Foundations",
   "blocks": [
-  {
-    "type": "intro",
-    "text": "Use this book as both a recipe collection and a field reference. The recipes give you meals to make; the supporting sections teach you how to adjust, troubleshoot, and build better food systems for your own trips."
-  },
-  {
-    "type": "section",
-    "heading": "Start With the Recipe, Then Read the System",
-    "content": "If you just need a meal, start with the recipe. If you want to understand how to adapt it, read the follow-up material. Many recipes are paired with sections on water ratios, fuel savings, shelf stability, calorie density, texture control, substitutions, or field fixes."
-  },
-  {
-    "type": "section",
-    "heading": "Use the Book Like a Working Manual",
-    "content": "Write notes, change ingredients, mark what worked, and adjust recipes after each trip. The best version of any trail meal is the one that fits your gear, appetite, route, water access, weather, and tolerance for cleanup."
-  },
-  {
-    "type": "quote",
-    "text": "A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version."
-  }
-]
+    {
+      "type": "intro",
+      "text": "Use this book as both a recipe collection and a field reference. The recipes give you meals to make; the supporting sections teach you how to adjust, troubleshoot, and build better food systems for your own trips."
+    },
+    {
+      "type": "section",
+      "heading": "Start With the Recipe, Then Read the System",
+      "content": "If you just need a meal, start with the recipe. If you want to understand how to adapt it, read the follow-up material. Many recipes are paired with sections on water ratios, fuel savings, shelf stability, calorie density, texture control, substitutions, or field fixes.",
+      "id": "how-to-use--start-with-the-recipe-then-read-the-system"
+    },
+    {
+      "type": "section",
+      "heading": "Use the Book Like a Working Manual",
+      "content": "Write notes, change ingredients, mark what worked, and adjust recipes after each trip. The best version of any trail meal is the one that fits your gear, appetite, route, water access, weather, and tolerance for cleanup.",
+      "id": "how-to-use--use-the-book-like-a-working-manual"
+    },
+    {
+      "type": "quote",
+      "text": "A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.",
+      "id": "how-to-use--quote-1"
+    }
+  ],
+  "id": "how-to-use"
 }

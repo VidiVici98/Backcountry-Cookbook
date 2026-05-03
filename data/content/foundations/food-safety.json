@@ -3,357 +3,612 @@
   "title": "Safe Food Preparation & Handling",
   "section": "Foundations",
   "blocks": [
-  {
-    "type": "intro",
-    "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, keep raw foods away from ready-to-eat foods, cook risky foods hot enough, and keep perishable foods out of the danger zone."
-  },
-  {
-    "type": "section",
-    "heading": "The Four Rules That Matter Most",
-    "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. Plan the system before the meal starts, not after raw food is already open."
-  },
-  {
-    "type": "grid",
-    "columns": 2,
-    "items": [
-      {
-        "type": "subsection",
-        "title": "",
-        "content": [
-          {
-            "type": "image",
-            "src": "assets/images/food-safety-handwashing.png",
-            "alt": "Hands being washed with a bar of soap covered in suds",
-            "height": "150px",
-            "width": "150px"  
-          },
-          {
-            "type": "paragraph",
-            "text": "Wash or sanitize hands before food prep, before eating, after bathroom use, after handling raw meat, and after touching trash, pets, soil, or dirty gear."
-          }
-        ]
-      },
-      {
-        "type": "subsection",
-        "title": "",
-        "content": [
+    {
+      "type": "intro",
+      "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, keep raw foods away from ready-to-eat foods, cook risky foods hot enough, and keep perishable foods out of the danger zone."
+    },
+    {
+      "type": "section",
+      "heading": "The Four Rules That Matter Most",
+      "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. Plan the system before the meal starts, not after raw food is already open.",
+      "id": "food-safety--the-four-rules-that-matter-most"
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "subsection",
+          "title": "",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/food-safety-handwashing.png",
+              "alt": "Hands being washed with a bar of soap covered in suds",
+              "height": "150px",
+              "width": "150px"
+            },
+            {
+              "type": "paragraph",
+              "text": "Wash or sanitize hands before food prep, before eating, after bathroom use, after handling raw meat, and after touching trash, pets, soil, or dirty gear."
+            }
+          ],
+          "id": "food-safety--subsection-1"
+        },
+        {
+          "type": "subsection",
+          "title": "",
+          "content": [
             {
               "type": "image",
               "src": "assets/images/cross-contamination.png",
               "alt": "Cross-contamination illustration",
-              "height":"150px",
-              "width":""
+              "height": "150px",
+              "width": ""
             },
             {
               "type": "paragraph",
               "text": "Keep raw meat and eggs away from ready-to-eat foods. Use separate utensils, cutting surfaces, and storage for raw items. Wash everything that touches raw food before it touches anything else."
             }
-          ]
-      },
-      {
-        "type": "subsection",
-        "title": "",
-        "content": [
-        {
-          "type": "image",
-          "src": "assets/images/internal-temp.png",
-          "alt": "Digital food thermometer sticking out from steak reading 165°F",
-          "height":"150px",
-          "width":""
+          ],
+          "id": "food-safety--subsection-2"
         },
         {
-          "type": "paragraph",
-          "text": "Use a thermometer when cooking risky foods. Color, firmness, and steam are not reliable safety checks."
-        }
-        ]
-      },
-      {
-        "type": "subsection",
-        "title": "",
-        "content": [
+          "type": "subsection",
+          "title": "",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/internal-temp.png",
+              "alt": "Digital food thermometer sticking out from steak reading 165°F",
+              "height": "150px",
+              "width": ""
+            },
+            {
+              "type": "paragraph",
+              "text": "Use a thermometer when cooking risky foods. Color, firmness, and steam are not reliable safety checks."
+            }
+          ],
+          "id": "food-safety--subsection-3"
+        },
+        {
+          "type": "subsection",
+          "title": "",
+          "content": [
             {
               "type": "image",
               "src": "assets/images/perishables.png",
               "alt": "Cooler with raw meat stored below ready-to-eat foods",
-              "height":"150px",
-              "width":""
+              "height": "150px",
+              "width": ""
             },
             {
               "type": "paragraph",
               "text": "Keep perishable foods cold before cooking and do not let cooked leftovers sit around camp."
-            }  
-          ]
-      }
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Foodborne Illness: What You’re Trying to Prevent",
-    "content": "Foodborne illness can come from bacteria, viruses, parasites, or toxins. In camp cooking, the biggest risks usually come from undercooked meat or eggs, dirty hands, contaminated water, poor cooler control, and cross-contamination from raw foods."
-  },
-  {
-    "type": "table",
-    "headers": ["Risk Source", "Common Problem", "Outdoor Example"],
-    "rows": [
-      ["Raw poultry", "Salmonella / Campylobacter risk", "Chicken juices leak onto tortillas or utensils"],
-      ["Ground meat", "E. coli / Salmonella risk", "Burger or sausage cooked by color instead of temperature"],
-      ["Eggs", "Salmonella risk", "Egg mixture held warm too long before cooking"],
-      ["Unwashed produce", "Soil or handling contamination", "Vegetables chopped on dirty surface or not rinsed before trip"],
-      ["Ready-to-eat foods", "Contaminated after cooking", "Cooked rice handled with hands used for raw meat"],
-      ["Leftovers", "Bacteria growth during cooling", "Dinner kept warm in pot and eaten hours later"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "You cannot reliably see, smell, or taste unsafe bacteria. Food can look normal and still make you sick."
-  },
-  {
-    "type": "section",
-    "heading": "Handwashing in the Field",
-    "content": "Hand sanitizer helps, but it is not a full replacement for washing when hands are greasy, visibly dirty, or contaminated with raw food residue. Best practice is soap, clean water, and friction for at least 20 seconds. If water is limited, use a small squeeze bottle or gravity bag as a handwash station."
-  },
-  {
-    "type": "table",
-    "headers": ["Situation", "Best Action", "Notes"],
-    "rows": [
-      ["Before cooking or eating", "Wash with soap + water", "Sanitizer is backup, not ideal for grime"],
-      ["After raw meat/eggs", "Wash with soap + water", "Do this before touching anything else"],
-      ["After bathroom use", "Wash with soap + water", "Most important hygiene moment"],
-      ["Hands visibly dirty", "Wash first, then sanitize if desired", "Sanitizer works poorly through dirt/grease"],
-      ["No good water access", "Use sanitizer temporarily", "Wash properly at first opportunity"]
-    ]
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Carry a small bottle of biodegradable soap",
-      "Wash at least 200 ft / 60 m from natural water sources",
-      "Use treated or clean water for handwashing when food contact follows",
-      "Scrub palms, backs of hands, fingertips, nails, and between fingers",
-      "Dry with a clean bandana, towel, or air dry",
-      "Use sanitizer after washing if extra risk is present"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Cross-Contamination Control",
-    "content": "Cross-contamination happens when germs from raw foods move to ready-to-eat foods. Outdoors, this usually happens through hands, knives, cutting boards, pot lids, spoons, bags, or raw meat packaging. The safest system is to avoid raw meat entirely on longer trips, but if you use it, treat everything it touches as contaminated until washed."
-  },
-  {
-    "type": "table",
-    "headers": ["Risk", "Bad Setup", "Safer Setup"],
-    "rows": [
-      ["Raw meat juices", "Meat bag loose in food bag", "Double bagged, stored low, separate from ready-to-eat foods"],
-      ["Shared knife", "Knife cuts chicken, then cheese", "Prep ready-to-eat foods first, raw foods last"],
-      ["Shared cutting board", "Same board for meat and wraps", "Use separate surface or disposable barrier"],
-      ["Dirty hands", "Handle raw food, then spice bags", "Wash hands before touching shared items"],
-      ["Marinade reuse", "Raw marinade poured on cooked food", "Discard raw marinade unless boiled thoroughly"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Prep order matters: ready-to-eat foods first, raw meat last. That one habit prevents a lot of camp kitchen problems."
-  },
-  {
-    "type": "section",
-    "heading": "Cook Temperatures",
-    "content": "When cooking meat, poultry, fish, eggs, or leftovers outdoors, use a food thermometer if safety matters. Camp stoves create hot spots, uneven pans, and wind-driven heat loss, so visual cues are less reliable than they are at home."
-  },
-  {
-    "type": "table",
-    "headers": ["Food", "Minimum Internal Temp", "Notes"],
-    "rows": [
-      ["Poultry / chicken / turkey", "165°F / 74°C", "Includes ground poultry"],
-      ["Ground beef / pork / lamb", "160°F / 71°C", "Ground meat needs higher temp than whole cuts"],
-      ["Whole cuts of beef / pork / lamb", "145°F / 63°C + 3 min rest", "Steaks, chops, roasts"],
-      ["Fish / seafood", "145°F / 63°C", "Should be opaque and flaky, but temp is safer"],
-      ["Egg dishes", "160°F / 71°C", "Frittatas, scrambles, egg-heavy meals"],
-      ["Leftovers / reheated food", "165°F / 74°C", "Reheat fully, not just warm"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Holding Temps and the Danger Zone",
-    "content": "Perishable food should not sit in the danger zone for long. Keep cold food at or below 40°F / 4°C and hot food at or above 140°F / 60°C. If food has been sitting between those temperatures for more than 2 hours, throw it out. If the weather is above 90°F / 32°C, the limit drops to 1 hour."
-  },
-  {
-    "type": "table",
-    "headers": ["Temperature Situation", "Safe Practice", "Field Meaning"],
-    "rows": [
-      ["Cold holding", "≤40°F / 4°C", "Cooler food must stay truly cold"],
-      ["Hot holding", "≥140°F / 60°C", "Hot food must stay hot, not lukewarm"],
-      ["Room/outdoor temp", "Max 2 hours", "Do not graze from cooked food all evening"],
-      [">90°F / 32°C weather", "Max 1 hour", "Hot days shorten the safe window"],
-      ["Reheating leftovers", "165°F / 74°C", "Warm is not enough"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "A pot cozy helps finish cooking and save fuel, but it is not a refrigerator or long-term hot holder. Do not use it to keep risky food warm for hours."
-  },
-  {
-    "type": "section",
-    "heading": "Coolers and Perishable Foods",
-    "content": "Coolers can make first-day meals safer and better, but only if they stay cold. Pack raw meat frozen when possible, keep it sealed, and store it where leaking juices cannot reach other foods. Open the cooler as little as possible and use a thermometer if the trip depends on perishables."
-  },
-  {
-    "type": "table",
-    "headers": ["Cooler Practice", "Why It Matters"],
-    "rows": [
-      ["Pre-chill cooler before packing", "Ice lasts longer"],
-      ["Pack raw meat frozen", "Extends cold holding time"],
-      ["Use block ice or frozen bottles", "Melts slower than loose ice"],
-      ["Keep raw meat double-bagged", "Prevents juice leaks"],
-      ["Store ready-to-eat foods above raw items", "Reduces cross-contamination risk"],
-      ["Limit opening", "Maintains safe temperature longer"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Outdoor Water Safety for Cooking",
-    "content": "Unsafe water can contaminate meals, drink mixes, utensils, and hands. Treat backcountry water before drinking or using it in no-cook foods. Boiling works well for cooked meals, but cold-soak meals need treated water from the start because they never reach a kill temperature."
-  },
-  {
-    "type": "grid",
-    "columns": 2,
-    "items": [
-      {
-        "type": "section",
-        "heading": "Cooked Meals",
-        "content": "If the water reaches a full boil as part of cooking, that heating step helps control waterborne pathogens."
-      },
-      {
-        "type": "section",
-        "heading": "Cold-Soak Meals",
-        "content": "Use filtered, purified, or otherwise treated water before soaking. Cold soaking does not make unsafe water safe."
-      }
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Raw Meat Outdoors",
-    "content": "Raw meat is manageable on short trips, especially first-night meals, but it raises the stakes. Keep it cold, sealed, and separate. Cook it fully, wash everything it touches, and avoid using the same prep area for wraps, cheese, bread, or other ready-to-eat foods."
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Use raw meat early in the trip",
-      "Keep meat frozen or deeply chilled before cooking",
-      "Double-bag raw meat and marinades",
-      "Pack raw meat below ready-to-eat foods",
-      "Use a dedicated utensil or clean thoroughly after contact",
-      "Cook to safe internal temperature",
-      "Dispose of packaging securely and control odors"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Eggs, Dairy, and Soft Foods",
-    "content": "Eggs, dairy, soft cheeses, cooked grains, cooked potatoes, and moist leftovers all need more care than dry foods. They support bacterial growth more easily once warm. Powdered eggs, hard cheese, shelf-stable packets, and dehydrated ingredients are usually safer and easier for multi-day trips than fresh refrigerated versions."
-  },
-  {
-    "type": "table",
-    "headers": ["Food", "Risk Level Outdoors", "Safer Approach"],
-    "rows": [
-      ["Fresh eggs", "Moderate–high", "Use early, keep cool, cook to 160°F / 71°C in dishes"],
-      ["Powdered eggs", "Lower", "Keep dry, rehydrate only before cooking"],
-      ["Soft cheese", "Higher", "Use early and keep cold"],
-      ["Hard cheese", "Lower", "Better short-term trail option"],
-      ["Cooked rice/pasta", "Higher after cooking", "Eat promptly; avoid saving warm leftovers"],
-      ["Dehydrated meals", "Lower while dry", "Keep dry; hydrate only when ready"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Leftovers and Batch Cooking",
-    "content": "Leftovers are harder to manage outdoors because cooling is slow and refrigeration may not exist. Cook only what you plan to eat unless you can cool and store food safely. Rice, pasta, meat, eggs, and dairy-heavy meals should not sit around camp as casual leftovers."
-  },
-  {
-    "type": "table",
-    "headers": ["Leftover Situation", "Safe Choice"],
-    "rows": [
-      ["No refrigeration", "Do not save perishable leftovers"],
-      ["Food sat out over 2 hours", "Discard"],
-      ["Food sat out over 1 hour above 90°F / 32°C", "Discard"],
-      ["Reheating next meal", "Heat to 165°F / 74°C"],
-      ["Dry leftovers like crackers or plain tortillas", "Store if clean and dry"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Dishwashing Without a Sink",
-    "content": "Dirty cookware can spread germs and attract animals. Scrape food residue first, wash away from water sources, strain food particles, and pack out solids. A small amount of soap, hot water when available, and a dedicated scrubber make cleanup safer and easier."
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Eat or scrape all food residue before washing",
-      "Wash at least 200 ft / 60 m from lakes, streams, and camp water sources",
-      "Use a small amount of soap only when needed",
-      "Strain wastewater if food particles remain",
-      "Pack out strained solids",
-      "Dry cookware before packing when possible",
-      "Store smelly cookware with food overnight if residue remains"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "No-Cook and Cold-Soak Safety",
-    "content": "Cold-soak meals avoid stove risk but remove the cooking step that would normally reduce pathogens. Use treated water, clean containers, and dry ingredients that have been stored properly. Do not cold soak perishable foods for long periods in warm weather."
-  },
-  {
-    "type": "table",
-    "headers": ["Cold-Soak Risk", "Prevention"],
-    "rows": [
-      ["Unsafe water", "Treat water before adding it"],
-      ["Dirty soak jar", "Wash or rinse before use; keep lid threads clean"],
-      ["Long warm soak", "Start closer to mealtime in hot weather"],
-      ["Dairy/protein powders clumping", "Mix early and consume promptly"],
-      ["Leftover soaked food", "Do not save without refrigeration"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "High-Risk People",
-    "content": "Food safety margins matter more for children, older adults, pregnant people, and anyone with a weakened immune system. For higher-risk groups, avoid undercooked eggs, raw or undercooked meat, unpasteurized foods, questionable leftovers, and loosely controlled cooler foods."
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "When in doubt, throw it out. On trail, the cost of losing a meal is usually smaller than the cost of getting sick miles from help."
-  },
-  {
-    "type": "section",
-    "heading": "A Simple Camp Food Safety Flow",
-    "content": "Before cooking, decide what is raw, what is ready-to-eat, what needs a thermometer, and what must stay cold. During cooking, keep raw items contained and cook risky foods fully. After eating, clean gear, pack out waste, and do not save perishable leftovers unless you can keep them cold."
-  },
-  {
-    "type": "grid",
-    "columns": 3,
-    "items": [
-      {
-        "type": "section",
-        "heading": "Before",
-        "content": "Wash hands, separate raw foods, confirm water safety, set up clean prep area, and keep perishables cold."
-      },
-      {
-        "type": "section",
-        "heading": "During",
-        "content": "Cook to temperature, avoid touching ready-to-eat foods after raw foods, and keep utensils separated."
-      },
-      {
-        "type": "section",
-        "heading": "After",
-        "content": "Eat promptly, discard unsafe leftovers, wash cookware, pack out waste, and secure all smellables."
-      }
-    ]
-  },
-  {
-    "type": "quote",
-    "text": "Outdoor food safety is not about being paranoid. It is about building a system where the easy choice is also the safe one."
-  }
-]
+            }
+          ],
+          "id": "food-safety--subsection-4"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Foodborne Illness: What You’re Trying to Prevent",
+      "content": "Foodborne illness can come from bacteria, viruses, parasites, or toxins. In camp cooking, the biggest risks usually come from undercooked meat or eggs, dirty hands, contaminated water, poor cooler control, and cross-contamination from raw foods.",
+      "id": "food-safety--foodborne-illness-what-youre-trying-to-prevent"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Risk Source",
+        "Common Problem",
+        "Outdoor Example"
+      ],
+      "rows": [
+        [
+          "Raw poultry",
+          "Salmonella / Campylobacter risk",
+          "Chicken juices leak onto tortillas or utensils"
+        ],
+        [
+          "Ground meat",
+          "E. coli / Salmonella risk",
+          "Burger or sausage cooked by color instead of temperature"
+        ],
+        [
+          "Eggs",
+          "Salmonella risk",
+          "Egg mixture held warm too long before cooking"
+        ],
+        [
+          "Unwashed produce",
+          "Soil or handling contamination",
+          "Vegetables chopped on dirty surface or not rinsed before trip"
+        ],
+        [
+          "Ready-to-eat foods",
+          "Contaminated after cooking",
+          "Cooked rice handled with hands used for raw meat"
+        ],
+        [
+          "Leftovers",
+          "Bacteria growth during cooling",
+          "Dinner kept warm in pot and eaten hours later"
+        ]
+      ],
+      "id": "food-safety--table-1"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "You cannot reliably see, smell, or taste unsafe bacteria. Food can look normal and still make you sick.",
+      "id": "food-safety--callout-warning-1"
+    },
+    {
+      "type": "section",
+      "heading": "Handwashing in the Field",
+      "content": "Hand sanitizer helps, but it is not a full replacement for washing when hands are greasy, visibly dirty, or contaminated with raw food residue. Best practice is soap, clean water, and friction for at least 20 seconds. If water is limited, use a small squeeze bottle or gravity bag as a handwash station.",
+      "id": "food-safety--handwashing-in-the-field"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Situation",
+        "Best Action",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Before cooking or eating",
+          "Wash with soap + water",
+          "Sanitizer is backup, not ideal for grime"
+        ],
+        [
+          "After raw meat/eggs",
+          "Wash with soap + water",
+          "Do this before touching anything else"
+        ],
+        [
+          "After bathroom use",
+          "Wash with soap + water",
+          "Most important hygiene moment"
+        ],
+        [
+          "Hands visibly dirty",
+          "Wash first, then sanitize if desired",
+          "Sanitizer works poorly through dirt/grease"
+        ],
+        [
+          "No good water access",
+          "Use sanitizer temporarily",
+          "Wash properly at first opportunity"
+        ]
+      ],
+      "id": "food-safety--table-2"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Carry a small bottle of biodegradable soap",
+        "Wash at least 200 ft / 60 m from natural water sources",
+        "Use treated or clean water for handwashing when food contact follows",
+        "Scrub palms, backs of hands, fingertips, nails, and between fingers",
+        "Dry with a clean bandana, towel, or air dry",
+        "Use sanitizer after washing if extra risk is present"
+      ],
+      "id": "food-safety--checklist-1"
+    },
+    {
+      "type": "section",
+      "heading": "Cross-Contamination Control",
+      "content": "Cross-contamination happens when germs from raw foods move to ready-to-eat foods. Outdoors, this usually happens through hands, knives, cutting boards, pot lids, spoons, bags, or raw meat packaging. The safest system is to avoid raw meat entirely on longer trips, but if you use it, treat everything it touches as contaminated until washed.",
+      "id": "food-safety--cross-contamination-control"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Risk",
+        "Bad Setup",
+        "Safer Setup"
+      ],
+      "rows": [
+        [
+          "Raw meat juices",
+          "Meat bag loose in food bag",
+          "Double bagged, stored low, separate from ready-to-eat foods"
+        ],
+        [
+          "Shared knife",
+          "Knife cuts chicken, then cheese",
+          "Prep ready-to-eat foods first, raw foods last"
+        ],
+        [
+          "Shared cutting board",
+          "Same board for meat and wraps",
+          "Use separate surface or disposable barrier"
+        ],
+        [
+          "Dirty hands",
+          "Handle raw food, then spice bags",
+          "Wash hands before touching shared items"
+        ],
+        [
+          "Marinade reuse",
+          "Raw marinade poured on cooked food",
+          "Discard raw marinade unless boiled thoroughly"
+        ]
+      ],
+      "id": "food-safety--table-3"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "Prep order matters: ready-to-eat foods first, raw meat last. That one habit prevents a lot of camp kitchen problems.",
+      "id": "food-safety--callout-tip-1"
+    },
+    {
+      "type": "section",
+      "heading": "Cook Temperatures",
+      "content": "When cooking meat, poultry, fish, eggs, or leftovers outdoors, use a food thermometer if safety matters. Camp stoves create hot spots, uneven pans, and wind-driven heat loss, so visual cues are less reliable than they are at home.",
+      "id": "food-safety--cook-temperatures"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Minimum Internal Temp",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Poultry / chicken / turkey",
+          "165°F / 74°C",
+          "Includes ground poultry"
+        ],
+        [
+          "Ground beef / pork / lamb",
+          "160°F / 71°C",
+          "Ground meat needs higher temp than whole cuts"
+        ],
+        [
+          "Whole cuts of beef / pork / lamb",
+          "145°F / 63°C + 3 min rest",
+          "Steaks, chops, roasts"
+        ],
+        [
+          "Fish / seafood",
+          "145°F / 63°C",
+          "Should be opaque and flaky, but temp is safer"
+        ],
+        [
+          "Egg dishes",
+          "160°F / 71°C",
+          "Frittatas, scrambles, egg-heavy meals"
+        ],
+        [
+          "Leftovers / reheated food",
+          "165°F / 74°C",
+          "Reheat fully, not just warm"
+        ]
+      ],
+      "id": "food-safety--table-4"
+    },
+    {
+      "type": "section",
+      "heading": "Holding Temps and the Danger Zone",
+      "content": "Perishable food should not sit in the danger zone for long. Keep cold food at or below 40°F / 4°C and hot food at or above 140°F / 60°C. If food has been sitting between those temperatures for more than 2 hours, throw it out. If the weather is above 90°F / 32°C, the limit drops to 1 hour.",
+      "id": "food-safety--holding-temps-and-the-danger-zone"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Temperature Situation",
+        "Safe Practice",
+        "Field Meaning"
+      ],
+      "rows": [
+        [
+          "Cold holding",
+          "≤40°F / 4°C",
+          "Cooler food must stay truly cold"
+        ],
+        [
+          "Hot holding",
+          "≥140°F / 60°C",
+          "Hot food must stay hot, not lukewarm"
+        ],
+        [
+          "Room/outdoor temp",
+          "Max 2 hours",
+          "Do not graze from cooked food all evening"
+        ],
+        [
+          ">90°F / 32°C weather",
+          "Max 1 hour",
+          "Hot days shorten the safe window"
+        ],
+        [
+          "Reheating leftovers",
+          "165°F / 74°C",
+          "Warm is not enough"
+        ]
+      ],
+      "id": "food-safety--table-5"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "A pot cozy helps finish cooking and save fuel, but it is not a refrigerator or long-term hot holder. Do not use it to keep risky food warm for hours.",
+      "id": "food-safety--callout-warning-2"
+    },
+    {
+      "type": "section",
+      "heading": "Coolers and Perishable Foods",
+      "content": "Coolers can make first-day meals safer and better, but only if they stay cold. Pack raw meat frozen when possible, keep it sealed, and store it where leaking juices cannot reach other foods. Open the cooler as little as possible and use a thermometer if the trip depends on perishables.",
+      "id": "food-safety--coolers-and-perishable-foods"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Cooler Practice",
+        "Why It Matters"
+      ],
+      "rows": [
+        [
+          "Pre-chill cooler before packing",
+          "Ice lasts longer"
+        ],
+        [
+          "Pack raw meat frozen",
+          "Extends cold holding time"
+        ],
+        [
+          "Use block ice or frozen bottles",
+          "Melts slower than loose ice"
+        ],
+        [
+          "Keep raw meat double-bagged",
+          "Prevents juice leaks"
+        ],
+        [
+          "Store ready-to-eat foods above raw items",
+          "Reduces cross-contamination risk"
+        ],
+        [
+          "Limit opening",
+          "Maintains safe temperature longer"
+        ]
+      ],
+      "id": "food-safety--table-6"
+    },
+    {
+      "type": "section",
+      "heading": "Outdoor Water Safety for Cooking",
+      "content": "Unsafe water can contaminate meals, drink mixes, utensils, and hands. Treat backcountry water before drinking or using it in no-cook foods. Boiling works well for cooked meals, but cold-soak meals need treated water from the start because they never reach a kill temperature.",
+      "id": "food-safety--outdoor-water-safety-for-cooking"
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Cooked Meals",
+          "content": "If the water reaches a full boil as part of cooking, that heating step helps control waterborne pathogens.",
+          "id": "food-safety--cooked-meals"
+        },
+        {
+          "type": "section",
+          "heading": "Cold-Soak Meals",
+          "content": "Use filtered, purified, or otherwise treated water before soaking. Cold soaking does not make unsafe water safe.",
+          "id": "food-safety--cold-soak-meals"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Raw Meat Outdoors",
+      "content": "Raw meat is manageable on short trips, especially first-night meals, but it raises the stakes. Keep it cold, sealed, and separate. Cook it fully, wash everything it touches, and avoid using the same prep area for wraps, cheese, bread, or other ready-to-eat foods.",
+      "id": "food-safety--raw-meat-outdoors"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Use raw meat early in the trip",
+        "Keep meat frozen or deeply chilled before cooking",
+        "Double-bag raw meat and marinades",
+        "Pack raw meat below ready-to-eat foods",
+        "Use a dedicated utensil or clean thoroughly after contact",
+        "Cook to safe internal temperature",
+        "Dispose of packaging securely and control odors"
+      ],
+      "id": "food-safety--checklist-2"
+    },
+    {
+      "type": "section",
+      "heading": "Eggs, Dairy, and Soft Foods",
+      "content": "Eggs, dairy, soft cheeses, cooked grains, cooked potatoes, and moist leftovers all need more care than dry foods. They support bacterial growth more easily once warm. Powdered eggs, hard cheese, shelf-stable packets, and dehydrated ingredients are usually safer and easier for multi-day trips than fresh refrigerated versions.",
+      "id": "food-safety--eggs-dairy-and-soft-foods"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Risk Level Outdoors",
+        "Safer Approach"
+      ],
+      "rows": [
+        [
+          "Fresh eggs",
+          "Moderate–high",
+          "Use early, keep cool, cook to 160°F / 71°C in dishes"
+        ],
+        [
+          "Powdered eggs",
+          "Lower",
+          "Keep dry, rehydrate only before cooking"
+        ],
+        [
+          "Soft cheese",
+          "Higher",
+          "Use early and keep cold"
+        ],
+        [
+          "Hard cheese",
+          "Lower",
+          "Better short-term trail option"
+        ],
+        [
+          "Cooked rice/pasta",
+          "Higher after cooking",
+          "Eat promptly; avoid saving warm leftovers"
+        ],
+        [
+          "Dehydrated meals",
+          "Lower while dry",
+          "Keep dry; hydrate only when ready"
+        ]
+      ],
+      "id": "food-safety--table-7"
+    },
+    {
+      "type": "section",
+      "heading": "Leftovers and Batch Cooking",
+      "content": "Leftovers are harder to manage outdoors because cooling is slow and refrigeration may not exist. Cook only what you plan to eat unless you can cool and store food safely. Rice, pasta, meat, eggs, and dairy-heavy meals should not sit around camp as casual leftovers.",
+      "id": "food-safety--leftovers-and-batch-cooking"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Leftover Situation",
+        "Safe Choice"
+      ],
+      "rows": [
+        [
+          "No refrigeration",
+          "Do not save perishable leftovers"
+        ],
+        [
+          "Food sat out over 2 hours",
+          "Discard"
+        ],
+        [
+          "Food sat out over 1 hour above 90°F / 32°C",
+          "Discard"
+        ],
+        [
+          "Reheating next meal",
+          "Heat to 165°F / 74°C"
+        ],
+        [
+          "Dry leftovers like crackers or plain tortillas",
+          "Store if clean and dry"
+        ]
+      ],
+      "id": "food-safety--table-8"
+    },
+    {
+      "type": "section",
+      "heading": "Dishwashing Without a Sink",
+      "content": "Dirty cookware can spread germs and attract animals. Scrape food residue first, wash away from water sources, strain food particles, and pack out solids. A small amount of soap, hot water when available, and a dedicated scrubber make cleanup safer and easier.",
+      "id": "food-safety--dishwashing-without-a-sink"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Eat or scrape all food residue before washing",
+        "Wash at least 200 ft / 60 m from lakes, streams, and camp water sources",
+        "Use a small amount of soap only when needed",
+        "Strain wastewater if food particles remain",
+        "Pack out strained solids",
+        "Dry cookware before packing when possible",
+        "Store smelly cookware with food overnight if residue remains"
+      ],
+      "id": "food-safety--checklist-3"
+    },
+    {
+      "type": "section",
+      "heading": "No-Cook and Cold-Soak Safety",
+      "content": "Cold-soak meals avoid stove risk but remove the cooking step that would normally reduce pathogens. Use treated water, clean containers, and dry ingredients that have been stored properly. Do not cold soak perishable foods for long periods in warm weather.",
+      "id": "food-safety--no-cook-and-cold-soak-safety"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Cold-Soak Risk",
+        "Prevention"
+      ],
+      "rows": [
+        [
+          "Unsafe water",
+          "Treat water before adding it"
+        ],
+        [
+          "Dirty soak jar",
+          "Wash or rinse before use; keep lid threads clean"
+        ],
+        [
+          "Long warm soak",
+          "Start closer to mealtime in hot weather"
+        ],
+        [
+          "Dairy/protein powders clumping",
+          "Mix early and consume promptly"
+        ],
+        [
+          "Leftover soaked food",
+          "Do not save without refrigeration"
+        ]
+      ],
+      "id": "food-safety--table-9"
+    },
+    {
+      "type": "section",
+      "heading": "High-Risk People",
+      "content": "Food safety margins matter more for children, older adults, pregnant people, and anyone with a weakened immune system. For higher-risk groups, avoid undercooked eggs, raw or undercooked meat, unpasteurized foods, questionable leftovers, and loosely controlled cooler foods.",
+      "id": "food-safety--high-risk-people"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "When in doubt, throw it out. On trail, the cost of losing a meal is usually smaller than the cost of getting sick miles from help.",
+      "id": "food-safety--callout-warning-3"
+    },
+    {
+      "type": "section",
+      "heading": "A Simple Camp Food Safety Flow",
+      "content": "Before cooking, decide what is raw, what is ready-to-eat, what needs a thermometer, and what must stay cold. During cooking, keep raw items contained and cook risky foods fully. After eating, clean gear, pack out waste, and do not save perishable leftovers unless you can keep them cold.",
+      "id": "food-safety--a-simple-camp-food-safety-flow"
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Before",
+          "content": "Wash hands, separate raw foods, confirm water safety, set up clean prep area, and keep perishables cold.",
+          "id": "food-safety--before"
+        },
+        {
+          "type": "section",
+          "heading": "During",
+          "content": "Cook to temperature, avoid touching ready-to-eat foods after raw foods, and keep utensils separated.",
+          "id": "food-safety--during"
+        },
+        {
+          "type": "section",
+          "heading": "After",
+          "content": "Eat promptly, discard unsafe leftovers, wash cookware, pack out waste, and secure all smellables.",
+          "id": "food-safety--after"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Outdoor food safety is not about being paranoid. It is about building a system where the easy choice is also the safe one.",
+      "id": "food-safety--quote-1"
+    }
+  ],
+  "id": "food-safety"
 }

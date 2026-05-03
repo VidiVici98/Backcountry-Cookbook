@@ -14,24 +14,55 @@
     {
       "type": "section",
       "heading": "Core Tradeoff Categories",
-      "content": "Most decisions fall into a few key categories. Knowing how they interact helps you avoid inefficient or mismatched systems."
+      "content": "Most decisions fall into a few key categories. Knowing how they interact helps you avoid inefficient or mismatched systems.",
+      "id": "logistics--core-tradeoff-categories"
     },
     {
       "type": "table",
-      "headers": ["Factor", "Lightweight Focus", "Performance Focus"],
+      "headers": [
+        "Factor",
+        "Lightweight Focus",
+        "Performance Focus"
+      ],
       "rows": [
-        ["Fuel Weight", "Minimal fuel, highly efficient methods", "Higher fuel usage for cooking flexibility"],
-        ["Meal Variety", "Limited (boil-only, cold soak)", "Wide range (frying, simmering, baking)"],
-        ["Prep Time", "Very fast, minimal steps", "Longer prep and active cooking"],
-        ["Gear Weight", "Minimal gear (pot + stove or less)", "Additional cookware (pan, lid, utensils)"],
-        ["Reliability", "Fewer failure points", "More components = more potential issues"],
-        ["Morale Impact", "Functional but repetitive meals", "Higher morale from varied, hot food"]
-      ]
+        [
+          "Fuel Weight",
+          "Minimal fuel, highly efficient methods",
+          "Higher fuel usage for cooking flexibility"
+        ],
+        [
+          "Meal Variety",
+          "Limited (boil-only, cold soak)",
+          "Wide range (frying, simmering, baking)"
+        ],
+        [
+          "Prep Time",
+          "Very fast, minimal steps",
+          "Longer prep and active cooking"
+        ],
+        [
+          "Gear Weight",
+          "Minimal gear (pot + stove or less)",
+          "Additional cookware (pan, lid, utensils)"
+        ],
+        [
+          "Reliability",
+          "Fewer failure points",
+          "More components = more potential issues"
+        ],
+        [
+          "Morale Impact",
+          "Functional but repetitive meals",
+          "Higher morale from varied, hot food"
+        ]
+      ],
+      "id": "logistics--table-1"
     },
     {
       "type": "section",
       "heading": "Fuel Efficiency vs Capability",
-      "content": "Fuel efficiency improves when heat is controlled and contained. Simple boiling systems waste less fuel than frying or simmering, which require sustained heat and greater attention."
+      "content": "Fuel efficiency improves when heat is controlled and contained. Simple boiling systems waste less fuel than frying or simmering, which require sustained heat and greater attention.",
+      "id": "logistics--fuel-efficiency-vs-capability"
     },
     {
       "type": "list",
@@ -41,96 +72,181 @@
         "Frying consumes the most fuel due to sustained high heat",
         "Wind exposure can double fuel consumption if unmanaged",
         "Lids and wind barriers dramatically improve efficiency"
-      ]
+      ],
+      "id": "logistics--list-1"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The fastest way to reduce fuel weight is not a better stove—it’s choosing meals that require less cooking."
+      "text": "The fastest way to reduce fuel weight is not a better stove—it’s choosing meals that require less cooking.",
+      "id": "logistics--callout-tip-1"
     },
     {
       "type": "section",
       "heading": "Save Fuel With An Insulated Pot Cozy",
-      "content": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This saves fuel, reduces scorching, and makes many trail meals easier to manage."
+      "content": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This saves fuel, reduces scorching, and makes many trail meals easier to manage.",
+      "id": "logistics--save-fuel-with-an-insulated-pot-cozy"
     },
     {
       "type": "grid",
       "columns": "2",
       "items": [
-    {
-      "type": "paragraph",
-      "text": "Most dehydrated or quick-cook meals do not need constant heat. They need hot water plus time. A cozy slows heat loss so rice, pasta, potatoes, couscous, ramen, dehydrated sauces, and freezer-bag meals can finish softening without burning fuel. A cozy saves the most fuel on foods that normally require simmering. Instead of burning fuel for the full cook time, you use the stove only to reach boiling temperature, then let insulation finish the work."
+        {
+          "type": "paragraph",
+          "text": "Most dehydrated or quick-cook meals do not need constant heat. They need hot water plus time. A cozy slows heat loss so rice, pasta, potatoes, couscous, ramen, dehydrated sauces, and freezer-bag meals can finish softening without burning fuel. A cozy saves the most fuel on foods that normally require simmering. Instead of burning fuel for the full cook time, you use the stove only to reach boiling temperature, then let insulation finish the work."
+        },
+        {
+          "type": "image",
+          "src": "assets/images/insulated-pouch.png",
+          "alt": "",
+          "height": "",
+          "width": "250px"
+        }
+      ]
     },
-    {
-      "type": "image",
-      "src": "assets/images/insulated-pouch.png",
-      "alt": "",
-      "height": "",
-      "width": "250px"
-    }
-  ]
-},
     {
       "type": "section",
       "heading": "How to Use a Cozy",
-      "content": "Bring water or the meal to a boil, stir thoroughly, turn the stove off, then immediately insulate. Do not keep the cozy on while the stove is burning. Let the food sit covered for the full hydration time, then stir and check texture before eating."
+      "content": "Bring water or the meal to a boil, stir thoroughly, turn the stove off, then immediately insulate. Do not keep the cozy on while the stove is burning. Let the food sit covered for the full hydration time, then stir and check texture before eating.",
+      "id": "logistics--how-to-use-a-cozy"
     },
     {
       "type": "table",
-      "headers": ["Meal Type", "Stove Time", "Cozy Time", "Notes"],
+      "headers": [
+        "Meal Type",
+        "Stove Time",
+        "Cozy Time",
+        "Notes"
+      ],
       "rows": [
-        ["Instant rice", "Boil water only", "5–10 min", "Very reliable"],
-        ["Couscous", "Boil water only", "5 min", "One of the best cozy meals"],
-        ["Instant potatoes", "Boil water only", "2–5 min", "Stir before sealing"],
-        ["Ramen", "1–2 min boil", "5–8 min", "Better texture than cold soak"],
-        ["Small pasta", "3–5 min boil", "8–12 min", "Works best with tiny shapes"],
-        ["Dehydrated meals", "Boil water only", "10–20 min", "Stir halfway if possible"],
-        ["Regular rice", "5–7 min simmer", "10–15 min", "Saves fuel but needs patience"]
-      ]
+        [
+          "Instant rice",
+          "Boil water only",
+          "5–10 min",
+          "Very reliable"
+        ],
+        [
+          "Couscous",
+          "Boil water only",
+          "5 min",
+          "One of the best cozy meals"
+        ],
+        [
+          "Instant potatoes",
+          "Boil water only",
+          "2–5 min",
+          "Stir before sealing"
+        ],
+        [
+          "Ramen",
+          "1–2 min boil",
+          "5–8 min",
+          "Better texture than cold soak"
+        ],
+        [
+          "Small pasta",
+          "3–5 min boil",
+          "8–12 min",
+          "Works best with tiny shapes"
+        ],
+        [
+          "Dehydrated meals",
+          "Boil water only",
+          "10–20 min",
+          "Stir halfway if possible"
+        ],
+        [
+          "Regular rice",
+          "5–7 min simmer",
+          "10–15 min",
+          "Saves fuel but needs patience"
+        ]
+      ],
+      "id": "logistics--table-2"
     },
-  
-  {
-    "type": "list",
-    "variant": "compact",
-    "heading": "Basic Method",
-    "items": [
-      "Boil water or bring meal to a brief simmer",
-      "Stir well before insulating",
-      "Remove pot from flame",
-      "Place pot or bag inside cozy",
-      "Cover the top completely",
-      "Wait 5–20 minutes depending on food",
-      "Stir, check texture, and add small amounts of water if needed"
-    ]
-  },
-  {
-    "type": "table",
-    "headers": ["Cooking Style", "Typical Fuel Use", "Best For"],
-    "rows": [
-      ["Full simmer", "Highest", "Foods needing active reduction or browning"],
-      ["Boil + cozy", "Low", "Dehydrated meals, rice, couscous, noodles"],
-      ["Boil water only", "Lowest hot method", "Instant foods and freezer-bag meals"],
-      ["Cold soak", "None", "Meals designed for no heat"]
-    ]
-  },
-  {
+    {
+      "type": "list",
+      "variant": "compact",
+      "heading": "Basic Method",
+      "items": [
+        "Boil water or bring meal to a brief simmer",
+        "Stir well before insulating",
+        "Remove pot from flame",
+        "Place pot or bag inside cozy",
+        "Cover the top completely",
+        "Wait 5–20 minutes depending on food",
+        "Stir, check texture, and add small amounts of water if needed"
+      ],
+      "id": "logistics--list-2"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Cooking Style",
+        "Typical Fuel Use",
+        "Best For"
+      ],
+      "rows": [
+        [
+          "Full simmer",
+          "Highest",
+          "Foods needing active reduction or browning"
+        ],
+        [
+          "Boil + cozy",
+          "Low",
+          "Dehydrated meals, rice, couscous, noodles"
+        ],
+        [
+          "Boil water only",
+          "Lowest hot method",
+          "Instant foods and freezer-bag meals"
+        ],
+        [
+          "Cold soak",
+          "None",
+          "Meals designed for no heat"
+        ]
+      ],
+      "id": "logistics--table-3"
+    },
+    {
       "type": "section",
       "heading": "Best Insulative Materials",
-      "content": "Reflective insulation, closed-cell foam, or insulated mailer material all work. The goal is trapped air plus a heat-reflective layer. Avoid materials that melt easily against a hot pot, and never put a cozy near active flame."
+      "content": "Reflective insulation, closed-cell foam, or insulated mailer material all work. The goal is trapped air plus a heat-reflective layer. Avoid materials that melt easily against a hot pot, and never put a cozy near active flame.",
+      "id": "logistics--best-insulative-materials"
     },
     {
       "type": "table",
-      "headers": ["Material", "Strengths", "Limitations"],
+      "headers": [
+        "Material",
+        "Strengths",
+        "Limitations"
+      ],
       "rows": [
-                ["Reflective bubble insulation", "Light, easy to tape, good insulation", "Can melt if overheated"],
-                ["Closed-cell foam", "Durable, good insulation", "Bulkier, less heat reflective"],
-                ["Insulated food mailer", "Cheap/free, easy to cut", "Less durable"]
-              ]
+        [
+          "Reflective bubble insulation",
+          "Light, easy to tape, good insulation",
+          "Can melt if overheated"
+        ],
+        [
+          "Closed-cell foam",
+          "Durable, good insulation",
+          "Bulkier, less heat reflective"
+        ],
+        [
+          "Insulated food mailer",
+          "Cheap/free, easy to cut",
+          "Less durable"
+        ]
+      ],
+      "id": "logistics--table-4"
     },
     {
       "type": "section",
       "heading": "Making Your Own Pot Cozy",
-      "content": "Build the cozy to fit the pot with a small amount of clearance. It should slide on easily but not leave large air gaps. Leave the handles accessible or cut small notches so the cozy does not interfere with lifting the pot."
+      "content": "Build the cozy to fit the pot with a small amount of clearance. It should slide on easily but not leave large air gaps. Leave the handles accessible or cut small notches so the cozy does not interfere with lifting the pot.",
+      "id": "logistics--making-your-own-pot-cozy"
     },
     {
       "type": "image",
@@ -141,14 +257,17 @@
     },
     {
       "type": "checklist",
-      "items": ["Start by measuring the height and circumfrance of your pot, then mark out the dimension for the cozy's sidewall on your choosen insulator.",
-                "Place your pot on your material and trace around it with a marker for the base of the cozy"
-              ]
+      "items": [
+        "Start by measuring the height and circumfrance of your pot, then mark out the dimension for the cozy's sidewall on your choosen insulator.",
+        "Place your pot on your material and trace around it with a marker for the base of the cozy"
+      ],
+      "id": "logistics--checklist-1"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "If you don't have access to a cloth tape measure, you can improvise with a shoelace."
+      "text": "If you don't have access to a cloth tape measure, you can improvise with a shoelace.",
+      "id": "logistics--callout-tip-2"
     },
     {
       "type": "image",
@@ -160,10 +279,11 @@
     {
       "type": "checklist",
       "items": [
-                "Cut out the base and sidewall of the cozy from your insulative material.",
-                "Wrap the sidewall around the pot and secure the ends together with a peice of tape.",
-                "Lastly, attatch the base to the sidewall and tape the seams."
-              ]
+        "Cut out the base and sidewall of the cozy from your insulative material.",
+        "Wrap the sidewall around the pot and secure the ends together with a peice of tape.",
+        "Lastly, attatch the base to the sidewall and tape the seams."
+      ],
+      "id": "logistics--checklist-2"
     },
     {
       "type": "image",
@@ -175,33 +295,38 @@
     {
       "type": "section",
       "heading": "Best Meals for Cozy Cooking",
-      "content": "The best cozy meals are thin, small, or already partially cooked. Large pasta, raw beans, thick stews, and foods that need browning are poor fits. A cozy finishes hydration; it does not replace real cooking for ingredients that need long heat exposure."
+      "content": "The best cozy meals are thin, small, or already partially cooked. Large pasta, raw beans, thick stews, and foods that need browning are poor fits. A cozy finishes hydration; it does not replace real cooking for ingredients that need long heat exposure.",
+      "id": "logistics--best-meals-for-cozy-cooking"
     },
     {
       "type": "grid",
       "columns": 2,
       "items": [
-          {
-            "type": "section",
-            "heading": "Works Well",
-            "content": "Instant rice, couscous, ramen, instant potatoes, dehydrated soups, freezer-bag meals, small pasta, oats, grits, and dehydrated sauces."
-          },
-          {
-            "type": "section",
-            "heading": "Works Poorly",
-            "content": "Large pasta, raw lentils or beans, foods needing browning, thick reductions, dense chunks, and anything that must be held at a boil for safety or texture."
-          }
-        ]
+        {
+          "type": "section",
+          "heading": "Works Well",
+          "content": "Instant rice, couscous, ramen, instant potatoes, dehydrated soups, freezer-bag meals, small pasta, oats, grits, and dehydrated sauces.",
+          "id": "logistics--works-well"
+        },
+        {
+          "type": "section",
+          "heading": "Works Poorly",
+          "content": "Large pasta, raw lentils or beans, foods needing browning, thick reductions, dense chunks, and anything that must be held at a boil for safety or texture.",
+          "id": "logistics--works-poorly"
+        }
+      ]
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Never use a cozy over active flame or on a hot burner. Remove the pot from heat first. Reflective insulation and tape can melt, shrink, or release fumes if overheated."
+      "text": "Never use a cozy over active flame or on a hot burner. Remove the pot from heat first. Reflective insulation and tape can melt, shrink, or release fumes if overheated.",
+      "id": "logistics--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Backpacking Stove Windscreens",
-      "content": "A windscreen improves fuel efficiency by keeping wind from stripping heat away from the stove and pot. Used correctly, it shortens boil times, saves fuel, and makes cooking more consistent. Used incorrectly, it can overheat fuel canisters or restrict airflow."
+      "content": "A windscreen improves fuel efficiency by keeping wind from stripping heat away from the stove and pot. Used correctly, it shortens boil times, saves fuel, and makes cooking more consistent. Used incorrectly, it can overheat fuel canisters or restrict airflow.",
+      "id": "logistics--backpacking-stove-windscreens"
     },
     {
       "type": "image",
@@ -213,148 +338,261 @@
     {
       "type": "section",
       "heading": "Why Windscreens Save Fuel",
-      "content": "Wind pushes flame and hot gases away from the pot before they transfer heat. A windscreen creates a calmer pocket around the stove so more heat reaches the cookware instead of being lost sideways."
+      "content": "Wind pushes flame and hot gases away from the pot before they transfer heat. A windscreen creates a calmer pocket around the stove so more heat reaches the cookware instead of being lost sideways.",
+      "id": "logistics--why-windscreens-save-fuel"
     },
     {
       "type": "table",
-      "headers": ["Condition", "Effect on Cooking", "Windscreen Benefit"],
+      "headers": [
+        "Condition",
+        "Effect on Cooking",
+        "Windscreen Benefit"
+      ],
       "rows": [
-          ["Calm air", "Normal boil time", "Small fuel savings"],
-          ["Light wind", "Longer boil, uneven flame", "Moderate savings"],
-          ["Steady wind", "Major heat loss", "Large savings"],
-          ["Gusts", "Flame instability", "More consistent cooking"]
+        [
+          "Calm air",
+          "Normal boil time",
+          "Small fuel savings"
+        ],
+        [
+          "Light wind",
+          "Longer boil, uneven flame",
+          "Moderate savings"
+        ],
+        [
+          "Steady wind",
+          "Major heat loss",
+          "Large savings"
+        ],
+        [
+          "Gusts",
+          "Flame instability",
+          "More consistent cooking"
         ]
+      ],
+      "id": "logistics--table-5"
     },
     {
       "type": "section",
       "heading": "Safe Clearance and Airflow",
-      "content": "A windscreen should block wind without trapping dangerous heat. Leave at least 2–3 cm of gap around the pot and stove for airflow, and keep the screen open enough that combustion stays clean. If the flame turns weak, yellow, or sooty, airflow is too restricted."
+      "content": "A windscreen should block wind without trapping dangerous heat. Leave at least 2–3 cm of gap around the pot and stove for airflow, and keep the screen open enough that combustion stays clean. If the flame turns weak, yellow, or sooty, airflow is too restricted.",
+      "id": "logistics--safe-clearance-and-airflow"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Do not fully wrap a canister stove with a tight windscreen. Trapped heat can overheat the fuel canister. Use a partial screen, keep the canister outside the shielded area when possible, and check canister temperature often."
+      "text": "Do not fully wrap a canister stove with a tight windscreen. Trapped heat can overheat the fuel canister. Use a partial screen, keep the canister outside the shielded area when possible, and check canister temperature often.",
+      "id": "logistics--callout-warning-2"
     },
     {
       "type": "section",
       "heading": "Making a Basic Foil Windscreen",
-      "content": "A simple windscreen can be made from heavy-duty aluminum foil, disposable oven liner, or thin flashing. It should be tall enough to block the burner area and reach partway up the pot, but not so tall that it traps all heat around the fuel source."
+      "content": "A simple windscreen can be made from heavy-duty aluminum foil, disposable oven liner, or thin flashing. It should be tall enough to block the burner area and reach partway up the pot, but not so tall that it traps all heat around the fuel source.",
+      "id": "logistics--making-a-basic-foil-windscreen"
     },
     {
       "type": "checklist",
       "items": [
-          "Cut foil or thin aluminum long enough to wrap around 2/3–3/4 of the pot",
-          "Height should reach from ground level to halfway up the pot",
-          "Punch small intake holes along the lower edge",
-          "Leave a 5–8 cm open gap for airflow and access",
-          "Round sharp corners and fold edges over for durability",
-          "Test at home before relying on it in the field"
-        ]
+        "Cut foil or thin aluminum long enough to wrap around 2/3–3/4 of the pot",
+        "Height should reach from ground level to halfway up the pot",
+        "Punch small intake holes along the lower edge",
+        "Leave a 5–8 cm open gap for airflow and access",
+        "Round sharp corners and fold edges over for durability",
+        "Test at home before relying on it in the field"
+      ],
+      "id": "logistics--checklist-3"
     },
     {
       "type": "table",
-      "headers": ["Dimension", "Target", "Reason"],
+      "headers": [
+        "Dimension",
+        "Target",
+        "Reason"
+      ],
       "rows": [
-          ["Coverage", "2/3–3/4 around stove", "Blocks wind without fully trapping heat"],
-          ["Pot gap", "2–3 cm", "Allows airflow and prevents overheating"],
-          ["Open side", "5–8 cm", "Ventilation and stove access"],
-          ["Bottom holes", "Every 3–5 cm", "Feeds combustion air"],
-          ["Height", "Burner to mid-pot", "Shields flame path"]
+        [
+          "Coverage",
+          "2/3–3/4 around stove",
+          "Blocks wind without fully trapping heat"
+        ],
+        [
+          "Pot gap",
+          "2–3 cm",
+          "Allows airflow and prevents overheating"
+        ],
+        [
+          "Open side",
+          "5–8 cm",
+          "Ventilation and stove access"
+        ],
+        [
+          "Bottom holes",
+          "Every 3–5 cm",
+          "Feeds combustion air"
+        ],
+        [
+          "Height",
+          "Burner to mid-pot",
+          "Shields flame path"
         ]
+      ],
+      "id": "logistics--table-6"
     },
     {
       "type": "section",
       "heading": "Using a Windscreen Correctly",
-      "content": "Set the screen on the windward side so it blocks incoming air while leaving an outlet on the downwind side. Keep the stove level, maintain airflow, and watch the flame. The goal is a steady blue flame under the pot, not a sealed cooking chamber."
+      "content": "Set the screen on the windward side so it blocks incoming air while leaving an outlet on the downwind side. Keep the stove level, maintain airflow, and watch the flame. The goal is a steady blue flame under the pot, not a sealed cooking chamber.",
+      "id": "logistics--using-a-windscreen-correctly"
     },
     {
       "type": "table",
-      "headers": ["Flame Behavior", "Meaning", "Adjustment"],
+      "headers": [
+        "Flame Behavior",
+        "Meaning",
+        "Adjustment"
+      ],
       "rows": [
-          ["Steady blue flame", "Good airflow", "No change"],
-          ["Flame pushed sideways", "Wind still reaching burner", "Rotate or tighten screen slightly"],
-          ["Yellow flame", "Poor airflow", "Open screen or add intake gap"],
-          ["Soot on pot", "Incomplete combustion", "Increase airflow"],
-          ["Canister getting warm", "Heat trapped", "Remove screen or widen gap immediately"]
+        [
+          "Steady blue flame",
+          "Good airflow",
+          "No change"
+        ],
+        [
+          "Flame pushed sideways",
+          "Wind still reaching burner",
+          "Rotate or tighten screen slightly"
+        ],
+        [
+          "Yellow flame",
+          "Poor airflow",
+          "Open screen or add intake gap"
+        ],
+        [
+          "Soot on pot",
+          "Incomplete combustion",
+          "Increase airflow"
+        ],
+        [
+          "Canister getting warm",
+          "Heat trapped",
+          "Remove screen or widen gap immediately"
         ]
+      ],
+      "id": "logistics--table-7"
     },
     {
       "type": "section",
       "heading": "Stove Type Matters",
-      "content": "Not all stoves use windscreens the same way. Alcohol and solid-fuel stoves benefit the most from close windscreens. Upright canister stoves require the most caution because the fuel canister sits close to the heat."
+      "content": "Not all stoves use windscreens the same way. Alcohol and solid-fuel stoves benefit the most from close windscreens. Upright canister stoves require the most caution because the fuel canister sits close to the heat.",
+      "id": "logistics--stove-type-matters"
     },
     {
       "type": "table",
-      "headers": ["Stove Type", "Windscreen Use", "Notes"],
+      "headers": [
+        "Stove Type",
+        "Windscreen Use",
+        "Notes"
+      ],
       "rows": [
-          ["Alcohol stove", "Close screen useful", "Needs wind protection for reliable boil"],
-          ["Solid fuel stove", "Close screen useful", "Improves weak flame performance"],
-          ["Remote canister stove", "Usually safe with care", "Canister sits away from burner"],
-          ["Upright canister stove", "Partial screen only", "Avoid trapping heat around canister"],
-          ["Integrated stove system", "Often built-in", "Extra screens may block airflow"]
+        [
+          "Alcohol stove",
+          "Close screen useful",
+          "Needs wind protection for reliable boil"
+        ],
+        [
+          "Solid fuel stove",
+          "Close screen useful",
+          "Improves weak flame performance"
+        ],
+        [
+          "Remote canister stove",
+          "Usually safe with care",
+          "Canister sits away from burner"
+        ],
+        [
+          "Upright canister stove",
+          "Partial screen only",
+          "Avoid trapping heat around canister"
+        ],
+        [
+          "Integrated stove system",
+          "Often built-in",
+          "Extra screens may block airflow"
         ]
+      ],
+      "id": "logistics--table-8"
     },
     {
       "type": "section",
       "heading": "Fuel Efficiency Habits",
-      "content": "A windscreen helps most when paired with good cooking habits. Use a lid, keep flame matched to pot size, avoid oversized flames licking up the sides, and remove the pot from heat as soon as boiling is reached if the meal can finish in a cozy."
+      "content": "A windscreen helps most when paired with good cooking habits. Use a lid, keep flame matched to pot size, avoid oversized flames licking up the sides, and remove the pot from heat as soon as boiling is reached if the meal can finish in a cozy.",
+      "id": "logistics--fuel-efficiency-habits"
     },
     {
       "type": "list",
       "variant": "compact",
       "items": [
-          "Use a lid whenever possible",
-          "Center the pot over the flame",
-          "Keep flame under the pot, not around the sides",
-          "Block wind before lighting the stove",
-          "Combine windscreen use with a pot cozy for maximum savings"
-        ]
+        "Use a lid whenever possible",
+        "Center the pot over the flame",
+        "Keep flame under the pot, not around the sides",
+        "Block wind before lighting the stove",
+        "Combine windscreen use with a pot cozy for maximum savings"
+      ],
+      "id": "logistics--list-3"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The best windscreen is not the tightest one—it is the one that blocks wind while still letting the stove breathe."
+      "text": "The best windscreen is not the tightest one—it is the one that blocks wind while still letting the stove breathe.",
+      "id": "logistics--callout-tip-3"
     },
     {
       "type": "section",
       "heading": "System Weight vs Total Carry Weight",
-      "content": "A heavier stove system can sometimes reduce total pack weight if it improves fuel efficiency over a long trip. Conversely, an ultralight setup may require carrying more fuel depending on usage."
+      "content": "A heavier stove system can sometimes reduce total pack weight if it improves fuel efficiency over a long trip. Conversely, an ultralight setup may require carrying more fuel depending on usage.",
+      "id": "logistics--system-weight-vs-total-carry-weight"
     },
     {
       "type": "grid",
       "columns": 2,
       "items": [
-          {
-            "type": "section",
-            "heading": "Short Trips (1–3 Days)",
-            "content": "Minimize setup and complexity. Fuel weight is low, so simplicity often wins over efficiency."
-          },
-          {
-            "type": "section",
-            "heading": "Long Trips (4+ Days)",
-            "content": "Efficiency becomes more important. Fuel savings compound over time and can outweigh heavier gear."
-          }
-        ]
+        {
+          "type": "section",
+          "heading": "Short Trips (1–3 Days)",
+          "content": "Minimize setup and complexity. Fuel weight is low, so simplicity often wins over efficiency.",
+          "id": "logistics--short-trips-13-days"
+        },
+        {
+          "type": "section",
+          "heading": "Long Trips (4+ Days)",
+          "content": "Efficiency becomes more important. Fuel savings compound over time and can outweigh heavier gear.",
+          "id": "logistics--long-trips-4-days"
+        }
+      ]
     },
     {
       "type": "section",
       "heading": "When to Prioritize Each Approach",
-      "content": "Choosing the right balance depends on your trip conditions and personal priorities."
+      "content": "Choosing the right balance depends on your trip conditions and personal priorities.",
+      "id": "logistics--when-to-prioritize-each-approach"
     },
     {
       "type": "checklist",
       "items": [
-          "Prioritize lightweight systems for fast-paced or high-mileage trips",
-          "Prioritize efficiency for long-duration or fuel-limited routes",
-          "Prioritize capability when cooking is part of the experience",
-          "Adjust based on weather, elevation, and wind exposure",
-          "Match your system to your least forgiving constraint"
-        ]
+        "Prioritize lightweight systems for fast-paced or high-mileage trips",
+        "Prioritize efficiency for long-duration or fuel-limited routes",
+        "Prioritize capability when cooking is part of the experience",
+        "Adjust based on weather, elevation, and wind exposure",
+        "Match your system to your least forgiving constraint"
+      ],
+      "id": "logistics--checklist-4"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem."
+      "text": "Inefficient systems don’t just waste fuel—they reduce margin for error. Running out of fuel in cold or wet conditions can quickly become a serious problem.",
+      "id": "logistics--callout-warning-3"
     }
-  ]
+  ],
+  "id": "logistics"
 }

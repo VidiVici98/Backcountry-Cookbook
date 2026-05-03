@@ -14,28 +14,56 @@
     {
       "type": "section",
       "heading": "The Core Tradeoffs",
-      "content": "Effective field cooking comes down to balancing competing priorities. You cannot maximize everything at once, so you must choose what matters most for your situation."
+      "content": "Effective field cooking comes down to balancing competing priorities. You cannot maximize everything at once, so you must choose what matters most for your situation.",
+      "id": "field-philosophy--the-core-tradeoffs"
     },
     {
       "type": "table",
-      "headers": ["Priority", "What It Gains", "What It Costs"],
+      "headers": [
+        "Priority",
+        "What It Gains",
+        "What It Costs"
+      ],
       "rows": [
-        ["Lightweight", "Faster movement, less fatigue", "Reduced food variety and comfort"],
-        ["Calorie Density", "Sustained energy output", "Often less fresh or appealing meals"],
-        ["Fuel Efficiency", "Longer cooking capability", "More planning and limited techniques"],
-        ["Speed", "Less downtime, simpler routine", "Less flavor and complexity"],
-        ["Morale", "Better mental state, enjoyment", "Extra weight, fuel, and prep time"]
-      ]
+        [
+          "Lightweight",
+          "Faster movement, less fatigue",
+          "Reduced food variety and comfort"
+        ],
+        [
+          "Calorie Density",
+          "Sustained energy output",
+          "Often less fresh or appealing meals"
+        ],
+        [
+          "Fuel Efficiency",
+          "Longer cooking capability",
+          "More planning and limited techniques"
+        ],
+        [
+          "Speed",
+          "Less downtime, simpler routine",
+          "Less flavor and complexity"
+        ],
+        [
+          "Morale",
+          "Better mental state, enjoyment",
+          "Extra weight, fuel, and prep time"
+        ]
+      ],
+      "id": "field-philosophy--table-1"
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "There is no universally “correct” setup—only what works best for your specific trip, environment, and personal tolerance for discomfort."
+      "text": "There is no universally “correct” setup—only what works best for your specific trip, environment, and personal tolerance for discomfort.",
+      "id": "field-philosophy--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Cook System Alignment",
-      "content": "Your stove, cookware, and recipes should all support the same philosophy. Mismatched systems create inefficiency and frustration."
+      "content": "Your stove, cookware, and recipes should all support the same philosophy. Mismatched systems create inefficiency and frustration.",
+      "id": "field-philosophy--cook-system-alignment"
     },
     {
       "type": "list",
@@ -45,12 +73,14 @@
         "Frying setups require additional fuel and stable cookware",
         "Cold meal strategies eliminate fuel but reduce variety",
         "Hybrid systems allow flexibility but increase complexity"
-      ]
+      ],
+      "id": "field-philosophy--list-1"
     },
     {
       "type": "section",
       "heading": "Adaptability",
-      "content": "Conditions change. Weather, fatigue, and unexpected delays all impact your ability to cook. Your system should be flexible enough to handle those shifts."
+      "content": "Conditions change. Weather, fatigue, and unexpected delays all impact your ability to cook. Your system should be flexible enough to handle those shifts.",
+      "id": "field-philosophy--adaptability"
     },
     {
       "type": "checklist",
@@ -60,11 +90,14 @@
         "Carry backup food that requires minimal preparation",
         "Adjust portion sizes based on exertion level",
         "Know when to simplify instead of pushing complexity"
-      ]
+      ],
+      "id": "field-philosophy--checklist-1"
     },
     {
       "type": "quote",
-      "text": "The best field cooking system is the one that keeps you fueled, efficient, and mentally sharp when it matters most."
+      "text": "The best field cooking system is the one that keeps you fueled, efficient, and mentally sharp when it matters most.",
+      "id": "field-philosophy--quote-1"
     }
-  ]
+  ],
+  "id": "field-philosophy"
 }

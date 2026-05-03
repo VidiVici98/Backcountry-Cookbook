@@ -11,161 +11,295 @@
       "type": "grid",
       "columns": 2,
       "items": [
-          {
-            "type": "section",
-            "heading": "Human Food Safety",
-            "content": "Clean hands, safe water, proper cooking temperatures, cold storage, and preventing raw foods from contaminating ready-to-eat foods."
-      },
-      {
-        "type": "section",
-        "heading": "Animal Food Safety",
-        "content": "Control odors, secure food and trash, cook away from sleeping areas, and prevent bears, rodents, raccoons, and other animals from accessing food."
-      }
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "What Counts as Food to Animals",
-    "content": "Animals do not separate “food” from “smells like food.” Store anything scented or edible with your food, including trash, wrappers, toothpaste, lip balm, sunscreen, drink mix, used cookware, and clothing with strong food residue."
-  },
-  {
-    "type": "table",
-    "headers": ["Item", "Store With Food?", "Why"],
-    "rows": [
-      ["Meals and snacks", "Yes", "Obvious attractant"],
-      ["Trash and wrappers", "Yes", "Often smell stronger than food"],
-      ["Toothpaste / toothbrush", "Yes", "Scented"],
-      ["Lip balm / sunscreen", "Yes", "Often scented or flavored"],
-      ["Drink mix / electrolyte packets", "Yes", "Sweet odor residue"],
-      ["Cook pot / spoon", "Usually yes if not fully cleaned", "Food residue remains"],
-      ["Clothes with spilled food", "Yes if heavily contaminated", "Odor can attract animals"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Bear Bags, Canisters, and Odor-Resistant Sacks",
-    "content": "Storage choice depends on local rules and animal pressure. Bear canisters are the most reliable when required or when proper hangs are difficult. Bear bags can work where allowed, but only if hung correctly. Odor-resistant sacks reduce smell but do not replace physical protection."
-  },
-  {
-    "type": "table",
-    "headers": ["Storage Method", "Strengths", "Limitations"],
-    "rows": [
-      ["Bear canister", "Most reliable, often required, protects from rodents too", "Heavy and bulky"],
-      ["Bear bag hang", "Lightweight, flexible", "Requires trees, skill, time, and correct placement"],
-      ["Ursack-style bag", "Lighter than canister, resistant to tearing", "Must be tied properly; check local rules"],
-      ["Odor-resistant sack", "Reduces smells and mess", "Not animal-proof by itself"],
-      ["Regular stuff sack", "Organizes food only", "No real protection"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "Follow local food-storage rules. Some areas require approved bear canisters, and a bear hang or odor-proof bag may not be legal or adequate."
-  },
-  {
-    "type": "section",
-    "heading": "Cooking Away From Camp",
-    "content": "Cook and eat away from where you sleep, especially in bear country or high-critter areas. A common rule is to separate sleeping, cooking, and food storage areas so odors and spills are not concentrated near your shelter."
-  },
-  {
-    "type": "table",
-    "headers": ["Zone", "Purpose", "Placement"],
-    "rows": [
-      ["Sleeping area", "Tent / hammock / shelter", "Keep free of food and scented items"],
-      ["Cooking area", "Cooking, eating, dish cleanup", "Downwind when possible, away from sleeping area"],
-      ["Food storage", "Bear canister, hang, or secured food", "Away from both sleeping and cooking areas"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "Think in triangles: sleep in one spot, cook in another, and store food in a third. The goal is to avoid making your sleeping area smell like dinner."
-  },
-  {
-    "type": "section",
-    "heading": "Bear Hang Basics",
-    "content": "A bear hang only works if the bag is actually out of reach. Poor hangs can be worse than no plan because they teach animals to investigate camps. If you cannot make a proper hang, use a canister or approved alternative instead."
-  },
-  {
-    "type": "grid",
-    "columns": 2,
-    "items": [
-      {
-        "type": "image",
-        "src": "assets/images/bear-bag-hanging.png",
-        "alt": "",
-        "height": "600px",
-        "width": ""
-      },
-      {
-        "type": "list",
-        "variant": "",
-        "heading": "",
-        "items": [
-              "Look for a sturdy branch at least 18 ft high, extending far enough from the trunk to keep the bag away from climbing animals.",
-              "Attach a throw bag or small weighted sack to the rope. Use enough weight to carry the line over the branch, but not so much that it becomes dangerous to throw.",
-              "Throw the line over the branch. Aim for a point that lets the finished food bag hang about 6 ft from the trunk and 6 ft below the branch.",
-              "Hoist the food bag upward. Pull the free end of the rope until the bag rises to about 12 ft above the ground.",
-              "Set the toggle or stick. Tie a small sturdy stick onto the rope so it acts as a stopper. This prevents the bag from sliding back down when the rope is released."
+        {
+          "type": "section",
+          "heading": "Human Food Safety",
+          "content": "Clean hands, safe water, proper cooking temperatures, cold storage, and preventing raw foods from contaminating ready-to-eat foods.",
+          "id": "pest-prevention--human-food-safety"
+        },
+        {
+          "type": "section",
+          "heading": "Animal Food Safety",
+          "content": "Control odors, secure food and trash, cook away from sleeping areas, and prevent bears, rodents, raccoons, and other animals from accessing food.",
+          "id": "pest-prevention--animal-food-safety"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "What Counts as Food to Animals",
+      "content": "Animals do not separate “food” from “smells like food.” Store anything scented or edible with your food, including trash, wrappers, toothpaste, lip balm, sunscreen, drink mix, used cookware, and clothing with strong food residue.",
+      "id": "pest-prevention--what-counts-as-food-to-animals"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Item",
+        "Store With Food?",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Meals and snacks",
+          "Yes",
+          "Obvious attractant"
+        ],
+        [
+          "Trash and wrappers",
+          "Yes",
+          "Often smell stronger than food"
+        ],
+        [
+          "Toothpaste / toothbrush",
+          "Yes",
+          "Scented"
+        ],
+        [
+          "Lip balm / sunscreen",
+          "Yes",
+          "Often scented or flavored"
+        ],
+        [
+          "Drink mix / electrolyte packets",
+          "Yes",
+          "Sweet odor residue"
+        ],
+        [
+          "Cook pot / spoon",
+          "Usually yes if not fully cleaned",
+          "Food residue remains"
+        ],
+        [
+          "Clothes with spilled food",
+          "Yes if heavily contaminated",
+          "Odor can attract animals"
+        ]
+      ],
+      "id": "pest-prevention--table-1"
+    },
+    {
+      "type": "section",
+      "heading": "Bear Bags, Canisters, and Odor-Resistant Sacks",
+      "content": "Storage choice depends on local rules and animal pressure. Bear canisters are the most reliable when required or when proper hangs are difficult. Bear bags can work where allowed, but only if hung correctly. Odor-resistant sacks reduce smell but do not replace physical protection.",
+      "id": "pest-prevention--bear-bags-canisters-and-odor-resistant-sacks"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Storage Method",
+        "Strengths",
+        "Limitations"
+      ],
+      "rows": [
+        [
+          "Bear canister",
+          "Most reliable, often required, protects from rodents too",
+          "Heavy and bulky"
+        ],
+        [
+          "Bear bag hang",
+          "Lightweight, flexible",
+          "Requires trees, skill, time, and correct placement"
+        ],
+        [
+          "Ursack-style bag",
+          "Lighter than canister, resistant to tearing",
+          "Must be tied properly; check local rules"
+        ],
+        [
+          "Odor-resistant sack",
+          "Reduces smells and mess",
+          "Not animal-proof by itself"
+        ],
+        [
+          "Regular stuff sack",
+          "Organizes food only",
+          "No real protection"
+        ]
+      ],
+      "id": "pest-prevention--table-2"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Follow local food-storage rules. Some areas require approved bear canisters, and a bear hang or odor-proof bag may not be legal or adequate.",
+      "id": "pest-prevention--callout-warning-1"
+    },
+    {
+      "type": "section",
+      "heading": "Cooking Away From Camp",
+      "content": "Cook and eat away from where you sleep, especially in bear country or high-critter areas. A common rule is to separate sleeping, cooking, and food storage areas so odors and spills are not concentrated near your shelter.",
+      "id": "pest-prevention--cooking-away-from-camp"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Zone",
+        "Purpose",
+        "Placement"
+      ],
+      "rows": [
+        [
+          "Sleeping area",
+          "Tent / hammock / shelter",
+          "Keep free of food and scented items"
+        ],
+        [
+          "Cooking area",
+          "Cooking, eating, dish cleanup",
+          "Downwind when possible, away from sleeping area"
+        ],
+        [
+          "Food storage",
+          "Bear canister, hang, or secured food",
+          "Away from both sleeping and cooking areas"
+        ]
+      ],
+      "id": "pest-prevention--table-3"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "Think in triangles: sleep in one spot, cook in another, and store food in a third. The goal is to avoid making your sleeping area smell like dinner.",
+      "id": "pest-prevention--callout-tip-1"
+    },
+    {
+      "type": "section",
+      "heading": "Bear Hang Basics",
+      "content": "A bear hang only works if the bag is actually out of reach. Poor hangs can be worse than no plan because they teach animals to investigate camps. If you cannot make a proper hang, use a canister or approved alternative instead.",
+      "id": "pest-prevention--bear-hang-basics"
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/images/bear-bag-hanging.png",
+          "alt": "",
+          "height": "600px",
+          "width": ""
+        },
+        {
+          "type": "list",
+          "variant": "",
+          "heading": "",
+          "items": [
+            "Look for a sturdy branch at least 18 ft high, extending far enough from the trunk to keep the bag away from climbing animals.",
+            "Attach a throw bag or small weighted sack to the rope. Use enough weight to carry the line over the branch, but not so much that it becomes dangerous to throw.",
+            "Throw the line over the branch. Aim for a point that lets the finished food bag hang about 6 ft from the trunk and 6 ft below the branch.",
+            "Hoist the food bag upward. Pull the free end of the rope until the bag rises to about 12 ft above the ground.",
+            "Set the toggle or stick. Tie a small sturdy stick onto the rope so it acts as a stopper. This prevents the bag from sliding back down when the rope is released."
           ],
-        "marginLeft": "-80px",
-        "marginTop": "30px"
-      }
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Small Critters Matter Too",
-    "content": "Mice, squirrels, raccoons, chipmunks, foxes, and birds can ruin food just as effectively as bears. They chew through packs, tents, bags, and soft containers. In many places, rodent pressure is the more common problem."
-  },
-  {
-    "type": "table",
-    "headers": ["Animal", "Common Problem", "Best Defense"],
-    "rows": [
-      ["Mice / rodents", "Chew through bags and packs", "Hard containers, hanging, clean camp"],
-      ["Raccoons", "Open weak containers, raid coolers", "Locking lids, canisters, secured storage"],
-      ["Squirrels / chipmunks", "Daytime food theft", "Do not leave snacks unattended"],
-      ["Birds", "Steal exposed food", "Keep food packed when not eating"],
-      ["Bears", "Destroy gear to access food", "Approved storage, distance, odor control"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Odor Control and Clean Camp Habits",
-    "content": "Odor control starts before bed. Seal food and trash immediately, wipe spills, clean pot threads and jar lids, and avoid leaving snack crumbs around sitting areas. Odor-resistant bags help, but sloppy habits overwhelm good gear."
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Pack all food, trash, and scented items before sleeping",
-      "Wipe spills from bottles, jars, and pot lids",
-      "Do not store snacks in tent pockets",
-      "Do not leave food unattended during breaks",
-      "Strain and pack out food scraps where required",
-      "Store cookware with food if it still smells",
-      "Check pockets for wrappers before bed"
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "When Food Is Compromised by Animals",
-    "content": "If an animal chews, tears, soils, or gets into food packaging, treat that food as unsafe. Animal saliva, urine, feces, and dirty packaging can introduce disease risk, and damaged food storage can also leave you short on supplies."
-  },
-  {
-    "type": "table",
-    "headers": ["Situation", "What To Do"],
-    "rows": [
-      ["Wrapper chewed open", "Discard food"],
-      ["Bag torn but inner package intact", "Inspect carefully; discard if contamination is possible"],
-      ["Food contacted animal saliva/urine/feces", "Discard"],
-      ["Canister scratched but sealed", "Food likely protected; inspect seal"],
-      ["Trash scattered", "Collect fully and move storage farther from camp"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "Never feed wildlife intentionally, and do not leave food behind. A fed animal can become aggressive, damage gear, endanger future campers, and may be killed by land managers."
-  }
-]
+          "marginLeft": "-80px",
+          "marginTop": "30px",
+          "id": "pest-prevention--list-1"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Small Critters Matter Too",
+      "content": "Mice, squirrels, raccoons, chipmunks, foxes, and birds can ruin food just as effectively as bears. They chew through packs, tents, bags, and soft containers. In many places, rodent pressure is the more common problem.",
+      "id": "pest-prevention--small-critters-matter-too"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Animal",
+        "Common Problem",
+        "Best Defense"
+      ],
+      "rows": [
+        [
+          "Mice / rodents",
+          "Chew through bags and packs",
+          "Hard containers, hanging, clean camp"
+        ],
+        [
+          "Raccoons",
+          "Open weak containers, raid coolers",
+          "Locking lids, canisters, secured storage"
+        ],
+        [
+          "Squirrels / chipmunks",
+          "Daytime food theft",
+          "Do not leave snacks unattended"
+        ],
+        [
+          "Birds",
+          "Steal exposed food",
+          "Keep food packed when not eating"
+        ],
+        [
+          "Bears",
+          "Destroy gear to access food",
+          "Approved storage, distance, odor control"
+        ]
+      ],
+      "id": "pest-prevention--table-4"
+    },
+    {
+      "type": "section",
+      "heading": "Odor Control and Clean Camp Habits",
+      "content": "Odor control starts before bed. Seal food and trash immediately, wipe spills, clean pot threads and jar lids, and avoid leaving snack crumbs around sitting areas. Odor-resistant bags help, but sloppy habits overwhelm good gear.",
+      "id": "pest-prevention--odor-control-and-clean-camp-habits"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Pack all food, trash, and scented items before sleeping",
+        "Wipe spills from bottles, jars, and pot lids",
+        "Do not store snacks in tent pockets",
+        "Do not leave food unattended during breaks",
+        "Strain and pack out food scraps where required",
+        "Store cookware with food if it still smells",
+        "Check pockets for wrappers before bed"
+      ],
+      "id": "pest-prevention--checklist-1"
+    },
+    {
+      "type": "section",
+      "heading": "When Food Is Compromised by Animals",
+      "content": "If an animal chews, tears, soils, or gets into food packaging, treat that food as unsafe. Animal saliva, urine, feces, and dirty packaging can introduce disease risk, and damaged food storage can also leave you short on supplies.",
+      "id": "pest-prevention--when-food-is-compromised-by-animals"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Situation",
+        "What To Do"
+      ],
+      "rows": [
+        [
+          "Wrapper chewed open",
+          "Discard food"
+        ],
+        [
+          "Bag torn but inner package intact",
+          "Inspect carefully; discard if contamination is possible"
+        ],
+        [
+          "Food contacted animal saliva/urine/feces",
+          "Discard"
+        ],
+        [
+          "Canister scratched but sealed",
+          "Food likely protected; inspect seal"
+        ],
+        [
+          "Trash scattered",
+          "Collect fully and move storage farther from camp"
+        ]
+      ],
+      "id": "pest-prevention--table-5"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Never feed wildlife intentionally, and do not leave food behind. A fed animal can become aggressive, damage gear, endanger future campers, and may be killed by land managers.",
+      "id": "pest-prevention--callout-warning-2"
+    }
+  ],
+  "id": "pest-prevention"
 }

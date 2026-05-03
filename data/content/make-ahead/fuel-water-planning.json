@@ -10,12 +10,14 @@
     {
       "type": "section",
       "heading": "Core Philosophy",
-      "content": "Fuel and water should be treated as linked resources. More complex meals require more heat, longer cook times, and more water availability. The goal is to minimize both consumption and uncertainty while maintaining meal quality and morale in the field."
+      "content": "Fuel and water should be treated as linked resources. More complex meals require more heat, longer cook times, and more water availability. The goal is to minimize both consumption and uncertainty while maintaining meal quality and morale in the field.",
+      "id": "fuel-water-planning--core-philosophy"
     },
     {
       "type": "section",
       "heading": "Fuel Planning Principles",
-      "content": "Estimate fuel needs based on actual cooking behavior, not theoretical efficiency. Account for wind, altitude, cold starts, and repeat boils. Prioritize systems that reduce re-boiling cycles and support batch cooking where possible."
+      "content": "Estimate fuel needs based on actual cooking behavior, not theoretical efficiency. Account for wind, altitude, cold starts, and repeat boils. Prioritize systems that reduce re-boiling cycles and support batch cooking where possible.",
+      "id": "fuel-water-planning--fuel-planning-principles"
     },
     {
       "type": "list",
@@ -25,27 +27,52 @@
         "Pre-soak ingredients at home when possible to reduce cook time",
         "Avoid unnecessary full boils when a hot soak will suffice",
         "Match stove type to trip conditions (wind, altitude, temperature)"
-      ]
+      ],
+      "id": "fuel-water-planning--list-1"
     },
     {
       "type": "section",
       "heading": "Water Planning Principles",
-      "content": "Water availability dictates both meal design and cooking method. Plan meals around known water sources and expected treatment needs. Higher water requirements increase fuel use and time in camp."
+      "content": "Water availability dictates both meal design and cooking method. Plan meals around known water sources and expected treatment needs. Higher water requirements increase fuel use and time in camp.",
+      "id": "fuel-water-planning--water-planning-principles"
     },
     {
       "type": "table",
-      "headers": ["Scenario", "Water Strategy", "Impact on Cooking"],
+      "headers": [
+        "Scenario",
+        "Water Strategy",
+        "Impact on Cooking"
+      ],
       "rows": [
-        ["High alpine / limited water", "Minimal cook, pre-hydrated meals", "Reduced fuel use, limited meal complexity"],
-        ["Forest / reliable streams", "Treat on demand", "Flexible cooking and full boil meals possible"],
-        ["Dry desert terrain", "Carry + strict rationing", "Cold soak or no-cook heavily preferred"],
-        ["Mixed terrain", "Hybrid planning with resupply points", "Variable fuel demand, adaptive meal planning"]
-      ]
+        [
+          "High alpine / limited water",
+          "Minimal cook, pre-hydrated meals",
+          "Reduced fuel use, limited meal complexity"
+        ],
+        [
+          "Forest / reliable streams",
+          "Treat on demand",
+          "Flexible cooking and full boil meals possible"
+        ],
+        [
+          "Dry desert terrain",
+          "Carry + strict rationing",
+          "Cold soak or no-cook heavily preferred"
+        ],
+        [
+          "Mixed terrain",
+          "Hybrid planning with resupply points",
+          "Variable fuel demand, adaptive meal planning"
+        ]
+      ],
+      "id": "fuel-water-planning--table-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Fuel and water mismanagement compounds quickly in the field. Running out of either doesn't just reduce comfort—it directly limits your ability to safely prepare food and maintain hydration strategies."
+      "text": "Fuel and water mismanagement compounds quickly in the field. Running out of either doesn't just reduce comfort—it directly limits your ability to safely prepare food and maintain hydration strategies.",
+      "id": "fuel-water-planning--callout-warning-1"
     }
-  ]
+  ],
+  "id": "fuel-water-planning"
 }

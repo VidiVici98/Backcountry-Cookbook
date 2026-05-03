@@ -10,34 +10,38 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Sprouts are especially useful on long trips where fresh produce is unavailable for extended periods."
+      "text": "Sprouts are especially useful on long trips where fresh produce is unavailable for extended periods.",
+      "id": "sprouts-and-microgreens--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Basic Sprouting Method",
-      "content": "Sprouting relies on controlled hydration and airflow to trigger germination without soil."
+      "content": "Sprouting relies on controlled hydration and airflow to trigger germination without soil.",
+      "id": "sprouts-and-microgreens--basic-sprouting-method"
     },
     {
-            "type": "image",
-            "src": "assets/images/sprouts.png",
-            "alt": "A simple sprouting setup using a jar and coffee filter secured by a rubber band for a lid.",
-            "height": "250px",
-            "width": ""
+      "type": "image",
+      "src": "assets/images/sprouts.png",
+      "alt": "A simple sprouting setup using a jar and coffee filter secured by a rubber band for a lid.",
+      "height": "250px",
+      "width": ""
     },
     {
-            "type": "list",
-            "items": [
-              "Soak seeds in clean water for 6–12 hours",
-              "Drain and rinse thoroughly",
-              "Keep seeds moist but not submerged",
-              "Rinse 1–2 times daily",
-              "Allow airflow to prevent mold growth"
-            ]
+      "type": "list",
+      "items": [
+        "Soak seeds in clean water for 6–12 hours",
+        "Drain and rinse thoroughly",
+        "Keep seeds moist but not submerged",
+        "Rinse 1–2 times daily",
+        "Allow airflow to prevent mold growth"
+      ],
+      "id": "sprouts-and-microgreens--list-1"
     },
     {
       "type": "section",
       "heading": "Field Considerations",
-      "content": "Backcountry sprouting requires attention to sanitation, temperature, and water quality."
+      "content": "Backcountry sprouting requires attention to sanitation, temperature, and water quality.",
+      "id": "sprouts-and-microgreens--field-considerations"
     },
     {
       "type": "checklist",
@@ -47,12 +51,14 @@
         "Avoid high heat environments that accelerate spoilage",
         "Inspect daily for mold or off odors",
         "Discard immediately if contamination is suspected"
-      ]
+      ],
+      "id": "sprouts-and-microgreens--checklist-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Sprouts can spoil quickly in warm or unsanitary conditions. When in doubt, discard them."
+      "text": "Sprouts can spoil quickly in warm or unsanitary conditions. When in doubt, discard them.",
+      "id": "sprouts-and-microgreens--callout-warning-1"
     }
   ]
 }

@@ -14,23 +14,50 @@
     {
       "type": "section",
       "heading": "Core Stove Types",
-      "content": "Most backpacking stoves fall into a few primary categories, each with strengths and limitations depending on environment and cooking needs."
+      "content": "Most backpacking stoves fall into a few primary categories, each with strengths and limitations depending on environment and cooking needs.",
+      "id": "backpacking-stoves--core-stove-types"
     },
     {
       "type": "table",
-      "headers": ["Type", "Strengths", "Limitations"],
+      "headers": [
+        "Type",
+        "Strengths",
+        "Limitations"
+      ],
       "rows": [
-        ["Canister Stove", "Fast, convenient, easy ignition", "Poor cold performance, limited simmer on some models"],
-        ["Liquid Fuel Stove", "Reliable in cold, strong output", "Heavier, requires maintenance and priming"],
-        ["Alcohol Stove", "Lightweight, simple, silent", "Slow boil times, limited control"],
-        ["Integrated System", "Efficient, wind-resistant, fast boil", "Less flexible for real cooking"],
-        ["Solid Fuel Stove", "Ultra-light, minimal parts", "Very slow, low output"]
-      ]
+        [
+          "Canister Stove",
+          "Fast, convenient, easy ignition",
+          "Poor cold performance, limited simmer on some models"
+        ],
+        [
+          "Liquid Fuel Stove",
+          "Reliable in cold, strong output",
+          "Heavier, requires maintenance and priming"
+        ],
+        [
+          "Alcohol Stove",
+          "Lightweight, simple, silent",
+          "Slow boil times, limited control"
+        ],
+        [
+          "Integrated System",
+          "Efficient, wind-resistant, fast boil",
+          "Less flexible for real cooking"
+        ],
+        [
+          "Solid Fuel Stove",
+          "Ultra-light, minimal parts",
+          "Very slow, low output"
+        ]
+      ],
+      "id": "backpacking-stoves--table-1"
     },
     {
       "type": "section",
       "heading": "Key Factors to Consider",
-      "content": "Your stove choice should be guided by how and where you cook, not just specs on paper."
+      "content": "Your stove choice should be guided by how and where you cook, not just specs on paper.",
+      "id": "backpacking-stoves--key-factors-to-consider"
     },
     {
       "type": "list",
@@ -40,7 +67,8 @@
         "Wind resistance and need for shielding",
         "Simmer control versus boil-only performance",
         "Setup complexity and reliability in field conditions"
-      ]
+      ],
+      "id": "backpacking-stoves--list-1"
     },
     {
       "type": "image",
@@ -52,12 +80,14 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "A lighter stove is not always a lighter system. Fuel efficiency and trip length can make a heavier stove the better choice overall."
+      "text": "A lighter stove is not always a lighter system. Fuel efficiency and trip length can make a heavier stove the better choice overall.",
+      "id": "backpacking-stoves--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Boil vs. Cook",
-      "content": "Not all stoves are built for real cooking. Some excel at boiling water quickly, while others allow for controlled heat needed for frying, simmering, and layered meals."
+      "content": "Not all stoves are built for real cooking. Some excel at boiling water quickly, while others allow for controlled heat needed for frying, simmering, and layered meals.",
+      "id": "backpacking-stoves--boil-vs-cook"
     },
     {
       "type": "grid",
@@ -66,23 +96,27 @@
         {
           "type": "section",
           "heading": "Boil-Focused Systems",
-          "content": "Designed for speed and efficiency. Ideal for dehydrated meals, coffee, and simple routines."
+          "content": "Designed for speed and efficiency. Ideal for dehydrated meals, coffee, and simple routines.",
+          "id": "backpacking-stoves--boil-focused-systems"
         },
         {
           "type": "section",
           "heading": "Cooking-Capable Systems",
-          "content": "Offer better flame control for frying, simmering, and more advanced recipes at the cost of complexity."
+          "content": "Offer better flame control for frying, simmering, and more advanced recipes at the cost of complexity.",
+          "id": "backpacking-stoves--cooking-capable-systems"
         }
       ]
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Wind is one of the biggest performance killers. Even a powerful stove can fail without proper shielding or positioning."
+      "text": "Wind is one of the biggest performance killers. Even a powerful stove can fail without proper shielding or positioning.",
+      "id": "backpacking-stoves--callout-warning-1"
     },
     {
       "type": "quote",
-      "text": "Your stove isn’t just gear—it’s your kitchen. Choose it based on how you actually eat, not how you think you should."
+      "text": "Your stove isn’t just gear—it’s your kitchen. Choose it based on how you actually eat, not how you think you should.",
+      "id": "backpacking-stoves--quote-1"
     },
     {
       "type": "checklist",
@@ -92,7 +126,9 @@
         "Understand fuel consumption for your cooking style",
         "Practice setup and breakdown until it’s second nature",
         "Know your stove’s limitations in wind and cold"
-      ]
+      ],
+      "id": "backpacking-stoves--checklist-1"
     }
-  ]
+  ],
+  "id": "backpacking-stoves"
 }
