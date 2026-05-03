@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Food Safety Reference",
+  "id": "food-safety-reference",
   "section": "Appendix",
   "blocks": [
     {
@@ -95,6 +96,5 @@
       ],
       "id": "food-safety-reference--table-2"
     }
-  ],
-  "id": "food-safety-reference"
+  ]
 }

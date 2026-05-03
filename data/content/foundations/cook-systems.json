@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Choosing Your Cooking System",
+  "id": "cook-systems",
   "section": "Backpacking Stoves",
   "blocks": [
     {
@@ -162,6 +163,5 @@
       "text": "The best cooking system is the one that works every time, with the least effort, under the worst conditions you expect to face.",
       "id": "cook-systems--quote-1"
     }
-  ],
-  "id": "cook-systems"
+  ]
 }

@@ -1,5 +1,8 @@
 {
+  "type": "content",
   "title": "Pan Frying Basics",
+  "id": "pan-fry",
+  "section": "Backpacking Stoves",
   "blocks": [
     {
       "type": "intro",
@@ -137,6 +140,5 @@
       "type": "paragraph",
       "text": "Pan frying is not always necessary, but it is one of the most effective ways to elevate simple backcountry meals. When used strategically, it adds variety, improves morale, and makes better use of both packaged and fresh ingredients."
     }
-  ],
-  "id": "pan-fry"
+  ]
 }

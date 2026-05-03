@@ -1,5 +1,8 @@
 {
+  "type": "content",
   "title": "Boil-Only Cooking",
+  "id": "boil-only",
+  "section": "Backpacking Stoves",
   "blocks": [
     {
       "type": "intro",
@@ -124,6 +127,5 @@
       "type": "paragraph",
       "text": "For most trips, boil-only cooking is not a compromise—it is the baseline. More complex cooking methods should be layered on top of it, not replace it."
     }
-  ],
-  "id": "boil-only"
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Pest Prevention",
+  "id": "pest-prevention",
   "section": "Foundations",
   "blocks": [
     {
@@ -300,6 +301,5 @@
       "text": "Never feed wildlife intentionally, and do not leave food behind. A fed animal can become aggressive, damage gear, endanger future campers, and may be killed by land managers.",
       "id": "pest-prevention--callout-warning-2"
     }
-  ],
-  "id": "pest-prevention"
+  ]
 }

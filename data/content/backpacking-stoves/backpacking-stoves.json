@@ -1,6 +1,7 @@
 {
-  "type": "page",
+  "type": "content",
   "title": "Backpacking Stove Overview",
+  "id": "backpacking-stoves",
   "section": "Backpacking Stoves",
   "blocks": [
     {
@@ -129,6 +130,5 @@
       ],
       "id": "backpacking-stoves--checklist-1"
     }
-  ],
-  "id": "backpacking-stoves"
+  ]
 }

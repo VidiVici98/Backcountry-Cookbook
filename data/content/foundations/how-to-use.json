@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "How To Use This Book",
+  "id": "how-to-use",
   "section": "Foundations",
   "blocks": [
     {
@@ -24,6 +25,5 @@
       "text": "A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.",
       "id": "how-to-use--quote-1"
     }
-  ],
-  "id": "how-to-use"
+  ]
 }

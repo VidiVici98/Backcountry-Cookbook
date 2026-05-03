@@ -1,5 +1,8 @@
 {
+  "type": "content",
   "title": "Simmer Cooking Techniques",
+  "id": "simmer",
+  "section": "Backpacking Stoves",
   "blocks": [
     {
       "type": "intro",
@@ -136,6 +139,5 @@
       "type": "paragraph",
       "text": "Simmer cooking is not always necessary, but it is a powerful tool when used correctly. For trips where comfort and meal quality matter, it can significantly expand what is possible in the backcountry."
     }
-  ],
-  "id": "simmer"
+  ]
 }

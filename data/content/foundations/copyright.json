@@ -1,7 +1,8 @@
 {
-  "id": "copyright",
+  "type": "content",
   "title": "Copyright & Disclaimer",
   "section": "Foundations",
+  "id": "copyright",
   "blocks": [
     {
       "type": "section",

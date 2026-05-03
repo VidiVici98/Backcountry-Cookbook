@@ -1,6 +1,7 @@
 {
   "type": "page",
   "title": "Fuel & Water Optimization / Planning",
+  "id": "fuel-water-planning",
   "section": "Backcountry Meals — Make Ahead Chapter",
   "blocks": [
     {
@@ -73,6 +74,5 @@
       "text": "Fuel and water mismanagement compounds quickly in the field. Running out of either doesn't just reduce comfort—it directly limits your ability to safely prepare food and maintain hydration strategies.",
       "id": "fuel-water-planning--callout-warning-1"
     }
-  ],
-  "id": "fuel-water-planning"
+  ]
 }

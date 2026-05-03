@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Building a Cooking Fire",
+  "id": "build-fire",
   "blocks": [
     {
       "type": "intro",
@@ -264,6 +265,5 @@
       "text": "Uncontrolled fires waste fuel, cook unevenly, and increase risk. Always build with intention and maintain control throughout the burn.",
       "id": "build-fire--callout-warning-1"
     }
-  ],
-  "id": "build-fire"
+  ]
 }

@@ -1,6 +1,7 @@
 {
-  "type": "page",
+  "type": "content",
   "title": "Preface",
+  "id": "preface",
   "blocks": [
     {
       "type": "intro",
@@ -36,6 +37,5 @@
         }
       ]
     }
-  ],
-  "id": "preface"
+  ]
 }

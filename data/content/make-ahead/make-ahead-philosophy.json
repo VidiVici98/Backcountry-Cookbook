@@ -1,6 +1,7 @@
 {
-  "id": "make-ahead-philosophy",
+  "type": "content",
   "title": "Make-Ahead Philosophy",
+  "id": "make-ahead-philosophy",
   "section": "Make-Ahead Meals",
   "blocks": [
     {}

@@ -1,6 +1,8 @@
 {
-  "type": "page",
+  "type": "content",
   "title": "Stoveless Weight Savings",
+  "id": "stoveless-weight-savings",
+  "section": "Stoveless Systems",
   "blocks": [
     {
       "type": "intro",
@@ -389,6 +391,5 @@
       "text": "The fastest back-of-pack estimate: compare the stove system you would carry against any extra water or food weight stoveless forces you to carry. If the stove kit saves 350 g but you carry 500 ml extra water, the weight advantage is already gone.",
       "id": "stoveless-weight-savings--callout-tip-1"
     }
-  ],
-  "id": "stoveless-weight-savings"
+  ]
 }

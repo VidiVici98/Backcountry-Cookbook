@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Field Cooking Philosophy",
+  "id": "field-philosophy",
   "section": "Foundations",
   "blocks": [
     {
@@ -98,6 +99,5 @@
       "text": "The best field cooking system is the one that keeps you fueled, efficient, and mentally sharp when it matters most.",
       "id": "field-philosophy--quote-1"
     }
-  ],
-  "id": "field-philosophy"
+  ]
 }

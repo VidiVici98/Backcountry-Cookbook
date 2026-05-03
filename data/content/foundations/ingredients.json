@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Ingredient Sourcing & Storage",
+  "id": "ingredients",
   "section": "Foundations",
   "blocks": [
     {
@@ -634,6 +635,5 @@
       ],
       "id": "ingredients--using-spices-well"
     }
-  ],
-  "id": "ingredients"
+  ]
 }

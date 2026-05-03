@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Rehydration Ratio Reference",
+  "id": "rehydration-ratios",
   "section": "Appendix",
   "blocks": [
     {
@@ -117,6 +118,5 @@
       ],
       "id": "rehydration-ratios--table-2"
     }
-  ],
-  "id": "rehydration-ratios"
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Backcountry Meal Planning",
+  "id": "meal-planning",
   "section": "Foundations",
   "blocks": [
     {
@@ -245,6 +246,5 @@
       "text": "A solid meal plan doesn’t just feed you—it removes decisions when you’re tired, cold, or under pressure.",
       "id": "meal-planning--quote-1"
     }
-  ],
-  "id": "meal-planning"
+  ]
 }

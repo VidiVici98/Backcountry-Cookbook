@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Safe Food Preparation & Handling",
+  "id": "food-safety",
   "section": "Foundations",
   "blocks": [
     {
@@ -609,6 +610,5 @@
       "text": "Outdoor food safety is not about being paranoid. It is about building a system where the easy choice is also the safe one.",
       "id": "food-safety--quote-1"
     }
-  ],
-  "id": "food-safety"
+  ]
 }

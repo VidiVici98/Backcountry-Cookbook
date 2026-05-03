@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Dutch Ovens & Fire Baking",
+  "id": "dutch-ovens",
   "blocks": [
     {
       "type": "intro",
@@ -144,12 +145,6 @@
       "variant": "warning",
       "text": "Uneven coal distribution is the most common cause of burnt bottoms or undercooked centers in Dutch oven cooking.",
       "id": "dutch-ovens--callout-warning-1"
-    },
-    {
-      "type": "quote",
-      "text": "Fire baking is not about heat—it’s about balance.",
-      "id": "dutch-ovens--quote-1"
     }
-  ],
-  "id": "dutch-ovens"
+  ]
 }

@@ -1,6 +1,7 @@
 {
-  "type": "page",
+  "type": "content",
   "title": "DIY Alcohol Stove",
+  "id": "make-alcohol-stove",
   "section": "Backpacking Stoves",
   "blocks": [
     {
@@ -137,6 +138,5 @@
       "text": "An alcohol stove rewards simplicity—when your system is dialed in, it becomes one of the most reliable tools you can carry.",
       "id": "make-alcohol-stove--quote-1"
     }
-  ],
-  "id": "make-alcohol-stove"
+  ]
 }

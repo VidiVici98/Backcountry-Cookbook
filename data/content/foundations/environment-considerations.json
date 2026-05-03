@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Weather & Altitude Considerations",
+  "id": "environment-considerations",
   "section": "Foundations",
   "blocks": [
     {
@@ -152,6 +153,5 @@
       "text": "The environment doesn’t change your system—you adapt your system to the environment.",
       "id": "environment-considerations--quote-1"
     }
-  ],
-  "id": "environment-considerations"
+  ]
 }

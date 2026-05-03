@@ -1,6 +1,8 @@
 {
   "type": "page",
   "title": "Stoveless Food Selection",
+  "id": "stoveless-food",
+  "section": "Stoveless Systems",
   "blocks": [
     {
       "type": "section",
@@ -308,6 +310,5 @@
       "text": "For stoveless meals, time is your heat source. Start soaking before you are hungry, not when you are ready to eat.",
       "id": "stoveless-food--callout-tip-1"
     }
-  ],
-  "id": "stoveless-food"
+  ]
 }

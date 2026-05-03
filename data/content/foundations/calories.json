@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Calorie Density & Meal Design",
+  "id": "calories",
   "section": "Foundations",
   "blocks": [
     {
@@ -128,6 +129,5 @@
       "text": "In the field, food is fuel—but the right fuel makes everything easier.",
       "id": "calories--quote-1"
     }
-  ],
-  "id": "calories"
+  ]
 }

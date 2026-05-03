@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Measurement Conversion Tables",
+  "id": "measurement-conversions",
   "section": "Appendix",
   "blocks": [
     {
@@ -104,6 +105,5 @@
       ],
       "id": "measurement-conversions--table-2"
     }
-  ],
-  "id": "measurement-conversions"
+  ]
 }

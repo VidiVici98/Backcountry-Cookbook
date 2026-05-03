@@ -1,6 +1,7 @@
 {
   "type": "content",
   "title": "Calorie Density Comparison Tables",
+  "id": "caloric-density",
   "section": "Appendix",
   "blocks": [
     {
@@ -201,6 +202,5 @@
       "text": "For lightweight planning, foods above ~400 kcal / 100 g are strong calorie-density choices. Foods below ~300 kcal / 100 g usually need fat or another dense add-in.",
       "id": "caloric-density--callout-note-1"
     }
-  ],
-  "id": "caloric-density"
+  ]
 }

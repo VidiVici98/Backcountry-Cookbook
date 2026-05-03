@@ -150,11 +150,6 @@
       "variant": "warning",
       "text": "If you cook too early—while flames are still dominant—you lose both control and efficiency. Wait for coals to form properly.",
       "id": "coal-cooking--callout-warning-1"
-    },
-    {
-      "type": "quote",
-      "text": "Fire cooks fast. Coals cook right.",
-      "id": "coal-cooking--quote-1"
     }
   ],
   "id": "coal-cooking"
