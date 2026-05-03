@@ -1055,6 +1055,19 @@ async function initManifestRender() {
   }
   // Step 3: Generate TOC with accurate page numbers
   const tocPages = buildTOC(pageStructure, entryToPageMap, pageNum, entryIdMap);
+
+  // Apply TOC page offset: entryToPageMap was built before TOC pages were
+  // inserted into the book. Every page number (except the front cover at 1)
+  // is short by tocPages.length. Patch the rendered .toc-meta text directly.
+  const tocOffset = tocPages.length;
+  if (tocOffset > 0) {
+    tocPages.forEach(tocPage => {
+      tocPage.querySelectorAll('.toc-meta').forEach(meta => {
+        const val = parseInt(meta.textContent, 10);
+        if (!isNaN(val)) meta.textContent = String(val + tocOffset);
+      });
+    });
+  }
   // Assign stable ids to TOC pages
   tocPages.forEach((page, i) => {
     page.id = i === 0 ? 'toc' : `toc--p${i + 1}`;
@@ -1074,14 +1087,16 @@ async function initManifestRender() {
   }
   // Step 5: Number all pages
   // Chapter-divider pages are display:none and excluded from PDF — no footer assigned.
-  // Cover pages are counted but their page-number footer is hidden via CSS.
+  // Cover pages are counted in the sequence but their footer is not rendered.
   const allPages = Array.from(book.querySelectorAll('section.page'));
   let sequentialPageNum = 1;
   allPages.forEach((page) => {
     if (page.classList.contains('chapter-divider-page')) {
       return; // Not counted, no footer
     }
-    addPageFooter(page, sequentialPageNum);
+    if (!page.classList.contains('cover-template')) {
+      addPageFooter(page, sequentialPageNum);
+    }
     sequentialPageNum++;
   });
   // Step 6: Calibrate variation card header zones to match the PNG header band.

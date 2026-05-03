@@ -1,0 +1,7 @@
+{
+  "inputFiles": [
+    "exports/book-pages-001-060.pdf",
+    "exports/book-pages-061-120.pdf"
+  ],
+  "outputFile": "exports/book-final.pdf"
+}

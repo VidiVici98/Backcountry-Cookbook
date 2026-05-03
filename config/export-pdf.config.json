@@ -2,12 +2,17 @@
   "url": "http://localhost:5500",
   "outputDir": "exports",
   "outputFile": "book.pdf",
-  "chunkSize": 5,
-  "maxPages": 20,
+  "chunkSize": 10,
+  "startPage": 61,
+  "endPage": 120,
+  "maxPages": null,
   "maxStabilizeChecks": 120,
   "stabilizeIntervalMs": 2000,
   "requiredStableChecks": 4,
   "deleteChunks": true,
-  "optimize": false,
-  "optimizeQuality": 85
+  "optimize": true,
+  "optimizeQuality": 25,
+  "startOwnServer": true,
+  "exportServerPort": 5501,
+  "singlePass": false
 }

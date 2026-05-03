@@ -13,7 +13,8 @@
     "apply:metadata:print": "node scripts/apply-pdf-metadata.js --profile=print",
     "apply:metadata:digital": "node scripts/apply-pdf-metadata.js --profile=digital",
     "apply:bookmarks": "node scripts/apply-pdf-bookmarks.js",
-    "export:full": "npm run export:pdf && npm run generate:page-map && npm run apply:metadata && npm run apply:bookmarks"
+    "export:full": "npm run export:pdf && npm run generate:page-map && npm run apply:metadata && npm run apply:bookmarks",
+    "merge:pdf": "node scripts/merge-pdfs.js"
   },
   "devDependencies": {
     "http-server": "^14.1.1",

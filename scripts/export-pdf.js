@@ -1,11 +1,10 @@
 const { chromium } = require("playwright");
 const { PDFDocument } = require("pdf-lib");
-const { spawnSync } = require("child_process");
+const { spawnSync, spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-const CONFIG_FILE = path.join(__dirname, "export-pdf.config.json");
-
+const CONFIG_FILE = path.join(__dirname, "..", "config", "export-pdf.config.json");
 function loadConfig() {
   let fileConfig = {};
   if (fs.existsSync(CONFIG_FILE)) {
@@ -36,11 +35,15 @@ const MAX_STABILIZE_CHECKS = cfg("PDF_MAX_STABILIZE_CHECKS", "maxStabilizeChecks
 const STABILIZE_INTERVAL_MS = cfg("PDF_STABILIZE_INTERVAL_MS", "stabilizeIntervalMs", 2000, Number);
 const REQUIRED_STABLE_CHECKS = cfg("PDF_REQUIRED_STABLE_CHECKS", "requiredStableChecks", 4, Number);
 const MAX_PAGES = cfg("PDF_MAX_PAGES", "maxPages", null, (v) => (v === "null" || v === "" ? null : Number(v)));
+const START_PAGE = cfg("PDF_START_PAGE", "startPage", 1, Number);
+const END_PAGE = cfg("PDF_END_PAGE", "endPage", null, (v) => (v === "null" || v === "" ? null : Number(v)));
 const DELETE_CHUNKS = cfg("PDF_DELETE_CHUNKS", "deleteChunks", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE = cfg("PDF_OPTIMIZE", "optimize", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE_QUALITY = cfg("PDF_OPTIMIZE_QUALITY", "optimizeQuality", 85, Number);
 const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", MAX_PAGES ? `book-pages-1-${MAX_PAGES}.pdf` : "book.pdf");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
+const START_OWN_SERVER = cfg("PDF_START_OWN_SERVER", "startOwnServer", false, (v) => v !== "false" && v !== "0");
+const EXPORT_SERVER_PORT = cfg("PDF_EXPORT_SERVER_PORT", "exportServerPort", 5501, Number);
 
 function gsImageArgs(quality) {
   return [
@@ -197,12 +200,104 @@ async function mergePdfParts(partFiles, outputFile) {
     fs.closeSync(fd);
   }
 }
+async function getPdfPageCount(file) {
+  const bytes = fs.readFileSync(file);
+  const pdf = await PDFDocument.load(bytes);
+  return pdf.getPageCount();
+}
+
+async function appendPdfToMerged(chunkFile, outputFile) {
+  if (!fs.existsSync(outputFile)) {
+    fs.copyFileSync(chunkFile, outputFile);
+    return;
+  }
+
+  const mergedPdf = await PDFDocument.create();
+
+  for (const file of [outputFile, chunkFile]) {
+    const bytes = fs.readFileSync(file);
+    const pdf = await PDFDocument.load(bytes);
+    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+    copiedPages.forEach((p) => mergedPdf.addPage(p));
+  }
+
+  const tempOutput = outputFile.replace(/\.pdf$/i, ".merging.pdf");
+  const mergedBytes = await mergedPdf.save();
+  fs.writeFileSync(tempOutput, mergedBytes);
+  fs.renameSync(tempOutput, outputFile);
+}
+
+function removeFileIfExists(file) {
+  try {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+  } catch (err) {
+    console.warn(`Could not remove file: ${file}: ${err.message}`);
+  }
+}
+
+function emptyLinuxTrash() {
+  const trashDir = path.join(process.env.HOME || "", ".local", "share", "Trash");
+
+  for (const subdir of ["files", "info"]) {
+    const dir = path.join(trashDir, subdir);
+    if (!fs.existsSync(dir)) continue;
+
+    for (const item of fs.readdirSync(dir)) {
+      fs.rmSync(path.join(dir, item), { recursive: true, force: true });
+    }
+  }
+}
+function formatDuration(ms) {
+  const totalSeconds = Math.max(0, Math.round(ms / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  return minutes ? `${minutes}m ${seconds}s` : `${seconds}s`;
+}
+
+function getChunkCount(startPage, endPage, chunkSize) {
+  return Math.ceil((endPage - startPage + 1) / chunkSize);
+}
 
 (async () => {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  console.log(`Opening: ${PDF_URL}`);
 
-  const browser = await chromium.launch({ headless: true });
+  // Start a private HTTP server to avoid VS Code Live Server interference.
+  // Live Server reloads the page whenever files change in the project directory
+  // (including when PDF chunks are written to exports/), which interrupts
+  // Playwright's page.pdf() calls mid-export causing "Printing failed" errors.
+  let ownServerProcess = null;
+  let effectiveUrl = PDF_URL;
+  if (START_OWN_SERVER) {
+    const httpServerBin = path.join(process.cwd(), "node_modules", ".bin", "http-server");
+    ownServerProcess = spawn(httpServerBin, [".", "-p", String(EXPORT_SERVER_PORT), "--silent", "-c-1"], {
+      cwd: process.cwd(),
+      stdio: "ignore",
+      detached: false,
+    });
+    effectiveUrl = `http://localhost:${EXPORT_SERVER_PORT}`;
+    // Give the server a moment to bind its port before navigating
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    console.log(`Started own HTTP server on port ${EXPORT_SERVER_PORT}`);
+  }
+
+  let browser = null;
+  const partFiles = [];
+  let actualLastPage = 0;
+
+  try {
+  console.log(`Opening: ${effectiveUrl}`);
+
+  browser = await chromium.launch({
+    headless: true,
+    args: [
+      // In Linux containers (e.g. Crostini), /dev/shm is limited to ~64 MB.
+      // Chromium uses shared memory heavily during PDF rendering; without this
+      // flag the renderer process crashes immediately ("Target crashed").
+      "--disable-dev-shm-usage",
+      "--no-sandbox",
+    ],
+  });
   const page = await browser.newPage({
     viewport: { width: 1200, height: 1600 },
   });
@@ -215,7 +310,7 @@ async function mergePdfParts(partFiles, outputFile) {
     console.error("[page error]", err);
   });
 
-  await page.goto(PDF_URL, {
+  await page.goto(effectiveUrl, {
     waitUntil: "domcontentloaded",
     timeout: 180000,
   });
@@ -228,15 +323,28 @@ async function mergePdfParts(partFiles, outputFile) {
     throw new Error("No printable pages were rendered.");
   }
 
-  const exportPages = MAX_PAGES ? Math.min(totalPages, MAX_PAGES) : totalPages;
-  console.log(`Rendered pages (visible): ${totalPages}`);
-  if (MAX_PAGES) console.log(`Limiting export to first ${exportPages} pages.`);
-  console.log(`Exporting in chunks of ${CHUNK_SIZE} pages...`);
+const computedEnd = END_PAGE ? Math.min(END_PAGE, totalPages) : totalPages;
+const computedStart = Math.max(1, START_PAGE);
 
-  const partFiles = [];
-  let actualLastPage = exportPages;
-  for (let start = 1; start <= actualLastPage; start += CHUNK_SIZE) {
-    let end = Math.min(start + CHUNK_SIZE - 1, actualLastPage);
+const exportPages = MAX_PAGES
+  ? Math.min(computedEnd, MAX_PAGES)
+  : computedEnd;
+
+console.log(`Rendered pages (visible): ${totalPages}`);
+console.log(`Exporting pages ${computedStart}–${exportPages} in chunks of ${CHUNK_SIZE}...`);
+
+actualLastPage = exportPages;
+removeFileIfExists(OUTPUT_FILE);
+removeFileIfExists(OUTPUT_FILE.replace(/\.pdf$/i, ".merging.pdf"));
+
+let expectedMergedPages = 0;
+const totalChunks = getChunkCount(computedStart, actualLastPage, CHUNK_SIZE);
+let completedChunks = 0;
+let totalChunkTimeMs = 0;
+
+for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
+  const chunkStartedAt = Date.now();
+  let end = Math.min(start + CHUNK_SIZE - 1, actualLastPage);
     const partFile = path.join(
       OUTPUT_DIR,
       `book.part-${String(start).padStart(3, "0")}-${String(end).padStart(3, "0")}.pdf`
@@ -280,50 +388,65 @@ async function mergePdfParts(partFiles, outputFile) {
       actualLastPage = start - 1;
       break;
     }
-    if (exported) {
-      partFiles.push(partFile);
-    }
+if (exported) {
+  if (OPTIMIZE) {
+    console.log(`Optimizing chunk ${start}-${end} at ${OPTIMIZE_QUALITY}% quality...`);
+    optimizePdfInPlace(partFile, OPTIMIZE_QUALITY);
   }
 
-  await browser.close();
+  console.log(`Merging chunk ${start}-${end} into running PDF...`);
+  await appendPdfToMerged(partFile, OUTPUT_FILE);
+
+  expectedMergedPages += end - start + 1;
+  const actualMergedPages = await getPdfPageCount(OUTPUT_FILE);
+
+  if (actualMergedPages !== expectedMergedPages) {
+    throw new Error(
+      `Merged PDF page count mismatch. Expected ${expectedMergedPages}, got ${actualMergedPages}. Keeping chunk for debugging: ${partFile}`
+    );
+  }
+
+  partFiles.push(partFile);
+
+  if (DELETE_CHUNKS) {
+    removeFileIfExists(partFile);
+    emptyLinuxTrash();
+    console.log(`Cleaned chunk ${start}-${end}. Merged pages so far: ${actualMergedPages}`);
+  }
+  completedChunks += 1;
+
+const chunkTimeMs = Date.now() - chunkStartedAt;
+totalChunkTimeMs += chunkTimeMs;
+
+const averageChunkTimeMs = totalChunkTimeMs / completedChunks;
+const chunksRemaining = totalChunks - completedChunks;
+const estimatedRemainingMs = averageChunkTimeMs * chunksRemaining;
+
+console.log(
+  `Chunk ${completedChunks}/${totalChunks} finished in ${formatDuration(chunkTimeMs)}. ` +
+  `Average: ${formatDuration(averageChunkTimeMs)}. ` +
+  `Estimated remaining: ${formatDuration(estimatedRemainingMs)}.`
+);
+}
+  }
+
+} finally {
+    if (browser) await browser.close().catch(() => {});
+    if (ownServerProcess) {
+      ownServerProcess.kill();
+      ownServerProcess = null;
+    }
+  }
 
   if (partFiles.length === 0) {
     throw new Error("No pages were exported.");
   }
+if (!fs.existsSync(OUTPUT_FILE)) {
+  throw new Error("No merged PDF was created.");
+}
 
-  console.log(`Merging ${partFiles.length} chunk(s)...`);
-  let mergedViaGs = false;
-  if (OPTIMIZE) {
-    console.log(`Merging and optimizing with Ghostscript at ${OPTIMIZE_QUALITY}% quality...`);
-    mergedViaGs = mergeWithGhostscript(partFiles, OUTPUT_FILE, true, OPTIMIZE_QUALITY);
-    if (!mergedViaGs) {
-      console.warn("Ghostscript not found — falling back to pdf-lib for merge.");
-      console.warn("Install Ghostscript to enable optimization: https://www.ghostscript.com/");
-    }
-  }
-
-  if (!mergedViaGs) {
-    await mergePdfParts(partFiles, OUTPUT_FILE);
-    if (OPTIMIZE) {
-      console.log(`Optimizing PDF at ${OPTIMIZE_QUALITY}% quality...`);
-      optimizePdfInPlace(OUTPUT_FILE, OPTIMIZE_QUALITY);
-    }
-  }
-
-  if (DELETE_CHUNKS) {
-    partFiles.forEach((file) => {
-      try {
-        fs.unlinkSync(file);
-      } catch (err) {
-        console.warn(`Could not remove chunk file: ${file}`);
-      }
-    });
-  }
-
-  if (mergedViaGs) {
-    const finalSize = fs.statSync(OUTPUT_FILE).size;
-    console.log(`Final PDF: ${(finalSize / 1024 / 1024).toFixed(2)} MB`);
-  }
+const finalSize = fs.statSync(OUTPUT_FILE).size;
+console.log(`Final PDF: ${(finalSize / 1024 / 1024).toFixed(2)} MB`);
 
   console.log(`Done: ${OUTPUT_FILE}`);
 })().catch((err) => {
