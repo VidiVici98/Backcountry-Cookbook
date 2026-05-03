@@ -15,7 +15,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Pan frying is one of the easiest ways to waste fuel and burn food. Heat management is critical—too much heat and you scorch, too little and you never develop proper browning.",
+      "text": "**Pan frying is one of the easiest ways to waste fuel and burn food.** **Heat management is critical**—too much heat and you scorch, too little and you **never develop proper browning**.",
       "id": "pan-fry--callout-warning-1"
     },
     {
@@ -75,7 +75,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Use a small amount of oil and let the pan fully heat before adding food. This prevents sticking and improves browning.",
+      "text": "Use a **small amount of oil** and **let the pan fully heat** before adding food. This prevents sticking and improves browning.",
       "id": "pan-fry--callout-tip-1"
     },
     {
@@ -92,7 +92,7 @@
         "Allow oil to heat briefly before adding food",
         "Avoid overcrowding the pan",
         "Turn or stir food as needed to prevent burning",
-        "Adjust heat continuously to maintain control"
+        "**Adjust heat continuously** to maintain control"
       ],
       "id": "pan-fry--checklist-1"
     },
@@ -123,10 +123,10 @@
     {
       "type": "list",
       "items": [
-        "Adding food before the pan is hot",
+        "**Adding food before the pan is hot**",
         "Using too much oil or none at all",
         "Cooking at consistently high heat",
-        "Overcrowding the pan, preventing browning",
+        "**Overcrowding the pan**, preventing browning",
         "Not adjusting heat as conditions change"
       ],
       "id": "pan-fry--list-2"

@@ -47,12 +47,12 @@
   },
   "right": {
     "steps": [
-      "Add dehydrated fruit and water to oven bag and let sit briefly to begin rehydrating.",
+      "Add dehydrated fruit and water to oven bag and **let sit briefly** to begin rehydrating.",
       "Sprinkle sugar evenly over fruit mixture.",
-      "Dump cake mix evenly on top without stirring.",
-      "Seal bag and cook over low, steady heat until fruit is soft and topping is set."
+      "Dump cake mix evenly on top **without stirring.**",
+      "Seal bag and cook over **low, steady heat** until fruit is soft and **topping is set.**"
     ],
-    "note": "Do not stir layers—this creates the classic soft base with a thicker, cake-like top. Rotate occasionally to prevent hot spots."
+    "note": "**Do not stir layers**—this creates the classic soft base with a thicker, cake-like top. **Rotate occasionally** to prevent hot spots."
   }
 },
 "quote": "No mixing, no precision—just layer it, cook it, and let it work.",
@@ -78,7 +78,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Dump cake works by layering dry and wet ingredients and letting heat and moisture do the mixing. Unlike most meals, you don’t actively combine components. Success depends on proper layering, controlled moisture, and resisting the urge to stir."
+        "text": "Dump cake works by layering dry and wet ingredients and **letting heat and moisture do the mixing.** Unlike most meals, you don’t actively combine components. Success depends on **proper layering, controlled moisture,** and **resisting the urge to stir.**"
       },
       {
         "type": "section",
@@ -89,9 +89,9 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Wet ingredients go in first as the base",
+          "**Wet ingredients go in first** as the base",
           "Dry mix is added evenly on top",
-          "Do not stir after layering",
+          "**Do not stir after layering**",
           "Even distribution is more important than precision"
         ]
       },
@@ -104,7 +104,7 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Use low to moderate heat",
+          "**Use low to moderate heat**",
           "Avoid constant direct flame contact",
           "Rotate or move pot to manage hot spots",
           "Covered cooking traps heat and moisture"

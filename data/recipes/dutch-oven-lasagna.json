@@ -58,10 +58,10 @@
     "steps": [
       "Rehydrate tomato sauce powder with water to form a smooth sauce.",
       "Slice sausage and prepare ricotta mixture.",
-      "Layer noodles, sauce, sausage, and cheese in the Dutch oven.",
-      "Cover and cook over low, steady heat until noodles are tender and layers are heated through."
+      "**Layer noodles, sauce, sausage, and cheese** in the Dutch oven.",
+      "**Cover and cook over low, steady heat** until noodles are tender and layers are heated through."
     ],
-    "note": "Maintain low, even heat to avoid burning the bottom. Rotate occasionally if cooking over coals."
+    "note": "**Maintain low, even heat** to avoid burning the bottom. **Rotate occasionally** if cooking over coals."
   }
 },
 "quote": "Layering takes time, but the payoff is a real meal, not just trail food.",
@@ -89,7 +89,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Dutch oven lasagna in the backcountry relies on layering, retained heat, and indirect cooking rather than constant stirring. Success comes from building structure before heat is applied and maintaining even temperature so the dish cooks through without burning."
+        "text": "Dutch oven lasagna in the backcountry relies on **layering, retained heat, and indirect cooking** rather than constant stirring. Success comes from **building structure before heat is applied** and maintaining **even temperature** so the dish cooks through without burning."
       },
       {
         "type": "section",
@@ -100,7 +100,7 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Start with a thin sauce layer to prevent sticking",
+          "**Start with a thin sauce layer** to prevent sticking",
           "Alternate noodles, filling, and sauce evenly",
           "Keep layers consistent rather than thick and uneven"
         ]
@@ -114,7 +114,7 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Ensure noodles have enough liquid to soften",
+          "Ensure noodles have **enough liquid to soften**",
           "Sauce should lightly coat, not flood layers"
         ]
       },
@@ -128,7 +128,7 @@
         "variant": "compact",
         "items": [
           "Allow heat to move through layers naturally",
-          "Stiring once assembled leads to uneven cooking",
+          "**Stirring once assembled leads to uneven cooking**",
           "Check doneness by texture, not mixing"
         ]
       }

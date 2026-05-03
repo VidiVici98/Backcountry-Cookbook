@@ -15,7 +15,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Simmering is fuel-intensive compared to boil-only cooking. If you do not account for this in your planning, you can run out of fuel quickly.",
+      "text": "Simmering is **fuel-intensive** compared to boil-only cooking. If you do not account for this in your planning, **you can run out of fuel quickly**.",
       "id": "simmer--callout-warning-1"
     },
     {
@@ -75,7 +75,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "A proper simmer is gentle. If your pot is aggressively bubbling, you are wasting fuel and increasing the risk of burning your food.",
+      "text": "A proper simmer is **gentle**. If your pot is **aggressively bubbling**, you are **wasting fuel** and increasing the risk of burning your food.",
       "id": "simmer--callout-tip-1"
     },
     {
@@ -89,9 +89,9 @@
       "items": [
         "Bring water or mixture to a full boil first",
         "Reduce stove output immediately after boiling",
-        "Maintain small, gentle bubbles rather than a rolling boil",
-        "Stir periodically to prevent sticking",
-        "Monitor closely to avoid overheating or burning"
+        "**Maintain small, gentle bubbles** rather than a rolling boil",
+        "**Stir periodically** to prevent sticking",
+        "**Monitor closely** to avoid overheating or burning"
       ],
       "id": "simmer--checklist-1"
     },
@@ -102,7 +102,7 @@
         {
           "type": "section",
           "heading": "Fuel Impact",
-          "content": "Simmering increases fuel consumption significantly compared to boil-only cooking. Extended cook times require careful planning, especially on longer trips where fuel resupply is not possible.",
+          "content": "Simmering **increases fuel consumption significantly** compared to boil-only cooking. Extended cook times require **careful planning**, especially on longer trips where fuel resupply is not possible.",
           "id": "simmer--fuel-impact"
         },
         {
@@ -122,10 +122,10 @@
     {
       "type": "list",
       "items": [
-        "Keeping heat too high and effectively boiling instead of simmering",
+        "**Keeping heat too high** and effectively boiling instead of simmering",
         "Not stirring, leading to burned or stuck food",
         "Underestimating fuel usage",
-        "Walking away from the stove during cooking",
+        "**Walking away from the stove during cooking**",
         "Using cookware that distributes heat unevenly"
       ],
       "id": "simmer--list-2"

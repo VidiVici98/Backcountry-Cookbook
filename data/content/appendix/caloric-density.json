@@ -43,7 +43,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "For backpacking food, kcal/g is often the fastest number: 4 kcal/g is decent, 5+ kcal/g is strong, and 6+ kcal/g is very dense.",
+      "text": "For backpacking food, kcal/g is often the fastest number: **4 kcal/g is decent**, **5+ kcal/g is strong**, and **6+ kcal/g is very dense**.",
       "id": "caloric-density--callout-tip-1"
     },
     {
@@ -199,7 +199,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "For lightweight planning, foods above ~400 kcal / 100 g are strong calorie-density choices. Foods below ~300 kcal / 100 g usually need fat or another dense add-in.",
+      "text": "For lightweight planning, foods **above ~400 kcal / 100 g** are strong calorie-density choices. Foods **below ~300 kcal / 100 g** usually need fat or another dense add-in.",
       "id": "caloric-density--callout-note-1"
     }
   ]

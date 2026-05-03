@@ -6,7 +6,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Efficient fuel and water planning is one of the most important constraints in backcountry cooking. Every meal choice directly affects how much weight you carry, how long you can stay out, and how flexible your cooking system is in changing conditions."
+      "text": "**Efficient fuel and water planning** is **one of the most important constraints** in backcountry cooking. Every meal choice directly affects how much weight you carry, how long you can stay out, and how flexible your cooking system is in changing conditions."
     },
     {
       "type": "section",
@@ -26,8 +26,8 @@
         "Batch cook when possible to reduce repeated fuel usage",
         "Use lid systems to minimize heat loss during boiling and simmering",
         "Pre-soak ingredients at home when possible to reduce cook time",
-        "Avoid unnecessary full boils when a hot soak will suffice",
-        "Match stove type to trip conditions (wind, altitude, temperature)"
+        "**Avoid unnecessary full boils** when a hot soak will suffice",
+        "**Match stove type to trip conditions** (wind, altitude, temperature)"
       ],
       "id": "fuel-water-planning--list-1"
     },
@@ -71,7 +71,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Fuel and water mismanagement compounds quickly in the field. Running out of either doesn't just reduce comfort—it directly limits your ability to safely prepare food and maintain hydration strategies.",
+      "text": "**Fuel and water mismanagement compounds quickly in the field.** Running out of either doesn't just reduce comfort—**it directly limits your ability to safely prepare food** and maintain hydration strategies.",
       "id": "fuel-water-planning--callout-warning-1"
     }
   ]

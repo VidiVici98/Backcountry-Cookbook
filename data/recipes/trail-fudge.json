@@ -41,12 +41,12 @@
   },
   "right": {
     "steps": [
-      "Gently heat chocolate and peanut butter until melted and smooth.",
+      "**Gently heat** chocolate and peanut butter until melted and smooth.",
       "Remove from heat and stir in powdered sugar.",
       "Mix until thick and fully combined.",
       "Spread into a container or foil and let cool until set."
     ],
-    "note": "Sets faster in cooler conditions. For a firmer texture, let sit longer or place in a cool environment."
+    "note": "Sets faster in **cooler conditions.** For a firmer texture, **let sit longer** or place in a cool environment."
   }
 },
 "quote": "High calorie, no nonsense—this is fuel disguised as dessert.",
@@ -66,7 +66,7 @@
       "Spread and let set as normal."
     ]
   },
-  "note": "Adds texture and helps the fudge hold shape in warmer conditions."
+  "note": "Adds texture and helps the fudge **hold shape in warmer conditions.**"
 },
   "continuation": {
     "tips": [
@@ -85,7 +85,7 @@
         "items": [
           "Fats act as the primary binder",
           "Powders help absorb and stabilize structure",
-          "Even mixing is critical for consistency",
+          "**Even mixing is critical** for consistency",
           "Insufficient binding leads to loose or crumbly texture"
         ]
       },
@@ -98,9 +98,9 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Warm temperatures soften and loosen structure",
-          "Cool temperatures help fudge set and hold shape",
-          "High heat can cause separation",
+          "**Warm temperatures** soften and loosen structure",
+          "**Cool temperatures** help fudge set and hold shape",
+          "**High heat can cause separation**",
           "Store in a stable temperature range when possible"
         ]
       },

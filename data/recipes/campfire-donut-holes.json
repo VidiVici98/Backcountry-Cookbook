@@ -53,12 +53,12 @@
   },
   "right": {
     "steps": [
-      "Heat oil in pot over moderate heat (steady, not smoking).",
+      "Heat oil in pot over **moderate heat (steady, not smoking).**",
       "Mix biscuit dough with water until soft and workable.",
-      "Form small dough balls and carefully place into hot oil.",
-      "Fry, turning occasionally, until golden brown and cooked through, then remove and coat in cinnamon sugar."
+      "Form **small dough balls** and carefully place into hot oil.",
+      "Fry, **turning occasionally**, until **golden brown and cooked through**, then remove and coat in cinnamon sugar."
     ],
-    "note": "Maintain steady heat—too hot burns the outside before the inside cooks. Smaller dough pieces cook more evenly."
+    "note": "**Maintain steady heat**—too hot burns the outside before the inside cooks. **Smaller dough pieces** cook more evenly."
   }
 },
 "quote": "Hot oil, simple dough, and a little patience—hard to beat fresh fried food on the trail.",
@@ -90,15 +90,15 @@
       {
         "type": "section",
         "heading": "Oil Temperature Control",
-        "content": "Oil temperature determines everything. Too hot burns the exterior before the inside cooks, while too cool leads to greasy, heavy results."
+        "content": "**Oil temperature determines everything.** Too hot burns the exterior before the inside cooks, while too cool leads to greasy, heavy results."
       },
       {
         "type": "list",
         "variant": "compact",
         "items": [
           "Use moderate heat, not maximum flame",
-          "Oil should bubble steadily, not aggressively",
-          "Adjust heat between batches as oil cools or overheats"
+          "Oil should **bubble steadily, not aggressively**",
+          "**Adjust heat between batches** as oil cools or overheats"
         ]
       },
       {
@@ -111,7 +111,7 @@
         "variant": "compact",
         "items": [
           "Turn frequently for even browning",
-          "Lower heat if outside darkens too quickly",
+          "**Lower heat** if outside darkens too quickly",
           "Allow residual heat to finish cooking inside"
         ]
       },
@@ -124,9 +124,9 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Low oil temperature increases absorption",
+          "**Low oil temperature increases absorption**",
           "Correct heat creates a quick outer seal",
-          "Avoid overcrowding, which drops oil temperature",
+          "**Avoid overcrowding**, which drops oil temperature",
           "Drain briefly after cooking to reduce excess oil"
         ]
       }

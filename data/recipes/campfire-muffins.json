@@ -41,12 +41,12 @@
     },
     "right": {
       "steps": [
-        "Combine muffin mix, Carnation Essentials, and water until just blended.",
+        "Combine muffin mix, Carnation Essentials, and water until **just blended.**",
         "Pour the batter into a nesting pot or mug.",
         "Set the smaller container inside a larger covered pot.",
-        "Surround the pot with coals and cook until the muffin is set in the center."
+        "Surround the pot with coals and cook until the **muffin is set in the center.**"
       ],
-      "note": "Keep a wind screen around your heat source for steadier baking temperatures."
+      "note": "**Keep a wind screen** around your heat source for steadier baking temperatures."
     }
   },
   "quote": "With a simple steam-bake setup, you can have fresh camp muffins without carrying a full oven.",
@@ -65,18 +65,18 @@
         "Fold chocolate chips into the batter right before pouring it into the baking container."
       ]
     },
-    "note": "Use this when you want extra calories and morale on cold mornings; chips melt well in the steam-bake setup."
+    "note": "Use this when you want extra calories and morale on cold mornings; chips **melt well in the steam-bake setup.**"
   },
   "continuation": {
     "tips": [
       {
         "type": "intro",
-        "text": "Campfire muffins cooked in an oven bag rely on contained boiling rather than direct heat. The dough sets through sustained hot water and trapped steam, creating an even cook without burning. Success comes from sealing, temperature control, and proper dough hydration."
+        "text": "Campfire muffins cooked in an oven bag rely on **contained boiling** rather than direct heat. The dough sets through **sustained hot water and trapped steam**, creating an even cook without burning. Success comes from **sealing, temperature control, and proper dough hydration.**"
       },
       {
         "type": "section",
         "heading": "Contained Boiling Method",
-        "content": "The oven bag acts as a barrier between the dough and the water. Heat transfers evenly through the water without exposing the dough to direct flame."
+        "content": "The oven bag acts as a **barrier between the dough and the water.** Heat transfers evenly through the water **without exposing the dough to direct flame.**"
       },
       {
         "type": "list",
@@ -91,7 +91,7 @@
       {
         "type": "callout",
         "variant": "tip",
-        "text": "A rolling boil is not required. Excessive boiling can disrupt the bag and lead to uneven cooking."
+        "text": "A **rolling boil is not required.** Excessive boiling can disrupt the bag and lead to uneven cooking."
       },
       {
         "type": "section",

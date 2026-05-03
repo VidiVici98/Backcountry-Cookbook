@@ -53,12 +53,12 @@
   },
   "right": {
     "steps": [
-      "Bring water to a boil and stir in rice, then remove from heat and cover to absorb.",
+      "Bring water to a **boil** and stir in rice, then **remove from heat and cover** to absorb.",
       "Add chicken and stir to combine with the rice base.",
-      "Mix in cheddar cheese until melted and cohesive.",
+      "Mix in cheddar cheese until **melted and cohesive.**",
       "Top with crushed crackers, cover briefly, and let sit to set before serving."
     ],
-    "note": "Keep heat low once cheese is added. Letting it rest helps the casserole firm up and prevents a soupy texture."
+    "note": "**Keep heat low** once cheese is added. **Letting it rest** helps the casserole firm up and prevents a soupy texture."
   }
 },
 "quote": "A real base changes everything—this eats like a meal, not just a mix.",
@@ -83,7 +83,7 @@
   "tips": [
     {
       "type": "intro",
-      "text": "Cheese in the backcountry isn’t just a topping—it’s a fat and protein system that affects texture, flavor, and calorie density. Without controlled kitchen heat, cheese behaves very differently, and managing how it melts, binds, and distributes is what separates a cohesive meal from a greasy one."
+      "text": "Cheese in the backcountry isn’t just a topping—it’s a **fat and protein system** that affects texture, flavor, and calorie density. Without controlled kitchen heat, cheese behaves very differently, and managing how it **melts, binds, and distributes** is what separates a cohesive meal from a greasy one."
     },
     {
       "type":"section",
@@ -153,7 +153,7 @@
           "heading": "Clumping",
           "variant": "compact",
           "items": [
-            "Add gradually instead of all at once",
+            "**Add gradually** instead of all at once",
             "Mix with liquid before adding",
             "Stir consistently but gently"
           ]
@@ -163,7 +163,7 @@
           "heading": "Greasy Texture",
           "variant": "compact",
           "items": [
-            "Reduce heat to prevent separation",
+            "**Reduce heat to prevent separation**",
             "Add starch to help bind oils",
             "Avoid overusing high-fat cheeses"
           ]
@@ -174,7 +174,7 @@
           "variant": "compact",
           "items": [
             "Use smaller pieces or thinner layers",
-            "Cover and let sit to trap heat",
+            "**Cover and let sit** to trap heat",
             "Allow more time instead of increasing heat"
           ]
         }

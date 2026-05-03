@@ -56,12 +56,12 @@
     },
     "right": {
       "steps": [
-        "Layer stuffing in the pot, then add dehydrated vegetables and instant potatoes on top.",
-        "Mix gravy powder into the chicken pouch and spread it over the dry layers.",
-        "Pour in boiling water without stirring.",
-        "Cover and let stand about 5 minutes, then stir and serve."
+        "**Layer stuffing in the pot**, then add dehydrated vegetables and instant potatoes on top.",
+        "Mix gravy powder into the chicken pouch and **spread it over the dry layers.**",
+        "**Pour in boiling water without stirring.**",
+        "**Cover and let stand about 5 minutes**, then stir and serve."
       ],
-      "note": "Keep stuffing on the bottom so it hydrates fully without turning mushy."
+      "note": "**Keep stuffing on the bottom** so it hydrates fully without turning mushy."
     }
   },
   "quote": "This one-pot holiday meal is warm, savory, and easy to make far from home.",
@@ -97,9 +97,9 @@
       "type": "list",
       "variant": "compact",
       "items": [
-        "Start with ingredients that require the longest cook time",
+        "**Start with ingredients that require the longest cook time**",
         "Add faster-cooking components later in the process",
-        "Delay delicate ingredients to avoid breakdown",
+        "**Delay delicate ingredients** to avoid breakdown",
         "Think in stages instead of one-step cooking"
       ]
     },

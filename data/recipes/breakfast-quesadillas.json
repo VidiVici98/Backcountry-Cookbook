@@ -62,11 +62,11 @@
     "right": {
       "steps": [
         "Rehydrate powdered eggs with water in a pot, then stir in onion powder.",
-        "Heat a skillet, cook the eggs until just set, then fold in chorizo and bell peppers to warm through.",
+        "Heat a skillet, cook the eggs until **just set**, then fold in chorizo and bell peppers to warm through.",
         "Place tortillas in the skillet, add egg mixture and cheddar, then fold in half.",
-        "Toast each side until the cheese melts, then slice and serve."
+        "**Toast each side** until the cheese melts, then slice and serve."
       ],
-      "note": "Cook filling first, then reuse the same pan for tortillas to reduce fuel and cleanup."
+      "note": "**Cook filling first**, then reuse the same pan for tortillas to **reduce fuel and cleanup.**"
     }
   },
   "quote": "These quesadillas deliver a hot, protein-heavy breakfast that still comes together quickly in camp.",
@@ -89,7 +89,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Breakfast quesadillas rely on controlled heat and fat to create a crisp exterior while warming the filling inside. Without proper management, tortillas burn before the interior heats, or stay soft and greasy instead of crisp."
+        "text": "Breakfast quesadillas rely on **controlled heat and fat** to create a **crisp exterior** while warming the filling inside. Without proper management, tortillas burn before the interior heats, or stay **soft and greasy** instead of crisp."
       },
       {
         "type": "section",
@@ -100,10 +100,10 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Use medium to low heat instead of high flame",
+          "**Use medium to low heat** instead of high flame",
           "Allow gradual browning rather than fast cooking",
-          "Flip once the surface firms, not when fully browned",
-          "Too much heat leads to burning before interior warms"
+          "**Flip once the surface firms**, not when fully browned",
+          "**Too much heat leads to burning** before interior warms"
         ]
       },
       {

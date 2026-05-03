@@ -62,11 +62,11 @@
     },
     "right": {
       "steps": [
-        "Mix flour with enough water to make a soft dough, then let it rest for 10 minutes.",
-        "Soak dehydrated beef, peppers, and onions in hot water for 5 minutes, then drain well.",
+        "Mix flour with enough water to make a **soft dough**, then **let it rest for 10 minutes.**",
+        "Soak dehydrated beef, peppers, and onions in **hot water for 5 minutes**, then **drain well.**",
         "Combine the rehydrated filling with cheddar and mozzarella.",
         "Divide dough into rounds, add filling, pinch closed, and place in a steamer basket or oven bag.",
-        "Steam over simmering water for 12 to 15 minutes until the dough is cooked through."
+        "Steam over **simmering water for 12 to 15 minutes** until the dough is **cooked through.**"
       ],
       "note": ""
     }
@@ -77,12 +77,12 @@
   {
     "type": "section",
     "heading": "Sealing and Resting",
-    "content": "Baozi must be sealed tightly to survive steam pressure. Pinch seams firmly and twist closed at the top. After filling, let them rest ~5 minutes so the dough relaxes and the seal sets—this reduces splitting during steaming."
+    "content": "**Baozi must be sealed tightly** to survive steam pressure. **Pinch seams firmly** and twist closed at the top. After filling, **let them rest ~5 minutes** so the dough relaxes and the seal sets—this reduces splitting during steaming."
   },
   {
     "type": "section",
     "heading": "Steaming Setup",
-    "content": "Steam should be steady but not aggressive. Use a barrier (cloth or rack) to keep baozi off direct heat and prevent scorching. Maintain a gentle simmer rather than a rolling boil to ensure even cooking inside and out."
+    "content": "Steam should be **steady but not aggressive.** Use a barrier (cloth or rack) to keep baozi off direct heat and prevent scorching. Maintain a **gentle simmer** rather than a **rolling boil** to ensure even cooking inside and out."
   },
   {
     "type": "table",
@@ -110,7 +110,7 @@
   {
     "type": "callout",
     "variant": "tip",
-    "text": "If unsure on heat, err on the lower side and extend steaming time slightly—high heat is more likely to ruin the batch than low heat."
+    "text": "If unsure on heat, **err on the lower side** and extend steaming time slightly—**high heat is more likely to ruin the batch** than low heat."
   } 
     ]
   }

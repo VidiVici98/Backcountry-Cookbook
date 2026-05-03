@@ -42,12 +42,12 @@
   },
   "right": {
     "steps": [
-      "Preheat skillet with oil or butter over medium heat.",
+      "**Preheat skillet** with oil or butter over medium heat.",
       "Mix pancake batter until smooth and slightly thin.",
       "Pour batter into hot skillet and cover loosely.",
-      "Cook undisturbed until puffed and set, about 8–12 minutes."
+      "**Cook undisturbed** until puffed and set, **about 8–12 minutes.**"
     ],
-    "note": "Works best with steady, moderate heat. Avoid stirring—structure forms as it cooks. Top with sugar, fruit, or syrup if available."
+    "note": "Works best with **steady, moderate heat. Avoid stirring**—structure forms as it cooks. Top with sugar, fruit, or syrup if available."
   }
 },
   "quote": "",
@@ -75,7 +75,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Dutch baby pancakes rely on rapid heat and trapped steam to expand and rise. Unlike standard pancakes, they are not flipped or stirred. The structure forms as the edges set first while the center remains soft, creating a light, airy texture when done correctly."
+        "text": "Dutch baby pancakes rely on **rapid heat and trapped steam** to expand and rise. Unlike standard pancakes, they are **not flipped or stirred.** The structure forms as the **edges set first** while the center remains soft, creating a light, airy texture when done correctly."
       },
       {
         "type": "section",
@@ -86,10 +86,10 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Preheat the cooking surface before adding batter",
+          "**Preheat the cooking surface** before adding batter",
           "Initial high heat creates rapid expansion",
           "Steam forms inside the batter and lifts structure",
-          "Do not disturb during early cooking"
+          "**Do not disturb** during early cooking"
         ]
       },
       {
@@ -110,7 +110,7 @@
       {
         "type": "callout",
         "variant": "tip",
-        "text": "The edges cook and firm first while the center remains softer. This contrast is part of the final texture."
+        "text": "The **edges cook and firm first** while the center remains softer. This contrast is part of the final texture."
       },
       {
         "type": "section",
@@ -121,10 +121,10 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Do not stir or flip during cooking",
+          "**Do not stir or flip during cooking**",
           "Avoid lifting or checking too early",
           "Let heat and steam do the work",
-          "Disturbing early leads to collapse"
+          "**Disturbing early leads to collapse**"
         ]
       }
     ]

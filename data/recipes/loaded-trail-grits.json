@@ -40,8 +40,8 @@
     },
     "right": {
       "steps": [
-        "Bring water to a brief boil, then stir in grits slowly to reduce clumping and reduce heat to low.",
-        "Reduce heat and cook, stirring occasionally, until thickened.",
+        "Bring water to a **brief boil**, then **stir in grits slowly** to reduce clumping and reduce heat to low.",
+        "**Reduce heat** and cook, **stirring occasionally**, until thickened.",
         "Stir in cheese, bacon, and any dehydrated vegetables."
       ],
       "note": ""
@@ -84,12 +84,12 @@
     "tips": [
   {
     "type": "intro",
-    "text": "Grits are fast, flexible, and fuel-efficient, but they’re sensitive to ratio and heat. Control liquid, add gradually, and use low heat to avoid clumping or scorching."
+    "text": "Grits are fast, flexible, and fuel-efficient, but they’re **sensitive to ratio and heat.** **Control liquid, add gradually, and use low heat** to avoid clumping or scorching."
   },
   {
     "type": "section",
     "heading": "Cooking Method (Low-Failure Process)",
-    "content": "Bring liquid to a boil, reduce heat, then slowly add grits while stirring. Keep heat low and stir frequently. Add liquid in small increments to control thickness. Remove from heat slightly early and let sit 2–3 minutes to finish."
+    "content": "Bring liquid to a **boil**, **reduce heat**, then **slowly add grits while stirring.** Keep heat low and stir frequently. Add liquid in **small increments** to control thickness. Remove from heat slightly early and **let sit 2–3 minutes** to finish."
   },
   {
     "type": "list",
@@ -122,7 +122,7 @@
   },
   {
     "type": "quote",
-    "text": "Control the pour and the heat, and grits become one of the easiest hot meals on trail."
+    "text": "*Control the pour and the heat, and grits become one of the easiest hot meals on trail.*"
   }
     ]
   }

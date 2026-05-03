@@ -187,7 +187,7 @@
     {
       "type": "section",
       "heading": "Rehydration Ratios and Technique",
-      "content": "Cold soaking is slower than hot rehydration, so precision matters more. Start with slightly less water than you think, mix early, wait, then adjust. Most fixes should be small: 15–30 ml for thick meals and sauces, or 30–60 ml for starch-heavy meals.",
+      "content": "Cold soaking is slower than hot rehydration, so precision matters more. Start with **slightly less water than you think**, mix early, wait, then adjust. Most fixes should be small: 15–30 ml for thick meals and sauces, or 30–60 ml for starch-heavy meals.",
       "id": "stoveless-food--rehydration-ratios-and-technique"
     },
     {
@@ -247,16 +247,16 @@
     {
       "type": "section",
       "heading": "Cold-Soak Technique That Actually Works",
-      "content": "Add water, mix aggressively, and mix again after a few minutes. The second mix matters because powders and starches often hydrate on the outside first, trapping dry pockets inside. For anything thick, let it sit longer before adding more water; many meals look too dry before they finish absorbing.",
+      "content": "Add water, mix aggressively, and mix again after a few minutes. **The second mix matters** because powders and starches often hydrate on the outside first, trapping dry pockets inside. For anything thick, let it sit longer before adding more water; **many meals look too dry before they finish absorbing**.",
       "id": "stoveless-food--cold-soak-technique-that-actually-works"
     },
     {
       "type": "checklist",
       "items": [
         "Use a container with at least 25–50% headspace",
-        "Add water before powders when clumping is likely",
+        "**Add water before powders** when clumping is likely",
         "Shake or stir immediately after adding water",
-        "Mix again after 2–5 minutes",
+        "**Mix again after 2–5 minutes**",
         "Keep soaking container upright while carried",
         "Add water in small increments only after the first rest",
         "Taste and adjust salt or fat after hydration, not before"
@@ -307,7 +307,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "For stoveless meals, time is your heat source. Start soaking before you are hungry, not when you are ready to eat.",
+      "text": "For stoveless meals, **time is your heat source**. Start soaking **before you are hungry**, not when you are ready to eat.",
       "id": "stoveless-food--callout-tip-1"
     }
   ]

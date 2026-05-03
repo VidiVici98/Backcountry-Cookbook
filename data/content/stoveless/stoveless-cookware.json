@@ -95,7 +95,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "For most solo cold-soak meals, 500 ml is the practical minimum. Go larger if the meal includes rice, couscous, ramen, beans, oats, or anything that swells significantly.",
+      "text": "For most solo cold-soak meals, **500 ml is the practical minimum**. Go larger if the meal includes rice, couscous, ramen, beans, oats, or anything that swells significantly.",
       "id": "stoveless-cookware--callout-tip-1"
     },
     {
@@ -144,7 +144,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Do not trust a soaking bag loose inside your pack. If using bags, place the active soak bag inside a second containment layer, such as a jar, odor bag, or outer zip bag.",
+      "text": "**Do not trust a soaking bag loose inside your pack.** If using bags, place the active soak bag inside **a second containment layer**, such as a jar, odor bag, or outer zip bag.",
       "id": "stoveless-cookware--callout-warning-1"
     },
     {
@@ -246,7 +246,7 @@
     {
       "type": "section",
       "heading": "Shaking, Stirring, and Mixing",
-      "content": "Cold water does not dissolve powders or hydrate starches as aggressively as hot water. Wide-mouth containers make stirring easier, while sealed jars allow shaking. Powders should be mixed early, then mixed again after 2–5 minutes before clumps set.",
+      "content": "Cold water does not dissolve powders or hydrate starches as aggressively as hot water. Wide-mouth containers make stirring easier, while sealed jars allow shaking. Powders should be mixed early, then **mixed again after 2–5 minutes** before clumps set.",
       "id": "stoveless-cookware--shaking-stirring-and-mixing"
     },
     {
@@ -294,11 +294,11 @@
     {
       "type": "checklist",
       "items": [
-        "Confirm lid or seal before packing",
-        "Leave headspace for expansion",
+        "**Confirm lid or seal** before packing",
+        "**Leave headspace for expansion**",
         "Keep active soak container upright",
         "Use secondary containment for bags",
-        "Do not pack active soaks against sleeping gear",
+        "**Do not pack active soaks against sleeping gear**",
         "Check threads and seal area for food debris"
       ],
       "id": "stoveless-cookware--checklist-1"
@@ -353,7 +353,7 @@
     {
       "type": "section",
       "heading": "Measuring Water Without a Cup",
-      "content": "Stoveless meals are more sensitive to water ratio because there is no simmering to evaporate excess liquid. Mark your jar or bottle at common amounts so you can add water accurately without a measuring cup.",
+      "content": "Stoveless meals are **more sensitive to water ratio** because there is no simmering to evaporate excess liquid. Mark your jar or bottle at common amounts so you can add water accurately without a measuring cup.",
       "id": "stoveless-cookware--measuring-water-without-a-cup"
     },
     {
@@ -437,7 +437,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Jar threads are the sneaky failure point. Food in the threads can cause leaks, odors, and stuck lids. Wipe them before sealing.",
+      "text": "**Jar threads are the sneaky failure point.** Food in the threads can cause leaks, odors, and stuck lids. **Wipe them before sealing.**",
       "id": "stoveless-cookware--callout-tip-2"
     },
     {

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Use this book as both a recipe collection and a field reference. The recipes give you meals to make; the supporting sections teach you how to adjust, troubleshoot, and build better food systems for your own trips."
+      "text": "Use this book as both a recipe collection and a field reference. The recipes give you meals to make; the supporting sections teach you how to **adjust, troubleshoot, and build better food systems** for your own trips."
     },
     {
       "type": "section",
@@ -17,7 +17,7 @@
     {
       "type": "section",
       "heading": "Use the Book Like a Working Manual",
-      "content": "Write notes, change ingredients, mark what worked, and adjust recipes after each trip. The best version of any trail meal is the one that fits your gear, appetite, route, water access, weather, and tolerance for cleanup.",
+      "content": "Write notes, change ingredients, **mark what worked**, and **adjust recipes after each trip**. The best version of any trail meal is the one that fits your gear, appetite, route, water access, weather, and tolerance for cleanup.",
       "id": "how-to-use--use-the-book-like-a-working-manual"
     },
     {

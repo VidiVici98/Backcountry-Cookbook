@@ -6,11 +6,11 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "In the backcountry, calories are weight. The more energy you can carry per gram, the longer and harder you can go without resupply. High-calorie meal design is one of the most effective ways to improve efficiency without sacrificing performance."
+      "text": "In the backcountry, **calories are weight.** The more energy you can carry per gram, the longer and harder you can go without resupply. High-calorie meal design is one of the most effective ways to improve efficiency without sacrificing performance."
     },
     {
       "type": "paragraph",
-      "text": "Calorie density becomes critical as trip length and exertion increase. Foods that deliver more than 0.50 calories per gram reduce pack weight while still meeting energy demands, especially during sustained activity or elevation gain."
+      "text": "Calorie density becomes critical as trip length and exertion increase. Foods that deliver **more than 0.50 calories per gram** reduce pack weight while still meeting energy demands, especially during sustained activity or elevation gain."
     },
     {
       "type": "section",
@@ -57,7 +57,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Fats provide more than double the calories per gram compared to carbohydrates or protein, making them the most efficient way to increase calorie density.",
+      "text": "**Fats provide more than double the calories per gram** compared to carbohydrates or protein, making them the **most efficient way to increase calorie density**.",
       "id": "calories--callout-note-1"
     },
     {
@@ -104,7 +104,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Low-calorie-density foods may seem appealing but can dramatically increase pack weight without meeting energy needs.",
+      "text": "**Low-calorie-density foods** may seem appealing but can **dramatically increase pack weight** without meeting energy needs.",
       "id": "calories--callout-warning-1"
     },
     {
@@ -116,11 +116,11 @@
     {
       "type": "checklist",
       "items": [
-        "Add a tablespoon of oil to hot meals whenever possible",
+        "**Add a tablespoon of oil** to hot meals whenever possible",
         "Choose powdered ingredients over fresh when practical",
         "Pre-portion meals to avoid overpacking",
         "Favor ingredients that serve multiple recipes",
-        "Test meals before trips to ensure palatability and performance"
+        "**Test meals before trips** to ensure palatability and performance"
       ],
       "id": "calories--checklist-1"
     },

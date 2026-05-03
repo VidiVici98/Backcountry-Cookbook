@@ -43,12 +43,12 @@
   },
   "right": {
     "steps": [
-      "Dehydrate cooked chicken and vegetables until fully dry.",
+      "**Dehydrate cooked chicken and vegetables until fully dry.**",
       "Combine all dry ingredients into a single mix for storage.",
       "Add water and bring to a boil when ready to cook.",
-      "Simmer until ingredients are rehydrated and broth develops."
+      "Simmer until **ingredients are rehydrated** and broth develops."
     ],
-    "note": "Let sit covered after cooking to fully rehydrate. Add extra water for a lighter soup or cook down for a thicker consistency."
+    "note": "**Let sit covered** after cooking to fully rehydrate. Add extra water for a lighter soup or **cook down** for a thicker consistency."
   }
 },
 "quote": "Light to carry, easy to build—real food just waiting for water.",
@@ -81,16 +81,16 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Reduce water first → simmer to concentrate flavor; you’re removing water anyway",
+          "**Reduce water first** → simmer to concentrate flavor; you’re removing water anyway",
           "Break down structure → blend or finely chop so everything dries evenly",
-          "Spread thin → aim for a consistent, thin layer (leather or brittle sheet)",
-          "Avoid oil at this stage → add fats later on trail for better stability"
+          "**Spread thin** → aim for a consistent, thin layer (leather or brittle sheet)",
+          "**Avoid oil at this stage** → add fats later on trail for better stability"
         ]
       },
       {
         "type": "callout",
         "variant": "warning",
-        "text": "Short-term (weeks to a couple months), most low-fat soups are fine. Long-term storage depends on how dry and how low-fat the mix is."
+        "text": "Short-term (weeks to a couple months), most **low-fat soups** are fine. **Long-term storage depends on how dry and how low-fat the mix is.**"
       },
       {
         "type": "table",

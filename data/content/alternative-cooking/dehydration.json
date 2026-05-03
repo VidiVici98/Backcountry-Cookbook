@@ -6,7 +6,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Dehydration is one of the most effective methods for reducing food weight and extending shelf life in the backcountry. By removing moisture, foods become lighter, more compact, and more stable for long-duration trips."
+      "text": "Dehydration is one of the most effective methods for reducing food weight and extending shelf life in the backcountry. By removing moisture, foods become **lighter, more compact, and more stable** for long-duration trips."
     },
     {
       "type": "section",
@@ -43,7 +43,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Sun drying is highly environment-dependent and unreliable in humid or cold climates.",
+      "text": "Sun drying is **highly environment-dependent** and **unreliable in humid or cold climates**.",
       "id": "field-dehydration-systems--callout-note-1"
     },
     {
@@ -72,7 +72,7 @@
       "type": "list",
       "items": [
         "Faster and more consistent than passive methods",
-        "Requires careful temperature control",
+        "**Requires careful temperature control**",
         "Can be powered by stove heat or solar exposure",
         "Better suited for larger batches of food"
       ],
@@ -81,7 +81,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Improper dehydration can lead to spoilage, mold growth, or unsafe food storage. Ensure full moisture removal before storage.",
+      "text": "**Improper dehydration** can lead to **spoilage, mold growth, or unsafe food storage**. **Ensure full moisture removal** before storage.",
       "id": "field-dehydration-systems--callout-warning-1"
     }
   ]

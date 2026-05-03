@@ -52,11 +52,11 @@
   "right": {
     "steps": [
       "Bring water to a simmer and add dehydrated apples.",
-      "Cook until apples begin to soften, about 5–8 minutes.",
+      "Cook until apples begin to soften, **about 5–8 minutes.**",
       "Stir in oats, brown sugar, and cinnamon.",
       "Cook until thickened, then let sit briefly to set."
     ],
-    "note": "For a thicker, dessert-style texture, use slightly less water. Stir less at the end to keep some texture."
+    "note": "For a **thicker, dessert-style texture**, use **slightly less water.** Stir less at the end to keep some texture."
   }
 },
 "quote": "Sweet, simple, and filling—sometimes dessert and breakfast end up being the same thing on the trail.",
@@ -74,7 +74,7 @@
     "steps": [
       "Prepare base as normal.",
       "Sprinkle granola or nuts on top after cooking.",
-      "Let sit briefly without stirring to keep a crunchy topping."
+      "**Let sit briefly without stirring** to keep a crunchy topping."
     ]
   },
   "note": "Adds texture contrast, mimicking a traditional crisp topping."

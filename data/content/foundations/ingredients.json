@@ -97,7 +97,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Once moisture enters a dry ingredient, shelf life drops rapidly and spoilage risk increases.",
+      "text": "**Once moisture enters a dry ingredient, shelf life drops rapidly** and spoilage risk increases.",
       "id": "ingredients--callout-warning-1"
     },
     {
@@ -245,14 +245,14 @@
         "Pack a dedicated spoon or utensil if cross-contact matters",
         "Wash or wipe hands before handling safe food",
         "Do not rely on smell or appearance to identify allergens",
-        "Carry emergency medication if prescribed and keep it accessible"
+        "**Carry emergency medication if prescribed** and **keep it accessible**"
       ],
       "id": "ingredients--checklist-2"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "For severe allergies, “may contain” and shared-equipment warnings matter. Repackaging does not remove cross-contact risk—write the original allergen information down before discarding packaging.",
+      "text": "For **severe allergies**, “may contain” and shared-equipment warnings matter. **Repackaging does not remove cross-contact risk**—write the original allergen information down before discarding packaging.",
       "id": "ingredients--callout-warning-2"
     },
     {
@@ -441,7 +441,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Restricted diets often fail from missing calories, not missing options. After swapping ingredients, re-check the meal’s calories, protein, fat, and water needs.",
+      "text": "**Restricted diets often fail from missing calories, not missing options.** After swapping ingredients, re-check the meal’s **calories, protein, fat, and water needs**.",
       "id": "ingredients--callout-note-2"
     },
     {
@@ -484,7 +484,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Keep heat low and controlled when sealing straws. Melt the plastic just enough to close the end; do not burn it.",
+      "text": "**Keep heat low and controlled** when sealing straws. Melt the plastic **just enough** to close the end; **do not burn it**.",
       "id": "ingredients--callout-warning-3"
     },
     {
@@ -591,7 +591,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "For multi-day trips, pack duplicate small packets instead of one large one. If one leaks or clumps, the rest stay usable.",
+      "text": "For multi-day trips, **pack duplicate small packets** instead of one large one. If one leaks or clumps, the rest stay usable.",
       "id": "ingredients--callout-tip-1"
     }
   ]

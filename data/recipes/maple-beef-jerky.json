@@ -44,10 +44,10 @@
     "steps": [
       "Mix ground beef, maple syrup, and salt thoroughly until evenly combined.",
       "Process mixture briefly for a smoother, more uniform texture (optional).",
-      "Form into thin strips or press flat onto dehydrator trays.",
-      "Dehydrate at low temperature until fully dried and firm, checking periodically."
+      "Form into **thin strips** or press flat onto dehydrator trays.",
+      "**Dehydrate at low temperature** until **fully dried and firm**, checking periodically."
     ],
-    "note": "Keep strips thin for even drying. Jerky should be dry but slightly flexible, not brittle."
+    "note": "**Keep strips thin** for even drying. Jerky should be **dry but slightly flexible, not brittle.**"
   }
 },
 "quote": "Sweet, salty, and built to last—real trail food starts before you leave.",
@@ -78,7 +78,7 @@
       {
         "type": "section",
         "heading": "Jerky Rehydration",
-        "content": "Jerky softens when exposed to hot water or steam. It won’t fully return to fresh meat, but it becomes easier to chew and distributes flavor into the dish."
+        "content": "Jerky softens when exposed to **hot water or steam.** It won’t fully return to fresh meat, but it becomes easier to chew and distributes flavor into the dish."
       },
       {
         "type": "table",
@@ -107,7 +107,7 @@
       {
         "type": "callout",
         "variant": "warning",
-        "text": "Jerky with higher fat or moisture content has a shorter safe window. If it smells off or feels sticky, do not eat it."
+        "text": "Jerky with **higher fat or moisture content** has a shorter safe window. ***If it smells off or feels sticky, do not eat it.***"
       },
       {
         "type": "quote",

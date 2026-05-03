@@ -4,7 +4,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Coals are the most reliable heat source in field cooking. Unlike open flame, they provide steady, predictable energy that allows for controlled cooking, better timing, and improved food quality."
+      "text": "Coals are **the most reliable heat source** in field cooking. Unlike open flame, they provide **steady, predictable energy** that allows for **controlled cooking**, better timing, and improved food quality."
     },
     {
       "type": "paragraph",
@@ -36,8 +36,8 @@
     {
       "type": "checklist",
       "items": [
-        "Use hardwood or dense fuel for long-lasting coals",
-        "Allow fire to burn fully until active flames subside",
+        "**Use hardwood or dense fuel** for long-lasting coals",
+        "**Allow fire to burn fully** until active flames subside",
         "Break down large burning logs into smaller embers",
         "Rake or group coals into an even cooking surface",
         "Remove excessive ash that blocks radiant heat"
@@ -47,7 +47,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The best cooking fires are often the ones that look like they are “dying”—that’s when the coals are at peak usability.",
+      "text": "The best cooking fires are often the ones that look like they are “dying”—**that’s when the coals are at peak usability**.",
       "id": "coal-cooking--callout-tip-1"
     },
     {
@@ -137,10 +137,10 @@
     {
       "type": "list",
       "items": [
-        "Cooking over active flames instead of coals",
+        "**Cooking over active flames instead of coals**",
         "Uneven coal distribution causing hot spots",
         "Using softwood that burns too quickly",
-        "Starting cooking before coals are fully developed",
+        "**Starting cooking before coals are fully developed**",
         "Ignoring wind exposure and heat loss"
       ],
       "id": "coal-cooking--list-2"
@@ -148,7 +148,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "If you cook too early—while flames are still dominant—you lose both control and efficiency. Wait for coals to form properly.",
+      "text": "If you cook too early—**while flames are still dominant**—you lose both control and efficiency. **Wait for coals to form properly.**",
       "id": "coal-cooking--callout-warning-1"
     }
   ],
