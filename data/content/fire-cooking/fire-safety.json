@@ -13,7 +13,8 @@
     {
       "type": "section",
       "heading": "Fire Regulations & Local Restrictions",
-      "content": "Fire rules vary widely depending on land management, season, and environmental conditions. Always verify current restrictions before planning a fire-based cooking system."
+      "content": "Fire rules vary widely depending on land management, season, and environmental conditions. Always verify current restrictions before planning a fire-based cooking system.",
+      "id": "fire-safety--fire-regulations-local-restrictions"
     },
     {
       "type": "list",
@@ -23,17 +24,20 @@
         "Respect wildfire risk levels and red flag warnings",
         "Understand permit requirements where applicable",
         "Assume fires may be prohibited during dry or windy conditions"
-      ]
+      ],
+      "id": "fire-safety--list-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Ignorance of fire restrictions is not an excuse. Illegal fires can lead to fines, area closures, or serious wildfire consequences."
+      "text": "Ignorance of fire restrictions is not an excuse. Illegal fires can lead to fines, area closures, or serious wildfire consequences.",
+      "id": "fire-safety--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Leave No Trace Principles",
-      "content": "Ethical campfire use minimizes long-term environmental impact and preserves natural areas for others."
+      "content": "Ethical campfire use minimizes long-term environmental impact and preserves natural areas for others.",
+      "id": "fire-safety--leave-no-trace-principles"
     },
     {
       "type": "checklist",
@@ -43,12 +47,14 @@
         "Burn only natural, local wood when permitted",
         "Reduce fire to ash before leaving site",
         "Ensure all embers are fully extinguished"
-      ]
+      ],
+      "id": "fire-safety--checklist-1"
     },
     {
       "type": "section",
       "heading": "Fire Safety Protocols",
-      "content": "A safe campfire is actively managed from ignition to full extinguishment. Negligence at any stage increases risk significantly."
+      "content": "A safe campfire is actively managed from ignition to full extinguishment. Negligence at any stage increases risk significantly.",
+      "id": "fire-safety--fire-safety-protocols"
     },
     {
       "type": "list",
@@ -58,23 +64,50 @@
         "Never leave a fire unattended",
         "Monitor wind conditions continuously",
         "Fully extinguish with water, stir ash, and repeat until cold"
-      ]
+      ],
+      "id": "fire-safety--list-2"
     },
     {
       "type": "table",
-      "headers": ["Risk Factor", "Hazard", "Mitigation"],
+      "headers": [
+        "Risk Factor",
+        "Hazard",
+        "Mitigation"
+      ],
       "rows": [
-        ["Wind", "Spreads embers rapidly", "Build windbreaks and monitor conditions"],
-        ["Dry vegetation", "High ignition potential", "Clear wide safety zone"],
-        ["Unattended fire", "Loss of control", "Constant supervision required"],
-        ["Residual heat", "Reignition risk", "Soak and stir ashes thoroughly"],
-        ["Overbuilding fire", "Excess fuel and heat", "Keep fire size minimal for cooking needs"]
-      ]
+        [
+          "Wind",
+          "Spreads embers rapidly",
+          "Build windbreaks and monitor conditions"
+        ],
+        [
+          "Dry vegetation",
+          "High ignition potential",
+          "Clear wide safety zone"
+        ],
+        [
+          "Unattended fire",
+          "Loss of control",
+          "Constant supervision required"
+        ],
+        [
+          "Residual heat",
+          "Reignition risk",
+          "Soak and stir ashes thoroughly"
+        ],
+        [
+          "Overbuilding fire",
+          "Excess fuel and heat",
+          "Keep fire size minimal for cooking needs"
+        ]
+      ],
+      "id": "fire-safety--table-1"
     },
     {
       "type": "section",
       "heading": "Ethical Cooking Mindset",
-      "content": "Good campfire ethics go beyond rules—they reflect respect for land, wildlife, and other users."
+      "content": "Good campfire ethics go beyond rules—they reflect respect for land, wildlife, and other users.",
+      "id": "fire-safety--ethical-cooking-mindset"
     },
     {
       "type": "grid",
@@ -95,7 +128,8 @@
               "type": "paragraph",
               "text": "Use the smallest effective fire and avoid unnecessary burn scars or resource depletion."
             }
-          ]
+          ],
+          "id": "fire-safety--subsection-1"
         },
         {
           "type": "subsection",
@@ -112,7 +146,8 @@
               "type": "paragraph",
               "text": "Adapt your cooking system to weather, dryness, and regional fire sensitivity."
             }
-          ]
+          ],
+          "id": "fire-safety--subsection-2"
         },
         {
           "type": "subsection",
@@ -129,7 +164,8 @@
               "type": "paragraph",
               "text": "Leave fire rings clean, restored, and indistinguishable from natural surroundings."
             }
-          ]
+          ],
+          "id": "fire-safety--subsection-3"
         },
         {
           "type": "subsection",
@@ -146,14 +182,17 @@
               "type": "paragraph",
               "text": "Avoid smoke drift into campsites, trails, or shared areas whenever possible."
             }
-          ]
+          ],
+          "id": "fire-safety--subsection-4"
         }
       ]
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The most ethical fire is often the one you decide not to light."
+      "text": "The most ethical fire is often the one you decide not to light.",
+      "id": "fire-safety--callout-tip-1"
     }
-  ]
+  ],
+  "id": "fire-safety"
 }

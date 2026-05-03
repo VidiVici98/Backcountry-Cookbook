@@ -3,32 +3,120 @@
   "title": "Rehydration Ratio Reference",
   "section": "Appendix",
   "blocks": [
-  {
-    "type": "table",
-    "headers": ["Food", "Starting Ratio", "Typical Cold-Soak Time", "Adjustment"],
-    "rows": [
-      ["Couscous", "1:1 water by volume", "10–20 min", "+15–30 ml if dry"],
-      ["Instant rice", "1:1–1.25 water by volume", "20–45 min", "+30–60 ml if firm"],
-      ["Instant potatoes", "1:1 water by volume", "5–10 min", "+15–30 ml if stiff"],
-      ["Instant oats", "1:1–1.5 water by volume", "10–20 min", "+30–60 ml if thick"],
-      ["Crushed ramen", "240–300 ml per block", "20–35 min", "+30–60 ml if firm"],
-      ["Chia seeds", "1:6–1:8 water by volume", "20–45 min", "+15–30 ml if too dense"],
-      ["Powdered pudding mix", "10–20% less than package liquid", "5–10 min", "+15–30 ml if too thick"]
-    ]
-  },
-  {
-    "type": "table",
-    "headers": ["Food", "Starting Ratio", "Hot Rest / Cook Time", "Texture Target"],
-    "rows": [
-      ["Couscous", "1:1 water by volume", "5 min rest", "Soft, separate grains"],
-      ["Instant rice", "1:1 water by volume", "5–10 min rest", "Soft grains"],
-      ["White rice", "1:1.5–1.75 rice:water", "10–15 min cook + rest", "Tender grains"],
-      ["Instant potatoes", "1:1–1.5 flakes:water", "2–5 min rest", "Thick, spoonable"],
-      ["Instant oats", "1:1–1.5 oats:water", "2–5 min rest", "Soft, thick"],
-      ["Quick oats", "1:1.5–2 oats:water", "3–5 min cook/rest", "Creamy"],
-      ["Ramen", "350–500 ml per block", "3–5 min", "Soup style"],
-      ["Sauce-style ramen", "200–250 ml per block", "3–5 min", "Coated noodles"]
-    ]
-  }
-]
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Starting Ratio",
+        "Typical Cold-Soak Time",
+        "Adjustment"
+      ],
+      "rows": [
+        [
+          "Couscous",
+          "1:1 water by volume",
+          "10–20 min",
+          "+15–30 ml if dry"
+        ],
+        [
+          "Instant rice",
+          "1:1–1.25 water by volume",
+          "20–45 min",
+          "+30–60 ml if firm"
+        ],
+        [
+          "Instant potatoes",
+          "1:1 water by volume",
+          "5–10 min",
+          "+15–30 ml if stiff"
+        ],
+        [
+          "Instant oats",
+          "1:1–1.5 water by volume",
+          "10–20 min",
+          "+30–60 ml if thick"
+        ],
+        [
+          "Crushed ramen",
+          "240–300 ml per block",
+          "20–35 min",
+          "+30–60 ml if firm"
+        ],
+        [
+          "Chia seeds",
+          "1:6–1:8 water by volume",
+          "20–45 min",
+          "+15–30 ml if too dense"
+        ],
+        [
+          "Powdered pudding mix",
+          "10–20% less than package liquid",
+          "5–10 min",
+          "+15–30 ml if too thick"
+        ]
+      ],
+      "id": "rehydration-ratios--table-1"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Starting Ratio",
+        "Hot Rest / Cook Time",
+        "Texture Target"
+      ],
+      "rows": [
+        [
+          "Couscous",
+          "1:1 water by volume",
+          "5 min rest",
+          "Soft, separate grains"
+        ],
+        [
+          "Instant rice",
+          "1:1 water by volume",
+          "5–10 min rest",
+          "Soft grains"
+        ],
+        [
+          "White rice",
+          "1:1.5–1.75 rice:water",
+          "10–15 min cook + rest",
+          "Tender grains"
+        ],
+        [
+          "Instant potatoes",
+          "1:1–1.5 flakes:water",
+          "2–5 min rest",
+          "Thick, spoonable"
+        ],
+        [
+          "Instant oats",
+          "1:1–1.5 oats:water",
+          "2–5 min rest",
+          "Soft, thick"
+        ],
+        [
+          "Quick oats",
+          "1:1.5–2 oats:water",
+          "3–5 min cook/rest",
+          "Creamy"
+        ],
+        [
+          "Ramen",
+          "350–500 ml per block",
+          "3–5 min",
+          "Soup style"
+        ],
+        [
+          "Sauce-style ramen",
+          "200–250 ml per block",
+          "3–5 min",
+          "Coated noodles"
+        ]
+      ],
+      "id": "rehydration-ratios--table-2"
+    }
+  ],
+  "id": "rehydration-ratios"
 }

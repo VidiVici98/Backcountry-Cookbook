@@ -10,7 +10,8 @@
     {
       "type": "section",
       "heading": "Why Dehydrate Food",
-      "content": "Dehydrated foods reduce pack weight while preserving nutritional density and enabling flexible meal construction in the field."
+      "content": "Dehydrated foods reduce pack weight while preserving nutritional density and enabling flexible meal construction in the field.",
+      "id": "field-dehydration-systems--why-dehydrate-food"
     },
     {
       "type": "list",
@@ -19,12 +20,14 @@
         "Extends food shelf life without refrigeration",
         "Simplifies meal planning and portioning",
         "Allows pre-prepared, fast-cook ingredients"
-      ]
+      ],
+      "id": "field-dehydration-systems--list-1"
     },
     {
       "type": "section",
       "heading": "Sun Drying",
-      "content": "Sun drying uses natural heat and airflow to slowly remove moisture from food over time."
+      "content": "Sun drying uses natural heat and airflow to slowly remove moisture from food over time.",
+      "id": "field-dehydration-systems--sun-drying"
     },
     {
       "type": "list",
@@ -33,17 +36,20 @@
         "Low equipment requirements",
         "Slow process dependent on weather",
         "Best suited for herbs, fruits, and thin slices"
-      ]
+      ],
+      "id": "field-dehydration-systems--list-2"
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Sun drying is highly environment-dependent and unreliable in humid or cold climates."
+      "text": "Sun drying is highly environment-dependent and unreliable in humid or cold climates.",
+      "id": "field-dehydration-systems--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Open-Air Drying",
-      "content": "Open-air drying uses ambient airflow and controlled spacing to accelerate moisture loss."
+      "content": "Open-air drying uses ambient airflow and controlled spacing to accelerate moisture loss.",
+      "id": "field-dehydration-systems--open-air-drying"
     },
     {
       "type": "list",
@@ -52,12 +58,14 @@
         "Often combined with mesh racks or screens",
         "Vulnerable to insects and contamination",
         "Suitable for low-moisture foods"
-      ]
+      ],
+      "id": "field-dehydration-systems--list-3"
     },
     {
       "type": "section",
       "heading": "DIY Dehydrators",
-      "content": "Improvised dehydrators use heat sources such as stoves, solar setups, or controlled airflow systems to accelerate drying."
+      "content": "Improvised dehydrators use heat sources such as stoves, solar setups, or controlled airflow systems to accelerate drying.",
+      "id": "field-dehydration-systems--diy-dehydrators"
     },
     {
       "type": "list",
@@ -66,12 +74,14 @@
         "Requires careful temperature control",
         "Can be powered by stove heat or solar exposure",
         "Better suited for larger batches of food"
-      ]
+      ],
+      "id": "field-dehydration-systems--list-4"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Improper dehydration can lead to spoilage, mold growth, or unsafe food storage. Ensure full moisture removal before storage."
+      "text": "Improper dehydration can lead to spoilage, mold growth, or unsafe food storage. Ensure full moisture removal before storage.",
+      "id": "field-dehydration-systems--callout-warning-1"
     }
   ]
 }

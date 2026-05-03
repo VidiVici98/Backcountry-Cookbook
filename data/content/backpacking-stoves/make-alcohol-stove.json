@@ -10,43 +10,48 @@
     {
       "type": "section",
       "heading": "Why Use an Alcohol Stove",
-      "content": "Alcohol stoves are popular for minimalist and ultralight setups due to their simplicity and low weight."
+      "content": "Alcohol stoves are popular for minimalist and ultralight setups due to their simplicity and low weight.",
+      "id": "make-alcohol-stove--why-use-an-alcohol-stove"
     },
     {
       "type": "grid",
       "columns": 2,
       "items": [
-          {
-            "type": "list",
-            "items": [
-              "Extremely lightweight and compact",
-              "Fuel is widely available and easy to store",
-              "Simple construction and field repair"
-            ]
-          },
-          {
-            "type": "image",
-            "src": "assets/images/alcohol-stove-complete.png",
-            "alt": "soda can stove",
-            "height": "200px",
-            "width": "200px"
-          }
-        ]
+        {
+          "type": "list",
+          "items": [
+            "Extremely lightweight and compact",
+            "Fuel is widely available and easy to store",
+            "Simple construction and field repair"
+          ],
+          "id": "make-alcohol-stove--list-1"
+        },
+        {
+          "type": "image",
+          "src": "assets/images/alcohol-stove-complete.png",
+          "alt": "soda can stove",
+          "height": "200px",
+          "width": "200px"
+        }
+      ]
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Alcohol stoves are best suited for boiling water and simple meals rather than complex cooking."
+      "text": "Alcohol stoves are best suited for boiling water and simple meals rather than complex cooking.",
+      "id": "make-alcohol-stove--callout-note-1"
     },
-   {
+    {
       "type": "section",
       "heading": "How It Works",
-      "content": "The stove operates by heating fuel inside the chamber until it vaporizes and exits through the jet holes, where it ignites as a ring of flame."
+      "content": "The stove operates by heating fuel inside the chamber until it vaporizes and exits through the jet holes, where it ignites as a ring of flame.",
+      "id": "make-alcohol-stove--how-it-works"
     },
     {
       "type": "section",
       "heading": "Build Process Overview",
-      "content": "This design uses two can bases pressed together to form a lightweight pressurized burner."
+      "content": "This design uses two can bases pressed together to form a lightweight pressurized burner.",
+      "id": "make-alcohol-stove--build-process-overview"
     },
     {
       "type": "checklist",
@@ -57,7 +62,8 @@
         "Create and insert an inner wall ring (optional but recommended)",
         "Add wicking material if desired",
         "Press the two halves together tightly to seal"
-      ]
+      ],
+      "id": "make-alcohol-stove--checklist-1"
     },
     {
       "type": "image",
@@ -80,21 +86,36 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Alcohol flames can be difficult to see in daylight. Always assume the stove is lit and active once fuel has been ignited."
+      "text": "Alcohol flames can be difficult to see in daylight. Always assume the stove is lit and active once fuel has been ignited.",
+      "id": "make-alcohol-stove--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Fuel and Performance",
-      "content": "Alcohol stoves are best used with clean-burning fuels and simple cooking goals."
+      "content": "Alcohol stoves are best used with clean-burning fuels and simple cooking goals.",
+      "id": "make-alcohol-stove--fuel-and-performance"
     },
     {
       "type": "table",
-      "headers": ["Fuel Type", "Notes"],
+      "headers": [
+        "Fuel Type",
+        "Notes"
+      ],
       "rows": [
-        ["Denatured Alcohol", "Best overall performance and clean burn"],
-        ["HEET (Yellow Bottle)", "Widely available and reliable"],
-        ["Isopropyl Alcohol", "Lower efficiency, can produce soot"]
-      ]
+        [
+          "Denatured Alcohol",
+          "Best overall performance and clean burn"
+        ],
+        [
+          "HEET (Yellow Bottle)",
+          "Widely available and reliable"
+        ],
+        [
+          "Isopropyl Alcohol",
+          "Lower efficiency, can produce soot"
+        ]
+      ],
+      "id": "make-alcohol-stove--table-1"
     },
     {
       "type": "list",
@@ -102,16 +123,20 @@
         "Typical boil time: 6–10 minutes for 2 cups of water",
         "Fuel use: ~0.5–1 oz per boil depending on conditions",
         "Performance decreases in cold and wind without protection"
-      ]
+      ],
+      "id": "make-alcohol-stove--list-2"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Never use alcohol stoves in areas with fire restrictions that prohibit open flames. Always follow local regulations."
+      "text": "Never use alcohol stoves in areas with fire restrictions that prohibit open flames. Always follow local regulations.",
+      "id": "make-alcohol-stove--callout-warning-2"
     },
     {
       "type": "quote",
-      "text": "An alcohol stove rewards simplicity—when your system is dialed in, it becomes one of the most reliable tools you can carry."
+      "text": "An alcohol stove rewards simplicity—when your system is dialed in, it becomes one of the most reliable tools you can carry.",
+      "id": "make-alcohol-stove--quote-1"
     }
-  ]
+  ],
+  "id": "make-alcohol-stove"
 }

@@ -14,7 +14,8 @@
     {
       "type": "section",
       "heading": "Core Planning Factors",
-      "content": "Every trip has constraints. Your meal plan should be built around them from the start."
+      "content": "Every trip has constraints. Your meal plan should be built around them from the start.",
+      "id": "meal-planning--core-planning-factors"
     },
     {
       "type": "list",
@@ -24,33 +25,62 @@
         "Crew size, preferences, and dietary restrictions",
         "Cooking system capabilities and fuel limits",
         "Resupply points and food availability along the route"
-      ]
+      ],
+      "id": "meal-planning--list-1"
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Plan for conditions, not expectations. Weather, fatigue, and delays will change how and when you eat."
+      "text": "Plan for conditions, not expectations. Weather, fatigue, and delays will change how and when you eat.",
+      "id": "meal-planning--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Daily Meal Structure",
-      "content": "Organizing meals by day helps balance weight, energy, and preparation time across the trip."
+      "content": "Organizing meals by day helps balance weight, energy, and preparation time across the trip.",
+      "id": "meal-planning--daily-meal-structure"
     },
     {
       "type": "table",
-      "headers": ["Meal Type", "Purpose", "Characteristics"],
+      "headers": [
+        "Meal Type",
+        "Purpose",
+        "Characteristics"
+      ],
       "rows": [
-        ["Breakfast", "Start energy", "Quick, simple, minimal cleanup"],
-        ["Trail Snacks", "Sustain energy", "Frequent, high-calorie, no-cook"],
-        ["Lunch", "Midday recovery", "Light, fast, often no-cook"],
-        ["Dinner", "Recovery & morale", "Largest meal, hot if possible"],
-        ["Emergency/Backup", "Contingency", "No-cook or minimal prep"]
-      ]
+        [
+          "Breakfast",
+          "Start energy",
+          "Quick, simple, minimal cleanup"
+        ],
+        [
+          "Trail Snacks",
+          "Sustain energy",
+          "Frequent, high-calorie, no-cook"
+        ],
+        [
+          "Lunch",
+          "Midday recovery",
+          "Light, fast, often no-cook"
+        ],
+        [
+          "Dinner",
+          "Recovery & morale",
+          "Largest meal, hot if possible"
+        ],
+        [
+          "Emergency/Backup",
+          "Contingency",
+          "No-cook or minimal prep"
+        ]
+      ],
+      "id": "meal-planning--table-1"
     },
     {
       "type": "section",
       "heading": "Weight & Efficiency Balance",
-      "content": "Meal plans should minimize carried weight while still meeting energy demands and maintaining usability in the field."
+      "content": "Meal plans should minimize carried weight while still meeting energy demands and maintaining usability in the field.",
+      "id": "meal-planning--weight-efficiency-balance"
     },
     {
       "type": "grid",
@@ -59,45 +89,128 @@
         {
           "type": "section",
           "heading": "Weight Planning",
-          "content": "Prioritize calorie density, dehydrated foods, and minimal packaging to reduce pack load."
+          "content": "Prioritize calorie density, dehydrated foods, and minimal packaging to reduce pack load.",
+          "id": "meal-planning--weight-planning"
         },
         {
           "type": "section",
           "heading": "Convenience Planning",
-          "content": "Favor easy prep, quick meals, and minimal cooking to reduce time and effort during the trip."
+          "content": "Favor easy prep, quick meals, and minimal cooking to reduce time and effort during the trip.",
+          "id": "meal-planning--convenience-planning"
         }
       ]
     },
     {
       "type": "section",
       "heading": "Caloric Density Tables",
-      "content": ""
+      "content": "",
+      "id": "meal-planning--caloric-density-tables"
     },
     {
       "type": "table",
-      "headers": ["Item", "kcal","Protein (g)", "Fat (g)", "Carbs (g)", "Nutrients"],
+      "headers": [
+        "Item",
+        "kcal",
+        "Protein (g)",
+        "Fat (g)",
+        "Carbs (g)",
+        "Nutrients"
+      ],
       "rows": [
-        ["Beef Jerky", "410", "33", "26", "11", "Iron, Zinc, Sodium"],
-        ["Summer Sausage", "450", "20", "40", "2", "B12, Zinc, Sodium"],
-        ["Cheddar Cheese", "400", "25", "33", "1", "Calcium, Vitamin A, B12"],
-        ["Peanut Butter", "600", "25", "50", "20", "Vitamin E, Magnesium, Protein"],
-        ["Trail Mix", "500", "10", "30", "50", "Fiber, Iron, Fats"],
-        ["Energy Bar", "250", "10", "8", "35", "B Vitamins, Carbs, Protein"],
-        ["Dehydrated Meal", "600", "20", "15", "80", "Varies by meal"],
-        ["Instant Oatmeal", "150", "5", "3", "27", "Fiber, Iron, B Vitamins"],
-        ["Dried Fruit", "300", "3", "0", "80", "Fiber, Vitamins, Natural Sugars"],
-        ["Nuts", "700", "20", "60", "20", "Healthy Fats, Protein, Fiber"]
-      ]
+        [
+          "Beef Jerky",
+          "410",
+          "33",
+          "26",
+          "11",
+          "Iron, Zinc, Sodium"
+        ],
+        [
+          "Summer Sausage",
+          "450",
+          "20",
+          "40",
+          "2",
+          "B12, Zinc, Sodium"
+        ],
+        [
+          "Cheddar Cheese",
+          "400",
+          "25",
+          "33",
+          "1",
+          "Calcium, Vitamin A, B12"
+        ],
+        [
+          "Peanut Butter",
+          "600",
+          "25",
+          "50",
+          "20",
+          "Vitamin E, Magnesium, Protein"
+        ],
+        [
+          "Trail Mix",
+          "500",
+          "10",
+          "30",
+          "50",
+          "Fiber, Iron, Fats"
+        ],
+        [
+          "Energy Bar",
+          "250",
+          "10",
+          "8",
+          "35",
+          "B Vitamins, Carbs, Protein"
+        ],
+        [
+          "Dehydrated Meal",
+          "600",
+          "20",
+          "15",
+          "80",
+          "Varies by meal"
+        ],
+        [
+          "Instant Oatmeal",
+          "150",
+          "5",
+          "3",
+          "27",
+          "Fiber, Iron, B Vitamins"
+        ],
+        [
+          "Dried Fruit",
+          "300",
+          "3",
+          "0",
+          "80",
+          "Fiber, Vitamins, Natural Sugars"
+        ],
+        [
+          "Nuts",
+          "700",
+          "20",
+          "60",
+          "20",
+          "Healthy Fats, Protein, Fiber"
+        ]
+      ],
+      "id": "meal-planning--table-2"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Overplanning complex meals can lead to wasted food and fuel when conditions don’t allow for full preparation."
+      "text": "Overplanning complex meals can lead to wasted food and fuel when conditions don’t allow for full preparation.",
+      "id": "meal-planning--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "Flexibility & Adaptation",
-      "content": "Rigid plans break under real conditions. Build in flexibility so your system can adjust without failure."
+      "content": "Rigid plans break under real conditions. Build in flexibility so your system can adjust without failure.",
+      "id": "meal-planning--flexibility-adaptation"
     },
     {
       "type": "list",
@@ -107,12 +220,14 @@
         "Use interchangeable ingredients across multiple meals",
         "Plan at least one low-effort meal per day",
         "Adjust portions based on daily output and appetite"
-      ]
+      ],
+      "id": "meal-planning--list-2"
     },
     {
       "type": "section",
       "heading": "Execution Strategy",
-      "content": "A good plan is only useful if it is easy to follow in the field. Organization and accessibility matter."
+      "content": "A good plan is only useful if it is easy to follow in the field. Organization and accessibility matter.",
+      "id": "meal-planning--execution-strategy"
     },
     {
       "type": "checklist",
@@ -122,11 +237,14 @@
         "Store frequently used items within easy reach",
         "Separate cooking and no-cook food systems",
         "Review the next day’s meals each night"
-      ]
+      ],
+      "id": "meal-planning--checklist-1"
     },
     {
       "type": "quote",
-      "text": "A solid meal plan doesn’t just feed you—it removes decisions when you’re tired, cold, or under pressure."
+      "text": "A solid meal plan doesn’t just feed you—it removes decisions when you’re tired, cold, or under pressure.",
+      "id": "meal-planning--quote-1"
     }
-  ]
+  ],
+  "id": "meal-planning"
 }

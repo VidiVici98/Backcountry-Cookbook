@@ -13,7 +13,8 @@
     {
       "type": "section",
       "heading": "Why Coals Work Better Than Flame",
-      "content": "Flames are volatile and uneven. Coals store heat and release it slowly, creating a stable cooking environment that reduces burning risk and improves consistency."
+      "content": "Flames are volatile and uneven. Coals store heat and release it slowly, creating a stable cooking environment that reduces burning risk and improves consistency.",
+      "id": "coal-cooking--why-coals-work-better-than-flame"
     },
     {
       "type": "list",
@@ -23,12 +24,14 @@
         "Easier temperature control through coal spacing",
         "Better fuel efficiency once fire is established",
         "Improved cooking accuracy for timing-sensitive meals"
-      ]
+      ],
+      "id": "coal-cooking--list-1"
     },
     {
       "type": "section",
       "heading": "Building a Cooking-Grade Coal Bed",
-      "content": "A usable coal bed is intentional. It requires time, proper fuel selection, and controlled burn-down from flame to ember."
+      "content": "A usable coal bed is intentional. It requires time, proper fuel selection, and controlled burn-down from flame to ember.",
+      "id": "coal-cooking--building-a-cooking-grade-coal-bed"
     },
     {
       "type": "checklist",
@@ -38,17 +41,20 @@
         "Break down large burning logs into smaller embers",
         "Rake or group coals into an even cooking surface",
         "Remove excessive ash that blocks radiant heat"
-      ]
+      ],
+      "id": "coal-cooking--checklist-1"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "The best cooking fires are often the ones that look like they are “dying”—that’s when the coals are at peak usability."
+      "text": "The best cooking fires are often the ones that look like they are “dying”—that’s when the coals are at peak usability.",
+      "id": "coal-cooking--callout-tip-1"
     },
     {
       "type": "section",
       "heading": "Heat Control Techniques",
-      "content": "Coal cooking is controlled by distance, spacing, and airflow—not flame size."
+      "content": "Coal cooking is controlled by distance, spacing, and airflow—not flame size.",
+      "id": "coal-cooking--heat-control-techniques"
     },
     {
       "type": "grid",
@@ -57,45 +63,76 @@
         {
           "type": "section",
           "heading": "Dense Coal Bed",
-          "content": "High heat, ideal for searing, boiling, and fast cooking tasks."
+          "content": "High heat, ideal for searing, boiling, and fast cooking tasks.",
+          "id": "coal-cooking--dense-coal-bed"
         },
         {
           "type": "section",
           "heading": "Spread Coal Bed",
-          "content": "Lower, even heat for simmering, slow cooking, and steady warming."
+          "content": "Lower, even heat for simmering, slow cooking, and steady warming.",
+          "id": "coal-cooking--spread-coal-bed"
         },
         {
           "type": "section",
           "heading": "Offset Heat Zone",
-          "content": "Creates hot and cool zones for multi-stage cooking control."
+          "content": "Creates hot and cool zones for multi-stage cooking control.",
+          "id": "coal-cooking--offset-heat-zone"
         },
         {
           "type": "section",
           "heading": "Raised Cooking Surface",
-          "content": "Grates or stones elevate food to fine-tune heat exposure."
+          "content": "Grates or stones elevate food to fine-tune heat exposure.",
+          "id": "coal-cooking--raised-cooking-surface"
         }
       ]
     },
     {
       "type": "section",
       "heading": "Cooking Equipment Over Coals",
-      "content": "Different tools change how heat interacts with food. Choosing the right interface improves control and consistency."
+      "content": "Different tools change how heat interacts with food. Choosing the right interface improves control and consistency.",
+      "id": "coal-cooking--cooking-equipment-over-coals"
     },
     {
       "type": "table",
-      "headers": ["Tool", "Best Use", "Heat Behavior"],
+      "headers": [
+        "Tool",
+        "Best Use",
+        "Heat Behavior"
+      ],
       "rows": [
-        ["Grates", "General cooking, searing", "Even conduction and airflow"],
-        ["Skewers", "Direct roasting", "High exposure, fast cooking"],
-        ["Tripods", "Suspended pots", "Moderate, adjustable heat"],
-        ["Flat Stones", "Baking and frying", "Diffuse, steady heat"],
-        ["Dutch Oven", "Stews and baking", "Encapsulated, retained heat"]
-      ]
+        [
+          "Grates",
+          "General cooking, searing",
+          "Even conduction and airflow"
+        ],
+        [
+          "Skewers",
+          "Direct roasting",
+          "High exposure, fast cooking"
+        ],
+        [
+          "Tripods",
+          "Suspended pots",
+          "Moderate, adjustable heat"
+        ],
+        [
+          "Flat Stones",
+          "Baking and frying",
+          "Diffuse, steady heat"
+        ],
+        [
+          "Dutch Oven",
+          "Stews and baking",
+          "Encapsulated, retained heat"
+        ]
+      ],
+      "id": "coal-cooking--table-1"
     },
     {
       "type": "section",
       "heading": "Common Mistakes",
-      "content": "Coal cooking is simple, but small errors can ruin temperature control or waste fuel."
+      "content": "Coal cooking is simple, but small errors can ruin temperature control or waste fuel.",
+      "id": "coal-cooking--common-mistakes"
     },
     {
       "type": "list",
@@ -105,16 +142,20 @@
         "Using softwood that burns too quickly",
         "Starting cooking before coals are fully developed",
         "Ignoring wind exposure and heat loss"
-      ]
+      ],
+      "id": "coal-cooking--list-2"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "If you cook too early—while flames are still dominant—you lose both control and efficiency. Wait for coals to form properly."
+      "text": "If you cook too early—while flames are still dominant—you lose both control and efficiency. Wait for coals to form properly.",
+      "id": "coal-cooking--callout-warning-1"
     },
     {
       "type": "quote",
-      "text": "Fire cooks fast. Coals cook right."
+      "text": "Fire cooks fast. Coals cook right.",
+      "id": "coal-cooking--quote-1"
     }
-  ]
+  ],
+  "id": "coal-cooking"
 }

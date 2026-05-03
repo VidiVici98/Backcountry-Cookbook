@@ -2,111 +2,312 @@
   "type": "page",
   "title": "Stoveless Food Selection",
   "blocks": [
-  {
-    "type": "section",
-    "heading": "No-Cook and Cold-Soak Foods",
-    "content": "No-cook foods are ready to eat as-is. Cold-soak foods need water and time, but no heat. The best stoveless food plan usually uses both: calorie-dense foods for easy energy, plus soakable meals for variety and a more meal-like texture."
-  },
-  {
-    "type": "table",
-    "headers": ["Food", "Calories / 100 g", "Use", "Notes"],
-    "rows": [
-      ["Peanut butter / nut butter", "580–650 kcal", "No-cook", "Excellent density; use with wraps, oats, bars"],
-      ["Trail mix", "450–600 kcal", "No-cook", "High density; varies by nut/candy/fruit ratio"],
-      ["Tortillas", "280–330 kcal", "No-cook", "Good meal base; moderate density"],
-      ["Hard cheese", "380–430 kcal", "No-cook", "High fat/protein; best in cooler conditions"],
-      ["Jerky", "250–350 kcal", "No-cook", "Protein-heavy; low density unless paired with fat"],
-      ["Protein bars", "350–500 kcal", "No-cook", "Convenient; check labels because density varies widely"],
-      ["Olive oil", "884 kcal", "No-cook add-in", "Pure calorie boost; not satisfying alone"],
-      ["Honey / sugar", "300–400 kcal", "No-cook add-in", "Fast energy; low satiety alone"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Cold-Soak Staples",
-    "content": "Cold-soak foods work best when they are already cooked, instant, thin, small, or designed to hydrate quickly. Dense raw ingredients, large pasta, whole beans, and thick chunks usually perform poorly without heat."
-  },
-  {
-    "type": "table",
-    "headers": ["Food", "Calories / 100 g Dry", "Cold-Soak Ratio", "Typical Time"],
-    "rows": [
-      ["Couscous", "360–380 kcal", "1:1 water by volume", "10–20 min"],
-      ["Instant rice", "350–370 kcal", "1:1–1.25 water by volume", "20–45 min"],
-      ["Instant potatoes", "350–370 kcal", "1:1–1.5 water by volume", "5–10 min"],
-      ["Instant oats", "370–390 kcal", "1:1–1.5 water by volume", "10–20 min"],
-      ["Ramen, crushed", "430–470 kcal", "240–300 ml per block", "20–35 min"],
-      ["Chia seeds", "480–500 kcal", "1:6–1:8 water by volume", "20–45 min"],
-      ["Powdered pudding mix", "360–390 kcal", "Reduce package liquid 10–20%", "5–10 min"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Calorie Density: Why Some Stoveless Meals Fail",
-    "content": "Many cold-soak meals feel filling because they absorb water, but the water adds weight and volume without calories. If the dry base is mostly starch, add fat, nuts, cheese, milk powder, or oil to make the meal worth carrying and eating."
-  },
-  {
-    "type": "table",
-    "headers": ["Add-In", "Amount", "Calories Added", "Best Use"],
-    "rows": [
-      ["Olive oil", "1 tbsp / 15 ml", "+120 kcal", "Savory meals, rice, couscous, potatoes"],
-      ["Peanut butter", "2 tbsp / 32 g", "+180–200 kcal", "Oats, wraps, ramen sauces, desserts"],
-      ["Milk powder", "30 g", "+110–150 kcal", "Oats, pudding, chia, drinks"],
-      ["Cheese", "30 g", "+110–130 kcal", "Wraps, potatoes, rice, ramen"],
-      ["Crushed chips", "28 g / 1 oz", "+140–160 kcal", "Wraps, potatoes, bowls"],
-      ["Trail mix", "50 g", "+225–300 kcal", "Breakfasts, desserts, snack meals"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Rehydration Ratios and Technique",
-    "content": "Cold soaking is slower than hot rehydration, so precision matters more. Start with slightly less water than you think, mix early, wait, then adjust. Most fixes should be small: 15–30 ml for thick meals and sauces, or 30–60 ml for starch-heavy meals."
-  },
-  {
-    "type": "table",
-    "headers": ["Food Type", "Starting Ratio", "Adjustment Window", "Texture Target"],
-    "rows": [
-      ["Couscous", "1:1 water", "+15–30 ml", "Soft, separate grains"],
-      ["Instant rice", "1:1–1.25 water", "+30–60 ml", "Soft grains, not soupy"],
-      ["Instant potatoes", "1:1 water", "+15–30 ml", "Thick, spoonable"],
-      ["Oats", "1:1–1.5 water", "+30–60 ml", "Soft, thick, not runny"],
-      ["Crushed ramen", "240–300 ml per block", "+30–60 ml", "Soft noodles, minimal standing liquid"],
-      ["Chia", "1:6–1:8 water", "+15–30 ml", "Gel set, spoonable"],
-      ["Powder mixes", "10–20% less than package", "+15–30 ml", "Smooth, not watery"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Cold-Soak Technique That Actually Works",
-    "content": "Add water, mix aggressively, and mix again after a few minutes. The second mix matters because powders and starches often hydrate on the outside first, trapping dry pockets inside. For anything thick, let it sit longer before adding more water; many meals look too dry before they finish absorbing."
-  },
-  {
-    "type": "checklist",
-    "items": [
-      "Use a container with at least 25–50% headspace",
-      "Add water before powders when clumping is likely",
-      "Shake or stir immediately after adding water",
-      "Mix again after 2–5 minutes",
-      "Keep soaking container upright while carried",
-      "Add water in small increments only after the first rest",
-      "Taste and adjust salt or fat after hydration, not before"
-    ]
-  },
-  {
-    "type": "table",
-    "headers": ["Problem", "Likely Cause", "Fix"],
-    "rows": [
-      ["Dry centers", "Pieces too large or soak too short", "Break smaller, add time"],
-      ["Watery meal", "Too much starting water", "Let sit longer or add dry base"],
-      ["Clumps", "Powder hydrated unevenly", "Add water first, shake, remix after 2 min"],
-      ["Flat flavor", "Cold food dulls taste", "Add salt, acid, spice, or fat"],
-      ["Too thick", "Underestimated absorption", "Add 15–30 ml water at a time"],
-      ["Leaking container", "Overfilled or bad seal", "Leave headspace and use secondary containment"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "For stoveless meals, time is your heat source. Start soaking before you are hungry, not when you are ready to eat."
-  }
-]
+    {
+      "type": "section",
+      "heading": "No-Cook and Cold-Soak Foods",
+      "content": "No-cook foods are ready to eat as-is. Cold-soak foods need water and time, but no heat. The best stoveless food plan usually uses both: calorie-dense foods for easy energy, plus soakable meals for variety and a more meal-like texture.",
+      "id": "stoveless-food--no-cook-and-cold-soak-foods"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Calories / 100 g",
+        "Use",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Peanut butter / nut butter",
+          "580–650 kcal",
+          "No-cook",
+          "Excellent density; use with wraps, oats, bars"
+        ],
+        [
+          "Trail mix",
+          "450–600 kcal",
+          "No-cook",
+          "High density; varies by nut/candy/fruit ratio"
+        ],
+        [
+          "Tortillas",
+          "280–330 kcal",
+          "No-cook",
+          "Good meal base; moderate density"
+        ],
+        [
+          "Hard cheese",
+          "380–430 kcal",
+          "No-cook",
+          "High fat/protein; best in cooler conditions"
+        ],
+        [
+          "Jerky",
+          "250–350 kcal",
+          "No-cook",
+          "Protein-heavy; low density unless paired with fat"
+        ],
+        [
+          "Protein bars",
+          "350–500 kcal",
+          "No-cook",
+          "Convenient; check labels because density varies widely"
+        ],
+        [
+          "Olive oil",
+          "884 kcal",
+          "No-cook add-in",
+          "Pure calorie boost; not satisfying alone"
+        ],
+        [
+          "Honey / sugar",
+          "300–400 kcal",
+          "No-cook add-in",
+          "Fast energy; low satiety alone"
+        ]
+      ],
+      "id": "stoveless-food--table-1"
+    },
+    {
+      "type": "section",
+      "heading": "Cold-Soak Staples",
+      "content": "Cold-soak foods work best when they are already cooked, instant, thin, small, or designed to hydrate quickly. Dense raw ingredients, large pasta, whole beans, and thick chunks usually perform poorly without heat.",
+      "id": "stoveless-food--cold-soak-staples"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food",
+        "Calories / 100 g Dry",
+        "Cold-Soak Ratio",
+        "Typical Time"
+      ],
+      "rows": [
+        [
+          "Couscous",
+          "360–380 kcal",
+          "1:1 water by volume",
+          "10–20 min"
+        ],
+        [
+          "Instant rice",
+          "350–370 kcal",
+          "1:1–1.25 water by volume",
+          "20–45 min"
+        ],
+        [
+          "Instant potatoes",
+          "350–370 kcal",
+          "1:1–1.5 water by volume",
+          "5–10 min"
+        ],
+        [
+          "Instant oats",
+          "370–390 kcal",
+          "1:1–1.5 water by volume",
+          "10–20 min"
+        ],
+        [
+          "Ramen, crushed",
+          "430–470 kcal",
+          "240–300 ml per block",
+          "20–35 min"
+        ],
+        [
+          "Chia seeds",
+          "480–500 kcal",
+          "1:6–1:8 water by volume",
+          "20–45 min"
+        ],
+        [
+          "Powdered pudding mix",
+          "360–390 kcal",
+          "Reduce package liquid 10–20%",
+          "5–10 min"
+        ]
+      ],
+      "id": "stoveless-food--table-2"
+    },
+    {
+      "type": "section",
+      "heading": "Calorie Density: Why Some Stoveless Meals Fail",
+      "content": "Many cold-soak meals feel filling because they absorb water, but the water adds weight and volume without calories. If the dry base is mostly starch, add fat, nuts, cheese, milk powder, or oil to make the meal worth carrying and eating.",
+      "id": "stoveless-food--calorie-density-why-some-stoveless-meals-fail"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Add-In",
+        "Amount",
+        "Calories Added",
+        "Best Use"
+      ],
+      "rows": [
+        [
+          "Olive oil",
+          "1 tbsp / 15 ml",
+          "+120 kcal",
+          "Savory meals, rice, couscous, potatoes"
+        ],
+        [
+          "Peanut butter",
+          "2 tbsp / 32 g",
+          "+180–200 kcal",
+          "Oats, wraps, ramen sauces, desserts"
+        ],
+        [
+          "Milk powder",
+          "30 g",
+          "+110–150 kcal",
+          "Oats, pudding, chia, drinks"
+        ],
+        [
+          "Cheese",
+          "30 g",
+          "+110–130 kcal",
+          "Wraps, potatoes, rice, ramen"
+        ],
+        [
+          "Crushed chips",
+          "28 g / 1 oz",
+          "+140–160 kcal",
+          "Wraps, potatoes, bowls"
+        ],
+        [
+          "Trail mix",
+          "50 g",
+          "+225–300 kcal",
+          "Breakfasts, desserts, snack meals"
+        ]
+      ],
+      "id": "stoveless-food--table-3"
+    },
+    {
+      "type": "section",
+      "heading": "Rehydration Ratios and Technique",
+      "content": "Cold soaking is slower than hot rehydration, so precision matters more. Start with slightly less water than you think, mix early, wait, then adjust. Most fixes should be small: 15–30 ml for thick meals and sauces, or 30–60 ml for starch-heavy meals.",
+      "id": "stoveless-food--rehydration-ratios-and-technique"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Food Type",
+        "Starting Ratio",
+        "Adjustment Window",
+        "Texture Target"
+      ],
+      "rows": [
+        [
+          "Couscous",
+          "1:1 water",
+          "+15–30 ml",
+          "Soft, separate grains"
+        ],
+        [
+          "Instant rice",
+          "1:1–1.25 water",
+          "+30–60 ml",
+          "Soft grains, not soupy"
+        ],
+        [
+          "Instant potatoes",
+          "1:1 water",
+          "+15–30 ml",
+          "Thick, spoonable"
+        ],
+        [
+          "Oats",
+          "1:1–1.5 water",
+          "+30–60 ml",
+          "Soft, thick, not runny"
+        ],
+        [
+          "Crushed ramen",
+          "240–300 ml per block",
+          "+30–60 ml",
+          "Soft noodles, minimal standing liquid"
+        ],
+        [
+          "Chia",
+          "1:6–1:8 water",
+          "+15–30 ml",
+          "Gel set, spoonable"
+        ],
+        [
+          "Powder mixes",
+          "10–20% less than package",
+          "+15–30 ml",
+          "Smooth, not watery"
+        ]
+      ],
+      "id": "stoveless-food--table-4"
+    },
+    {
+      "type": "section",
+      "heading": "Cold-Soak Technique That Actually Works",
+      "content": "Add water, mix aggressively, and mix again after a few minutes. The second mix matters because powders and starches often hydrate on the outside first, trapping dry pockets inside. For anything thick, let it sit longer before adding more water; many meals look too dry before they finish absorbing.",
+      "id": "stoveless-food--cold-soak-technique-that-actually-works"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        "Use a container with at least 25–50% headspace",
+        "Add water before powders when clumping is likely",
+        "Shake or stir immediately after adding water",
+        "Mix again after 2–5 minutes",
+        "Keep soaking container upright while carried",
+        "Add water in small increments only after the first rest",
+        "Taste and adjust salt or fat after hydration, not before"
+      ],
+      "id": "stoveless-food--checklist-1"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Problem",
+        "Likely Cause",
+        "Fix"
+      ],
+      "rows": [
+        [
+          "Dry centers",
+          "Pieces too large or soak too short",
+          "Break smaller, add time"
+        ],
+        [
+          "Watery meal",
+          "Too much starting water",
+          "Let sit longer or add dry base"
+        ],
+        [
+          "Clumps",
+          "Powder hydrated unevenly",
+          "Add water first, shake, remix after 2 min"
+        ],
+        [
+          "Flat flavor",
+          "Cold food dulls taste",
+          "Add salt, acid, spice, or fat"
+        ],
+        [
+          "Too thick",
+          "Underestimated absorption",
+          "Add 15–30 ml water at a time"
+        ],
+        [
+          "Leaking container",
+          "Overfilled or bad seal",
+          "Leave headspace and use secondary containment"
+        ]
+      ],
+      "id": "stoveless-food--table-5"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "For stoveless meals, time is your heat source. Start soaking before you are hungry, not when you are ready to eat.",
+      "id": "stoveless-food--callout-tip-1"
+    }
+  ],
+  "id": "stoveless-food"
 }

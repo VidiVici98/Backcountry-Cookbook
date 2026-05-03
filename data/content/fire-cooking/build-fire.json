@@ -13,7 +13,8 @@
     {
       "type": "section",
       "heading": "Fire Building Fundamentals",
-      "content": "Every reliable fire follows the same progression: ignition, growth, and stabilization. Skipping or rushing stages leads to weak or unstable fires."
+      "content": "Every reliable fire follows the same progression: ignition, growth, and stabilization. Skipping or rushing stages leads to weak or unstable fires.",
+      "id": "build-fire--fire-building-fundamentals"
     },
     {
       "type": "list",
@@ -23,12 +24,14 @@
         "Fuel wood sustains long-term burn",
         "Airflow maintains combustion and heat output",
         "Structure determines burn efficiency and control"
-      ]
+      ],
+      "id": "build-fire--list-1"
     },
     {
       "type": "section",
       "heading": "Material Selection",
-      "content": "Choosing the right materials is more important than the ignition method. Poor fuel selection leads to weak fires regardless of technique."
+      "content": "Choosing the right materials is more important than the ignition method. Poor fuel selection leads to weak fires regardless of technique.",
+      "id": "build-fire--material-selection"
     },
     {
       "type": "grid",
@@ -45,10 +48,12 @@
           "type": "list",
           "heading": "Tinder",
           "variant": "compact",
-          "items": [ "Tinder size: mostly hair-thin to matchstick-thin fibers; avoid chunks.",
-                     "Bundle size: at least a loose handful; softball-sized is safer for wet/cold conditions.",
-                     "Fiber length: aim for 2–6 inch strands so it catches, holds flame, and feeds kindling."
-                    ]
+          "items": [
+            "Tinder size: mostly hair-thin to matchstick-thin fibers; avoid chunks.",
+            "Bundle size: at least a loose handful; softball-sized is safer for wet/cold conditions.",
+            "Fiber length: aim for 2–6 inch strands so it catches, holds flame, and feeds kindling."
+          ],
+          "id": "build-fire--list-2"
         }
       ]
     },
@@ -60,11 +65,12 @@
           "type": "list",
           "heading": "Kindling",
           "variant": "compact",
-          "items": [ 
-                      "Kindling size range: start with pencil-lead/toothpick size, then pencil size, then finger size.",
-                      "Length: roughly 4–8 inches is easiest to control; longer sticks can be awkward in a small cooking fire.",
-                      "Bundle size: gather at least two full handfuls before lighting tinder; more in damp weather."
-                    ]
+          "items": [
+            "Kindling size range: start with pencil-lead/toothpick size, then pencil size, then finger size.",
+            "Length: roughly 4–8 inches is easiest to control; longer sticks can be awkward in a small cooking fire.",
+            "Bundle size: gather at least two full handfuls before lighting tinder; more in damp weather."
+          ],
+          "id": "build-fire--list-3"
         },
         {
           "type": "image",
@@ -90,33 +96,61 @@
           "type": "list",
           "heading": "Fuel Wood",
           "variant": "compact",
-          "items": [ 
-                      "Fuel wood size range: thumb-thick to wrist-thick pieces for a small cooking fire; forearm-thick only for longer coal-building fires.",
-                      "Length: about 8–16 inches works well; short enough to fit under the pot, long enough to manage safely."
-                    ]
+          "items": [
+            "Fuel wood size range: thumb-thick to wrist-thick pieces for a small cooking fire; forearm-thick only for longer coal-building fires.",
+            "Length: about 8–16 inches works well; short enough to fit under the pot, long enough to manage safely."
+          ],
+          "id": "build-fire--list-4"
         }
       ]
     },
     {
       "type": "table",
-      "headers": ["Material Type", "Characteristics", "Best Use"],
+      "headers": [
+        "Material Type",
+        "Characteristics",
+        "Best Use"
+      ],
       "rows": [
-        ["Tinder", "Dry, fine, ignites easily", "Fire starting"],
-        ["Kindling", "Small sticks, catches quickly", "Building flame"],
-        ["Fuel Wood", "Larger pieces, sustained burn", "Long-term heat"],
-        ["Hardwood", "Dense, burns hot and long", "Cooking coals"],
-        ["Softwood", "Burns fast, more flame than coals", "Initial heat"]
-      ]
+        [
+          "Tinder",
+          "Dry, fine, ignites easily",
+          "Fire starting"
+        ],
+        [
+          "Kindling",
+          "Small sticks, catches quickly",
+          "Building flame"
+        ],
+        [
+          "Fuel Wood",
+          "Larger pieces, sustained burn",
+          "Long-term heat"
+        ],
+        [
+          "Hardwood",
+          "Dense, burns hot and long",
+          "Cooking coals"
+        ],
+        [
+          "Softwood",
+          "Burns fast, more flame than coals",
+          "Initial heat"
+        ]
+      ],
+      "id": "build-fire--table-1"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "If your tinder isn’t dry enough to ignite easily, nothing else matters. Fix your materials before trying again."
+      "text": "If your tinder isn’t dry enough to ignite easily, nothing else matters. Fix your materials before trying again.",
+      "id": "build-fire--callout-tip-1"
     },
     {
       "type": "section",
       "heading": "Fire Structures for Cooking",
-      "content": "Different fire structures produce different heat profiles. Choose based on how you plan to cook."
+      "content": "Different fire structures produce different heat profiles. Choose based on how you plan to cook.",
+      "id": "build-fire--fire-structures-for-cooking"
     },
     {
       "type": "grid",
@@ -137,7 +171,8 @@
               "type": "paragraph",
               "text": "Classic and easy to build. Provides good airflow and strong initial flame, but can be unstable for cooking if not managed carefully."
             }
-          ]
+          ],
+          "id": "build-fire--teepee-fire"
         },
         {
           "type": "subsection",
@@ -154,7 +189,8 @@
               "type": "paragraph",
               "text": "Stable structure with good airflow. Produces steady heat and consistent burn."
             }
-          ]
+          ],
+          "id": "build-fire--log-cabin-fire"
         },
         {
           "type": "subsection",
@@ -171,7 +207,8 @@
               "type": "paragraph",
               "text": "Efficient and wind-resistant. Burns hot with minimal fuel and low visibility."
             }
-          ]
+          ],
+          "id": "build-fire--dakota-fire-hole"
         },
         {
           "type": "subsection",
@@ -188,14 +225,16 @@
               "type": "paragraph",
               "text": "Built for cooking. Focuses on producing coals rather than flame for even heat."
             }
-          ]
-        }   
+          ],
+          "id": "build-fire--smoldering-coal-bed"
+        }
       ]
     },
     {
       "type": "section",
       "heading": "Heat Management",
-      "content": "Cooking requires controlling heat, not just creating it. Flames are inconsistent—coals provide stable cooking energy."
+      "content": "Cooking requires controlling heat, not just creating it. Flames are inconsistent—coals provide stable cooking energy.",
+      "id": "build-fire--heat-management"
     },
     {
       "type": "list",
@@ -205,7 +244,8 @@
         "Add fuel gradually to maintain temperature",
         "Use distance from heat to control intensity",
         "Shield fire from wind to preserve efficiency"
-      ]
+      ],
+      "id": "build-fire--list-5"
     },
     {
       "type": "checklist",
@@ -215,12 +255,15 @@
         "Fuel wood sized and accessible",
         "Fire structure planned before lighting",
         "Cooking area cleared and stable"
-      ]
+      ],
+      "id": "build-fire--checklist-1"
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Uncontrolled fires waste fuel, cook unevenly, and increase risk. Always build with intention and maintain control throughout the burn."
+      "text": "Uncontrolled fires waste fuel, cook unevenly, and increase risk. Always build with intention and maintain control throughout the burn.",
+      "id": "build-fire--callout-warning-1"
     }
-  ]
+  ],
+  "id": "build-fire"
 }

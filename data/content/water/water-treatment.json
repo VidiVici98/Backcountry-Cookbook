@@ -10,7 +10,8 @@
     {
       "type": "section",
       "heading": "Boiling",
-      "content": "Boiling is one of the most reliable methods for neutralizing pathogens when performed correctly."
+      "content": "Boiling is one of the most reliable methods for neutralizing pathogens when performed correctly.",
+      "id": "water-treatment-methods--boiling"
     },
     {
       "type": "list",
@@ -19,17 +20,20 @@
         "Requires fuel and stove time",
         "No filtration of sediment or chemicals",
         "Effective at all elevations (longer boil time at altitude)"
-      ]
+      ],
+      "id": "water-treatment-methods--list-1"
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Bring water to a rolling boil; do not rely on brief simmering."
+      "text": "Bring water to a rolling boil; do not rely on brief simmering.",
+      "id": "water-treatment-methods--callout-note-1"
     },
     {
       "type": "section",
       "heading": "Filtration",
-      "content": "Filters physically remove pathogens and particulates from water using micro-pore membranes."
+      "content": "Filters physically remove pathogens and particulates from water using micro-pore membranes.",
+      "id": "water-treatment-methods--filtration"
     },
     {
       "type": "list",
@@ -38,12 +42,14 @@
         "Effective against bacteria and protozoa",
         "Does not reliably remove viruses unless advanced system is used",
         "Requires maintenance and can clog in silty water"
-      ]
+      ],
+      "id": "water-treatment-methods--list-2"
     },
     {
       "type": "section",
       "heading": "UV Treatment",
-      "content": "UV devices neutralize microorganisms using ultraviolet light exposure."
+      "content": "UV devices neutralize microorganisms using ultraviolet light exposure.",
+      "id": "water-treatment-methods--uv-treatment"
     },
     {
       "type": "list",
@@ -52,12 +58,14 @@
         "Requires clear water for effectiveness",
         "Dependent on batteries or charging",
         "Less effective in very cold or turbid conditions"
-      ]
+      ],
+      "id": "water-treatment-methods--list-3"
     },
     {
       "type": "section",
       "heading": "Chemical Purification",
-      "content": "Chemical treatments use oxidizing agents to deactivate pathogens over time."
+      "content": "Chemical treatments use oxidizing agents to deactivate pathogens over time.",
+      "id": "water-treatment-methods--chemical-purification"
     },
     {
       "type": "list",
@@ -66,12 +74,14 @@
         "Effective against most bacteria and viruses",
         "Longer wait times required (30–120 minutes typical)",
         "Can leave taste or require neutralizing additives"
-      ]
+      ],
+      "id": "water-treatment-methods--list-4"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Use multiple methods in high-risk environments for redundancy, especially in unknown water sources."
+      "text": "Use multiple methods in high-risk environments for redundancy, especially in unknown water sources.",
+      "id": "water-treatment-methods--callout-tip-1"
     }
   ]
 }
