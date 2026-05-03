@@ -62,12 +62,12 @@
     },
     "right": {
       "steps": [
-        "Tear the stale bread into 1-inch pieces and place them in an oven bag.",
+        "Tear the stale bread into **1-inch pieces** and place them in an oven bag.",
         "Mix Carnation Essentials, powdered eggs, baking powder, sugar, cinnamon, and water into a thick batter.",
-        "Pour the batter into the bag, seal it, and let it rest for 1 hour.",
-        "Submerge the sealed bag in gently boiling water for 10 to 15 minutes until set."
+        "Pour the batter into the bag, seal it, and **let it rest for 1 hour.**",
+        "Submerge the sealed bag in **gently boiling water for 10 to 15 minutes** until set."
       ],
-      "note": "Keep the bag above direct pot contact with a small rack or cloth to prevent scorching."
+      "note": "**Keep the bag above direct pot contact** with a small rack or cloth to prevent scorching."
     }
   },
   "quote": "This steamed pudding turns simple pantry ingredients into a warm dessert that feels far from basic camp food.",
@@ -90,7 +90,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Steamed bread pudding in the backcountry relies on moisture retention and indirect heat rather than direct cooking. Instead of browning or crisping, the goal is even hydration and gentle steaming to create a soft, cohesive texture without burning."
+        "text": "Steamed bread pudding in the backcountry relies on **moisture retention and indirect heat** rather than direct cooking. Instead of browning or crisping, the goal is **even hydration and gentle steaming** to create a soft, cohesive texture without burning."
       },
       {
         "type": "section",
@@ -114,9 +114,9 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Maintain low to moderate heat",
+          "**Maintain low to moderate heat**",
           "Use on/off heat cycling to regulate temperature",
-          "Allow residual heat to finish cooking"
+          "**Allow residual heat** to finish cooking"
         ]
       },
       {
@@ -130,7 +130,7 @@
         "items": [
           "Look for a firm but springy consistency",
           "Avoid overmixing before cooking",
-          "Let pudding rest after steaming to set"
+          "**Let pudding rest** after steaming to set"
         ]
       }
     ]

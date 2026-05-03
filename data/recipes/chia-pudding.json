@@ -56,9 +56,9 @@
     },
     "right": {
       "steps": [
-        "Mix all ingredients in a soak jar, shake well, and let sit overnight until thickened."
+        "Mix all ingredients in a soak jar, **shake well**, and **let sit overnight** until thickened."
       ],
-      "note": "Shake once after 10 minutes to break up clumps and improve texture by morning."
+      "note": "**Shake once after 10 minutes** to break up clumps and improve texture by morning."
     }
   },
   "quote": "This overnight pudding is a reliable no-cook breakfast with steady energy and almost zero morning effort.",
@@ -78,7 +78,7 @@
         }
       ],
       "steps": [
-        "Whisk cocoa powder with the dry mix before adding water so it disperses without clumping."
+        "**Whisk cocoa powder with the dry mix before adding water** so it disperses without clumping."
       ]
     },
     "note": "Choose this for dessert-style breakfasts or as a recovery snack with a richer flavor profile."
@@ -87,7 +87,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Most instant pudding mixes are designed for milk, but will still set with water. The result is thinner and less rich because milk adds fat and protein that improve texture."
+        "text": "Most instant pudding mixes are designed for milk, but will still set with water. The result is thinner and less rich because **milk adds fat and protein** that improve texture."
       },
       {
         "type": "table",
@@ -101,7 +101,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Cook-and-serve pudding mixes require heat to thicken and will not set properly with cold water. Only use instant pudding mixes for no-cook applications."
+      "text": "***Cook-and-serve pudding mixes require heat to thicken and will not set properly with cold water.*** Only use **instant pudding mixes** for no-cook applications."
     },
     {
       "type": "section",

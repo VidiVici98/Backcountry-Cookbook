@@ -69,11 +69,11 @@
   "right": {
     "steps": [
       "Rehydrate tomato sauce powder with water to form a thick sauce.",
-      "Divide and flatten dough into rounds, then add sauce, meats, and cheeses to one side.",
-      "Fold dough over filling and seal edges tightly to form calzones.",
-      "Place in Dutch oven and cook covered over low, even heat, rotating occasionally, until dough is cooked through and lightly browned."
+      "Divide and **flatten dough into rounds**, then add sauce, meats, and cheeses to one side.",
+      "Fold dough over filling and **seal edges tightly** to form calzones.",
+      "Place in Dutch oven and cook covered over **low, even heat**, rotating occasionally, until dough is **cooked through** and lightly browned."
     ],
-    "note": "Use coals above and below the Dutch oven for even baking. Avoid high heat to prevent burning before the dough cooks through."
+    "note": "Use **coals above and below the Dutch oven** for even baking. **Avoid high heat** to prevent burning before the dough cooks through."
   }
 },
 "quote": "A little extra effort turns simple ingredients into something that actually feels like a meal, not just trail food.",
@@ -107,7 +107,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Campfire calzones rely on sealing ingredients inside dough and using internal steam to cook the filling. Unlike open cooking, the exterior must protect the inside while still allowing even heat transfer. Success comes from proper sealing, controlled heat, and patience."
+        "text": "Campfire calzones rely on **sealing ingredients inside dough** and using **internal steam** to cook the filling. Unlike open cooking, the exterior must protect the inside while still allowing even heat transfer. Success comes from **proper sealing, controlled heat, and patience.**"
       },
       {
         "type": "section",
@@ -127,7 +127,7 @@
       {
         "type": "section",
         "heading": "Heat Control & Placement",
-        "content": "Direct flame will burn the outside before the inside cooks. Calzones require indirect heat and controlled exposure."
+        "content": "**Direct flame will burn the outside** before the inside cooks. Calzones require **indirect heat** and controlled exposure."
       },
       {
         "type": "list",

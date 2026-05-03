@@ -50,9 +50,9 @@
     },
     "right": {
       "steps": [
-        "Bring rice and water to a brief boil",
+        "Bring rice and water to **a brief boil**",
         "Stir in brown sugar and cinnamon, then remove from heat and place in insulated container.",
-        "Let sit 5–10 minutes to finish cooking and thicken, then stir in Carnation Essentials and serve."
+        "**Let sit 5–10 minutes** to finish cooking and thicken, then stir in Carnation Essentials and serve."
       ],
       "note": ""
     }
@@ -80,12 +80,12 @@
     "tips": [
   {
     "type": "intro",
-    "text": "Rice is one of the most reliable trail staples, but small changes in water, heat, and timing determine whether it turns out fluffy, sticky, or burnt."
+    "text": "Rice is one of the most reliable trail staples, but **small changes in water, heat, and timing** determine whether it turns out fluffy, sticky, or burnt."
   },
   {
     "type": "section",
     "heading": "Cooking Method (Low-Failure Process)",
-    "content": "Bring water to a boil, add rice, stir once, then reduce to low heat or remove from direct flame. Cover and let simmer gently or sit in residual heat. Do not stir after the initial mix—this releases starch and causes sticking."
+    "content": "Bring water to a boil, add rice, **stir once**, then reduce to low heat or remove from direct flame. Cover and let simmer gently or sit in residual heat. **Do not stir after the initial mix**—this releases starch and causes sticking."
   },
   {
     "type": "list",
@@ -101,7 +101,7 @@
   {
     "type": "section",
     "heading": "Residual Heat Method (Fuel Saving)",
-    "content": "Rice can finish cooking off heat. After 5–7 minutes of low simmer, remove from flame, keep covered, and let sit 10–15 minutes. This reduces fuel use and prevents burning."
+    "content": "Rice can **finish cooking off heat.** After 5–7 minutes of low simmer, remove from flame, **keep covered, and let sit 10–15 minutes.** This reduces fuel use and prevents burning."
   },
   {
     "type": "table",
@@ -116,7 +116,7 @@
   {
     "type": "callout",
     "variant": "tip",
-    "text": "If unsure, use slightly less water and add more later—overhydrated rice is harder to fix than slightly undercooked rice."
+    "text": "If unsure, **use slightly less water** and add more later—overhydrated rice is harder to fix than slightly undercooked rice."
   }
     ]
   }

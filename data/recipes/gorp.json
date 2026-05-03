@@ -54,10 +54,10 @@
       "steps": [
         "Combine all dry ingredients in a large mixing bowl.",
         "Toss gently until evenly distributed.",
-        "Divide into 1-cup portions and seal in individual zip-lock bags.",
+        "Divide into **1-cup portions** and seal in individual zip-lock bags.",
         "Store in a cool, dry place until departure."
       ],
-      "note": "Makes ~7 cups. Scale freely \u2014 the ratios matter more than the volumes."
+      "note": "Makes ~7 cups. Scale freely \u2014 **the ratios matter more than the volumes.**"
     }
   },
   "quote": "Trail mix is democracy in a bag \u2014 everyone has a vote on what goes in.",
@@ -99,13 +99,13 @@
       {
         "type": "callout",
         "variant": "tip",
-        "text": "Aim for a 2:1 ratio of carbs to fat and protein. It sustains energy longer than an all-sugar mix without causing GI distress on big miles."
+        "text": "Aim for a **2:1 ratio of carbs to fat and protein.** It sustains energy longer than an all-sugar mix without causing GI distress on big miles."
       },
       {
         "type": "list",
         "items": [
-          "Pre-portion into daily servings \u2014 it prevents mindless grazing from a shared bag.",
-          "Toast raw oats and nuts at 325\u00b0F for 10 minutes before mixing to deepen flavor.",
+          "**Pre-portion into daily servings** \u2014 it prevents mindless grazing from a shared bag.",
+          "Toast raw oats and nuts at **325\u00b0F for 10 minutes** before mixing to deepen flavor.",
           "Add dried citrus zest, coconut flakes, or espresso chips for complexity.",
           "Label bags by day so the fun mix stays for the summit and the boring one goes on day one."
         ]
@@ -120,7 +120,7 @@
       {
         "type": "callout",
         "variant": "note",
-        "text": "At roughly 140 cal/oz, GORP is one of the most calorie-dense foods by weight you can carry. Use it to fill caloric gaps between cooked meals or as emergency fuel when weather keeps you tentbound."
+        "text": "At roughly **140 cal/oz**, GORP is one of the most calorie-dense foods by weight you can carry. Use it to **fill caloric gaps** between cooked meals or as **emergency fuel** when weather keeps you tentbound."
       }
     ]
   }

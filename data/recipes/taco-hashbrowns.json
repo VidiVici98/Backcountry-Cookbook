@@ -55,8 +55,8 @@
     },
     "right": {
       "steps": [
-        "Presoak hashbrowns in water for 10 minutes, ensuring they are fully submerged.",
-        "Drain excess water and fry with a splash of oil until faint browning.",
+        "**Presoak hashbrowns in water for 10 minutes,** ensuring they are **fully submerged.**",
+        "**Drain excess water** and fry with a splash of oil until faint browning.",
         "Stir in cubed cheddar cheese, taco seasoning and bacon bits and continue frying until hashbrowns are fully browned and cheese is melted."
       ],
       "note": ""
@@ -92,7 +92,7 @@
       {
         "type": "section",
         "heading": "Rehydration (Getting Them Ready to Cook)",
-        "content": "Use ~1 cup (240 ml) water per 1/2 cup dry hashbrowns and soak 10–15 minutes with hot water or 20–30 minutes cold. Drain excess water before cooking—wet potatoes will steam instead of crisp."
+        "content": "Use **~1 cup (240 ml) water per 1/2 cup dry** hashbrowns and soak **10–15 minutes with hot water** or **20–30 minutes cold.** **Drain excess water before cooking**—wet potatoes will steam instead of crisp."
       },
       {
         "type": "table",
@@ -105,12 +105,12 @@
       {
         "type": "section",
         "heading": "Getting Them Crispy in the Field",
-        "content": "Crispiness comes from removing surface moisture and maintaining direct contact with the pan. After soaking, drain thoroughly and let them sit 1–2 minutes if possible. Use at least 1 tbsp (15 ml) oil per pan, spread hashbrowns into a thin, even layer, and avoid stirring for the first 2–3 minutes. Flip once a crust forms. Crowding the pan or stirring too early prevents browning."
+        "content": "Crispiness comes from **removing surface moisture** and maintaining direct contact with the pan. After soaking, drain thoroughly and let them sit 1–2 minutes if possible. Use **at least 1 tbsp (15 ml) oil** per pan, spread hashbrowns into a **thin, even layer**, and **avoid stirring for the first 2–3 minutes.** **Flip once a crust forms.** Crowding the pan or stirring too early prevents browning."
       },
       {
         "type": "callout",
         "variant": "tip",
-        "text": "If fuel or time is limited, skip crisping and treat hashbrowns like soft potatoes—mix with fat and seasoning for a faster meal."
+        "text": "If **fuel or time is limited**, skip crisping and treat hashbrowns like soft potatoes—mix with fat and seasoning for a faster meal."
       }
     ]
   }

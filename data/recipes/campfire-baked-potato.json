@@ -51,10 +51,10 @@
     },
     "right": {
       "steps": [
-        "Pierce potato with a fork to allow steam to escape.",
+        "**Pierce potato with a fork** to allow steam to escape.",
         "Wrap potato tightly in aluminum foil.",
-        "Place wrapped potato directly in hot coals, avoiding open flames.",
-        "Turn potato every 10-15 minutes to ensure even cooking.",
+        "Place wrapped potato **directly in hot coals, avoiding open flames.**",
+        "**Turn potato every 10-15 minutes** to ensure even cooking.",
         "Cook for 30-45 minutes, depending on size, until tender when pierced with"
       ],
       "note": ""
@@ -84,20 +84,20 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Foil-wrapped potatoes cook through a combination of trapped steam and retained heat. Because potatoes are dense, they require steady, even heat over time rather than direct exposure to flame. Success comes from proper wrapping, placement, and patience."
+        "text": "Foil-wrapped potatoes cook through a combination of **trapped steam and retained heat.** Because potatoes are dense, they require **steady, even heat over time** rather than direct exposure to flame. Success comes from **proper wrapping, placement, and patience.**"
       },
       {
         "type": "section",
         "heading": "Heat Placement & Fire Zones",
-        "content": "Where the potato sits in the fire matters more than how hot the fire is. Direct flame will burn the outside before the inside cooks."
+        "content": "Where the potato sits in the fire matters more than how hot the fire is. **Direct flame will burn the outside** before the inside cooks."
       },
       {
         "type": "list",
         "variant": "compact",
         "items": [
-          "Place in hot coals, not open flame",
+          "**Place in hot coals, not open flame**",
           "Avoid direct contact with large burning logs",
-          "Rotate periodically to prevent hot spots"
+          "**Rotate periodically** to prevent hot spots"
         ]
       },
       {

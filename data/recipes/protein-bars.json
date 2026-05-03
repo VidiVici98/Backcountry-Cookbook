@@ -58,7 +58,7 @@
       "Fold in chocolate chips.",
       "Press firmly into a container or shape into bars and let set."
     ],
-    "note": "Add small amounts of water only if needed to bind. Mixture should be thick and moldable, not wet."
+    "note": "Add **small amounts of water only** if needed to bind. Mixture should be **thick and moldable, not wet.**"
   }
 },
 "quote": "Pack it once, eat it all week—this is trail fuel you control.",
@@ -105,7 +105,7 @@
       {
         "type": "callout",
         "variant": "tip",
-        "text": "If a bar is under ~180 kcal, it usually won’t sustain you. If it’s over ~350 kcal, it may be too dense to eat consistently."     
+        "text": "If a bar is **under ~180 kcal**, it usually won’t sustain you. If it’s **over ~350 kcal**, it may be too dense to eat consistently."     
       },
       {
         "type": "section",
@@ -125,7 +125,7 @@
       {
         "type": "callout",
         "variant": "note",
-        "text": "Bars usually fail when binder drops below ~25% (crumbly) or exceeds ~35% (sticky/soft)."
+        "text": "Bars usually fail when binder **drops below ~25%** (crumbly) or **exceeds ~35%** (sticky/soft)."
       }
     ]
   }

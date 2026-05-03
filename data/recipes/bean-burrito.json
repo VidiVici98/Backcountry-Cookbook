@@ -60,7 +60,7 @@
         "Mix taco seasoning into the beans and squeeze the mixture onto the tortillas.",
         "Top with cheddar, olives, and lettuce, then roll tightly and serve."
       ],
-      "note": "Skip heating to save fuel; this recipe works well as a no-cook lunch."
+      "note": "**Skip heating to save fuel;** this recipe works well as a no-cook lunch."
     }
   },
   "quote": "Fast to assemble and easy to customize, these burritos are dependable trail fuel with minimal cleanup.",
@@ -79,13 +79,13 @@
         "After rolling, toast each burrito in a lightly oiled skillet for 1 to 2 minutes per side until crisp and warmed through."
       ]
     },
-    "note": "Use this in cold weather when you want a hotter, heartier burrito and have a little extra fuel."
+    "note": "Use this in **cold weather** when you want a hotter, heartier burrito and have a little extra fuel."
   },
   "continuation": {
     "": [
       {
         "type": "intro",
-        "text": "Legumes—especially beans and lentils—are one of the most efficient protein systems available for backcountry cooking. They offer a rare combination of high satiety, long shelf life, low cost, and versatility, all without requiring refrigeration. But their real value isn’t just nutrition—it’s control."
+        "text": "Legumes—especially beans and lentils—are one of the most efficient protein systems available for backcountry cooking. They offer a rare combination of **high satiety, long shelf life, low cost,** and versatility, all without requiring refrigeration. But their real value isn’t just nutrition—it’s control."
       },
       {
         "type": "section",
@@ -174,8 +174,8 @@
                   "heading": "Timing",
                   "variant": "compact",
                   "items": [
-                    "Let beans sit covered after adding water",
-                    "Stirring too early can break structure"
+                    "**Let beans sit covered** after adding water",
+                    "**Stirring too early** can break structure"
                   ]
             }
           ]

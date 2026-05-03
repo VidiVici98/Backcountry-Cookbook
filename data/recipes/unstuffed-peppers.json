@@ -66,10 +66,10 @@
     "right": {
       "steps": [
         "Combine Knorr rice, chorizo, and dehydrated bell peppers with water in a pot and bring to a boil.",
-        "Reduce heat and simmer about 7 minutes, or insulate the pot to finish hydrating off-flame.",
-        "Stir in mozzarella, parmesan, olives, and garlic powder until evenly mixed."
+        "Reduce heat and simmer **about 7 minutes**, or insulate the pot to **finish hydrating off-flame.**",
+        "Stir in mozzarella, parmesan, olives, and garlic powder until **evenly mixed.**"
       ],
-      "note": "Add cheese after cooking to prevent sticking and cut fuel use."
+      "note": "**Add cheese after cooking** to prevent sticking and cut fuel use."
     }
   },
   "quote": "All the comfort of stuffed peppers without the extra prep, this is a strong one-pot dinner for big mileage days.",
@@ -94,7 +94,7 @@
   "tips": [
     {
       "type": "intro",
-      "text": "Unstuffed peppers work because they combine grains, vegetables, and protein into a single pot—but that also makes them easy to ruin. Without proper sequencing and moisture control, the result is either undercooked rice, mushy vegetables, or flat flavor. The goal is to keep components distinct while still forming a cohesive meal."
+      "text": "Unstuffed peppers work because they combine grains, vegetables, and protein into a single pot—but that also makes them easy to ruin. Without **proper sequencing and moisture control**, the result is either undercooked rice, mushy vegetables, or flat flavor. The goal is to **keep components distinct** while still forming a cohesive meal."
     },
     {
       "type": "section",
@@ -135,8 +135,8 @@
       "type": "list",
       "variant": "compact",
       "items": [
-        "Add base seasoning early with grains",
-        "Adjust salt after full hydration",
+        "**Add base seasoning early** with grains",
+        "**Adjust salt after full hydration**",
         "Use fats late to carry and round flavor",
         "Avoid dumping all seasoning in at once"
       ]

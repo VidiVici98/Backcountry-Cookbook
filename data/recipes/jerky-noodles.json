@@ -52,11 +52,11 @@
     "right": {
       "steps": [
         "Discard the ramen seasoning packet.",
-        "Add beef jerky to the ramen and pour boiling water over both.",
-        "Let sit for 3 to 5 minutes to rehydrate.",
-        "Drain excess water and stir in peanut butter powder and stroganoff seasoning."
+        "Add beef jerky to the ramen and **pour boiling water** over both.",
+        "**Let sit for 3 to 5 minutes** to rehydrate.",
+        "**Drain excess water** and stir in peanut butter powder and stroganoff seasoning."
       ],
-      "note": "Cut jerky into thin strips before packing so it softens faster."
+      "note": "**Cut jerky into thin strips** before packing so it softens faster."
     }
   },
   "quote": "Jerky noodles are quick, filling, and offer a welcome protein boost over plain ramen.",
@@ -83,7 +83,7 @@
   "tips": [
     {
       "type": "intro",
-      "text": "In backcountry cooking, water isn’t just a cooking medium—it determines whether your meal finishes as a broth, a sauce, or a failure. With noodle-based meals like stroganoff or Alfredo-style ramen, the goal isn’t just to cook the noodles, but to control how much liquid remains and how that liquid interacts with starches, fats, and proteins."
+      "text": "In backcountry cooking, water isn’t just a cooking medium—**it determines whether your meal finishes as a broth, a sauce, or a failure.** With noodle-based meals like stroganoff or Alfredo-style ramen, the goal isn’t just to cook the noodles, but to **control how much liquid remains** and how that liquid interacts with starches, fats, and proteins."
     },
     {
       "type": "section",
@@ -96,7 +96,7 @@
       "items": [
         "Undercook slightly to account for resting absorption",
         "Avoid aggressive stirring once softened",
-        "Overcooked noodles cannot be fixed—only prevented"
+        "**Overcooked noodles cannot be fixed—only prevented**"
       ]
     },
     {
@@ -122,7 +122,7 @@
       "type": "list",
       "variant": "compact",
       "items": [
-        "Add early to allow proper softening",
+        "**Add early** to allow proper softening",
         "Cut into smaller pieces for better texture",
         "Benefits from resting time after cooking"
         ]

@@ -58,10 +58,10 @@
     },
     "right": {
       "steps": [
-        "Prepare cheesecake pudding mix with a pouch of carnation essentials and 4 ounces of water.",
-        "Soak bread in a well stirred mixture of powdered eggs, Carnation Essentials, water and sugar.",
-        "When well saturated, fry flat on pre-heated and oiled pan.",
-        "Flip when the first side browns and then continue to fry until fully cooked.",
+        "Prepare cheesecake pudding mix with a pouch of carnation essentials and **4 ounces of water.**",
+        "**Soak bread** in a well stirred mixture of powdered eggs, Carnation Essentials, water and sugar.",
+        "**When well saturated**, fry flat on **pre-heated and oiled** pan.",
+        "**Flip when the first side browns** and then continue to fry until **fully cooked.**",
         "Sandwich cheesecake pudding mixture between two slices of french toast and top with fruit syrup."
       ],
       "note": ""
@@ -87,7 +87,7 @@
     "tips": [
       {
         "type": "intro",
-        "text": "Cream cheese stuffed French toast relies on controlled soaking, sealed filling, and balanced heat. The bread must absorb enough liquid to cook through while maintaining structure, and the filling must warm without leaking or breaking the outer layer."
+        "text": "Cream cheese stuffed French toast relies on **controlled soaking, sealed filling, and balanced heat.** The bread must absorb **enough liquid** to cook through while maintaining structure, and the filling must warm **without leaking or breaking** the outer layer."
       },
       {
         "type": "section",
@@ -113,8 +113,8 @@
         "type": "list",
         "variant": "compact",
         "items": [
-          "Cook long enough for heat to reach the center",
-          "Avoid high heat that forces filling out",
+          "**Cook long enough** for heat to reach the center",
+          "**Avoid high heat** that forces filling out",
           "Smaller portions heat more evenly",
           "Residual heat continues warming after cooking"
         ]

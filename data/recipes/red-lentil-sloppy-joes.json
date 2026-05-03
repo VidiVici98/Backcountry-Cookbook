@@ -63,11 +63,11 @@
     "right": {
       "steps": [
         "Bring water to a boil, then stir in red lentils.",
-        "Reduce to a simmer and cook until lentils are soft, about 12 to 15 minutes.",
+        "Reduce to a simmer and cook until lentils are soft, **about 12 to 15 minutes.**",
         "Stir in tomato paste powder, brown sugar, garlic powder, and onion powder until saucy.",
         "Spoon onto buns or tortillas and serve hot."
       ],
-      "note": "If fuel is low, boil for 2 minutes then insulate the pot for 15 minutes to finish softening lentils."
+      "note": "If **fuel is low**, boil for **2 minutes** then insulate the pot for **15 minutes** to finish softening lentils."
     }
   },
   "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients.",
@@ -100,7 +100,7 @@
       {
         "type": "section",
         "heading": "Replacing Meat Texture",
-        "content": "To get closer to the texture of real meat, use a lower water ratio (~1 part lentils : 2–2.5 parts water by volume), avoid over-stirring, and stop cooking once lentils are just tender. Slight undercooking followed by a short rest (2–3 minutes off heat) helps retain structure. Mixing in a small amount of textured ingredients (crumbled jerky, TVP, or coarse grains) can improve bite."
+        "content": "To get closer to the texture of real meat, use a **lower water ratio (~1 part lentils : 2–2.5 parts water by volume)**, avoid over-stirring, and stop cooking once lentils are **just tender.** Slight undercooking followed by a **short rest (2–3 minutes off heat)** helps retain structure. Mixing in a small amount of textured ingredients (crumbled jerky, TVP, or coarse grains) can improve bite."
       },
       {
         "type": "table",

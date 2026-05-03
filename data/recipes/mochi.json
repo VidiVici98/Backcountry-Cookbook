@@ -44,11 +44,11 @@
   "right": {
     "steps": [
       "Mix rice flour, sugar, and water until smooth.",
-      "Heat gently, stirring constantly, until thick and sticky.",
+      "Heat **gently**, **stirring constantly**, until thick and sticky.",
       "Continue cooking until mixture becomes dense and pulls together.",
-      "Remove from heat, shape portions, and allow to cool slightly before serving."
+      "Remove from heat, shape portions, and **allow to cool slightly** before serving."
     ],
-    "note": "Keep heat low and stir continuously to prevent sticking or burning. Texture should be soft and elastic, not dry."
+    "note": "**Keep heat low** and **stir continuously** to prevent sticking or burning. Texture should be **soft and elastic, not dry.**"
   }
 },
 "quote": "A little effort turns simple ingredients into something completely different—soft, dense, and surprisingly satisfying.",
@@ -69,13 +69,13 @@
       "Fold and seal dough around filling before serving."
     ]
   },
-  "note": "Dust hands lightly with flour or oil to prevent sticking while shaping."
+  "note": "**Dust hands lightly** with flour or oil to prevent sticking while shaping."
 },
   "continuation": {
     "tips": [
       {
         "type": "intro",
-        "text": "Mochi relies on starch gelatinization rather than traditional baking or frying. The texture comes from how starch absorbs water and sets under heat. Without proper control, mochi turns either tough, dry, or overly sticky instead of soft and elastic."
+        "text": "Mochi relies on **starch gelatinization** rather than traditional baking or frying. The texture comes from how starch absorbs water and sets under heat. Without proper control, mochi turns either **tough, dry, or overly sticky** instead of soft and elastic."
       },
       {
         "type": "section",
@@ -102,9 +102,9 @@
         "variant": "compact",
         "items": [
           "Lightly coat hands or surfaces to reduce sticking",
-          "Work quickly before dough cools and stiffens",
+          "**Work quickly** before dough cools and stiffens",
           "Avoid over-handling, which can tear structure",
-          "Shape while still warm for best results"
+          "**Shape while still warm** for best results"
         ]
       }
     ]

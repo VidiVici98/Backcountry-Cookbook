@@ -55,12 +55,12 @@
     },
     "right": {
       "steps": [
-        "Discard the ramen seasoning packet.",
+        "**Discard the ramen seasoning packet.**",
         "Add dehydrated vegetables to ramen and cover with boiling water.",
-        "Let sit 3 to 5 minutes until noodles soften.",
-        "Drain excess water, then mix in chicken, peanut butter powder, and soy sauce."
+        "Let sit **3 to 5 minutes** until noodles soften.",
+        "**Drain excess water**, then mix in chicken, peanut butter powder, and soy sauce."
       ],
-      "note": "Cold-soak friendly: give it about 20 minutes and stir halfway through for even hydration."
+      "note": "Cold-soak friendly: give it **about 20 minutes** and **stir halfway through** for even hydration."
     }
   },
   "quote": "This pad-thai-style ramen is fast, savory, and a big upgrade from plain noodles.",
@@ -80,14 +80,14 @@
         "Add lime juice just before eating to brighten flavor after soaking."
       ]
     },
-    "note": "Use this variation for no-stove lunches or strict fuel days; longer soak time gives full noodle hydration."
+    "note": "Use this variation for **no-stove lunches** or **strict fuel days**; longer soak time gives full noodle hydration."
   },
   "continuation": {
     "tips": [
       {
         "type": "section",
         "heading": "Water Reduction (Pad Thai vs Ramen)",
-        "content": "Pad Thai-style dishes depend on minimal water so the sauce can coat the noodles instead of turning into broth. With ramen, start with less water than usual (~200–250 ml instead of 350–500 ml), or drain most of the water before adding sauce. The goal is lightly coated noodles with no standing liquid. If liquid remains after mixing, continue stirring off heat for 30–60 seconds to reduce it further."
+        "content": "Pad Thai-style dishes depend on **minimal water** so the sauce can coat the noodles instead of turning into broth. With ramen, start with **less water than usual (~200–250 ml instead of 350–500 ml)**, or drain most of the water before adding sauce. The goal is **lightly coated noodles with no standing liquid.** If liquid remains after mixing, continue stirring off heat for 30–60 seconds to reduce it further."
       },
       {
         "type": "table",

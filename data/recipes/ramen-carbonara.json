@@ -40,12 +40,12 @@
   },
   "right": {
     "steps": [
-      "Bring water to a boil and cook ramen noodles until just tender.",
-      "Reduce heat or remove from heat, leaving a small amount of liquid.",
+      "Bring water to a **boil** and cook ramen noodles until **just tender.**",
+      "**Reduce heat or remove from heat**, leaving a small amount of liquid.",
       "Stir in seasoning packet and bacon bits.",
-      "Let sit briefly to thicken into a lightly coated, creamy-style finish."
+      "**Let sit briefly** to thicken into a lightly coated, creamy-style finish."
     ],
-    "note": "Avoid high heat after adding seasoning to prevent drying out. Leaving a little water creates a better coating."
+    "note": "**Avoid high heat** after adding seasoning to prevent drying out. **Leaving a little water** creates a better coating."
   }
 },
 "quote": "A small tweak turns basic ramen into something that actually feels like a meal.",
@@ -76,7 +76,7 @@
     },
     {
       "type": "paragraph",
-      "text": "You’re combining fat (cheese/oil), water (ramen water), and egg into a single coating. Starchy noodle water is what holds it together—plain water won’t."
+      "text": "You’re combining fat (cheese/oil), water (ramen water), and egg into a single coating. **Starchy noodle water is what holds it together—plain water won’t.**"
     },
     {
       "type": "table",
@@ -95,7 +95,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Finish the dish off the flame. The noodles and pot hold enough heat to thicken the sauce without scrambling it. Too much heat ruins it; too little won’t set it."
+      "text": "**Finish the dish off the flame.** The noodles and pot hold enough heat to thicken the sauce without scrambling it. **Too much heat ruins it; too little won’t set it.**"
     },
     {
       "type": "table",
@@ -110,7 +110,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Kill heat, wait ~30 seconds, then stir constantly while adding sauce."
+      "text": "**Kill heat, wait ~30 seconds**, then **stir constantly** while adding sauce."
     }
     ] 
   }

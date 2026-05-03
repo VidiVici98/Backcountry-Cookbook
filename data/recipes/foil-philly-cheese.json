@@ -61,9 +61,9 @@
     },
     "right": {
       "steps": [
-        "Add rehydrated meat and vegetables to foil with oil or butter and seasoning. Seal tightly (double-wrap if needed).",
-        "Place on hot coals (no flame) for 8–15 minutes, flipping once.",
-        "Open carefully, add cheese, reseal briefly to melt.",
+        "Add rehydrated meat and vegetables to foil with oil or butter and seasoning. **Seal tightly** (double-wrap if needed).",
+        "Place on **hot coals (no flame)** for **8–15 minutes**, flipping once.",
+        "**Open carefully**, add cheese, reseal briefly to melt.",
         "Eat from foil or load into bread or a tortilla."
       ],
       "note": ""
@@ -91,7 +91,7 @@
   "tips": [
     {
       "type": "intro",
-      "text": "Foil-wrapped meals are one of the simplest ways to turn a coal bed into an oven, skillet, and steamer at the same time. The packet traps heat and moisture around the food, making it especially useful for meat, vegetables, potatoes, cheese, and trail ingredients that need a little help rehydrating without drying out."
+      "text": "Foil-wrapped meals are one of the simplest ways to turn a coal bed into an oven, skillet, and steamer at the same time. The packet **traps heat and moisture** around the food, making it especially useful for meat, vegetables, potatoes, cheese, and trail ingredients that need a little help rehydrating without drying out."
     },
  {
       "type": "grid",
