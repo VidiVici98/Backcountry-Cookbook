@@ -6,11 +6,11 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Boil-only cooking is the backbone of efficient backcountry food systems. If your stove can reliably bring water to a boil, you can prepare the majority of lightweight meals with minimal effort, minimal fuel, and minimal cleanup."
+      "text": "Boil-only cooking is **the backbone of efficient backcountry food systems**. If your stove can **reliably bring water to a boil**, you can prepare the majority of lightweight meals with minimal effort, minimal fuel, and minimal cleanup."
     },
     {
       "type": "paragraph",
-      "text": "This approach strips cooking down to its most reliable function: heating water. Instead of managing complex cooking techniques, you focus on rehydration, steeping, and simple heat transfer. The result is a system that is fast, predictable, and hard to mess up in real-world conditions."
+      "text": "This approach strips cooking down to its most reliable function: heating water. Instead of managing complex cooking techniques, you focus on rehydration, steeping, and simple heat transfer. The result is a system that is **fast, predictable, and hard to mess up** in real-world conditions."
     },
     {
       "type": "callout",
@@ -21,7 +21,7 @@
     {
       "type": "section",
       "heading": "Why It Works",
-      "content": "Boil-only cooking minimizes variables. You are not balancing heat levels, managing cook times, or risking burned food. Water either boils or it does not. That simplicity translates directly into reliability in the field.",
+      "content": "Boil-only cooking **minimizes variables**. You are not balancing heat levels, managing cook times, or risking burned food. Water either boils or it does not. That simplicity translates directly into **reliability in the field**.",
       "id": "boil-only--why-it-works"
     },
     {
@@ -80,7 +80,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "**Not all foods labeled 'instant' truly work without simmering.** Test meals beforehand to confirm they **fully rehydrate with boiling water alone**.",
+      "text": "**Not all foods** labeled *'instant'* truly work without simmering. Test meals beforehand to confirm they **fully rehydrate with boiling water alone**.",
       "id": "boil-only--callout-warning-1"
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "type": "paragraph",
-      "text": "For most trips, **boil-only cooking is not a compromise—it is the baseline.** More complex cooking methods should be layered on top of it, not replace it."
+      "text": "For most trips, **boil-only cooking** is not a compromise—it is **the baseline**. More complex cooking methods should be layered on top of it, not replace it."
     }
   ]
 }

@@ -6,12 +6,12 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "**Field hygiene is one of the most important defenses against illness** in the backcountry. Careful habits around hands, food, waste, and cooking areas dramatically reduce contamination risk."
+      "text": "**Field hygiene** is one of the most important defenses against illness in the backcountry. Careful habits around hands, food, waste, and cooking areas **dramatically reduce contamination risk**."
     },
     {
       "type": "section",
       "heading": "Hand Hygiene",
-      "content": "**Clean hands are the first barrier** against foodborne illness and water contamination in camp environments.",
+      "content": "**Clean hands** are the first barrier against **foodborne illness** and water contamination in camp environments.",
       "id": "field-hygiene-practices--hand-hygiene"
     },
     {
@@ -27,7 +27,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "**Do not assume clean-looking hands are safe hands.** Invisible contamination is the primary risk.",
+      "text": "**Do not assume** clean-looking hands are safe hands. **Invisible contamination** is the primary risk.",
       "id": "field-hygiene-practices--callout-warning-1"
     },
     {

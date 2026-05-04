@@ -148,7 +148,7 @@
     {
       "type": "section",
       "heading": "Handwashing in the Field",
-      "content": "Hand sanitizer helps, but it is not a full replacement for washing when hands are greasy, visibly dirty, or contaminated with raw food residue. Best practice is soap, clean water, and friction for at least 20 seconds. If water is limited, use a small squeeze bottle or gravity bag as a handwash station.",
+      "content": "Hand sanitizer helps, but it is **not a full replacement** for washing when hands are greasy, visibly dirty, or contaminated with raw food residue. Best practice is **soap, clean water, and friction** for at least **20 seconds**. If water is limited, use a small squeeze bottle or gravity bag as a handwash station.",
       "id": "food-safety--handwashing-in-the-field"
     },
     {
@@ -202,7 +202,7 @@
     {
       "type": "section",
       "heading": "Cross-Contamination Control",
-      "content": "Cross-contamination happens when germs from raw foods move to ready-to-eat foods. Outdoors, this usually happens through hands, knives, cutting boards, pot lids, spoons, bags, or raw meat packaging. The safest system is to avoid raw meat entirely on longer trips, but if you use it, treat everything it touches as contaminated until washed.",
+      "content": "Cross-contamination happens when germs from raw foods move to ready-to-eat foods. Outdoors, this usually happens through hands, knives, cutting boards, pot lids, spoons, bags, or raw meat packaging. The safest system is to **avoid raw meat entirely** on longer trips, but if you use it, treat everything it touches as **contaminated until washed**.",
       "id": "food-safety--cross-contamination-control"
     },
     {
@@ -530,7 +530,7 @@
     {
       "type": "section",
       "heading": "No-Cook and Cold-Soak Safety",
-      "content": "Cold-soak meals avoid stove risk but remove the cooking step that would normally reduce pathogens. Use treated water, clean containers, and dry ingredients that have been stored properly. Do not cold soak perishable foods for long periods in warm weather.",
+      "content": "Cold-soak meals avoid stove risk but **remove the cooking step that would normally reduce pathogens**. Use **treated water**, clean containers, and dry ingredients that have been stored properly. **Do not cold soak perishable foods** for long periods in warm weather.",
       "id": "food-safety--no-cook-and-cold-soak-safety"
     },
     {
@@ -572,7 +572,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "When in doubt, throw it out. On trail, the cost of losing a meal is usually smaller than the cost of getting sick miles from help.",
+      "text": "**When in doubt, throw it out.** On trail, the cost of losing a meal is usually smaller than **the cost of getting sick miles from help**.",
       "id": "food-safety--callout-warning-3"
     },
     {

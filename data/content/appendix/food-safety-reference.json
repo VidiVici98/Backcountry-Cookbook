@@ -66,22 +66,22 @@
         [
           "Cold holding",
           "≤40°F / 4°C",
-          "Cooler food must stay cold"
+          "Cooler food **must stay cold**"
         ],
         [
           "Hot holding",
           "≥140°F / 60°C",
-          "Food must stay hot, not lukewarm"
+          "Food **must stay hot**, not lukewarm"
         ],
         [
           "Danger zone",
           "40–140°F / 4–60°C",
-          "Bacteria grow faster in this range"
+          "**Bacteria grow faster** in this range"
         ],
         [
           "Room/outdoor holding",
           "Max 2 hours",
-          "Discard risky food after this"
+          "**Discard** risky food after this"
         ],
         [
           "Hot weather holding",
@@ -91,7 +91,7 @@
         [
           "Reheat leftovers",
           "165°F / 74°C",
-          "Warm is not enough"
+          "**Warm is not enough**"
         ]
       ],
       "id": "food-safety-reference--table-2"

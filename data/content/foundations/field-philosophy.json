@@ -63,7 +63,7 @@
     {
       "type": "section",
       "heading": "Cook System Alignment",
-      "content": "Your stove, cookware, and recipes should all support the same philosophy. Mismatched systems create inefficiency and frustration.",
+      "content": "Your stove, cookware, and recipes should all support the same philosophy. **Mismatched systems** create inefficiency and frustration.",
       "id": "field-philosophy--cook-system-alignment"
     },
     {
@@ -87,7 +87,7 @@
       "type": "checklist",
       "items": [
         "**Have at least one no-cook or low-effort meal option**",
-        "Plan for reduced fuel efficiency in wind or cold",
+        "Plan for reduced fuel efficiency in **wind or cold**",
         "**Carry backup food** that requires minimal preparation",
         "Adjust portion sizes based on exertion level",
         "**Know when to simplify** instead of pushing complexity"

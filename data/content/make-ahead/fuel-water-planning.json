@@ -6,18 +6,18 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "**Efficient fuel and water planning** is **one of the most important constraints** in backcountry cooking. Every meal choice directly affects how much weight you carry, how long you can stay out, and how flexible your cooking system is in changing conditions."
+      "text": "**Efficient fuel and water planning** is one of the most important constraints in backcountry cooking. Every meal choice directly affects how much weight you carry, how long you can stay out, and how flexible your cooking system is in changing conditions."
     },
     {
       "type": "section",
       "heading": "Core Philosophy",
-      "content": "Fuel and water should be treated as linked resources. More complex meals require more heat, longer cook times, and more water availability. The goal is to minimize both consumption and uncertainty while maintaining meal quality and morale in the field.",
+      "content": "Fuel and water should be treated as **linked resources**. More complex meals require more heat, longer cook times, and more water availability. The goal is to **minimize both consumption and uncertainty** while maintaining meal quality and morale in the field.",
       "id": "fuel-water-planning--core-philosophy"
     },
     {
       "type": "section",
       "heading": "Fuel Planning Principles",
-      "content": "Estimate fuel needs based on actual cooking behavior, not theoretical efficiency. Account for wind, altitude, cold starts, and repeat boils. Prioritize systems that reduce re-boiling cycles and support batch cooking where possible.",
+      "content": "Estimate fuel needs based on **actual cooking behavior**, not theoretical efficiency. Account for wind, altitude, cold starts, and repeat boils. Prioritize systems that **reduce re-boiling cycles** and support batch cooking where possible.",
       "id": "fuel-water-planning--fuel-planning-principles"
     },
     {
@@ -34,7 +34,7 @@
     {
       "type": "section",
       "heading": "Water Planning Principles",
-      "content": "Water availability dictates both meal design and cooking method. Plan meals around known water sources and expected treatment needs. Higher water requirements increase fuel use and time in camp.",
+      "content": "Water availability **dictates both meal design and cooking method**. Plan meals around known water sources and expected treatment needs. Higher water requirements **increase fuel use** and time in camp.",
       "id": "fuel-water-planning--water-planning-principles"
     },
     {
@@ -71,7 +71,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "**Fuel and water mismanagement compounds quickly in the field.** Running out of either doesn't just reduce comfort—**it directly limits your ability to safely prepare food** and maintain hydration strategies.",
+      "text": "**Fuel and water mismanagement** compounds quickly in the field. Running out of either doesn't just reduce comfort—it **directly limits your ability to safely prepare food** and maintain hydration strategies.",
       "id": "fuel-water-planning--callout-warning-1"
     }
   ]

@@ -6,12 +6,12 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Backcountry water treatment is essential for preventing illness. Different methods offer tradeoffs in speed, weight, reliability, and energy use."
+      "text": "Backcountry water treatment is **essential** for preventing illness. Different methods offer tradeoffs in speed, weight, reliability, and energy use."
     },
     {
       "type": "section",
       "heading": "Boiling",
-      "content": "**Boiling is one of the most reliable methods** for neutralizing pathogens when performed correctly.",
+      "content": "Boiling is **one of the most reliable methods** for neutralizing pathogens when performed correctly.",
       "id": "water-treatment-methods--boiling"
     },
     {
@@ -20,7 +20,7 @@
         "Kills bacteria, viruses, and protozoa",
         "Requires fuel and stove time",
         "No filtration of sediment or chemicals",
-        "Effective at all elevations (longer boil time at altitude)"
+        "Effective at all elevations (**longer boil time at altitude**)"
       ],
       "id": "water-treatment-methods--list-1"
     },
@@ -64,8 +64,8 @@
       "type": "list",
       "items": [
         "Lightweight and fast treatment time",
-        "Requires clear water for effectiveness",
-        "Dependent on batteries or charging",
+        "**Requires clear water** for effectiveness",
+        "**Dependent on batteries or charging**",
         "Less effective in very cold or turbid conditions"
       ],
       "id": "water-treatment-methods--list-3"

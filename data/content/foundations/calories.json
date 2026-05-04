@@ -80,7 +80,7 @@
     {
       "type": "section",
       "heading": "Energy Timing",
-      "content": "When you eat matters almost as much as what you eat. Strategic timing helps maintain steady energy levels and prevents crashes.",
+      "content": "When you eat matters almost as much as what you eat. Strategic timing helps maintain steady energy levels and **prevents crashes**.",
       "id": "calories--energy-timing"
     },
     {
@@ -90,13 +90,13 @@
         {
           "type": "section",
           "heading": "During Activity",
-          "content": "Quick, accessible calories like snacks and simple carbs keep energy levels stable without requiring cooking.",
+          "content": "Quick, accessible calories like snacks and simple carbs **keep energy levels stable** without requiring cooking.",
           "id": "calories--during-activity"
         },
         {
           "type": "section",
           "heading": "After Activity",
-          "content": "Larger, calorie-dense meals help replenish energy stores and support recovery for the next day.",
+          "content": "Larger, calorie-dense meals help **replenish energy stores** and support recovery for the next day.",
           "id": "calories--after-activity"
         }
       ]

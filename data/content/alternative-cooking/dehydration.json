@@ -35,7 +35,7 @@
       "items": [
         "Requires consistent dry, warm conditions",
         "Low equipment requirements",
-        "Slow process dependent on weather",
+        "**Slow process** dependent on weather",
         "Best suited for herbs, fruits, and thin slices"
       ],
       "id": "field-dehydration-systems--list-2"
@@ -57,7 +57,7 @@
       "items": [
         "Requires good ventilation and low humidity",
         "Often combined with mesh racks or screens",
-        "Vulnerable to insects and contamination",
+        "Vulnerable to **insects and contamination**",
         "Suitable for low-moisture foods"
       ],
       "id": "field-dehydration-systems--list-3"

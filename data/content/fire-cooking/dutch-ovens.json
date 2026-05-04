@@ -5,11 +5,11 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Dutch ovens and cast iron open up full baking and braising capability in the backcountry. With proper heat management, you can produce bread, desserts, and slow-cooked meals directly over fire."
+      "text": "Dutch ovens and cast iron open up **full baking and braising capability** in the backcountry. With **proper heat management**, you can produce bread, desserts, and slow-cooked meals directly over fire."
     },
     {
       "type": "paragraph",
-      "text": "Unlike stove-based cooking, fire baking relies on managing radiant heat from both above and below. This dual heat environment allows for even baking, crust formation, and slow, consistent cooking in rugged conditions."
+      "text": "Unlike stove-based cooking, fire baking relies on managing **radiant heat from both above and below**. This **dual heat environment** allows for even baking, crust formation, and slow, consistent cooking in rugged conditions."
     },
     {
       "type": "section",
@@ -20,7 +20,7 @@
     {
       "type": "list",
       "items": [
-        "High heat retention for steady cooking",
+        "**High heat retention** for steady cooking",
         "Even heat distribution across thick walls",
         "Ability to bake, roast, and braise",
         "Works directly over coals or open fire",
@@ -125,14 +125,14 @@
         "Place coals on the lid for controlled top-down baking",
         "**Rotate oven periodically** for even heat exposure",
         "Adjust coal quantity based on ambient temperature",
-        "Reposition coals to prevent hot spots"
+        "Reposition coals to **prevent hot spots**"
       ],
       "id": "dutch-ovens--list-2"
     },
     {
       "type": "checklist",
       "items": [
-        "Cast iron seasoned and preheated",
+        "Cast iron **seasoned and preheated**",
         "Coal supply sufficient for full cook duration",
         "Stable fire base or coal bed prepared",
         "**Lid lifter or safe handling tool available**",

@@ -6,7 +6,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Home dehydration is the primary method for transforming fresh or cooked foods into lightweight, shelf-stable components for backcountry meals. It shifts time, energy, and precision into a controlled environment before the trip begins."
+      "text": "Home dehydration is **the primary method** for transforming fresh or cooked foods into **lightweight, shelf-stable** components for backcountry meals. It shifts time, energy, and precision into a controlled environment before the trip begins."
     },
     {
       "type": "section",
@@ -27,7 +27,7 @@
     {
       "type": "section",
       "heading": "What Works Well for Dehydration",
-      "content": "Not all foods behave equally when dehydrated. Successful systems rely on predictable rehydration and stable texture behavior.",
+      "content": "**Not all foods behave equally** when dehydrated. Successful systems rely on **predictable rehydration** and stable texture behavior.",
       "id": "home-dehydration-systems--what-works-well-for-dehydration"
     },
     {
@@ -66,7 +66,7 @@
     {
       "type": "section",
       "heading": "Rehydration Behavior",
-      "content": "Understanding how foods rehydrate is critical to field performance and meal reliability.",
+      "content": "Understanding how foods rehydrate is **critical to field performance** and meal reliability.",
       "id": "home-dehydration-systems--rehydration-behavior"
     },
     {
@@ -82,7 +82,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "**Inconsistent dehydration leads to unpredictable field meals.** *Uniformity matters more than speed.*",
+      "text": "**Inconsistent dehydration** leads to unpredictable field meals. *Uniformity matters more than speed.*",
       "id": "home-dehydration-systems--callout-warning-1"
     },
     {

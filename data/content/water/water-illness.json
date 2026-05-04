@@ -21,10 +21,10 @@
     {
       "type": "list",
       "items": [
-        "Giardia (protozoa causing prolonged gastrointestinal illness)",
-        "Cryptosporidium (highly resistant protozoa)",
-        "E. coli (bacterial contamination from fecal matter)",
-        "Norovirus (highly contagious viral illness in some regions)"
+        "*Giardia* (protozoa causing prolonged gastrointestinal illness)",
+        "*Cryptosporidium* (highly resistant protozoa)",
+        "*E. coli* (bacterial contamination from fecal matter)",
+        "*Norovirus* (highly contagious viral illness in some regions)"
       ],
       "id": "waterborne-illness-risks--list-1"
     },

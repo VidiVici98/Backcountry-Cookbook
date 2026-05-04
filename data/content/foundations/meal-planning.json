@@ -6,11 +6,11 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Backcountry meal planning is the system that ties everything together—nutrition, weight, fuel use, and time. A good plan ensures you have what you need without carrying what you don’t."
+      "text": "Backcountry meal planning is the system that ties everything together—nutrition, weight, fuel use, and time. A good plan ensures you have **what you need without carrying what you don’t**."
     },
     {
       "type": "paragraph",
-      "text": "Effective planning accounts for real-world variables: terrain, weather, group dynamics, and resupply opportunities. The goal is not rigid perfection, but a flexible structure that holds up under changing conditions."
+      "text": "Effective planning accounts for real-world variables: terrain, weather, group dynamics, and resupply opportunities. The goal is not rigid perfection, but a **flexible structure** that holds up under changing conditions."
     },
     {
       "type": "section",
@@ -24,7 +24,7 @@
         "Trip duration and daily mileage",
         "Elevation gain and overall exertion level",
         "Crew size, preferences, and dietary restrictions",
-        "Cooking system capabilities and fuel limits",
+        "Cooking system capabilities and **fuel limits**",
         "Resupply points and food availability along the route"
       ],
       "id": "meal-planning--list-1"
@@ -80,7 +80,7 @@
     {
       "type": "section",
       "heading": "Weight & Efficiency Balance",
-      "content": "Meal plans should minimize carried weight while still meeting energy demands and maintaining usability in the field.",
+      "content": "Meal plans should **minimize carried weight** while still meeting energy demands and maintaining usability in the field.",
       "id": "meal-planning--weight-efficiency-balance"
     },
     {
@@ -210,15 +210,15 @@
     {
       "type": "section",
       "heading": "Flexibility & Adaptation",
-      "content": "Rigid plans break under real conditions. Build in flexibility so your system can adjust without failure.",
+      "content": "**Rigid plans break** under real conditions. Build in flexibility so your system can adjust without failure.",
       "id": "meal-planning--flexibility-adaptation"
     },
     {
       "type": "list",
       "items": [
         "**Include meals that can be skipped, combined, or delayed**",
-        "Carry extra snacks to cover increased energy demands",
-        "Use interchangeable ingredients across multiple meals",
+        "Carry **extra snacks** to cover increased energy demands",
+        "Use **interchangeable ingredients** across multiple meals",
         "**Plan at least one low-effort meal per day**",
         "Adjust portions based on daily output and appetite"
       ],
@@ -227,17 +227,17 @@
     {
       "type": "section",
       "heading": "Execution Strategy",
-      "content": "A good plan is only useful if it is easy to follow in the field. Organization and accessibility matter.",
+      "content": "A good plan is only useful if it is easy to follow in the field. **Organization and accessibility** matter.",
       "id": "meal-planning--execution-strategy"
     },
     {
       "type": "checklist",
       "items": [
         "Group meals by day or type before packing",
-        "Label all meal bags clearly",
+        "**Label all meal bags clearly**",
         "Store frequently used items within easy reach",
-        "Separate cooking and no-cook food systems",
-        "Review the next day’s meals each night"
+        "**Separate cooking and no-cook food systems**",
+        "**Review the next day’s meals** each night"
       ],
       "id": "meal-planning--checklist-1"
     },
@@ -249,12 +249,12 @@
   {
     "type": "section",
     "heading": "Mail Drops and Resupply Boxes",
-    "content": "Mail drops are resupply boxes you send ahead to post offices, hostels, outfitters, motels, or other trail-town pickup points. They are most useful when town food is expensive, limited, far from trail, or difficult to match to your diet."
+    "content": "Mail drops are resupply boxes you send ahead to post offices, hostels, outfitters, motels, or other trail-town pickup points. They are most useful when town food is **expensive, limited, far from trail**, or difficult to match to your diet."
   },
   {
     "type": "section",
     "heading": "Planning the Drop Points",
-    "content": "Pick mail drop locations by distance, pace, terrain, town access, store quality, and pickup reliability. Start with your expected miles per day, then calculate how many food days are needed between pickup points. Add a buffer day if terrain, weather, injury, or town timing could slow you down."
+    "content": "Pick mail drop locations by distance, pace, terrain, town access, store quality, and pickup reliability. Start with your expected miles per day, then calculate how many food days are needed between pickup points. Add a **buffer day** if terrain, weather, injury, or town timing could slow you down."
   },
   {
     "type": "table",
@@ -288,7 +288,7 @@
   {
     "type": "section",
     "heading": "Choosing Where to Send a Box",
-    "content": "Do not send boxes everywhere just because you can. Use them where they solve a real problem: poor resupply, high prices, dietary restrictions, remote trail sections, specialty gear, medications, or homemade dehydrated meals."
+    "content": "Do not send boxes everywhere just because you can. Use them where they solve a **real problem**: poor resupply, high prices, dietary restrictions, remote trail sections, specialty gear, medications, or homemade dehydrated meals."
   },
   {
     "type": "grid",
@@ -326,7 +326,7 @@
   {
     "type": "section",
     "heading": "Packing Strategy That Actually Helps",
-    "content": "The goal is not just fitting items in the box. The goal is making the box easy to audit, easy to unpack, and hard to mess up when tired. Group by purpose, label clearly, and make sure the first thing you see tells you what section the box covers."
+    "content": "The goal is not just fitting items in the box. The goal is making the box **easy to audit, easy to unpack, and hard to mess up when tired**. Group by purpose, label clearly, and make sure the first thing you see tells you what section the box covers."
   },
   {
     "type": "table",
@@ -343,7 +343,7 @@
   {
     "type": "section",
     "heading": "Shipping Method and Cost",
-    "content": "Shipping choice depends on weight, box size, speed, and how predictable the pickup date is. Regional Rate boxes were discontinued, so compare current USPS options like Ground Advantage, Priority Mail, and Flat Rate. Flat Rate is often useful for dense/heavy boxes; regular weight-and-zone pricing may be cheaper for lighter boxes."
+    "content": "Shipping choice depends on weight, box size, speed, and how predictable the pickup date is. *Regional Rate boxes were discontinued*, so compare current USPS options like Ground Advantage, Priority Mail, and Flat Rate. Flat Rate is often useful for dense/heavy boxes; regular weight-and-zone pricing may be cheaper for lighter boxes."
   },
   {
     "type": "table",
@@ -364,7 +364,7 @@
   {
     "type": "section",
     "heading": "General Delivery and Pickup Timing",
-    "content": "Post offices may accept General Delivery packages, but you need the correct location, correct name, ID, and pickup timing. USPS General Delivery mail is commonly held up to 30 days, while Hold for Pickup packages may have shorter pickup windows. Always check the specific office and its hours."
+    "content": "Post offices may accept General Delivery packages, but you need the correct location, correct name, ID, and pickup timing. USPS General Delivery mail is commonly held **up to 30 days**, while Hold for Pickup packages may have shorter pickup windows. **Always check the specific office and its hours.**"
   },
   {
     "type": "table",
@@ -381,7 +381,7 @@
   {
     "type": "section",
     "heading": "What to Do When Things Go Wrong",
-    "content": "Mail drops fail when boxes arrive late, get sent to the wrong place, contain the wrong food, or no longer match your pace. Build backup options into the plan instead of assuming every package will line up perfectly."
+    "content": "Mail drops fail when boxes arrive late, get sent to the wrong place, contain the wrong food, or no longer match your pace. **Build backup options** into the plan instead of assuming every package will line up perfectly."
   },
   {
     "type": "table",
@@ -398,7 +398,7 @@
   {
     "type": "section",
     "heading": "Mail Drops vs Buying in Town",
-    "content": "A mixed system is usually strongest. Send boxes where they solve a problem, and buy in town where flexibility matters. Too many boxes can lock you into food you no longer want, mileage you are no longer hiking, and pickup locations that no longer fit the trip."
+    "content": "**A mixed system** is usually strongest. Send boxes where they solve a problem, and buy in town where flexibility matters. Too many boxes can lock you into food you no longer want, mileage you are no longer hiking, and pickup locations that no longer fit the trip."
   },
   {
     "type": "table",

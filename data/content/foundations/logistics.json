@@ -10,7 +10,7 @@
     },
     {
       "type": "paragraph",
-      "text": "A system that excels in one area almost always sacrifices another. Ultralight setups reduce carried weight but limit meal complexity. More capable systems expand what you can cook but increase pack weight, fuel demand, and setup time. Understanding these tradeoffs allows you to intentionally choose your constraints instead of discovering them in the field."
+      "text": "A system that excels in one area almost always sacrifices another. Ultralight setups reduce carried weight but limit meal complexity. More capable systems expand what you can cook but increase pack weight, fuel demand, and setup time. Understanding these tradeoffs allows you to **intentionally choose your constraints** instead of discovering them in the field."
     },
     {
       "type": "section",
@@ -71,8 +71,8 @@
         "Boil-only systems maximize fuel efficiency and simplicity",
         "Simmering increases fuel use but enables better flavor development",
         "Frying consumes the most fuel due to sustained high heat",
-        "Wind exposure can double fuel consumption if unmanaged",
-        "Lids and wind barriers dramatically improve efficiency"
+        "Wind exposure can **double fuel consumption** if unmanaged",
+        "**Lids and wind barriers** dramatically improve efficiency"
       ],
       "id": "logistics--list-1"
     },
@@ -85,7 +85,7 @@
     {
       "type": "section",
       "heading": "Save Fuel With An Insulated Pot Cozy",
-      "content": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This saves fuel, reduces scorching, and makes many trail meals easier to manage.",
+      "content": "An insulated pot cozy or flap-top pouch lets food keep cooking after the stove is off. Instead of simmering on flame, you boil briefly, insulate the pot or meal bag, and let retained heat finish hydration. This **saves fuel**, reduces scorching, and makes many trail meals easier to manage.",
       "id": "logistics--save-fuel-with-an-insulated-pot-cozy"
     },
     {
@@ -94,7 +94,7 @@
       "items": [
         {
           "type": "paragraph",
-          "text": "Most dehydrated or quick-cook meals do not need constant heat. They need hot water plus time. A cozy slows heat loss so rice, pasta, potatoes, couscous, ramen, dehydrated sauces, and freezer-bag meals can finish softening without burning fuel. A cozy saves the most fuel on foods that normally require simmering. Instead of burning fuel for the full cook time, you use the stove only to reach boiling temperature, then let insulation finish the work."
+          "text": "Most dehydrated or quick-cook meals do not need constant heat. They need **hot water plus time**. A cozy slows heat loss so rice, pasta, potatoes, couscous, ramen, dehydrated sauces, and freezer-bag meals can finish softening without burning fuel. A cozy saves the most fuel on foods that normally require simmering. Instead of burning fuel for the full cook time, **you use the stove only to reach boiling temperature**, then let insulation finish the work."
         },
         {
           "type": "image",
@@ -296,7 +296,7 @@
     {
       "type": "section",
       "heading": "Best Meals for Cozy Cooking",
-      "content": "The best cozy meals are thin, small, or already partially cooked. Large pasta, raw beans, thick stews, and foods that need browning are poor fits. A cozy finishes hydration; it does not replace real cooking for ingredients that need long heat exposure.",
+      "content": "The best cozy meals are thin, small, or already partially cooked. Large pasta, raw beans, thick stews, and foods that need browning are **poor fits**. A cozy finishes hydration; **it does not replace real cooking** for ingredients that need long heat exposure.",
       "id": "logistics--best-meals-for-cozy-cooking"
     },
     {
@@ -442,7 +442,7 @@
     {
       "type": "section",
       "heading": "Using a Windscreen Correctly",
-      "content": "Set the screen on the windward side so it blocks incoming air while leaving an outlet on the downwind side. Keep the stove level, maintain airflow, and watch the flame. The goal is a steady blue flame under the pot, not a sealed cooking chamber.",
+      "content": "Set the screen on the **windward side** so it blocks incoming air while leaving an outlet on the downwind side. Keep the stove level, maintain airflow, and watch the flame. The goal is **a steady blue flame** under the pot, not a sealed cooking chamber.",
       "id": "logistics--using-a-windscreen-correctly"
     },
     {
@@ -526,7 +526,7 @@
     {
       "type": "section",
       "heading": "Fuel Efficiency Habits",
-      "content": "A windscreen helps most when paired with good cooking habits. Use a lid, keep flame matched to pot size, avoid oversized flames licking up the sides, and remove the pot from heat as soon as boiling is reached if the meal can finish in a cozy.",
+      "content": "A windscreen helps most when paired with good cooking habits. Use a lid, keep flame matched to pot size, avoid oversized flames licking up the sides, and **remove the pot from heat as soon as boiling is reached** if the meal can finish in a cozy.",
       "id": "logistics--fuel-efficiency-habits"
     },
     {
@@ -584,7 +584,7 @@
         "Prioritize efficiency for long-duration or fuel-limited routes",
         "Prioritize capability when cooking is part of the experience",
         "Adjust based on weather, elevation, and wind exposure",
-        "Match your system to your least forgiving constraint"
+        "Match your system to your **least forgiving constraint**"
       ],
       "id": "logistics--checklist-4"
     },
