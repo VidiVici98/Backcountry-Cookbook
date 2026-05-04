@@ -50,7 +50,7 @@
     "note": "**Keep strips thin** for even drying. Jerky should be **dry but slightly flexible, not brittle.**"
   }
 },
-"quote": "Sweet, salty, and built to last—real trail food starts before you leave.",
+"quote": "Sweet, salty, and *built to last*—real trail food starts before you leave.",
 "variation": {
   "title": "Maple Pepper Jerky",
   "changes": {
@@ -67,7 +67,7 @@
       "Continue as normal through forming and dehydrating."
     ]
   },
-  "note": "Adds a sharp, contrasting bite to balance the sweetness."
+  "note": "Adds a *sharp, contrasting* bite to **balance the sweetness.**"
 },
   "continuation": {
     "tips": [
@@ -111,7 +111,7 @@
       },
       {
         "type": "quote",
-        "text": "Jerky works best when it’s supporting a meal—not fighting to be one."
+        "text": "Jerky works best when it’s *supporting* a meal—not *fighting* to be one."
       }
     ]
   }
