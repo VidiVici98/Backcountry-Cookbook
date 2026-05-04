@@ -21,8 +21,8 @@
     {
       "type": "list",
       "items": [
-        "Choose dehydrated or low-moisture ingredients when possible",
-        "Favor calorie-dense foods to reduce carried weight",
+        "Choose **dehydrated or low-moisture** ingredients when possible",
+        "Favor **calorie-dense** foods to reduce carried weight",
         "Select ingredients that require minimal prep or cooking time",
         "Avoid items with fragile packaging or high spoilage risk",
         "Standardize ingredients across multiple recipes for efficiency"
@@ -32,7 +32,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Store-bought items often contain excess packaging—repackaging at home reduces weight and improves pack organization.",
+      "text": "Store-bought items often contain excess packaging—**repackaging at home** reduces weight and improves pack organization.",
       "id": "ingredients--callout-note-1"
     },
     {
@@ -80,7 +80,7 @@
     {
       "type": "section",
       "heading": "Moisture & Contamination Control",
-      "content": "Moisture is one of the biggest threats to food stability in the field. Controlling exposure is critical.",
+      "content": "Moisture is one of the **biggest threats** to food stability in the field. Controlling exposure is **critical**.",
       "id": "ingredients--moisture-contamination-control"
     },
     {
@@ -120,7 +120,7 @@
     {
       "type": "section",
       "heading": "Dietary Restrictions on Trail",
-      "content": "Restricted diets work best when planned by function, not by direct substitution. Every meal still needs calories, protein, fat, salt, and enough variety to stay edible over multiple days. The goal is not just making a recipe “allowed”—it still has to carry well, fuel the trip, and be safe to eat.",
+      "content": "Restricted diets work best when planned by function, not by direct substitution. Every meal still needs **calories, protein, fat, salt**, and enough variety to stay edible over multiple days. The goal is not just making a recipe “allowed”—it still has to **carry well, fuel the trip, and be safe to eat**.",
       "id": "ingredients--dietary-restrictions-on-trail"
     },
     {
@@ -305,7 +305,7 @@
     {
       "type": "section",
       "heading": "Gluten-Free and Wheat-Free Swaps",
-      "content": "Gluten-free trail planning is usually easiest when meals are built around rice, potatoes, corn, oats labeled gluten-free, and beans. The harder part is hidden wheat in seasoning packets, soy sauce, bouillon, ramen, gravy mixes, and flavored snack foods.",
+      "content": "Gluten-free trail planning is usually easiest when meals are built around rice, potatoes, corn, oats labeled gluten-free, and beans. The harder part is **hidden wheat** in seasoning packets, soy sauce, bouillon, ramen, gravy mixes, and flavored snack foods.",
       "id": "ingredients--gluten-free-and-wheat-free-swaps"
     },
     {
@@ -352,7 +352,7 @@
     {
       "type": "section",
       "heading": "Dairy-Free Alternatives",
-      "content": "Dairy often provides fat, salt, creaminess, and protein, so removing it means replacing more than just flavor. Coconut milk powder, olive oil, nut or seed butter, nutritional yeast, and dairy-free protein powders can fill different parts of that role.",
+      "content": "Dairy often provides **fat, salt, creaminess, and protein**, so removing it means replacing more than just flavor. Coconut milk powder, olive oil, nut or seed butter, nutritional yeast, and dairy-free protein powders can fill different parts of that role.",
       "id": "ingredients--dairy-free-alternatives"
     },
     {

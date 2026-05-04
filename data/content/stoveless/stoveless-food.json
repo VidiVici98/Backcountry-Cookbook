@@ -73,7 +73,7 @@
     {
       "type": "section",
       "heading": "Cold-Soak Staples",
-      "content": "Cold-soak foods work best when they are already cooked, instant, thin, small, or designed to hydrate quickly. Dense raw ingredients, large pasta, whole beans, and thick chunks usually perform poorly without heat.",
+      "content": "Cold-soak foods work best when they are already cooked, instant, thin, small, or designed to hydrate quickly. Dense raw ingredients, large pasta, whole beans, and thick chunks **usually perform poorly without heat**.",
       "id": "stoveless-food--cold-soak-staples"
     },
     {
@@ -133,7 +133,7 @@
     {
       "type": "section",
       "heading": "Calorie Density: Why Some Stoveless Meals Fail",
-      "content": "Many cold-soak meals feel filling because they absorb water, but the water adds weight and volume without calories. If the dry base is mostly starch, add fat, nuts, cheese, milk powder, or oil to make the meal worth carrying and eating.",
+      "content": "Many cold-soak meals feel filling because they absorb water, but the water adds weight and volume **without calories**. If the dry base is mostly starch, add fat, nuts, cheese, milk powder, or oil to make the meal worth carrying and eating.",
       "id": "stoveless-food--calorie-density-why-some-stoveless-meals-fail"
     },
     {
@@ -253,11 +253,11 @@
     {
       "type": "checklist",
       "items": [
-        "Use a container with at least 25–50% headspace",
+        "Use a container with **at least 25–50% headspace**",
         "**Add water before powders** when clumping is likely",
         "Shake or stir immediately after adding water",
         "**Mix again after 2–5 minutes**",
-        "Keep soaking container upright while carried",
+        "Keep soaking container **upright** while carried",
         "Add water in small increments only after the first rest",
         "Taste and adjust salt or fat after hydration, not before"
       ],

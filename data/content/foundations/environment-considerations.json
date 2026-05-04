@@ -15,7 +15,7 @@
     {
       "type": "section",
       "heading": "Cold Weather Impacts",
-      "content": "Low temperatures reduce stove efficiency and increase fuel consumption while slowing cooking times.",
+      "content": "Low temperatures **reduce stove efficiency** and **increase fuel consumption** while slowing cooking times.",
       "id": "environment-considerations--cold-weather-impacts"
     },
     {
@@ -75,7 +75,7 @@
     {
       "type": "section",
       "heading": "Altitude Considerations",
-      "content": "Higher elevations reduce air pressure, which affects boiling point, combustion efficiency, and cooking performance.",
+      "content": "Higher elevations reduce air pressure, which affects **boiling point**, **combustion efficiency**, and **cooking performance**.",
       "id": "environment-considerations--altitude-considerations"
     },
     {
