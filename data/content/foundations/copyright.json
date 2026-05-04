@@ -28,7 +28,7 @@
       "variant": "warning",
       "text": "The recipes and techniques in this book may involve allergens, perishable foods, dehydration, rehydration, raw ingredients, or outdoor food handling. Readers are responsible for verifying ingredients, checking labels, preventing cross-contamination, and cooking foods to safe temperatures.",
       "id": "copyright--callout-warning-1",
-      "marginTop": "120px",
+      "marginTop": "80px",
       "marginLeft": "120px",
       "marginRight": "0"
     }
