@@ -6,7 +6,7 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Pan frying brings something boil-only and simmer cooking cannot: texture. Browning, crisp edges, and layered flavor transform simple ingredients into meals that feel fresh and substantial in the backcountry."
+      "text": "Pan frying brings something boil-only and simmer cooking cannot: **texture**. Browning, crisp edges, and layered flavor **transform simple ingredients** into meals that feel fresh and substantial in the backcountry."
     },
     {
       "type": "paragraph",
@@ -15,13 +15,13 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "**Pan frying is one of the easiest ways to waste fuel and burn food.** **Heat management is critical**—too much heat and you scorch, too little and you **never develop proper browning**.",
+      "text": "**Pan frying** is one of the easiest ways to waste fuel and burn food. **Heat management** is critical—too much heat and you scorch, too little and you **never develop proper browning**.",
       "id": "pan-fry--callout-warning-1"
     },
     {
       "type": "section",
       "heading": "What Frying Adds",
-      "content": "Frying applies direct heat through a cooking surface, allowing moisture to evaporate while developing flavor through browning. This creates contrast in texture that cannot be achieved through boiling or simmering alone.",
+      "content": "Frying applies direct heat through a cooking surface, allowing moisture to evaporate while developing flavor through browning. This creates **contrast in texture** that cannot be achieved through boiling or simmering alone.",
       "id": "pan-fry--what-frying-adds"
     },
     {
@@ -138,7 +138,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Pan frying is not always necessary, but it is one of the most effective ways to elevate simple backcountry meals. When used strategically, it adds variety, improves morale, and makes better use of both packaged and fresh ingredients."
+      "text": "Pan frying is not always necessary, but it is one of the most effective ways to **elevate simple backcountry meals**. When used **strategically**, it adds variety, improves morale, and makes better use of both packaged and fresh ingredients."
     }
   ]
 }

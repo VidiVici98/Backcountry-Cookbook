@@ -6,11 +6,11 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Controlled simmering allows you to go beyond basic rehydration and into real cooking. By maintaining a steady, lower heat, you can develop flavor, soften tougher ingredients, and produce meals that feel far more substantial than boil-only options."
+      "text": "Controlled simmering allows you to go beyond basic rehydration and into **real cooking**. By maintaining a **steady, lower heat**, you can develop flavor, soften tougher ingredients, and produce meals that feel far more substantial than boil-only options."
     },
     {
       "type": "paragraph",
-      "text": "Unlike boiling, simmering requires active control. You are managing heat output, fuel consumption, and timing simultaneously. Done well, it opens up a much wider range of meals. Done poorly, it wastes fuel and risks burning food."
+      "text": "Unlike boiling, simmering requires **active control**. You are managing heat output, fuel consumption, and timing simultaneously. Done well, it opens up a **much wider range of meals**. Done poorly, it **wastes fuel and risks burning food**."
     },
     {
       "type": "callout",
@@ -21,7 +21,7 @@
     {
       "type": "section",
       "heading": "What Simmering Actually Does",
-      "content": "Simmering keeps food just below a rolling boil, allowing heat to transfer gradually. This is critical for thick mixtures, sauces, and ingredients that require time to fully hydrate or soften.",
+      "content": "Simmering keeps food **just below a rolling boil**, allowing heat to transfer gradually. This is **critical** for thick mixtures, sauces, and ingredients that require time to fully hydrate or soften.",
       "id": "simmer--what-simmering-actually-does"
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Simmer cooking is not always necessary, but it is a powerful tool when used correctly. For trips where comfort and meal quality matter, it can significantly expand what is possible in the backcountry."
+      "text": "Simmer cooking is not always necessary, but it is a **powerful tool** when used correctly. For trips where comfort and meal quality matter, it can **significantly expand** what is possible in the backcountry."
     }
   ]
 }
