@@ -34,7 +34,7 @@
       "type": "list",
       "items": [
         "Low temperature smoke exposure",
-        "Requires pre-dried or cured food",
+        "**Requires pre-dried or cured food**",
         "Best for fish, jerky, and some plant materials",
         "Does not fully cook food—**requires prior safety preparation**"
       ],
@@ -65,10 +65,10 @@
     {
       "type": "list",
       "items": [
-        "Pre-dry food before smoking when possible",
+        "**Pre-dry food before smoking** when possible",
         "**Maintain airflow** to prevent spoilage",
         "Rotate pieces for even exposure",
-        "Avoid contamination from insects or debris"
+        "**Avoid contamination** from insects or debris"
       ],
       "id": "smoking-and-drying-techniques--list-4"
     },

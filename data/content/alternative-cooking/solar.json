@@ -63,8 +63,8 @@
     {
       "type": "list",
       "items": [
-        "Slow cooking times compared to stoves",
-        "Highly weather-dependent performance",
+        "**Slow cooking times** compared to stoves",
+        "**Highly weather-dependent** performance",
         "Reduced effectiveness in cold or cloudy conditions",
         "Altitude and angle of sunlight affect efficiency"
       ],

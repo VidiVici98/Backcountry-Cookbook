@@ -20,11 +20,11 @@
     {
       "type": "list",
       "items": [
-        "Check local fire bans and seasonal restrictions",
+        "**Check local fire bans** and seasonal restrictions",
         "Follow posted regulations in parks and wilderness areas",
-        "Respect wildfire risk levels and red flag warnings",
+        "Respect wildfire risk levels and **red flag warnings**",
         "Understand permit requirements where applicable",
-        "Assume fires may be prohibited during dry or windy conditions"
+        "Assume fires may be prohibited during **dry or windy conditions**"
       ],
       "id": "fire-safety--list-1"
     },
@@ -60,10 +60,10 @@
     {
       "type": "list",
       "items": [
-        "Clear a wide area of flammable material before lighting",
-        "Keep water or extinguishing material nearby at all times",
+        "Clear a wide area of **flammable material** before lighting",
+        "Keep **water or extinguishing material** nearby at all times",
         "**Never leave a fire unattended**",
-        "Monitor wind conditions continuously",
+        "**Monitor wind conditions** continuously",
         "**Fully extinguish** with water, stir ash, and **repeat until cold**"
       ],
       "id": "fire-safety--list-2"
@@ -127,7 +127,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Use the smallest effective fire and avoid unnecessary burn scars or resource depletion."
+              "text": "Use the **smallest effective fire** and avoid unnecessary burn scars or resource depletion."
             }
           ],
           "id": "fire-safety--subsection-1"
@@ -163,7 +163,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Leave fire rings clean, restored, and indistinguishable from natural surroundings."
+              "text": "Leave fire rings **clean, restored, and indistinguishable** from natural surroundings."
             }
           ],
           "id": "fire-safety--subsection-3"
@@ -181,7 +181,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Avoid smoke drift into campsites, trails, or shared areas whenever possible."
+              "text": "**Avoid smoke drift** into campsites, trails, or shared areas whenever possible."
             }
           ],
           "id": "fire-safety--subsection-4"

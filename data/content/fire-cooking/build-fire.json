@@ -51,7 +51,7 @@
           "variant": "compact",
           "items": [
             "Tinder size: mostly hair-thin to matchstick-thin fibers; avoid chunks.",
-            "Bundle size: at least a loose handful; softball-sized is safer for wet/cold conditions.",
+            "Bundle size: **at least a loose handful**; softball-sized is safer for **wet/cold conditions**.",
             "Fiber length: aim for 2–6 inch strands so it catches, holds flame, and feeds kindling."
           ],
           "id": "build-fire--list-2"
@@ -69,7 +69,7 @@
           "items": [
             "Kindling size range: start with pencil-lead/toothpick size, then pencil size, then finger size.",
             "Length: roughly 4–8 inches is easiest to control; longer sticks can be awkward in a small cooking fire.",
-            "Bundle size: gather at least two full handfuls before lighting tinder; more in damp weather."
+            "Bundle size: gather **at least two full handfuls** before lighting tinder; more in **damp weather**."
           ],
           "id": "build-fire--list-3"
         },
@@ -170,7 +170,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Classic and easy to build. Provides good airflow and strong initial flame, but can be unstable for cooking if not managed carefully."
+              "text": "Classic and easy to build. Provides good airflow and strong initial flame, but can be *unstable for cooking* if not managed carefully."
             }
           ],
           "id": "build-fire--teepee-fire"
@@ -206,7 +206,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Efficient and wind-resistant. Burns hot with minimal fuel and low visibility."
+              "text": "Efficient and wind-resistant. Burns hot with **minimal fuel** and low visibility."
             }
           ],
           "id": "build-fire--dakota-fire-hole"
@@ -224,7 +224,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Built for cooking. Focuses on producing coals rather than flame for even heat."
+              "text": "Built for cooking. Focuses on producing **coals rather than flame** for even heat."
             }
           ],
           "id": "build-fire--smoldering-coal-bed"
@@ -244,7 +244,7 @@
         "Spread coals for even heat distribution",
         "Add fuel gradually to maintain temperature",
         "Use distance from heat to control intensity",
-        "Shield fire from wind to preserve efficiency"
+        "**Shield fire from wind** to preserve efficiency"
       ],
       "id": "build-fire--list-5"
     },
