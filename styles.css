@@ -67,6 +67,32 @@
   font-family: 'SquarePeg';
   src: url(/assets/fonts/Square_Peg/SquarePeg-Regular.ttf) format("truetype");
 }
+/* Generated handwriting variant fonts — produced by scripts/generate-handwriting-font-variants.py */
+@font-face {
+  font-family: 'Backcountry Hand A';
+  src: url(/assets/fonts/generated/BackcountryHand-A.ttf) format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Backcountry Hand B';
+  src: url(/assets/fonts/generated/BackcountryHand-B.ttf) format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Backcountry Hand C';
+  src: url(/assets/fonts/generated/BackcountryHand-C.ttf) format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Backcountry Hand D';
+  src: url(/assets/fonts/generated/BackcountryHand-D.ttf) format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Backcountry Hand E';
+  src: url(/assets/fonts/generated/BackcountryHand-E.ttf) format("truetype");
+  font-display: swap;
+}
 body {
   font-family: serif;
   font-size: var(--step-0);
@@ -851,6 +877,19 @@ header h1 {
 .quote.handwritten-varied {
   text-shadow: none;
 }
+/* Font variant classes — applied per .hw-word by applyHandwrittenVariation().
+   Each class switches the word to one of the generated sibling handwriting fonts
+   so repeated letters render from distinct glyph outlines rather than identical ones. */
+.block-quote .hw-word.hw-font-a,
+.quote .hw-word.hw-font-a { font-family: 'Backcountry Hand A', 'SquarePeg', cursive; }
+.block-quote .hw-word.hw-font-b,
+.quote .hw-word.hw-font-b { font-family: 'Backcountry Hand B', 'SquarePeg', cursive; }
+.block-quote .hw-word.hw-font-c,
+.quote .hw-word.hw-font-c { font-family: 'Backcountry Hand C', 'SquarePeg', cursive; }
+.block-quote .hw-word.hw-font-d,
+.quote .hw-word.hw-font-d { font-family: 'Backcountry Hand D', 'SquarePeg', cursive; }
+.block-quote .hw-word.hw-font-e,
+.quote .hw-word.hw-font-e { font-family: 'Backcountry Hand E', 'SquarePeg', cursive; }
 .block-list {
   list-style-type: disc;
   padding-left: 60px;

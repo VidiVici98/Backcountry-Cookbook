@@ -1,0 +1,47 @@
+{
+  "generated_by": "scripts/generate-handwriting-font-variants.py",
+  "base_font": "Square Peg Regular (OFL 1.1)",
+  "base_family": "Backcountry Hand",
+  "variants": [
+    {
+      "letter": "A",
+      "family": "Backcountry Hand A",
+      "postscript": "BackcountryHandA-Regular",
+      "file": "generated/BackcountryHand-A.ttf",
+      "css_class": "hw-font-a",
+      "css_family": "Backcountry Hand A"
+    },
+    {
+      "letter": "B",
+      "family": "Backcountry Hand B",
+      "postscript": "BackcountryHandB-Regular",
+      "file": "generated/BackcountryHand-B.ttf",
+      "css_class": "hw-font-b",
+      "css_family": "Backcountry Hand B"
+    },
+    {
+      "letter": "C",
+      "family": "Backcountry Hand C",
+      "postscript": "BackcountryHandC-Regular",
+      "file": "generated/BackcountryHand-C.ttf",
+      "css_class": "hw-font-c",
+      "css_family": "Backcountry Hand C"
+    },
+    {
+      "letter": "D",
+      "family": "Backcountry Hand D",
+      "postscript": "BackcountryHandD-Regular",
+      "file": "generated/BackcountryHand-D.ttf",
+      "css_class": "hw-font-d",
+      "css_family": "Backcountry Hand D"
+    },
+    {
+      "letter": "E",
+      "family": "Backcountry Hand E",
+      "postscript": "BackcountryHandE-Regular",
+      "file": "generated/BackcountryHand-E.ttf",
+      "css_class": "hw-font-e",
+      "css_family": "Backcountry Hand E"
+    }
+  ]
+}
