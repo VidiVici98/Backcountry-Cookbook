@@ -1083,6 +1083,9 @@ function _hwWrapTextNodes(root, wordSpans) {
     textNode.parentNode.replaceChild(frag, textNode);
   });
 }
+// Ordered list of font variant class names cycled per word.
+// Matches the CSS .hw-font-{a-e} classes and the generated TTF families.
+const HW_FONT_VARIANTS = ['hw-font-a', 'hw-font-b', 'hw-font-c', 'hw-font-d', 'hw-font-e'];
 // Measure word positions, group into visual lines, then apply the full set of
 // combined arc + per-word CSS custom properties.  RNG calls are consumed in
 // wordSpans (document) order so the sequence is stable regardless of layout.
@@ -1127,6 +1130,10 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
   if (HW_VARIATION_CONFIG.debug) {
     console.log('[HW] Lines detected:', lineGroups.length);
   }
+  // Separate RNG for font variant selection, derived from the same element seed
+  // but with a different salt so the existing 5-call transform rng sequence is
+  // preserved exactly — no existing CSS values change.
+  const fontVariantRng = _hwSeededRng((elSeed ^ 0x7f4a9c3b) >>> 0);
   // Apply transforms in document order so the rng sequence is always stable
   wordSpans.forEach(function (span, i) {
     const rect = rects[i];
@@ -1154,6 +1161,13 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
       span.style.setProperty('--hw-noise-x', (rect.left - elRect.left).toFixed(1) + 'px');
       span.style.setProperty('--hw-noise-y', (rect.top  - elRect.top ).toFixed(1) + 'px');
     }
+    // Assign a deterministic font variant so repeated letters render from
+    // distinct glyph outlines.  Uses a separate RNG so the transform sequence
+    // above is unchanged.  Previous variant class (if any) is removed first so
+    // the function stays idempotent on re-runs.
+    HW_FONT_VARIANTS.forEach(function (cls) { span.classList.remove(cls); });
+    const variantIdx = Math.floor(fontVariantRng() * HW_FONT_VARIANTS.length);
+    span.classList.add(HW_FONT_VARIANTS[variantIdx]);
   });
 }
 // Apply subtle handwritten visual variation to .block-quote and .quote elements.
