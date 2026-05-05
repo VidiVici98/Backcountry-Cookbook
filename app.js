@@ -1006,19 +1006,18 @@ function _hwHashString(str) {
   }
   return hash;
 }
+// Range constants for the variation effect (module-scope for reuse and clarity)
+const HW_ROTATION_RANGE  = 3.0;   // total degrees span (±1.5 deg per word)
+const HW_SHIFT_RANGE     = 4.0;   // total pixel span   (±2.0 px per word)
+const HW_SPACING_MAX     = 0.04;  // max added letter-spacing (em)
+const HW_SPACING_MIN     = 0.01;  // amount subtracted to allow tighter spacing
+// Knuth multiplicative constant: distributes sequential element indices
+// uniformly across the 32-bit seed space before mixing with the text hash
+const HW_INDEX_MULTIPLIER = 2654435761;
 // Apply subtle handwritten visual variation to .block-quote and .quote elements.
 // Idempotent: elements already processed carry the .handwritten-varied class.
 // Preserves accessible text via aria-label so screen readers use the original text.
 function applyHandwrittenVariation() {
-  // Range constants for the variation effect
-  const HW_ROTATION_RANGE  = 3.0;   // total degrees span (±1.5 deg per word)
-  const HW_SHIFT_RANGE     = 4.0;   // total pixel span   (±2.0 px per word)
-  const HW_SPACING_MAX     = 0.04;  // max added letter-spacing (em)
-  const HW_SPACING_MIN     = 0.01;  // amount subtracted to allow tighter spacing
-  // Knuth multiplicative constant: distributes sequential element indices
-  // uniformly across the 32-bit seed space before XOR-mixing with the text hash
-  const HW_INDEX_MULTIPLIER = 2654435761;
-
   document.querySelectorAll('.block-quote, .quote').forEach(function (el, elIdx) {
     if (el.classList.contains('handwritten-varied')) return;
     const originalText = el.textContent.trim();
@@ -1039,8 +1038,10 @@ function applyHandwrittenVariation() {
       if (/^\s+$/.test(token)) {
         visual.appendChild(document.createTextNode(token));
       } else if (token.length > 0) {
+        // Center range around 0: [0,1) → [-0.5, 0.5) → [-range/2, range/2)
         const rotation = (rng() - 0.5) * HW_ROTATION_RANGE;
         const shift    = (rng() - 0.5) * HW_SHIFT_RANGE;
+        // Shift range to allow tighter spacing: [0, max) → [-min, max-min)
         const spacing  = (rng() * HW_SPACING_MAX) - HW_SPACING_MIN;
         const wordSpan = document.createElement('span');
         wordSpan.className = 'hw-word';
@@ -1053,8 +1054,8 @@ function applyHandwrittenVariation() {
         visual.appendChild(wordSpan);
       }
     });
-    el.textContent = '';
-    el.appendChild(visual);
+    // Replace element content with the decorated visual wrapper
+    el.replaceChildren(visual);
     el.classList.add('handwritten-varied');
   });
 }
