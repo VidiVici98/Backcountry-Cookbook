@@ -1064,7 +1064,7 @@ function _hwWrapTextNodes(root, wordSpans) {
   const textNodes = [];
   let node;
   while ((node = walker.nextNode())) {
-    if (node.nodeValue && node.nodeValue.trim()) textNodes.push(node);
+    if (node.nodeValue && node.nodeValue.trim().length > 0) textNodes.push(node);
   }
   textNodes.forEach(function (textNode) {
     const frag = document.createDocumentFragment();
@@ -1097,6 +1097,8 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     const yc = rect.top + rect.height * 0.5;
     let matched = null;
     for (let g = 0; g < lineGroups.length; g++) {
+      // 0.6× height: tight enough to distinguish adjacent lines, loose enough
+      // to tolerate sub-pixel baseline jitter within a single line
       if (Math.abs(lineGroups[g].yCenterRef - yc) < rect.height * 0.6) {
         matched = lineGroups[g]; break;
       }
@@ -1141,6 +1143,7 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     // Arc tangent → slight rotation tracking the curve shape
     const arcSlope     = preset.arcStrength * line.arcDir * Math.PI * Math.cos(t * Math.PI) / line.lineWidth;
     const arcTangentDeg = Math.atan(arcSlope) * (180 / Math.PI) * preset.arcTangentFactor;
+    // Precision: 3dp for rotation (smooth deg), 2dp for px, 4dp for em/scale
     span.style.setProperty('--hw-rotation', (line.lineTilt + arcTangentDeg + wordRot).toFixed(3) + 'deg');
     span.style.setProperty('--hw-shift-y',  (arcY + wordY).toFixed(2)   + 'px');
     span.style.setProperty('--hw-shift-x',  wordX.toFixed(2)            + 'px');

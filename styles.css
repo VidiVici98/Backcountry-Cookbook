@@ -796,7 +796,8 @@ header h1 {
     translateY(var(--hw-shift-y, 0px))
     scale(var(--hw-scale, 1));
   letter-spacing: var(--hw-spacing, 0em);
-  /* Fallback fill color when background-clip: text is unavailable */
+  /* Fallback fill color (matches base .block-quote/.quote rule) for browsers
+     where background-clip: text is unavailable */
   color: hsla(222, 25%, 30%, 0.55);
 }
 /* Ink / graphite texture: gradient anchored per word so it reads as a
