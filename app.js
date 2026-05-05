@@ -1010,12 +1010,21 @@ function _hwHashString(str) {
 // Idempotent: elements already processed carry the .handwritten-varied class.
 // Preserves accessible text via aria-label so screen readers use the original text.
 function applyHandwrittenVariation() {
+  // Range constants for the variation effect
+  const HW_ROTATION_RANGE  = 3.0;   // total degrees span (±1.5 deg per word)
+  const HW_SHIFT_RANGE     = 4.0;   // total pixel span   (±2.0 px per word)
+  const HW_SPACING_MAX     = 0.04;  // max added letter-spacing (em)
+  const HW_SPACING_MIN     = 0.01;  // amount subtracted to allow tighter spacing
+  // Knuth multiplicative constant: distributes sequential element indices
+  // uniformly across the 32-bit seed space before XOR-mixing with the text hash
+  const HW_INDEX_MULTIPLIER = 2654435761;
+
   document.querySelectorAll('.block-quote, .quote').forEach(function (el, elIdx) {
     if (el.classList.contains('handwritten-varied')) return;
     const originalText = el.textContent.trim();
     if (!originalText) return;
     // Derive a stable, content-based seed
-    const seed = (_hwHashString(originalText) + elIdx * 2654435761) >>> 0;
+    const seed = (_hwHashString(originalText) + elIdx * HW_INDEX_MULTIPLIER) >>> 0;
     const rng = _hwSeededRng(seed);
     // Store original text for accessibility and debugging
     el.setAttribute('aria-label', originalText);
@@ -1030,15 +1039,17 @@ function applyHandwrittenVariation() {
       if (/^\s+$/.test(token)) {
         visual.appendChild(document.createTextNode(token));
       } else if (token.length > 0) {
-        const rotation = (rng() - 0.5) * 3.0;         // ±1.5 deg
-        const shift    = (rng() - 0.5) * 4.0;         // ±2.0 px
-        const spacing  = (rng() * 0.04) - 0.01;       // -0.01 em to +0.03 em
+        const rotation = (rng() - 0.5) * HW_ROTATION_RANGE;
+        const shift    = (rng() - 0.5) * HW_SHIFT_RANGE;
+        const spacing  = (rng() * HW_SPACING_MAX) - HW_SPACING_MIN;
         const wordSpan = document.createElement('span');
         wordSpan.className = 'hw-word';
         wordSpan.textContent = token;
-        wordSpan.style.transform =
-          'rotate(' + rotation.toFixed(3) + 'deg) translateY(' + shift.toFixed(2) + 'px)';
-        wordSpan.style.letterSpacing = spacing.toFixed(4) + 'em';
+        // Set variation as CSS custom properties; the actual transforms are
+        // declared in styles.css, keeping styling logic out of JavaScript
+        wordSpan.style.setProperty('--hw-rotation', rotation.toFixed(3) + 'deg');
+        wordSpan.style.setProperty('--hw-shift', shift.toFixed(2) + 'px');
+        wordSpan.style.setProperty('--hw-spacing', spacing.toFixed(4) + 'em');
         visual.appendChild(wordSpan);
       }
     });

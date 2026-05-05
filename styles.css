@@ -788,6 +788,8 @@ header h1 {
   vertical-align: baseline;
   white-space: nowrap;
   transform-origin: center bottom;
+  transform: rotate(var(--hw-rotation, 0deg)) translateY(var(--hw-shift, 0px));
+  letter-spacing: var(--hw-spacing, 0em);
 }
 .block-list {
   list-style-type: disc;
