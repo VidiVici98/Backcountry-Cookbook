@@ -861,13 +861,22 @@ function renderChapterDivider(data, derivedItems) {
   return page;
 }
 function renderContent(data) {
-  const PAGE_HEIGHT = 970;
-  const SAFETY_BUFFER = 60;
-  // wrapper.scrollHeight includes the wrapper's own padding, so compare
-  // directly against PAGE_HEIGHT (not PAGE_HEIGHT minus padding).
-  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - SAFETY_BUFFER;
-  // Temporary measurement container — use print-equivalent CSS variable
-  // values so block heights measure the same as they will in print output.
+  // ── Footer-safe content area ─────────────────────────────────────────────
+  // The page is 1056px tall.  The .page-number footer uses
+  //   position: absolute; bottom: 30px;
+  // and is roughly 40px tall, so its top edge sits at ~986px from the page top.
+  // We leave a 30px visual buffer above the footer → safe content limit = 956px.
+  // wrapper.scrollHeight includes the wrapper's own 40px top + 40px bottom
+  // padding, so usable content height = 956 − 80 = 876px.
+  const WRAPPER_MAX_HEIGHT = 956; // 1056px page − 70px footer zone − 30px buffer
+  // Temporary measurement container.
+  // IMPORTANT: do NOT override :root CSS custom properties here.
+  // We let the browser compute them at the current viewport so measured block
+  // heights match what the user actually sees.  Overriding to a smaller
+  // fixed value caused systematic under-measurement (blocks appeared ~16%
+  // shorter than their rendered height at wide viewports), which let the
+  // engine pack more content per page than physically fit, pushing content
+  // into the footer zone.
   const tempContainer = document.createElement('div');
   tempContainer.style.position = 'fixed';
   tempContainer.style.top = '0';
@@ -875,21 +884,6 @@ function renderContent(data) {
   tempContainer.style.width = '816px';
   tempContainer.style.visibility = 'hidden';
   tempContainer.style.pointerEvents = 'none';
-  tempContainer.style.fontSize = '14.67px';
-  tempContainer.style.lineHeight = '1.5';
-  // CSS custom properties must use setProperty
-  tempContainer.style.setProperty('--base-size', '14.67px');
-  tempContainer.style.setProperty('--step--1', '12px');
-  tempContainer.style.setProperty('--step-0', '14.67px');
-  tempContainer.style.setProperty('--step-1', '17.33px');
-  tempContainer.style.setProperty('--step-2', '22.67px');
-  tempContainer.style.setProperty('--step-3', '29.33px');
-  tempContainer.style.setProperty('--space-xs', '4px');
-  tempContainer.style.setProperty('--space-sm', '8px');
-  tempContainer.style.setProperty('--space-md', '13.33px');
-  tempContainer.style.setProperty('--space-lg', '21.33px');
-  tempContainer.style.setProperty('--space-xl', '32px');
-  tempContainer.style.setProperty('--space-xxl', '48px');
   document.body.appendChild(tempContainer);
   const pages = [];
   let currentPageWrapper = null;
@@ -905,6 +899,10 @@ function renderContent(data) {
     page.style.height = 'auto'; // Allow to grow during measurement
     const wrapper = document.createElement('div');
     wrapper.style.padding = '40px';
+    // This class allows CSS to scope rules to the first block on a page
+    // (e.g. reducing the .block-section .section-heading top margin so it
+    // does not waste space at the very top of a new page).
+    wrapper.className = 'page-content-wrapper';
     page.appendChild(wrapper);
     tempContainer.appendChild(page);
     pages.push({ page, wrapper });
@@ -926,18 +924,37 @@ function renderContent(data) {
       if (!blockEl) return;
       // Add to current page
       currentPageWrapper.appendChild(blockEl);
-      // Check wrapper height
+      // Check wrapper height against the footer-safe limit
       const wrapperHeight = currentPageWrapper.scrollHeight;
       if (wrapperHeight > WRAPPER_MAX_HEIGHT) {
-        // Overflow! Remove the block
+        // Overflow — remove the block from the current page
         currentPageWrapper.removeChild(blockEl);
-        // Start new page
         if (currentPageWrapper.children.length > 0) {
+          // Defer block to a new page
+          console.info(
+            `[pagination] Deferred "${block.type}" block to new page in "${safeString(data.title)}" ` +
+            `(page ${pageCount}: ${wrapperHeight}px > ${WRAPPER_MAX_HEIGHT}px limit)`
+          );
           startNewPage();
           currentPageWrapper.appendChild(blockEl);
+          // Warn if the block alone already exceeds the safe limit
+          if (currentPageWrapper.scrollHeight > WRAPPER_MAX_HEIGHT) {
+            console.warn(
+              `[pagination] Oversized block: "${block.type}" in "${safeString(data.title)}" ` +
+              `measures ${currentPageWrapper.scrollHeight}px, which exceeds the ` +
+              `${WRAPPER_MAX_HEIGHT}px footer-safe limit on its own page. ` +
+              `Content may overlap the footer or be clipped.`
+            );
+          }
         } else {
-          // Block is too big for a page on its own, keep it anyway
+          // Block is too big for a page on its own — keep it and warn
           currentPageWrapper.appendChild(blockEl);
+          console.warn(
+            `[pagination] Oversized atomic block: "${block.type}" in "${safeString(data.title)}" ` +
+            `is the only block on page ${pageCount} but measures ` +
+            `${currentPageWrapper.scrollHeight}px > ${WRAPPER_MAX_HEIGHT}px. ` +
+            `Content may overlap the footer or be clipped.`
+          );
         }
       }
     });
@@ -1261,15 +1278,15 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
       });
     }
   }
-  // Use actual height measurement for pagination (like renderContent)
-  const PAGE_HEIGHT = 1056;
-  // TOC items use hardcoded px padding (10px per item, 32px section margins)
-  // not CSS variables, so we need extra buffer to avoid overflow.
-  const SAFETY_BUFFER = 60;
-  const WRAPPER_MAX_HEIGHT = PAGE_HEIGHT - SAFETY_BUFFER;
+  // ── Footer-safe content area (mirrors renderContent) ────────────────────
+  // Same 956px limit: page 1056px, footer top ~986px, 30px visual buffer.
+  // wrapper.scrollHeight includes 40px top + 40px bottom padding.
+  const WRAPPER_MAX_HEIGHT = 956; // 1056px page − 70px footer zone − 30px buffer
   // Persistent item counter across all pages
   let globalItemCounter = 0;
-  // Temporary measurement container
+  // Temporary measurement container.
+  // Do NOT override :root CSS custom properties — let the browser use the
+  // actual computed values so measured heights match rendered heights.
   const tempContainer = document.createElement('div');
   tempContainer.style.position = 'fixed';
   tempContainer.style.top = '0';
@@ -1277,20 +1294,6 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
   tempContainer.style.width = '816px';
   tempContainer.style.visibility = 'hidden';
   tempContainer.style.pointerEvents = 'none';
-  tempContainer.style.fontSize = '14.67px';
-  tempContainer.style.lineHeight = '1.5';
-  tempContainer.style.setProperty('--base-size', '14.67px');
-  tempContainer.style.setProperty('--step--1', '12px');
-  tempContainer.style.setProperty('--step-0', '14.67px');
-  tempContainer.style.setProperty('--step-1', '17.33px');
-  tempContainer.style.setProperty('--step-2', '22.67px');
-  tempContainer.style.setProperty('--step-3', '29.33px');
-  tempContainer.style.setProperty('--space-xs', '4px');
-  tempContainer.style.setProperty('--space-sm', '8px');
-  tempContainer.style.setProperty('--space-md', '13.33px');
-  tempContainer.style.setProperty('--space-lg', '21.33px');
-  tempContainer.style.setProperty('--space-xl', '32px');
-  tempContainer.style.setProperty('--space-xxl', '48px');
   document.body.appendChild(tempContainer);
   const tocPages = [];
   let currentPageWrapper = null;
