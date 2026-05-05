@@ -1061,6 +1061,10 @@ const HW_VARIATION_CONFIG = {
   textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
   bleedEnabled:   true,   // faint duplicate layer simulating ink bleed / pressure
   debug:          false, // set true to log processing details to console
+  // Grain debug mode — set true to exaggerate SVG filter texture for visual verification.
+  // Renders a test phrase panel at top of #book with both filters side-by-side.
+  grainDebug:       false,
+  grainDebugPhrase: 'A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.',
 };
 // Knuth multiplicative constant: distributes sequential element indices
 // uniformly across the 32-bit seed space before mixing with the text hash
@@ -1261,12 +1265,15 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     span.style.setProperty('--hw-scale',        '1.0000'); // scale disabled for this pass
     span.style.setProperty('--hw-word-opacity', wordOpacity.toFixed(3));
     if (HW_VARIATION_CONFIG.textureEnabled) {
-      // Graphite color: pressure 0=light touch (lighter grey), 1=heavy press (deep charcoal)
-      // Lightness ranges: dark [12%,26%], mid [26%,44%], light [48%,62%], grain [38%,50%]
-      const darkL  = Math.round(12 + (1 - pressure) * 14);
-      const midL   = Math.round(26 + (1 - pressure) * 18);
-      const lightL = Math.round(48 + (1 - pressure) * 14);
-      const grainL = Math.round(38 + (1 - pressure) * 12);
+      // Graphite color: pressure 0=light touch (light grey), 1=heavy press (near-black)
+      // Wide L range so word-to-word variation is unmistakably visible:
+      //   dark stop:  L 10% (heavy) → 28% (light)  — 18 stops
+      //   mid stop:   L 24% (heavy) → 48% (light)  — 24 stops
+      //   light stop: L 50% (heavy) → 70% (light)  — 20 stops
+      const darkL  = Math.round(10 + (1 - pressure) * 18);
+      const midL   = Math.round(24 + (1 - pressure) * 24);
+      const lightL = Math.round(50 + (1 - pressure) * 20);
+      const grainL = Math.round(36 + (1 - pressure) * 20);
       span.style.setProperty('--hw-ink-dark-c',  'hsla(28, 10%, '  + darkL  + '%, 0.97)');
       span.style.setProperty('--hw-ink-mid-c',   'hsla(24,  9%, '  + midL   + '%, 0.89)');
       span.style.setProperty('--hw-ink-light-c', 'hsla(200, 6%, '  + lightL + '%, 0.74)');
@@ -1296,7 +1303,146 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
 // Idempotent: elements already processed carry the .handwritten-varied class.
 // Preserves accessible text via aria-label so screen readers use the original text.
 // Preserves inline emphasis (em/strong) by cloning children and walking text nodes.
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SVG filter injection — inserts the graphite grain filter defs once per page.
+//
+// The filter uses feTurbulence (fractalNoise, 5 octaves) to generate real pixel-
+// level non-smooth noise.  The noise is:
+//   1. Desaturated to graphite greyscale
+//   2. Clamped to [0.55, 1.0] so it never destroys the glyph (no shredding)
+//   3. Composited IN to the glyph alpha shape
+//   4. Multiply-blended with SourceGraphic — darkens the stroke up to 45%
+//      in the heaviest grain spots, lighter elsewhere
+//
+// Production filter (hw-graphite-grain): slope=0.45, intercept=0.55
+//   → noise always ≥0.55, text loses max 45% brightness → readable, visible grain
+//
+// Debug filter (hw-graphite-grain-debug): slope=2.5, intercept=-0.75
+//   → high-contrast bands from near-black to near-original → obviously non-uniform
+//   → proves texture is real and applied per-glyph
+// ─────────────────────────────────────────────────────────────────────────────
+function _hwInjectSvgFilters() {
+  if (document.getElementById('hw-svg-filter-defs')) return; // already injected
+  const ns  = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.id = 'hw-svg-filter-defs';
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
+  const defs = document.createElementNS(ns, 'defs');
+
+  function makeFilter(id, slope, intercept) {
+    const f = document.createElementNS(ns, 'filter');
+    f.id = id;
+    // Expand filter region so the noise tiles don't clip at glyph edges
+    f.setAttribute('x',      '-4%');
+    f.setAttribute('y',      '-10%');
+    f.setAttribute('width',  '108%');
+    f.setAttribute('height', '125%');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    // fractalNoise: organic, multi-scale grain.  5 octaves covers:
+    //   base ~22 px (pressure variation), down to ~1.4 px (paper tooth)
+    // seed=4 chosen because it produces clearly visible diagonal streaking
+    // at the SquarePeg 36px size used for quotes.
+    f.innerHTML = [
+      '<feTurbulence type="fractalNoise" baseFrequency="0.045 0.028" numOctaves="5" seed="4" result="noise"/>',
+      '<feColorMatrix type="saturate" values="0" in="noise" result="grey"/>',
+      // Clamp / contrast-boost the noise:
+      //   slope=0.45, intercept=0.55  → noise ∈ [0.55, 1.00]  (production: safe)
+      //   slope=2.50, intercept=-0.75 → noise ∈ [0.00, 1.00]  (debug: obvious)
+      '<feComponentTransfer in="grey" result="shaped">',
+      '  <feFuncR type="linear" slope="' + slope + '" intercept="' + intercept + '"/>',
+      '  <feFuncG type="linear" slope="' + slope + '" intercept="' + intercept + '"/>',
+      '  <feFuncB type="linear" slope="' + slope + '" intercept="' + intercept + '"/>',
+      '</feComponentTransfer>',
+      // Clip grain to where the glyph is painted (respects background-clip:text fill)
+      '<feComposite in="shaped" in2="SourceGraphic" operator="in" result="glyphGrain"/>',
+      // Multiply blend: grain darkens stroke — heavy grain → heavier graphite deposit
+      '<feBlend in="SourceGraphic" in2="glyphGrain" mode="multiply"/>',
+    ].join('');
+    return f;
+  }
+
+  defs.appendChild(makeFilter('hw-graphite-grain',       0.45, 0.55));   // production
+  defs.appendChild(makeFilter('hw-graphite-grain-debug', 2.50, -0.75));  // debug
+  svg.appendChild(defs);
+  document.body.insertBefore(svg, document.body.firstChild);
+}
+
+// Renders a debug panel at the top of #book showing the test phrase at large size
+// with both the production and the exaggerated debug filter applied side-by-side.
+// Disable arc/rotation transforms so the texture is the only visible variable.
+function _hwRenderGrainDebugPhrase() {
+  if (document.getElementById('hw-grain-debug-panel')) return;
+  const phrase = HW_VARIATION_CONFIG.grainDebugPhrase;
+  const panel = document.createElement('div');
+  panel.id = 'hw-grain-debug-panel';
+  panel.className = 'hw-grain-debug-panel';
+
+  const label = document.createElement('div');
+  label.className = 'hw-grain-debug-label';
+  label.textContent = 'GRAIN DEBUG — left: production filter (slope 0.45) | right: exaggerated filter (slope 2.50)';
+  panel.appendChild(label);
+
+  const row = document.createElement('div');
+  row.className = 'hw-grain-debug-row';
+
+  function makeDebugEl(cssClass, filterUrl) {
+    const el = document.createElement('blockquote');
+    el.className = 'block block-quote ' + cssClass;
+    el.setAttribute('aria-label', phrase);
+    el.setAttribute('data-handwriting', 'off'); // skip arc/rotation transforms
+    // The CSS --hw-grain-filter custom property is inherited by .hw-word children
+    el.style.setProperty('--hw-grain-filter', filterUrl);
+    // Build hw-visual > hw-word spans manually (no transforms applied)
+    const visual = document.createElement('span');
+    visual.className = 'hw-visual';
+    visual.setAttribute('aria-hidden', 'true');
+    phrase.split(/\s+/).forEach(function (word) {
+      const span = document.createElement('span');
+      span.className = 'hw-word';
+      span.textContent = word;
+      // Set required custom properties to their neutral/default values
+      span.style.setProperty('--hw-rotation', '0deg');
+      span.style.setProperty('--hw-shift-x', '0px');
+      span.style.setProperty('--hw-shift-y', '0px');
+      span.style.setProperty('--hw-scale', '1');
+      span.style.setProperty('--hw-spacing', '0em');
+      span.style.setProperty('--hw-word-opacity', '1');
+      // Inject per-word graphite color so the gradient fill is visible
+      span.style.setProperty('--hw-ink-dark-c',  'hsla(28, 10%, 14%, 0.97)');
+      span.style.setProperty('--hw-ink-mid-c',   'hsla(24,  9%, 30%, 0.89)');
+      span.style.setProperty('--hw-ink-light-c', 'hsla(200, 6%, 54%, 0.74)');
+      span.style.setProperty('--hw-ink-grain-c', 'hsla(30, 14%, 42%, 0.60)');
+      span.style.setProperty('--hw-grain-pos',   '48%');
+      span.style.setProperty('--hw-gradient-angle', '128deg');
+      span.style.setProperty('--hw-noise-x', '0px');
+      span.style.setProperty('--hw-noise-y', '0px');
+      span.style.setProperty('--hw-grain-x', '0px');
+      span.style.setProperty('--hw-grain-y', '0px');
+      if (HW_VARIATION_CONFIG.bleedEnabled) span.dataset.word = word;
+      visual.appendChild(span);
+      visual.appendChild(document.createTextNode(' '));
+    });
+    el.replaceChildren(visual);
+    el.classList.add('handwritten-varied');
+    return el;
+  }
+
+  row.appendChild(makeDebugEl('hw-grain-debug-prod', 'url(#hw-graphite-grain)'));
+  row.appendChild(makeDebugEl('hw-grain-debug-exag', 'url(#hw-graphite-grain-debug)'));
+  panel.appendChild(row);
+
+  const book = document.getElementById('book');
+  if (book) book.insertBefore(panel, book.firstChild);
+  else document.body.appendChild(panel);
+}
+
 function applyHandwrittenVariation() {
+  if (HW_VARIATION_CONFIG.grainDebug) {
+    _hwInjectSvgFilters();
+    _hwRenderGrainDebugPhrase();
+  }
   document.querySelectorAll('.block-quote, .quote').forEach(function (el, elIdx) {
     if (el.classList.contains('handwritten-varied')) return;
     // Per-element opt-out: data-handwriting="off" or .no-handwriting-variation

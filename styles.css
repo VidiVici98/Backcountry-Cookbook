@@ -780,6 +780,12 @@ header h1 {
   position: relative;
   overflow: visible;
   letter-spacing: -0.05em;
+  /* Grain layer config — inherited by .hw-word children.
+     Override these on the element or via debug classes. */
+  --hw-streak-spacing: 3.5px;  /* paper-tooth: dark band repeat period        */
+  --hw-streak-alpha:   0.22;   /* paper-tooth: dark band opacity (0–1)        */
+  --hw-cross-spacing:  6.5px;  /* cross-grain: dark band repeat period        */
+  --hw-cross-alpha:    0.13;   /* cross-grain: dark band opacity (0–1)        */
 }
 /* Handwritten variation spans — scoped strictly to quote elements */
 .block-quote .hw-visual,
@@ -803,6 +809,9 @@ header h1 {
   opacity: var(--hw-word-opacity, 1);
   /* Fallback fill color for browsers without background-clip: text */
   color: hsla(28, 10%, 22%, 0.85);
+  /* NOTE: do NOT add filter here — CSS filter on the same element as
+     background-clip:text creates a compositing layer that breaks the clip
+     in Chromium.  The fill never paints through the glyphs if filter is set. */
 }
 /* Graphite-on-parchment texture: two-layer gradient clipped to text.
    Layer 1 — primary deposit: main diagonal stroke shading varying per word.
@@ -811,34 +820,114 @@ header h1 {
 @supports (-webkit-background-clip: text) {
   .block-quote .hw-word,
   .quote .hw-word {
-    --hw-texture-scale: 420px;
-    --hw-grain-scale:   180px;
     background-image:
-      /* Primary graphite deposit — stroke direction varies per word */
+      /* Layer 0 — real graphite texture: PNG noise tile sitting above all gradients.
+         Blended with multiply so light pixels are transparent and dark speckles
+         deepen the gradients below.  Size controlled by --hw-texture-tile (default
+         256 px gives ~1–2 grains per letter at 36 px, clearly speckled at 300–500%
+         zoom, subtle at 100%).  Position follows --hw-noise-x/y so texture shifts
+         with the per-word offset, keeping it non-repeating in appearance. */
+      url('../assets/images/graphite-noise.png'),
+      /* Layer 1 — paper tooth: thin dark lines perpendicular to the stroke angle.
+         At 3.5 px spacing, there are ~10 bands across a typical letter at 36px —
+         visible as grain at 100%, obvious streaking at 300%+ zoom.
+         Dark bands use a low-alpha near-black so they multiply against the base. */
+      repeating-linear-gradient(
+        calc(var(--hw-gradient-angle, 128deg) + 90deg),
+        transparent 0,
+        transparent calc(var(--hw-streak-spacing, 3.5px) * 0.65),
+        hsla(24, 5%, 6%, var(--hw-streak-alpha, 0.22)) var(--hw-streak-spacing, 3.5px)
+      ),
+      /* Layer 2 — cross-grain: counter-angle bands at a wider spacing.
+         Crossing with the paper-tooth layer creates doubly-darkened intersection
+         spots — the "heavy catch" of graphite on raised paper tooth.
+         The 22° offset from perpendicular keeps it organic, not a grid. */
+      repeating-linear-gradient(
+        calc(var(--hw-gradient-angle, 128deg) - 68deg),
+        transparent 0,
+        transparent calc(var(--hw-cross-spacing, 6.5px) * 0.67),
+        hsla(30, 8%, 8%, var(--hw-cross-alpha, 0.13)) var(--hw-cross-spacing, 6.5px)
+      ),
+      /* Layer 3 — base graphite deposit: broad diagonal gradient.
+         Provides the per-word lightness variation (pressure simulation).
+         Angle, tones, and noise offset all injected per-word by JS. */
       linear-gradient(
         var(--hw-gradient-angle, 128deg),
-        var(--hw-ink-dark-c,  hsla(28, 10%, 14%, 0.97))   0%,
-        var(--hw-ink-mid-c,   hsla(24,  9%, 30%, 0.89))  38%,
-        var(--hw-ink-light-c, hsla(200, 6%, 54%, 0.74))  64%,
-        var(--hw-ink-dark-c,  hsla(28, 10%, 14%, 0.97))  100%
-      ),
-      /* Cross-grain: paper tooth catching graphite at a perpendicular angle */
-      linear-gradient(
-        calc(var(--hw-gradient-angle, 128deg) + 85deg),
-        transparent                                          0%,
-        var(--hw-ink-grain-c, hsla(30, 14%, 42%, 0.60))    var(--hw-grain-pos, 48%),
-        transparent                                          100%
+        var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))   0%,
+        var(--hw-ink-mid-c,   hsla(24, 7%, 28%, 0.92))  35%,
+        var(--hw-ink-light-c, hsla(30, 5%, 60%, 0.80))  62%,
+        var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))  100%
       );
     background-size:
-      var(--hw-texture-scale) var(--hw-texture-scale),
-      var(--hw-grain-scale)   var(--hw-grain-scale);
+      var(--hw-texture-tile, 256px) var(--hw-texture-tile, 256px), /* graphite noise PNG */
+      auto,       /* paper-tooth: fills element, repeats at --hw-streak-spacing */
+      auto,       /* cross-grain: fills element, repeats at --hw-cross-spacing  */
+      420px 420px; /* base gradient: 420 px tile anchored to quote container    */
     background-position:
-      calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px)),
-      calc(-1 * var(--hw-grain-x, 0px))   calc(-1 * var(--hw-grain-y, 0px));
+      calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px)),  /* texture: shifts per-word */
+      calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px)),  /* paper-tooth             */
+      calc(-1 * var(--hw-grain-x, 0px))   calc(-1 * var(--hw-grain-y, 0px)),  /* cross-grain             */
+      calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px));  /* base gradient           */
+    /* multiply: texture dark speckles deepen the gradient layers; light areas pass through */
+    background-blend-mode:
+      multiply,  /* texture PNG  ← blends into composite of layers below */
+      normal,    /* paper-tooth                                           */
+      normal,    /* cross-grain                                           */
+      normal;    /* base gradient                                         */
     -webkit-background-clip: text;
     background-clip:         text;
     -webkit-text-fill-color: transparent;
   }
+}
+/* ── Graphite texture debug: boosts texture contrast for visual verification.
+   Apply to .block-quote or .quote (or a parent wrapper).
+   At this setting, speckle darkening is strongly visible at 100% zoom.
+   Remove / replace with hw-grain-debug after confirming texture is painting.
+   Usage: el.classList.add('hw-texture-contrast-debug') in DevTools. */
+.hw-texture-contrast-debug .block-quote .hw-word,
+.hw-texture-contrast-debug .quote .hw-word,
+.block-quote.hw-texture-contrast-debug .hw-word,
+.quote.hw-texture-contrast-debug .hw-word {
+  --hw-texture-tile: 128px;             /* smaller tile → more visible speckle repeat */
+  background-blend-mode:
+    color-burn,  /* texture PNG: high-contrast burn into gradients below */
+    normal,
+    normal,
+    normal;
+}
+/* ── .hw-grain-debug: exaggerated charcoal grain for visual verification.
+   Apply to .block-quote or .quote. Text stays graphite-toned but the
+   grain bands are high-contrast — obviously visible without neon colors.
+   .hw-texture-debug still overrides to full red/lime/blue for paint-path testing.
+   Usage: el.classList.add('hw-grain-debug') in DevTools. */
+.block-quote.hw-grain-debug,
+.quote.hw-grain-debug {
+  --hw-streak-spacing: 6px;
+  --hw-streak-alpha:   0.54;
+  --hw-cross-spacing:  10px;
+  --hw-cross-alpha:    0.38;
+}
+/* ── Texture debug: add this class to .block-quote or .quote to confirm the paint
+   path is connected.  Letters should show obvious red/lime/blue stripes.
+   Usage: el.classList.add('hw-texture-debug') in DevTools or set temporarily in JS.
+   If stripes do NOT appear, something upstream is still overriding the fill. */
+.hw-texture-debug .block-quote .hw-word,
+.hw-texture-debug .quote .hw-word,
+.block-quote.hw-texture-debug .hw-word,
+.quote.hw-texture-debug .hw-word {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+  background-image: repeating-linear-gradient(
+    45deg,
+    red   0px 3px,
+    lime  3px 6px,
+    blue  6px 9px
+  ) !important;
+  background-size: 18px 18px !important;
+  background-position: 0 0 !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
 }
 /* Ink bleed / pressure layer: faint duplicate word slightly offset behind
    each span to simulate graphite catching paper fibres.  Only active when
@@ -865,6 +954,46 @@ header h1 {
 .block-quote.handwritten-varied,
 .quote.handwritten-varied {
   text-shadow: none;
+}
+/* ── Grain debug panel ─────────────────────────────────────────────────────
+   Visible only when HW_VARIATION_CONFIG.grainDebug = true.
+   Renders the test phrase twice side-by-side at large size:
+   left = production filter, right = debug (exaggerated) filter.
+   Floats above the book at 200% zoom for easy inspection.
+   ──────────────────────────────────────────────────────────────────────── */
+.hw-grain-debug-panel {
+  position: relative;
+  z-index: 9999;
+  background: hsla(40, 30%, 90%, 0.97);
+  border: 3px solid hsl(28, 50%, 40%);
+  padding: 24px 32px;
+  margin: 20px auto;
+  width: 816px;
+  box-sizing: border-box;
+}
+.hw-grain-debug-label {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: hsl(28, 30%, 30%);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.hw-grain-debug-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.hw-grain-debug-panel .block-quote {
+  /* Override margins and rotation so the debug panel is perfectly flat */
+  transform: none !important;
+  margin: 0 !important;
+  font-size: 30px;
+  line-height: 1.3;
+}
+/* Debug filter override — applied inline via --hw-grain-filter on the element */
+.hw-grain-debug-exag .hw-word {
+  filter: url(#hw-graphite-grain-debug);
 }
 .block-list {
   list-style-type: disc;
