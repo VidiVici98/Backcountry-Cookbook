@@ -868,7 +868,7 @@ function renderContent(data) {
   // We leave a 30px visual buffer above the footer → safe content limit = 956px.
   // wrapper.scrollHeight includes the wrapper's own 40px top + 40px bottom
   // padding, so usable content height = 956 − 80 = 876px.
-  const WRAPPER_MAX_HEIGHT = 956;
+  const WRAPPER_MAX_HEIGHT = 956; // 1056px page − 70px footer zone − 30px buffer
   // Temporary measurement container.
   // IMPORTANT: do NOT override :root CSS custom properties here.
   // We let the browser compute them at the current viewport so measured block
@@ -1281,7 +1281,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
   // ── Footer-safe content area (mirrors renderContent) ────────────────────
   // Same 956px limit: page 1056px, footer top ~986px, 30px visual buffer.
   // wrapper.scrollHeight includes 40px top + 40px bottom padding.
-  const WRAPPER_MAX_HEIGHT = 956;
+  const WRAPPER_MAX_HEIGHT = 956; // 1056px page − 70px footer zone − 30px buffer
   // Persistent item counter across all pages
   let globalItemCounter = 0;
   // Temporary measurement container.

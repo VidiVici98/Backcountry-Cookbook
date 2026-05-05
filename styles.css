@@ -529,7 +529,7 @@ header h1 {
    1. First section block on a page: the wrapper's own 40px padding already
       provides top separation; adding 90px on top creates wasted whitespace,
       reduces usable page area, and causes later blocks to be deferred to a
-      new page prematurely.  Use a modest 20px instead.
+      new page prematurely.  Use a modest 20px instead (reduced from 90px).
 
    2. Field-guide / continuation pages: these pages are intentionally dense
       and often contain several `section`-type blocks inside the continuation
@@ -537,7 +537,7 @@ header h1 {
       the 1056px page boundary, clipping items at the bottom.  Suppress it.
    ──────────────────────────────────────────────────────────────────────── */
 .page-content-wrapper > .block-section:first-child .section-heading {
-  margin-top: 20px;
+  margin-top: 20px; /* reduced from 90px: wrapper padding already provides top separation */
 }
 .field-guide-page .block-section .section-heading {
   margin-top: 0;
