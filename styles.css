@@ -777,6 +777,18 @@ header h1 {
   page-break-inside: avoid;
   font-family: 'SquarePeg';
 }
+/* Handwritten variation spans — scoped strictly to quote elements */
+.block-quote .hw-visual,
+.quote .hw-visual {
+  display: inline;
+}
+.block-quote .hw-word,
+.quote .hw-word {
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  transform-origin: center bottom;
+}
 .block-list {
   list-style-type: disc;
   padding-left: 60px;
