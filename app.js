@@ -1021,6 +1021,8 @@ const HW_VARIATION_CONFIG = {
       bleedOpacity:     0.10,
       bleedBlur:        '0.20px',
       bleedOffset:      '0.14px',
+      pressureStrength: 0.30,  // how strongly pressure modulates bleed/ink (0=flat, 1=full)
+      lineDriftStrength: 0.30, // subtle linear y-drift added to each line's arc
     },
     medium: {
       arcStrength:      2.0,
@@ -1033,6 +1035,8 @@ const HW_VARIATION_CONFIG = {
       bleedOpacity:     0.14,
       bleedBlur:        '0.28px',
       bleedOffset:      '0.20px',
+      pressureStrength: 0.40,
+      lineDriftStrength: 0.40,
     },
     rough: {
       arcStrength:      3.0,
@@ -1045,13 +1049,27 @@ const HW_VARIATION_CONFIG = {
       bleedOpacity:     0.18,
       bleedBlur:        '0.40px',
       bleedOffset:      '0.28px',
+      pressureStrength: 0.55,
+      lineDriftStrength: 0.55,
     },
   },
   // Default intensity per selector; override per-element with data-handwriting-intensity
   defaults: { '.block-quote': 'medium', '.quote': 'light' },
+  // Probability weights for font variants A→E.  A is closest to the original
+  // SquarePeg; E has the most contrast.  Keeping A/B dominant avoids
+  // ransom-note appearance while still breaking up repeated-glyph sameness.
+  fontVariantWeights: [0.35, 0.28, 0.18, 0.12, 0.07],
+  // Short function/connector words use only the two lightest variants so they
+  // don't draw the eye away from content words.
+  connectorWords: new Set([
+    'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'of',
+    'for', 'is', 'it', 'be', 'as', 'by', 'up', 'if', 'so', 'do', 'my',
+    'no', 'we', 'us', 'he', 'she', 'its', 'not', 'are', 'was', 'has',
+  ]),
+  ornamentDefault: 'default', // 'default' retains existing border-left bar
   textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
   bleedEnabled:   true,  // faint duplicate layer simulating ink bleed / pressure
-  debug:          false, // set true to log processing details to console
+  debug:          false, // set true to add data attributes and log details
 };
 // Knuth multiplicative constant: distributes sequential element indices
 // uniformly across the 32-bit seed space before mixing with the text hash
@@ -1086,6 +1104,17 @@ function _hwWrapTextNodes(root, wordSpans) {
 // Ordered list of font variant class names cycled per word.
 // Matches the CSS .hw-font-{a-e} classes and the generated TTF families.
 const HW_FONT_VARIANTS = ['hw-font-a', 'hw-font-b', 'hw-font-c', 'hw-font-d', 'hw-font-e'];
+// Select a variant index using the weighted probability table in HW_VARIATION_CONFIG.
+// rngVal is a uniform 0..1 value from the font variant RNG stream.
+function _hwPickWeightedVariant(rngVal) {
+  const weights = HW_VARIATION_CONFIG.fontVariantWeights;
+  let cum = 0;
+  for (let i = 0; i < weights.length; i++) {
+    cum += weights[i];
+    if (rngVal < cum) return i;
+  }
+  return weights.length - 1;
+}
 // Measure word positions, group into visual lines, then apply the full set of
 // combined arc + per-word CSS custom properties.  RNG calls are consumed in
 // wordSpans (document) order so the sequence is stable regardless of layout.
@@ -1113,7 +1142,7 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     matched.words.push({ rect: rect, idx: i });
     wordToLine.push(matched);
   });
-  // Sort each line left→right; compute stable per-line arc parameters
+  // Sort each line left→right; compute stable per-line arc + drift parameters
   lineGroups.forEach(function (line, lineIdx) {
     line.words.sort(function (a, b) { return a.rect.left - b.rect.left; });
     const lineSeed = (elSeed ^ (lineIdx * 0x9e3779b9 + 0x6c62272e)) >>> 0;
@@ -1126,6 +1155,11 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     line.arcDir   = (lr() > 0.5 ? 1 : -1) * (0.4 + lr() * 0.6);
     // Subtle overall line tilt: ±0.25 deg
     line.lineTilt = (lr() - 0.5) * 0.5;
+    // Small linear y-drift added to the sine arc so each line is asymmetric:
+    // the baseline dips or rises slightly left→right, like a tired hand.
+    line.lineDrift = (lr() - 0.5) * 2 * preset.arcStrength * (preset.lineDriftStrength || 0.35);
+    // Store lineIdx so the word loop can reference it without indexOf()
+    line.lineIdx = lineIdx;
   });
   if (HW_VARIATION_CONFIG.debug) {
     console.log('[HW] Lines detected:', lineGroups.length);
@@ -1134,19 +1168,25 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
   // but with a different salt so the existing 5-call transform rng sequence is
   // preserved exactly — no existing CSS values change.
   const fontVariantRng = _hwSeededRng((elSeed ^ 0x7f4a9c3b) >>> 0);
+  // Separate RNG for pressure rhythm — another salt keeps all three streams
+  // independent so adding/removing features doesn't shift other values.
+  const pressureRng = _hwSeededRng((elSeed ^ 0x4b9e7a1f) >>> 0);
   // Apply transforms in document order so the rng sequence is always stable
   wordSpans.forEach(function (span, i) {
     const rect = rects[i];
     const line = wordToLine[i];
-    // 5 rng() calls per word — always consumed in document order
+    // 5 rng() calls per word — always consumed in document order (unchanged)
     const wordRot = (rng() - 0.5) * 2 * preset.wordRotation;
     const wordY   = (rng() - 0.5) * 2 * preset.wordShiftY;
     const wordX   = (rng() - 0.5) * 2 * preset.wordShiftX;
     const spacing = (rng() - 0.5) * 2 * preset.letterSpacing;
     const scale   = 1 + (rng() - 0.5) * 2 * preset.scaleRange;
-    // Arc: sine curve across the line (0 at edges, peak at centre)
-    const t    = (rect.left + rect.width * 0.5 - line.lineLeft) / line.lineWidth;
-    const arcY = preset.arcStrength * line.arcDir * Math.sin(t * Math.PI);
+    // Normalized horizontal position within the line (0 = left, 1 = right)
+    const t = (rect.left + rect.width * 0.5 - line.lineLeft) / line.lineWidth;
+    // Arc: sine curve across the line (0 at edges, peak at centre) plus a
+    // gentle linear drift that makes each line's baseline asymmetric
+    const arcY = preset.arcStrength * line.arcDir * Math.sin(t * Math.PI)
+               + line.lineDrift * t;
     // Arc tangent → slight rotation tracking the curve shape
     const arcSlope     = preset.arcStrength * line.arcDir * Math.PI * Math.cos(t * Math.PI) / line.lineWidth;
     const arcTangentDeg = Math.atan(arcSlope) * (180 / Math.PI) * preset.arcTangentFactor;
@@ -1161,13 +1201,47 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
       span.style.setProperty('--hw-noise-x', (rect.left - elRect.left).toFixed(1) + 'px');
       span.style.setProperty('--hw-noise-y', (rect.top  - elRect.top ).toFixed(1) + 'px');
     }
-    // Assign a deterministic font variant so repeated letters render from
-    // distinct glyph outlines.  Uses a separate RNG so the transform sequence
-    // above is unchanged.  Previous variant class (if any) is removed first so
-    // the function stays idempotent on re-runs.
+    // ── Pressure rhythm ──────────────────────────────────────────────────────
+    // Writers apply slightly more force at the start/end of each stroke and at
+    // the beginning of a new line.  Model that with a cosine envelope over t,
+    // a per-line wave, and per-word noise from the dedicated pressure stream.
+    const pressureNoise = pressureRng();
+    // High at line ends (t≈0 & t≈1), lower at mid-line (t≈0.5)
+    const linePhasePressure = 0.50 + 0.40 * Math.abs(Math.cos(t * Math.PI));
+    // Slow per-line variation using golden-ratio phase to avoid repetition
+    const lineWaveMod = 0.50 + 0.50 * Math.sin(line.lineIdx * 2.399 + 0.7);
+    const pressure = linePhasePressure * 0.40 + lineWaveMod * 0.20 + pressureNoise * 0.40;
+    const pStr = preset.pressureStrength || 0.35;
+    const bleedOp  = Math.min(0.28, preset.bleedOpacity * (0.60 + pressure * pStr));
+    const bleedBlurNum = parseFloat(preset.bleedBlur) * (0.70 + (1.0 - pressure) * 0.40);
+    const bleedOffNum  = parseFloat(preset.bleedOffset) * (0.65 + pressure * 0.50);
+    // Subtle gradient-angle variation gives each word a slightly different
+    // internal stroke direction — like natural pen-angle variation.
+    const inkAngle = (pressureNoise - 0.50) * 14;
+    span.style.setProperty('--hw-pressure',      pressure.toFixed(3));
+    span.style.setProperty('--hw-bleed-opacity',  bleedOp.toFixed(3));
+    span.style.setProperty('--hw-bleed-blur',     bleedBlurNum.toFixed(2) + 'px');
+    span.style.setProperty('--hw-bleed-offset',   bleedOffNum.toFixed(2)  + 'px');
+    span.style.setProperty('--hw-ink-angle',      inkAngle.toFixed(1)     + 'deg');
+    // ── Font variant ─────────────────────────────────────────────────────────
+    // Weighted selection keeps lighter variants (A/B) dominant and avoids
+    // ransom-note appearance.  Short connector/function words are pinned to
+    // variants A or B so they don't visually compete with content words.
     HW_FONT_VARIANTS.forEach(function (cls) { span.classList.remove(cls); });
-    const variantIdx = Math.floor(fontVariantRng() * HW_FONT_VARIANTS.length);
+    const rawVariantRng = fontVariantRng();
+    const wordText      = span.textContent.toLowerCase().replace(/[^a-z]/g, '');
+    const isConnector   = wordText.length <= 3 &&
+                          HW_VARIATION_CONFIG.connectorWords.has(wordText);
+    const variantIdx = isConnector
+      ? (rawVariantRng < 0.60 ? 0 : 1)   // connector: A 60%, B 40%
+      : _hwPickWeightedVariant(rawVariantRng);
     span.classList.add(HW_FONT_VARIANTS[variantIdx]);
+    // ── Debug data attributes (off by default) ───────────────────────────────
+    if (HW_VARIATION_CONFIG.debug) {
+      span.dataset.hwLine    = String(line.lineIdx);
+      span.dataset.hwX       = t.toFixed(3);
+      span.dataset.hwVariant = HW_FONT_VARIANTS[variantIdx];
+    }
   });
 }
 // Apply subtle handwritten visual variation to .block-quote and .quote elements.
@@ -1473,9 +1547,16 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     const headerH = Math.max(Math.round(bodyH * 0.3004), 38);
     card.style.setProperty('--vc-header-height', headerH + 'px');
   });
-  // Step 7: Apply deterministic handwritten visual variation to all quote elements
-  applyHandwrittenVariation();
-  setRenderStatus('ready');
+  // Step 7: Apply deterministic handwritten variation after fonts are ready.
+  // document.fonts.ready ensures the generated Backcountry Hand fonts have
+  // fully loaded before line-position measurements are taken.  Moving
+  // setRenderStatus inside the callback means the PDF export pipeline waits
+  // for the complete visual state before capturing pages.
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+    .then(function () {
+      applyHandwrittenVariation();
+      setRenderStatus('ready');
+    });
 }
 // Build dynamic table of contents with proper pagination
 function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
