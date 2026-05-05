@@ -9,17 +9,11 @@
     "text": "Bryan G. Hickman is a self-taught outdoorsman, long-distance hiker, researcher, and practical educator with a systems-based approach to backcountry food. His work focuses less on making camp cooking fancy and more on making it reliable, adaptable, and useful when conditions are imperfect."
   },
   {
-    "type": "section",
-    "heading": "Image Placeholder",
-    "content": "[AUTHOR IMAGE PLACEHOLDER — Suggested use: a clean portrait or an outdoor hiking photo. Alt text: Bryan G. Hickman, author of this backcountry cookbook. A professional portrait will feel more polished; a hiking photo will feel more personal and field-connected.]"
-  },
-  {
     "type": "image",
     "src": "assets/images/hickman-pinhoti-trail.png",
-    "alt": "Bryan G. Hickman, author of this backcountry cookbook. A professional portrait will feel more polished; a hiking photo will feel more personal and field-connected.",
+    "alt": "Bryan G. Hickman, author of this backcountry cookbook, on the Pinhoti Trail in Alabama.",
     "id": "about-author--image-1",
-    "height": "300px",
-    "width": "500px"
+    "height": "350px"
   },
   {
     "type": "section",
@@ -30,22 +24,6 @@
     "type": "section",
     "heading": "How the Book Started",
     "content": "This project began as a small piece of practical outdoor education and slowly grew into something much larger. What started as a handful of trail meal ideas became a deeper look at how backcountry food actually works: how it packs, how it cooks, how it rehydrates, how much fuel and water it takes, and whether people will still want to eat it after a long day."
-  },
-  {
-    "type": "grid",
-    "columns": 2,
-    "items": [
-      {
-        "type": "section",
-        "heading": "Not Chef-Driven",
-        "content": "This book is not written from the perspective of restaurant cooking. It is built around practical food that survives real trail conditions."
-      },
-      {
-        "type": "section",
-        "heading": "Field-Minded",
-        "content": "The focus is on meals that pack well, use realistic water and fuel, tolerate substitutions, and can be fixed when they do not go perfectly."
-      }
-    ]
   },
   {
     "type": "section",
@@ -66,10 +44,6 @@
     "type": "section",
     "heading": "Why It Matters",
     "content": "Backcountry food is not just about taste. It affects **energy, comfort, safety, decision-making, and morale**. A meal that works well can make a hard day easier. A meal that fails can waste **fuel, water, time, and patience**. This book exists to make those failures less likely."
-  },
-  {
-    "type": "quote",
-    "text": "Good trail food is not about pretending the backcountry is a kitchen. It is about understanding what food has to do when the kitchen is gone."
   }
 ]
 }

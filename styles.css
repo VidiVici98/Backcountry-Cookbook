@@ -115,20 +115,23 @@ header h1 {
   z-index: 100;
   padding: 6px 12px;
   font-size: 1.1em;
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif ;
+  font-family: Georgia, serif;
   font-weight: bold;
   font-style: italic;
-  color: #666;
-    display: flex;
+  color: hsla(35, 40%, 10%, 0.7);
+  display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 .page-footer-section {
   padding-right: 12px;
+  font-size: .75em;
+  text-shadow: 1px 1px 1px hsl(35, 40%, 20%);
+  font-family: Georgia, serif;
 }
 
 .page-footer-number {
-  border-left: 2px dashed #66666695;
+  border-left: 2px dashed hsla(35, 40%, 10%, 0.5);
   padding-left: 12px;
 }
 .page.recipe {
@@ -504,12 +507,12 @@ header h1 {
   margin-bottom: 4px;
   padding-bottom: 4px;
   padding-right: 30px;
-  padding-left: 30px;
-  border-bottom: 3px dashed #66666695;
-  margin-top: 30px;
+  padding-left: 10px;
+  margin-top: 90px;
   width: max-content;  
   color: var(--color-text);
   page-break-after: avoid;
+  justify-self: center;
 }
 .block-section .section-content {
   font-size: var(--step-0);
