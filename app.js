@@ -1093,6 +1093,9 @@ const HW_VARIATION_CONFIG = {
   textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
   bleedEnabled:   true,  // faint duplicate layer simulating ink bleed / pressure
   debug:          false, // set true to add data-hw-* attributes and log details
+  // Test phrase used by the debug specimen overlay (_hwRenderSpecimenBlock).
+  // Shows all 5 variant fonts side-by-side for visual comparison.
+  specimenPhrase: 'A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.',
 };
 // Knuth multiplicative constant: distributes sequential element indices
 // uniformly across the 32-bit seed space before mixing with the text hash
@@ -1258,9 +1261,15 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     span.style.setProperty('--hw-bleed-blur',     bleedBlurNum.toFixed(2) + 'px');
     span.style.setProperty('--hw-bleed-offset',   bleedOffNum.toFixed(2)  + 'px');
     span.style.setProperty('--hw-ink-angle',      inkAngle.toFixed(1)     + 'deg');
-    // Ink density shifts the dark-stop and base-stop lightness slightly per word
+    // Ink density shifts the dark-stop and base-stop HSL lightness slightly per word
     // so high-pressure strokes are visibly darker, low-pressure are lighter.
-    // inkDensity > 0.5 → subtract from lightness (darker); < 0.5 → raise it (lighter)
+    // inkDensity > 0.5 → subtract from lightness (darker); < 0.5 → raise it (lighter).
+    // Base lightness values match the CSS fallback defaults:
+    //   --hw-ink-dark:  L=14  (range 10–18 via ±4 shift at full pressureStrength)
+    //   --hw-ink-base:  L=26  (range 23–29 via ±3 shift)
+    //   --hw-ink-light: L=38  (range 34–42 via ±4 shift; inverted — lighter ink → higher L)
+    // Multipliers (8 and 6) set the maximum lightness swing and are calibrated so
+    // the darkest words read as ~10% heavier than the lightest — perceptible but not garish.
     const inkDarkL  = Math.round(14 - (inkDensity - 0.50) * 8);   // 10..18
     const inkBaseL  = Math.round(26 - (inkDensity - 0.50) * 6);   // 23..29
     const inkLightL = Math.round(38 + (0.50 - inkDensity) * 8);   // 34..42
@@ -1302,7 +1311,7 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
 // mode is active; idempotent via the #hw-specimen-block guard.
 function _hwRenderSpecimenBlock() {
   if (document.getElementById('hw-specimen-block')) return;
-  const SPECIMEN_PHRASE = 'A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.';
+  const specimenPhrase = HW_VARIATION_CONFIG.specimenPhrase;
   const container = document.createElement('div');
   container.id = 'hw-specimen-block';
   container.setAttribute('aria-hidden', 'true');
@@ -1341,7 +1350,7 @@ function _hwRenderSpecimenBlock() {
       'line-height:1.2',
       'display:block',
     ].join(';');
-    phrase.textContent = SPECIMEN_PHRASE;
+    phrase.textContent = specimenPhrase;
     row.appendChild(label);
     row.appendChild(phrase);
     container.appendChild(row);

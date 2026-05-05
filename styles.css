@@ -67,7 +67,6 @@
   font-family: 'SquarePeg';
   src: url(/assets/fonts/Square_Peg/SquarePeg-Regular.ttf) format("truetype");
 }
-/* Generated handwriting variant fonts — produced by scripts/generate-handwriting-font-variants.py */
 /* Generated handwriting variant fonts — produced by scripts/generate-handwriting-font-variants.py.
    font-style: italic is declared on all variants because .block-quote and .quote both carry
    font-style: italic.  Without this, Chromium applies identical synthetic-oblique synthesis to
