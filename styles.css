@@ -1493,8 +1493,10 @@ header h1 {
 }
 /* ========================================
    SECTION DIVIDER PAGE
+   Commented out: zero section-divider entries in data/index.json;
+   renderSectionDivider() in app.js is also commented out.
    ======================================== */
-.page-section-divider {
+/* .page-section-divider {
   padding: 0;
   font-family: Georgia, 'Times New Roman', serif;
   display: none;
@@ -1619,7 +1621,7 @@ header h1 {
                               transparent 50%, 
                               #c9b45e 50%);
   box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.22);
-}
+} */
 /* ============================================================
    CHAPTER DIVIDER PAGE
    All styles scoped to .page.chapter-divider-page.
