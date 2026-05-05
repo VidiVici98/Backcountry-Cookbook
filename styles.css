@@ -521,6 +521,27 @@ header h1 {
   margin-left: 30px;
   max-width: var(--max-prose-width);
 }
+/* ── Scoped overrides for section heading top margin ─────────────────────────
+   The 90px margin-top on .block-section .section-heading provides visual
+   breathing room between consecutive sections on a content page.  Two special
+   cases need a reduced margin:
+
+   1. First section block on a page: the wrapper's own 40px padding already
+      provides top separation; adding 90px on top creates wasted whitespace,
+      reduces usable page area, and causes later blocks to be deferred to a
+      new page prematurely.  Use a modest 20px instead.
+
+   2. Field-guide / continuation pages: these pages are intentionally dense
+      and often contain several `section`-type blocks inside the continuation
+      tips array.  The 90px margin stacks up quickly and pushes content past
+      the 1056px page boundary, clipping items at the bottom.  Suppress it.
+   ──────────────────────────────────────────────────────────────────────── */
+.page-content-wrapper > .block-section:first-child .section-heading {
+  margin-top: 20px;
+}
+.field-guide-page .block-section .section-heading {
+  margin-top: 0;
+}
 /* ============================================================
    CALLOUTS — PHYSICAL PAPER-SLIP DESIGN
    Each callout looks like a small annotation card or torn-paper
@@ -1735,5 +1756,19 @@ header h1 {
   .field-guide-header {
     break-after: avoid;
     page-break-after: avoid;
+  }
+  /* ── Recipe page footer safe zone ───────────────────────────────────────
+     The .page-number footer sits at position:absolute; bottom:30px (~986px
+     from page top).  Variation cards that extend past ~986px overlap the
+     footer visually.  This scoped margin-bottom on the last variation card
+     creates a small clearance zone above the footer without altering the
+     overall recipe layout.  Very tall cards may still be close to the
+     footer; this is flagged for manual visual review.
+     ──────────────────────────────────────────────────────────────────── */
+  .page.recipe .variation-section:last-of-type {
+    margin-bottom: 14px;
+  }
+  .page.recipe .field-guide-link {
+    padding-bottom: 14px;
   }
 }
