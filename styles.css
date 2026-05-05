@@ -24,10 +24,6 @@
    2. RESET / BASE DOCUMENT RULES
    ============================================================ */
 @font-face {
-  font-family: 'Estonia';
-  src: url(/assets/fonts/Estonia/Estonia-Regular.ttf);
-}
-@font-face {
   font-family: 'Fredericka';
   src: url(/assets/fonts/Fredericka/Fredericka-Regular.ttf);
 }
@@ -38,30 +34,6 @@
 @font-face {
   font-family: 'DoublePica';
   src: url(/assets/fonts/DoublePica/IMFellDoublePica-Regular.ttf);
-}
-@font-face {
-  font-family: 'Caveat';
-  src: url(/assets/fonts/Caveat/Caveat-VariableFont_wght.ttf) format("truetype");
-  font-display: swap;
-  font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
-}
-@font-face {
-  font-family: 'LamarPen';
-  src: url(/assets/fonts/LamarPen/lamarpen.ttf) format("truetype");
-  font-display: swap;
-  font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
-}
-@font-face {
-  font-family: 'Allison';
-  src: url(/assets/fonts/Allison/Allison-Regular.ttf) format("truetype");
-}
-@font-face {
-  font-family: 'CrimsonProItalic';
-  src: url(/assets/fonts/CrimsonPro/CrimsonPro-Italic-VariableFont_wght.ttf) format("truetype");
-}
-@font-face {
-  font-family: 'CrimsonPro';
-  src: url(/assets/fonts/CrimsonPro/CrimsonPro-VariableFont_wght.ttf) format("truetype");
 }
 @font-face {
   font-family: 'SquarePeg';
@@ -159,10 +131,9 @@ header h1 {
   padding-right: 12px;
   font-size: .75em;
   color: hsla(35, 40%, 10%, 0.5);
-  text-shadow: 1px 1px 1px hsl(35, 40%, 30%, .5);
-  font-family: Georgia, serif;
-}
-
+  text-shadow: 0px 1px 1px hsl(35, 40%, 30%, .5);
+  font-family: Fredericka;
+    }
 .page-footer-number {
   border-left: 2px dashed hsla(35, 40%, 10%, 0.35);
   padding-left: 12px;
@@ -216,6 +187,7 @@ header h1 {
   padding-left: 24px;
   border-bottom: 2px dashed hsl(35, 40%, 30%, 0.5);
   margin-right: 60px;
+  font-family: Fredericka;
 }
 .block {
   margin-bottom: var(--space-lg);
@@ -542,11 +514,12 @@ header h1 {
   padding-bottom: 4px;
   padding-right: 30px;
   padding-left: 10px;
-  margin-top: 90px;
+  margin-top: 60px;
   width: max-content;  
   color: var(--color-text);
   page-break-after: avoid;
   justify-self: center;
+  font-family: DoublePica;
 }
 .block-section .section-content {
   font-size: var(--step-0);
@@ -615,19 +588,16 @@ header h1 {
 .block-callout::before {
   content: 'Note';
   display: block;
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.44em;
   text-transform: uppercase;
-  color: hsl(37, 42%, 52%);
+  color: hsl(35, 40%, 30%);
   margin-bottom: 6px;
   padding-bottom: 4px;
   border-bottom: 1px solid hsla(35, 40%, 30%, 0.5);
-  font-family: Georgia, serif;
-  font-style: italic;
-}
-.block-callout::after {
-  content: none;
+  font-family: Fredericka;
+  letter-spacing: 0.12em;
 }
 .callout-text {
   margin: 0;
@@ -644,10 +614,6 @@ header h1 {
   border-left: 2.5px solid hsla(35, 40%, 30%, 0.5);
   transform: none;
   overflow: visible;
-}
-.callout-note::before {
-  color: hsla(35, 40%, 30%, 0.5);
-  border-bottom-color: rgba(100,82,52,0.16);
 }
 .callout-tip {
   background-color: hsl(104, 27%, 90%);
@@ -670,8 +636,11 @@ header h1 {
 }
 .callout-tip::before {
   content: 'Trail Tip';
-  color: #2a5c38;
-  border-bottom-color: rgba(42,92,56,0.24);
+  color: hsl(140, 35%, 25%);
+  border-bottom-color: hsla(140, 35%, 25%, 0.5);
+  font-family: Fredericka;
+  letter-spacing: 0.12em;
+
 }
 .callout-warning {
   background-color: #f4e5df;
@@ -720,8 +689,10 @@ header h1 {
   margin-left: -8px;
   margin-bottom: 0px;
   font-weight: bold;
-  font-size: .75rem;
+  font-size: 1.15rem;
   transform: rotate(-0.2deg);
+  font-family: Fredericka;
+  letter-spacing: 0.12em;
 }
 .callout-copyright  {
   background-color: transparent;
@@ -780,8 +751,6 @@ header h1 {
   position: relative;
   overflow: visible;
   letter-spacing: -0.05em;
-  /* Grain layer config — inherited by .hw-word children.
-     Override these on the element or via debug classes. */
   --hw-streak-spacing: 3.5px;  /* paper-tooth: dark band repeat period        */
   --hw-streak-alpha:   0.22;   /* paper-tooth: dark band opacity (0–1)        */
   --hw-cross-spacing:  6.5px;  /* cross-grain: dark band repeat period        */
@@ -879,56 +848,6 @@ header h1 {
     -webkit-text-fill-color: transparent;
   }
 }
-/* ── Graphite texture debug: boosts texture contrast for visual verification.
-   Apply to .block-quote or .quote (or a parent wrapper).
-   At this setting, speckle darkening is strongly visible at 100% zoom.
-   Remove / replace with hw-grain-debug after confirming texture is painting.
-   Usage: el.classList.add('hw-texture-contrast-debug') in DevTools. */
-.hw-texture-contrast-debug .block-quote .hw-word,
-.hw-texture-contrast-debug .quote .hw-word,
-.block-quote.hw-texture-contrast-debug .hw-word,
-.quote.hw-texture-contrast-debug .hw-word {
-  --hw-texture-tile: 128px;             /* smaller tile → more visible speckle repeat */
-  background-blend-mode:
-    color-burn,  /* texture PNG: high-contrast burn into gradients below */
-    normal,
-    normal,
-    normal;
-}
-/* ── .hw-grain-debug: exaggerated charcoal grain for visual verification.
-   Apply to .block-quote or .quote. Text stays graphite-toned but the
-   grain bands are high-contrast — obviously visible without neon colors.
-   .hw-texture-debug still overrides to full red/lime/blue for paint-path testing.
-   Usage: el.classList.add('hw-grain-debug') in DevTools. */
-.block-quote.hw-grain-debug,
-.quote.hw-grain-debug {
-  --hw-streak-spacing: 6px;
-  --hw-streak-alpha:   0.54;
-  --hw-cross-spacing:  10px;
-  --hw-cross-alpha:    0.38;
-}
-/* ── Texture debug: add this class to .block-quote or .quote to confirm the paint
-   path is connected.  Letters should show obvious red/lime/blue stripes.
-   Usage: el.classList.add('hw-texture-debug') in DevTools or set temporarily in JS.
-   If stripes do NOT appear, something upstream is still overriding the fill. */
-.hw-texture-debug .block-quote .hw-word,
-.hw-texture-debug .quote .hw-word,
-.block-quote.hw-texture-debug .hw-word,
-.quote.hw-texture-debug .hw-word {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: none !important;
-  background-image: repeating-linear-gradient(
-    45deg,
-    red   0px 3px,
-    lime  3px 6px,
-    blue  6px 9px
-  ) !important;
-  background-size: 18px 18px !important;
-  background-position: 0 0 !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-}
 /* Ink bleed / pressure layer: faint duplicate word slightly offset behind
    each span to simulate graphite catching paper fibres.  Only active when
    applyHandwrittenVariation() has set the data-word attribute. */
@@ -955,46 +874,6 @@ header h1 {
 .quote.handwritten-varied {
   text-shadow: none;
 }
-/* ── Grain debug panel ─────────────────────────────────────────────────────
-   Visible only when HW_VARIATION_CONFIG.grainDebug = true.
-   Renders the test phrase twice side-by-side at large size:
-   left = production filter, right = debug (exaggerated) filter.
-   Floats above the book at 200% zoom for easy inspection.
-   ──────────────────────────────────────────────────────────────────────── */
-.hw-grain-debug-panel {
-  position: relative;
-  z-index: 9999;
-  background: hsla(40, 30%, 90%, 0.97);
-  border: 3px solid hsl(28, 50%, 40%);
-  padding: 24px 32px;
-  margin: 20px auto;
-  width: 816px;
-  box-sizing: border-box;
-}
-.hw-grain-debug-label {
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: hsl(28, 30%, 30%);
-  margin-bottom: 16px;
-  text-transform: uppercase;
-}
-.hw-grain-debug-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.hw-grain-debug-panel .block-quote {
-  /* Override margins and rotation so the debug panel is perfectly flat */
-  transform: none !important;
-  margin: 0 !important;
-  font-size: 30px;
-  line-height: 1.3;
-}
-/* Debug filter override — applied inline via --hw-grain-filter on the element */
-.hw-grain-debug-exag .hw-word {
-  filter: url(#hw-graphite-grain-debug);
-}
 .block-list {
   list-style-type: disc;
   padding-left: 60px;
@@ -1019,12 +898,14 @@ header h1 {
 }
 .block-list-heading {
   font-size: var(--step-0);
+  text-align: center;
   font-weight: bold;
   font-style: italic;
-  color: #333;
-  margin: 0 0 var(--space-xs) 0;
+  font-family: Fredericka;
+  color: hsla(35, 40%, 10%);
+  margin: 0;
   padding-left: 0px;
-  padding-right:8px;
+  padding-right:0px;
   break-after: avoid;
   page-break-after: avoid;
   border-bottom: 2px dashed hsla(35, 40%, 10%, 0.5);
@@ -1214,7 +1095,7 @@ header h1 {
   counter-increment: toc;
   content: counter(toc, decimal-leading-zero) ".";
   font-weight: 600;
-  color: #25252570;
+  color: #6b7280;
   text-shadow: 0px 1px 1px hsl(35, 40%, 30%, 0.25);
   width: 48px;
   flex-shrink: 0;
@@ -1222,9 +1103,11 @@ header h1 {
 .toc-link {
   flex: 1;
   text-decoration: none;
-  color: #111827;
+  color: hsl(35, 40%, 10%);
   font-weight: 500;
   transition: color 0.15s ease;
+  font-family: DoublePica;
+
 }
 /* Anchor wrapper inside TOC links — inherits color/decoration from parent */
 .toc-anchor {
@@ -1232,15 +1115,15 @@ header h1 {
   text-decoration: inherit;
 }
 .toc-meta {
-  font-size: 12px;
-  color: #252525;
-  text-shadow: 0px 1px 1px hsl(35, 40%, 30%);
+  font-size: 14px;
+  color: hsl(35, 40%, 10%);
   white-space: nowrap;
   margin-left: 16px;
+  font-weight: 500;
 }
 .toc-section-label {
   margin-top: 10px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1250,6 +1133,7 @@ header h1 {
   page-break-after: avoid;
   padding-top: 10px;
   margin-left: 30px;
+  font-family: DoublePica;
 }
 .ref-header {
   margin-bottom: 32px;
@@ -1297,7 +1181,7 @@ header h1 {
 .block-table td {
   text-align: left;
   padding: 4px 16px;
-  border-right: 2px dashed #333;
+  border-right: 2px dashed hsla(35, 40%, 30%, 0.5);
   color: #333;
   font-weight: bold;
 }
@@ -1331,6 +1215,7 @@ header h1 {
   color: #151515;
   text-shadow: 0px 1px 1px #666;
   border: 2px dashed #15151595;
+  font-family: Fredericka;
 }
 .ref-note {
   margin-top: 12px;
@@ -1387,7 +1272,7 @@ header h1 {
   border-top: 2px dashed hsla(48, 30%, 18%, 0.8);
   border-bottom: 2px dashed hsla(48, 30%, 18%, 0.8);
   color: #f2e6cc;
-  font-family: Georgia, serif;
+  font-family: DoublePica;
   font-size: 15px;
   font-weight: 700;
   font-style: normal;
