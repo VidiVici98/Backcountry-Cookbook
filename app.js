@@ -1007,58 +1007,81 @@ function _hwHashString(str) {
   return hash;
 }
 // Configuration for the handwriting simulation — tune these to adjust the effect.
+// See docs/handwritten-quotes.md for full tuning guide.
 const HW_VARIATION_CONFIG = {
   // Intensity presets: each value controls the strength of one effect component.
+  // Production ranges (visible but tasteful):
+  //   arcStrength:      ±2 – ±5 px line arc influence
+  //   wordRotation:     ±0.35 – ±0.9 deg per-word noise
+  //   wordShiftY:       ±0.6 – ±1.5 px per-word y-noise
+  //   wordShiftX:       ±0.4 – ±1.0 px per-word x-noise
+  //   lineDriftStrength: 0.25 – 0.55 (fraction of arcStrength applied as linear drift)
   presets: {
     light: {
-      arcStrength:      1.2,   // max px baseline arc influence on y
-      arcTangentFactor: 0.25,  // fraction of arc slope applied as rotation (deg)
-      wordRotation:     0.5,   // max ±deg random rotation per word
-      wordShiftY:       0.6,   // max ±px random y-noise per word
-      wordShiftX:       0.3,   // max ±px random x-noise per word
-      letterSpacing:    0.014, // max ±em letter-spacing variation
-      scaleRange:       0.012, // max ±fraction scale variation
-      bleedOpacity:     0.10,
-      bleedBlur:        '0.20px',
-      bleedOffset:      '0.14px',
-      pressureStrength: 0.30,  // how strongly pressure modulates bleed/ink (0=flat, 1=full)
-      lineDriftStrength: 0.30, // subtle linear y-drift added to each line's arc
+      arcStrength:      2.5,   // max px baseline arc influence on y (sine envelope)
+      arcTangentFactor: 0.40,  // fraction of arc slope applied as per-word rotation
+      wordRotation:     0.70,  // max ±deg random rotation per word
+      wordShiftY:       1.0,   // max ±px random y-noise per word
+      wordShiftX:       0.60,  // max ±px random x-noise per word
+      letterSpacing:    0.018, // max ±em letter-spacing variation
+      scaleRange:       0.016, // max ±fraction scale variation
+      bleedOpacity:     0.16,
+      bleedBlur:        '0.55px',
+      bleedOffset:      '0.30px',
+      pressureStrength: 0.50,  // how strongly pressure modulates bleed/ink (0=flat, 1=full)
+      lineDriftStrength: 0.35, // subtle linear y-drift added to each line's arc
     },
     medium: {
-      arcStrength:      2.0,
-      arcTangentFactor: 0.35,
-      wordRotation:     0.8,
-      wordShiftY:       0.8,
-      wordShiftX:       0.4,
-      letterSpacing:    0.020,
-      scaleRange:       0.015,
-      bleedOpacity:     0.14,
-      bleedBlur:        '0.28px',
-      bleedOffset:      '0.20px',
-      pressureStrength: 0.40,
-      lineDriftStrength: 0.40,
+      arcStrength:      4.0,
+      arcTangentFactor: 0.55,
+      wordRotation:     1.1,
+      wordShiftY:       1.5,
+      wordShiftX:       0.90,
+      letterSpacing:    0.024,
+      scaleRange:       0.020,
+      bleedOpacity:     0.22,
+      bleedBlur:        '0.75px',
+      bleedOffset:      '0.40px',
+      pressureStrength: 0.60,
+      lineDriftStrength: 0.45,
     },
     rough: {
-      arcStrength:      3.0,
-      arcTangentFactor: 0.50,
-      wordRotation:     1.2,
-      wordShiftY:       1.2,
-      wordShiftX:       0.6,
-      letterSpacing:    0.025,
-      scaleRange:       0.020,
-      bleedOpacity:     0.18,
-      bleedBlur:        '0.40px',
-      bleedOffset:      '0.28px',
-      pressureStrength: 0.55,
-      lineDriftStrength: 0.55,
+      arcStrength:      6.0,
+      arcTangentFactor: 0.70,
+      wordRotation:     1.8,
+      wordShiftY:       2.5,
+      wordShiftX:       1.40,
+      letterSpacing:    0.032,
+      scaleRange:       0.028,
+      bleedOpacity:     0.30,
+      bleedBlur:        '1.00px',
+      bleedOffset:      '0.60px',
+      pressureStrength: 0.75,
+      lineDriftStrength: 0.60,
+    },
+    // Debug/verification preset — deliberately exaggerated so all effects are
+    // unmistakably visible.  Enable with data-handwriting-intensity="debug".
+    debug: {
+      arcStrength:      12.0,
+      arcTangentFactor: 0.90,
+      wordRotation:     3.5,
+      wordShiftY:       5.0,
+      wordShiftX:       3.0,
+      letterSpacing:    0.050,
+      scaleRange:       0.045,
+      bleedOpacity:     0.45,
+      bleedBlur:        '1.80px',
+      bleedOffset:      '1.20px',
+      pressureStrength: 0.90,
+      lineDriftStrength: 0.75,
     },
   },
   // Default intensity per selector; override per-element with data-handwriting-intensity
   defaults: { '.block-quote': 'medium', '.quote': 'light' },
-  // Probability weights for font variants A→E.  A is closest to the original
-  // SquarePeg; E has the most contrast.  Keeping A/B dominant avoids
-  // ransom-note appearance while still breaking up repeated-glyph sameness.
-  fontVariantWeights: [0.35, 0.28, 0.18, 0.12, 0.07],
+  // Probability weights for font variants A→E.
+  // A is near-reference; E has the strongest slant and roughness.
+  // Even distribution ensures content words show visible glyph variation.
+  fontVariantWeights: [0.25, 0.24, 0.22, 0.17, 0.12],
   // Short function/connector words use only the two lightest variants so they
   // don't draw the eye away from content words.
   connectorWords: new Set([
@@ -1069,7 +1092,7 @@ const HW_VARIATION_CONFIG = {
   ornamentDefault: 'default', // 'default' retains existing border-left bar
   textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
   bleedEnabled:   true,  // faint duplicate layer simulating ink bleed / pressure
-  debug:          false, // set true to add data attributes and log details
+  debug:          false, // set true to add data-hw-* attributes and log details
 };
 // Knuth multiplicative constant: distributes sequential element indices
 // uniformly across the 32-bit seed space before mixing with the text hash
@@ -1151,10 +1174,10 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     line.lineWidth = Math.max(
       line.words[line.words.length - 1].rect.right - line.lineLeft, 1
     );
-    // Arc direction: ±[0.4, 1.0] — gentle and occasionally near-flat
-    line.arcDir   = (lr() > 0.5 ? 1 : -1) * (0.4 + lr() * 0.6);
-    // Subtle overall line tilt: ±0.25 deg
-    line.lineTilt = (lr() - 0.5) * 0.5;
+    // Arc direction: full ±[0.5, 1.0] so each line has a visible curve shape
+    line.arcDir   = (lr() > 0.5 ? 1 : -1) * (0.5 + lr() * 0.5);
+    // Per-line tilt: ±0.6 deg — noticeable gentle slope like a real hand
+    line.lineTilt = (lr() - 0.5) * 1.2;
     // Small linear y-drift added to the sine arc so each line is asymmetric:
     // the baseline dips or rises slightly left→right, like a tired hand.
     line.lineDrift = (lr() - 0.5) * 2 * preset.arcStrength * (preset.lineDriftStrength || 0.35);
@@ -1162,7 +1185,16 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     line.lineIdx = lineIdx;
   });
   if (HW_VARIATION_CONFIG.debug) {
-    console.log('[HW] Lines detected:', lineGroups.length);
+    console.log('[HW] Lines detected:', lineGroups.length,
+      '| arcStrength:', preset.arcStrength,
+      '| wordRotation:', preset.wordRotation,
+      '| wordShiftY:', preset.wordShiftY,
+      '| wordShiftX:', preset.wordShiftX);
+    lineGroups.forEach(function (line, li) {
+      console.log('[HW]   line', li, '| arcDir:', line.arcDir.toFixed(3),
+        '| lineTilt:', line.lineTilt.toFixed(3) + 'deg',
+        '| lineDrift:', line.lineDrift.toFixed(2) + 'px');
+    });
   }
   // Separate RNG for font variant selection, derived from the same element seed
   // but with a different salt so the existing 5-call transform rng sequence is
@@ -1212,17 +1244,29 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     const lineWaveMod = 0.50 + 0.50 * Math.sin(line.lineIdx * 2.399 + 0.7);
     const pressure = linePhasePressure * 0.40 + lineWaveMod * 0.20 + pressureNoise * 0.40;
     const pStr = preset.pressureStrength || 0.35;
-    const bleedOp  = Math.min(0.28, preset.bleedOpacity * (0.60 + pressure * pStr));
-    const bleedBlurNum = parseFloat(preset.bleedBlur) * (0.70 + (1.0 - pressure) * 0.40);
-    const bleedOffNum  = parseFloat(preset.bleedOffset) * (0.65 + pressure * 0.50);
+    const bleedOp      = Math.min(0.45, preset.bleedOpacity * (0.55 + pressure * pStr));
+    const bleedBlurNum = parseFloat(preset.bleedBlur) * (0.65 + (1.0 - pressure) * 0.50);
+    const bleedOffNum  = parseFloat(preset.bleedOffset) * (0.60 + pressure * 0.60);
+    // Ink density: high pressure → darker stroke, low pressure → slightly lighter.
+    // Maps pressure 0..1 → lightness shift ±4 points in the HSL ink colour.
+    const inkDensity = 0.50 + (pressure - 0.50) * pStr;  // 0..1, centred at 0.5
     // Subtle gradient-angle variation gives each word a slightly different
     // internal stroke direction — like natural pen-angle variation.
-    const inkAngle = (pressureNoise - 0.50) * 14;
+    const inkAngle = (pressureNoise - 0.50) * 18;
     span.style.setProperty('--hw-pressure',      pressure.toFixed(3));
     span.style.setProperty('--hw-bleed-opacity',  bleedOp.toFixed(3));
     span.style.setProperty('--hw-bleed-blur',     bleedBlurNum.toFixed(2) + 'px');
     span.style.setProperty('--hw-bleed-offset',   bleedOffNum.toFixed(2)  + 'px');
     span.style.setProperty('--hw-ink-angle',      inkAngle.toFixed(1)     + 'deg');
+    // Ink density shifts the dark-stop and base-stop lightness slightly per word
+    // so high-pressure strokes are visibly darker, low-pressure are lighter.
+    // inkDensity > 0.5 → subtract from lightness (darker); < 0.5 → raise it (lighter)
+    const inkDarkL  = Math.round(14 - (inkDensity - 0.50) * 8);   // 10..18
+    const inkBaseL  = Math.round(26 - (inkDensity - 0.50) * 6);   // 23..29
+    const inkLightL = Math.round(38 + (0.50 - inkDensity) * 8);   // 34..42
+    span.style.setProperty('--hw-ink-dark',  `hsla(222, 28%, ${inkDarkL}%, 0.97)`);
+    span.style.setProperty('--hw-ink-base',  `hsla(222, 25%, ${inkBaseL}%, 0.91)`);
+    span.style.setProperty('--hw-ink-light', `hsla(218, 18%, ${inkLightL}%, 0.82)`);
     // ── Font variant ─────────────────────────────────────────────────────────
     // Weighted selection keeps lighter variants (A/B) dominant and avoids
     // ransom-note appearance.  Short connector/function words are pinned to
@@ -1238,11 +1282,71 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     span.classList.add(HW_FONT_VARIANTS[variantIdx]);
     // ── Debug data attributes (off by default) ───────────────────────────────
     if (HW_VARIATION_CONFIG.debug) {
-      span.dataset.hwLine    = String(line.lineIdx);
-      span.dataset.hwX       = t.toFixed(3);
-      span.dataset.hwVariant = HW_FONT_VARIANTS[variantIdx];
+      span.dataset.hwLine      = String(line.lineIdx);
+      span.dataset.hwX         = t.toFixed(3);
+      span.dataset.hwVariant   = HW_FONT_VARIANTS[variantIdx];
+      span.dataset.hwPressure  = pressure.toFixed(3);
+      span.dataset.hwBleed     = bleedOp.toFixed(3);
+      span.dataset.hwInk       = inkDensity.toFixed(3);
+      span.dataset.hwRotation  = (line.lineTilt + arcTangentDeg + wordRot).toFixed(2) + 'deg';
+      span.dataset.hwShiftX    = wordX.toFixed(2) + 'px';
+      span.dataset.hwShiftY    = (arcY + wordY).toFixed(2) + 'px';
+      span.dataset.hwArcY      = arcY.toFixed(2) + 'px';
+      span.dataset.hwWordRot   = wordRot.toFixed(2) + 'deg';
+      span.dataset.hwTangent   = arcTangentDeg.toFixed(2) + 'deg';
     }
   });
+}
+// Build an in-page variant specimen block showing the test phrase rendered in
+// each of the 5 font variants stacked vertically.  Injected only when debug
+// mode is active; idempotent via the #hw-specimen-block guard.
+function _hwRenderSpecimenBlock() {
+  if (document.getElementById('hw-specimen-block')) return;
+  const SPECIMEN_PHRASE = 'A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.';
+  const container = document.createElement('div');
+  container.id = 'hw-specimen-block';
+  container.setAttribute('aria-hidden', 'true');
+  container.style.cssText = [
+    'position:fixed',
+    'bottom:0',
+    'right:0',
+    'width:520px',
+    'background:rgba(252,248,240,0.97)',
+    'border-top:2px solid hsla(35,40%,30%,0.4)',
+    'border-left:2px solid hsla(35,40%,30%,0.4)',
+    'padding:12px 16px',
+    'z-index:9999',
+    'font-size:12px',
+    'line-height:1.4',
+    'box-shadow:-2px -2px 8px rgba(0,0,0,0.12)',
+    'overflow:auto',
+    'max-height:260px',
+    'pointer-events:none',
+  ].join(';');
+  const title = document.createElement('div');
+  title.style.cssText = 'font-family:monospace;font-size:10px;color:#666;margin-bottom:6px;font-weight:bold;';
+  title.textContent = '[ HW VARIANT SPECIMEN — debug mode ]';
+  container.appendChild(title);
+  ['A','B','C','D','E'].forEach(function (letter) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:baseline;gap:8px;margin-bottom:4px;';
+    const label = document.createElement('span');
+    label.style.cssText = 'font-family:monospace;font-size:9px;color:#999;min-width:14px;';
+    label.textContent = letter;
+    const phrase = document.createElement('span');
+    phrase.style.cssText = [
+      'font-family: "Backcountry Hand ' + letter + '", SquarePeg, cursive',
+      'font-size:14px',
+      'color:hsla(222,28%,16%,0.90)',
+      'line-height:1.2',
+      'display:block',
+    ].join(';');
+    phrase.textContent = SPECIMEN_PHRASE;
+    row.appendChild(label);
+    row.appendChild(phrase);
+    container.appendChild(row);
+  });
+  document.body.appendChild(container);
 }
 // Apply subtle handwritten visual variation to .block-quote and .quote elements.
 // Idempotent: elements already processed carry the .handwritten-varied class.
@@ -1284,8 +1388,37 @@ function applyHandwrittenVariation() {
     if (HW_VARIATION_CONFIG.debug) {
       console.log('[HW] Processed quote #' + elIdx + ' (' + intensityKey + '): "' +
         originalText.slice(0, 50) + (originalText.length > 50 ? '\u2026' : '') + '"');
+      // Log variant distribution for this quote element
+      const variantCounts = {};
+      wordSpans.forEach(function (s) {
+        const cls = HW_FONT_VARIANTS.find(function (c) { return s.classList.contains(c); }) || 'none';
+        variantCounts[cls] = (variantCounts[cls] || 0) + 1;
+      });
+      console.log('[HW]   Variant distribution:', JSON.stringify(variantCounts));
+      // Sample computed font-family for first 3 words
+      wordSpans.slice(0, 3).forEach(function (s, si) {
+        const computed = window.getComputedStyle(s).fontFamily;
+        console.log('[HW]   word[' + si + '] "' + s.textContent + '" → font: ' + computed +
+          ' | variant: ' + s.dataset.hwVariant +
+          ' | rotation: ' + s.dataset.hwRotation +
+          ' | pressure: ' + s.dataset.hwPressure);
+      });
     }
   });
+  if (HW_VARIATION_CONFIG.debug) {
+    const total = document.querySelectorAll('.block-quote.handwritten-varied, .quote.handwritten-varied').length;
+    console.log('[HW] Total processed quote elements:', total);
+    // Log font load status for all 5 variant families
+    if (document.fonts && document.fonts.check) {
+      ['A','B','C','D','E'].forEach(function (letter) {
+        const family = 'Backcountry Hand ' + letter;
+        const loaded = document.fonts.check('16px "' + family + '"');
+        console.log('[HW] Font "' + family + '" loaded:', loaded);
+      });
+    }
+    // Inject variant specimen overlay for visual confirmation
+    _hwRenderSpecimenBlock();
+  }
 }
 // -----------------------------
 // MAIN ENGINE

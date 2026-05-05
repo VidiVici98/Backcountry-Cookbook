@@ -49,63 +49,65 @@ WRITE_METADATA    = True
 NUM_VARIANTS      = 5
 
 # Per-variant personality parameters
-# x_scale: subtle width squeeze/stretch (1.0 = unchanged)
-# y_scale: subtle height squeeze/stretch (1.0 = unchanged)
+# x_scale: width squeeze/stretch (1.0 = unchanged); 3–6% difference = visible at render size
+# y_scale: height squeeze/stretch (1.0 = unchanged)
 # slant:   horizontal shear in font-unit-per-font-unit (positive = italic lean right)
+#          Rule of thumb for UPM=1000, 36px render: slant 0.07 ≈ 2.5px shift at cap-height
 # jitter:  max ±font-units of random per-point coordinate noise
+#          Rule of thumb for UPM=1000, 36px render: 28 units ≈ ±1px visible noise
 # y_offset: constant baseline shift in font units (positive = raise)
 # preserve_advance_widths: keep advance widths stable for line-length consistency
 VARIANT_CONFIGS = [
-    {  # A — barely changed; near-reference
+    {  # A — near-reference; gentle point wobble only
         "letter":                 "A",
         "x_scale":                1.000,
         "y_scale":                1.000,
         "slant":                  0.000,
-        "jitter":                 0.8,
+        "jitter":                 5,
         "y_offset":               0,
         "preserve_advance_widths": True,
     },
-    {  # B — slightly narrower, mild right slant, mild wobble
+    {  # B — right-leaning, noticeably condensed, moderate wobble
         "letter":                 "B",
-        "x_scale":                0.988,
-        "y_scale":                0.998,
-        "slant":                  0.008,
-        "jitter":                 1.5,
+        "x_scale":                0.942,
+        "y_scale":                1.000,
+        "slant":                  0.090,
+        "jitter":                 32,
         "y_offset":               0,
-        "preserve_advance_widths": True,
+        "preserve_advance_widths": False,
     },
-    {  # C — slightly wider, mild baseline lift
+    {  # C — left-leaning, clearly expanded, mild roughness
         "letter":                 "C",
-        "x_scale":                1.010,
-        "y_scale":                1.004,
-        "slant":                 -0.004,
-        "jitter":                 1.2,
-        "y_offset":               3,
-        "preserve_advance_widths": True,
+        "x_scale":                1.058,
+        "y_scale":                1.006,
+        "slant":                 -0.080,
+        "jitter":                 22,
+        "y_offset":               5,
+        "preserve_advance_widths": False,
     },
-    {  # D — slightly taller, left/right irregularity, pressure wobble
+    {  # D — steepest left lean, most compressed, heavy wobble
         "letter":                 "D",
-        "x_scale":                0.996,
-        "y_scale":                1.008,
-        "slant":                 -0.006,
-        "jitter":                 2.0,
-        "y_offset":              -2,
-        "preserve_advance_widths": True,
+        "x_scale":                0.916,
+        "y_scale":                1.014,
+        "slant":                 -0.120,
+        "jitter":                 60,
+        "y_offset":              -5,
+        "preserve_advance_widths": False,
     },
-    {  # E — rougher graphite feel, a little more noise
+    {  # E — steepest right lean, widest, roughest graphite feel
         "letter":                 "E",
-        "x_scale":                1.003,
-        "y_scale":                0.996,
-        "slant":                  0.005,
-        "jitter":                 2.8,
-        "y_offset":               1,
-        "preserve_advance_widths": True,
+        "x_scale":                1.078,
+        "y_scale":                0.984,
+        "slant":                  0.140,
+        "jitter":                 95,
+        "y_offset":               3,
+        "preserve_advance_widths": False,
     },
 ]
 
 # Safety clamp: no single coordinate shift larger than this many font units.
-# Prevents catastrophic distortion if jitter config is accidentally set high.
-MAX_JITTER_CLAMP = 6
+# Raised to allow the stronger E-variant wobble without catastrophic distortion.
+MAX_JITTER_CLAMP = 120
 # ---------------------------------------------------------------------------
 
 

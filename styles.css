@@ -68,29 +68,44 @@
   src: url(/assets/fonts/Square_Peg/SquarePeg-Regular.ttf) format("truetype");
 }
 /* Generated handwriting variant fonts — produced by scripts/generate-handwriting-font-variants.py */
+/* Generated handwriting variant fonts — produced by scripts/generate-handwriting-font-variants.py.
+   font-style: italic is declared on all variants because .block-quote and .quote both carry
+   font-style: italic.  Without this, Chromium applies identical synthetic-oblique synthesis to
+   every variant, making A–E look indistinguishable.  Declaring italic here tells the browser to
+   use our custom outlines directly with no additional font synthesis. */
 @font-face {
   font-family: 'Backcountry Hand A';
   src: url(/assets/fonts/generated/BackcountryHand-A.ttf) format("truetype");
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Backcountry Hand B';
   src: url(/assets/fonts/generated/BackcountryHand-B.ttf) format("truetype");
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Backcountry Hand C';
   src: url(/assets/fonts/generated/BackcountryHand-C.ttf) format("truetype");
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Backcountry Hand D';
   src: url(/assets/fonts/generated/BackcountryHand-D.ttf) format("truetype");
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Backcountry Hand E';
   src: url(/assets/fonts/generated/BackcountryHand-E.ttf) format("truetype");
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
 }
 body {
@@ -826,52 +841,94 @@ header h1 {
      where background-clip: text is unavailable */
   color: hsla(222, 25%, 30%, 0.55);
 }
-/* Ink / graphite texture: gradient anchored per word so it reads as a
-   continuous ink sheet across the whole quote, not per-word resets.
-   --hw-ink-angle is set per-word by the renderer to simulate natural
-   pen-angle variation — each word's stroke direction shifts slightly. */
+/* Ink / graphite texture: multi-layer gradient anchored per word so it reads
+   as a continuous ink sheet across the whole quote, not per-word resets.
+   Layer 1: primary stroke-shading gradient (angle varies per word for pen-tilt).
+   Layer 2: fine perpendicular fiber lines at ~30% opacity — creates paper-tooth
+            interruptions and dry-spot character in the strokes.
+   Both layers share the same background-position offset so they move together
+   as one continuous texture across the quote block.
+   --hw-ink-dark/base/light are overridden per-word by the renderer to encode
+   pressure: high-pressure words are darker, low-pressure words are lighter. */
 @supports (-webkit-background-clip: text) {
   .block-quote .hw-word,
   .quote .hw-word {
-    --hw-ink-base:      hsla(222, 25%, 26%, 0.90);
-    --hw-ink-dark:      hsla(222, 28%, 14%, 0.96);
-    --hw-ink-light:     hsla(218, 18%, 38%, 0.80);
+    /* Ink colour defaults — overridden per-word via inline CSS vars */
+    --hw-ink-base:      hsla(222, 25%, 26%, 0.91);
+    --hw-ink-dark:      hsla(222, 28%, 14%, 0.97);
+    --hw-ink-light:     hsla(218, 18%, 38%, 0.82);
     --hw-texture-scale: 220px;
+    --hw-fiber-scale:   38px;
     background-image:
+      /* Layer 2: fine fiber / paper-tooth lines — perpendicular to main stroke */
+      repeating-linear-gradient(
+        calc(38deg + var(--hw-ink-angle, 0deg)),
+        transparent                              0%,
+        transparent                              62%,
+        hsla(222, 22%, 22%, 0.13)               64%,
+        transparent                              66%,
+        transparent                             100%
+      ),
+      /* Layer 1: primary stroke shading across the glyph body */
       linear-gradient(
         calc(128deg + var(--hw-ink-angle, 0deg)),
         var(--hw-ink-dark)   0%,
-        var(--hw-ink-base)  38%,
-        var(--hw-ink-light) 66%,
+        var(--hw-ink-base)  35%,
+        var(--hw-ink-light) 62%,
+        var(--hw-ink-base)  80%,
         var(--hw-ink-dark)  100%
       );
-    background-size:     var(--hw-texture-scale) var(--hw-texture-scale);
-    background-position: calc(-1 * var(--hw-noise-x, 0px))
-                         calc(-1 * var(--hw-noise-y, 0px));
+    background-size:
+      var(--hw-fiber-scale)   var(--hw-fiber-scale),
+      var(--hw-texture-scale) var(--hw-texture-scale);
+    background-position:
+      calc(-1 * var(--hw-noise-x, 0px)) calc(-1 * var(--hw-noise-y, 0px)),
+      calc(-1 * var(--hw-noise-x, 0px)) calc(-1 * var(--hw-noise-y, 0px));
     -webkit-background-clip: text;
     background-clip:         text;
     -webkit-text-fill-color: transparent;
   }
 }
-/* Ink bleed / pressure layer: faint duplicate word slightly offset behind
-   each span to simulate graphite catching paper fibres.  Only active when
-   applyHandwrittenVariation() has set the data-word attribute. */
+/* Ink bleed / pressure layer: two faint duplicate words slightly offset behind
+   each span to simulate graphite / ink catching paper fibres.  Deliberately
+   asymmetric: ::before goes lower-right, ::after goes upper-left at smaller
+   opacity — creates an uneven halo that reads as material softness, not
+   a digital shadow.  Only active when applyHandwrittenVariation() has set
+   the data-word attribute. */
 .block-quote .hw-word[data-word]::before,
 .quote .hw-word[data-word]::before {
   content:         attr(data-word);
   position:        absolute;
-  left:            var(--hw-bleed-offset, 0.2px);
-  top:             var(--hw-bleed-offset, 0.2px);
-  opacity:         var(--hw-bleed-opacity, 0.12);
-  filter:          blur(var(--hw-bleed-blur, 0.25px));
+  left:            var(--hw-bleed-offset, 0.3px);
+  top:             var(--hw-bleed-offset, 0.3px);
+  opacity:         var(--hw-bleed-opacity, 0.18);
+  filter:          blur(var(--hw-bleed-blur, 0.55px));
   pointer-events:  none;
   user-select:     none;
   font:            inherit;
   letter-spacing:  inherit;
   white-space:     nowrap;
   /* Explicit fill prevents inheriting transparent text-fill from parent */
-  color:                   var(--hw-ink-dark, hsla(222, 28%, 14%, 0.96));
-  -webkit-text-fill-color: var(--hw-ink-dark, hsla(222, 28%, 14%, 0.96));
+  color:                   var(--hw-ink-dark, hsla(222, 28%, 14%, 0.97));
+  -webkit-text-fill-color: var(--hw-ink-dark, hsla(222, 28%, 14%, 0.97));
+  z-index: -1;
+}
+/* Secondary bleed: upper-left half-opacity layer for asymmetric paper-fibre halo */
+.block-quote .hw-word[data-word]::after,
+.quote .hw-word[data-word]::after {
+  content:         attr(data-word);
+  position:        absolute;
+  left:            calc(-1 * var(--hw-bleed-offset, 0.3px) * 0.6);
+  top:             calc(-1 * var(--hw-bleed-offset, 0.3px) * 0.5);
+  opacity:         calc(var(--hw-bleed-opacity, 0.18) * 0.45);
+  filter:          blur(calc(var(--hw-bleed-blur, 0.55px) * 1.3));
+  pointer-events:  none;
+  user-select:     none;
+  font:            inherit;
+  letter-spacing:  inherit;
+  white-space:     nowrap;
+  color:                   var(--hw-ink-dark, hsla(222, 28%, 14%, 0.97));
+  -webkit-text-fill-color: var(--hw-ink-dark, hsla(222, 28%, 14%, 0.97));
   z-index: -1;
 }
 /* Remove conflicting text-shadow once handwriting variation is active */
@@ -881,7 +938,13 @@ header h1 {
 }
 /* Font variant classes — applied per .hw-word by applyHandwrittenVariation().
    Each class switches the word to one of the generated sibling handwriting fonts
-   so repeated letters render from distinct glyph outlines rather than identical ones. */
+   so repeated letters render from distinct glyph outlines rather than identical ones.
+   Variant personality summary (all are Square Peg derivatives):
+     A — near-reference, gentle wobble only
+     B — right-leaning, slightly condensed, moderate roughness
+     C — left-leaning, slightly expanded
+     D — strongest left lean, compressed, heavy wobble
+     E — strong right lean, widest, roughest graphite feel */
 .block-quote .hw-word.hw-font-a,
 .quote .hw-word.hw-font-a { font-family: 'Backcountry Hand A', 'SquarePeg', cursive; }
 .block-quote .hw-word.hw-font-b,
@@ -892,6 +955,23 @@ header h1 {
 .quote .hw-word.hw-font-d { font-family: 'Backcountry Hand D', 'SquarePeg', cursive; }
 .block-quote .hw-word.hw-font-e,
 .quote .hw-word.hw-font-e { font-family: 'Backcountry Hand E', 'SquarePeg', cursive; }
+
+/* Debug mode: very faint variant-coloured outline on each word — off by default.
+   Enable by setting HW_VARIATION_CONFIG.debug = true in app.js.
+   Uses attribute selector so it only activates when debug data attributes are present. */
+.block-quote .hw-word[data-hw-variant],
+.quote .hw-word[data-hw-variant] {
+  outline: 1px solid hsla(220, 80%, 60%, 0.22);
+  outline-offset: 1px;
+}
+.block-quote .hw-word[data-hw-variant="hw-font-b"],
+.quote .hw-word[data-hw-variant="hw-font-b"] { outline-color: hsla(280, 70%, 55%, 0.22); }
+.block-quote .hw-word[data-hw-variant="hw-font-c"],
+.quote .hw-word[data-hw-variant="hw-font-c"] { outline-color: hsla(160, 60%, 40%, 0.22); }
+.block-quote .hw-word[data-hw-variant="hw-font-d"],
+.quote .hw-word[data-hw-variant="hw-font-d"] { outline-color: hsla(30, 80%, 45%, 0.22); }
+.block-quote .hw-word[data-hw-variant="hw-font-e"],
+.quote .hw-word[data-hw-variant="hw-font-e"] { outline-color: hsla(0, 70%, 50%, 0.22); }
 
 /* ── Quote ornament variants ──────────────────────────────────────────────────
    Apply one of these classes (or data-handwriting-ornament) to a .block-quote
