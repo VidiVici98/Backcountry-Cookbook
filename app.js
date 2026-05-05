@@ -986,6 +986,80 @@ function renderContent(data) {
   return result;
 }
 // -----------------------------
+// HANDWRITTEN VARIATION
+// -----------------------------
+// Seeded pseudo-random number generator (mulberry32)
+function _hwSeededRng(seed) {
+  return function () {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// Simple string hash (djb2 variant) for deterministic seeding
+function _hwHashString(str) {
+  let hash = 5381;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash * 33) ^ str.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+// Range constants for the variation effect (module-scope for reuse and clarity)
+const HW_ROTATION_RANGE  = 3.0;   // total degrees span (±1.5 deg per word)
+const HW_SHIFT_RANGE     = 4.0;   // total pixel span   (±2.0 px per word)
+const HW_SPACING_MAX     = 0.04;  // max added letter-spacing (em)
+const HW_SPACING_MIN     = 0.01;  // amount subtracted to allow tighter spacing
+// Knuth multiplicative constant: distributes sequential element indices
+// uniformly across the 32-bit seed space before mixing with the text hash
+const HW_INDEX_MULTIPLIER = 2654435761;
+// Apply subtle handwritten visual variation to .block-quote and .quote elements.
+// Idempotent: elements already processed carry the .handwritten-varied class.
+// Preserves accessible text via aria-label so screen readers use the original text.
+function applyHandwrittenVariation() {
+  document.querySelectorAll('.block-quote, .quote').forEach(function (el, elIdx) {
+    if (el.classList.contains('handwritten-varied')) return;
+    const originalText = el.textContent.trim();
+    if (!originalText) return;
+    // Derive a stable, content-based seed
+    const seed = (_hwHashString(originalText) + elIdx * HW_INDEX_MULTIPLIER) >>> 0;
+    const rng = _hwSeededRng(seed);
+    // Store original text for accessibility and debugging
+    el.setAttribute('aria-label', originalText);
+    el.setAttribute('data-original-text', originalText);
+    // Build the visual container; hidden from assistive tech since aria-label covers it
+    const visual = document.createElement('span');
+    visual.className = 'hw-visual';
+    visual.setAttribute('aria-hidden', 'true');
+    // Split on whitespace runs, preserving them as real text nodes so CSS handles
+    // line-wrapping naturally (words break at spaces, not mid-span)
+    originalText.split(/(\s+)/).forEach(function (token) {
+      if (/^\s+$/.test(token)) {
+        visual.appendChild(document.createTextNode(token));
+      } else if (token.length > 0) {
+        // Center range around 0: [0,1) → [-0.5, 0.5) → [-range/2, range/2)
+        const rotation = (rng() - 0.5) * HW_ROTATION_RANGE;
+        const shift    = (rng() - 0.5) * HW_SHIFT_RANGE;
+        // Shift range to allow tighter spacing: [0, max) → [-min, max-min)
+        const spacing  = (rng() * HW_SPACING_MAX) - HW_SPACING_MIN;
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'hw-word';
+        wordSpan.textContent = token;
+        // Set variation as CSS custom properties; the actual transforms are
+        // declared in styles.css, keeping styling logic out of JavaScript
+        wordSpan.style.setProperty('--hw-rotation', rotation.toFixed(3) + 'deg');
+        wordSpan.style.setProperty('--hw-shift', shift.toFixed(2) + 'px');
+        wordSpan.style.setProperty('--hw-spacing', spacing.toFixed(4) + 'em');
+        visual.appendChild(wordSpan);
+      }
+    });
+    // Replace element content with the decorated visual wrapper
+    el.replaceChildren(visual);
+    el.classList.add('handwritten-varied');
+  });
+}
+// -----------------------------
 // MAIN ENGINE
 // -----------------------------
 // Helper: count pages in rendered element
@@ -1245,6 +1319,8 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     const headerH = Math.max(Math.round(bodyH * 0.3004), 38);
     card.style.setProperty('--vc-header-height', headerH + 'px');
   });
+  // Step 7: Apply deterministic handwritten visual variation to all quote elements
+  applyHandwrittenVariation();
   setRenderStatus('ready');
 }
 // Build dynamic table of contents with proper pagination
