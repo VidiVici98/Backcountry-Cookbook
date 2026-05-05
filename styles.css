@@ -827,7 +827,9 @@ header h1 {
   color: hsla(222, 25%, 30%, 0.55);
 }
 /* Ink / graphite texture: gradient anchored per word so it reads as a
-   continuous ink sheet across the whole quote, not per-word resets. */
+   continuous ink sheet across the whole quote, not per-word resets.
+   --hw-ink-angle is set per-word by the renderer to simulate natural
+   pen-angle variation — each word's stroke direction shifts slightly. */
 @supports (-webkit-background-clip: text) {
   .block-quote .hw-word,
   .quote .hw-word {
@@ -837,7 +839,7 @@ header h1 {
     --hw-texture-scale: 220px;
     background-image:
       linear-gradient(
-        128deg,
+        calc(128deg + var(--hw-ink-angle, 0deg)),
         var(--hw-ink-dark)   0%,
         var(--hw-ink-base)  38%,
         var(--hw-ink-light) 66%,
@@ -890,6 +892,117 @@ header h1 {
 .quote .hw-word.hw-font-d { font-family: 'Backcountry Hand D', 'SquarePeg', cursive; }
 .block-quote .hw-word.hw-font-e,
 .quote .hw-word.hw-font-e { font-family: 'Backcountry Hand E', 'SquarePeg', cursive; }
+
+/* ── Quote ornament variants ──────────────────────────────────────────────────
+   Apply one of these classes (or data-handwriting-ornament) to a .block-quote
+   or .quote element to change the ornament treatment.  The default behaviour
+   (no modifier class) keeps the existing left-border bar.
+
+   .quote-ornament-none      — remove all ornament
+   .quote-ornament-underline — faint pencil line beneath the quote
+   .quote-ornament-brace     — tapered/faded field-note side brace
+   .quote-ornament-marks     — small open-quote mark in SquarePeg
+   .quote-ornament-scuff     — subtle radial paper-scuff behind the quote
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* Remove ornament entirely */
+.block-quote.quote-ornament-none,
+.quote.quote-ornament-none {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* Faint pencil underline fading in from the left */
+.block-quote.quote-ornament-underline,
+.quote.quote-ornament-underline {
+  border-left: none;
+  padding-left: 0;
+}
+.block-quote.quote-ornament-underline::after,
+.quote.quote-ornament-underline::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 0.45em;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsla(35, 40%, 20%, 0.20) 12%,
+    hsla(35, 40%, 20%, 0.35) 48%,
+    hsla(35, 40%, 20%, 0.22) 86%,
+    transparent 100%
+  );
+  border-radius: 1px;
+}
+
+/* Tapered field-note side brace that fades at both ends */
+.block-quote.quote-ornament-brace,
+.quote.quote-ornament-brace {
+  border-left: none;
+  padding-left: 1.1rem;
+  position: relative;
+}
+.block-quote.quote-ornament-brace::before,
+.quote.quote-ornament-brace::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top:    0.10em;
+  bottom: 0.10em;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    transparent               0%,
+    hsla(35, 40%, 22%, 0.28) 10%,
+    hsla(35, 40%, 22%, 0.44) 38%,
+    hsla(35, 40%, 22%, 0.40) 66%,
+    hsla(35, 40%, 22%, 0.22) 90%,
+    transparent              100%
+  );
+  border-radius: 1.5px;
+}
+
+/* Small open-quote glyph rendered in SquarePeg before the text */
+.block-quote.quote-ornament-marks,
+.quote.quote-ornament-marks {
+  border-left: none;
+  padding-left: 0;
+}
+.block-quote.quote-ornament-marks::before,
+.quote.quote-ornament-marks::before {
+  content: '\201C';
+  display: inline-block;
+  font-family: 'SquarePeg', cursive;
+  font-size: 1.6em;
+  line-height: 0;
+  vertical-align: -0.45em;
+  color: hsla(35, 40%, 28%, 0.32);
+  margin-right: 0.05em;
+  speak: never;
+  user-select: none;
+}
+
+/* Faint radial smudge / paper-scuff behind the quote block */
+.block-quote.quote-ornament-scuff,
+.quote.quote-ornament-scuff {
+  border-left: none;
+  padding-left: 0;
+  position: relative;
+}
+.block-quote.quote-ornament-scuff::before,
+.quote.quote-ornament-scuff::before {
+  content: '';
+  position: absolute;
+  inset: -6px -10px -6px -10px;
+  background: radial-gradient(
+    ellipse at 32% 55%,
+    hsla(35, 28%, 48%, 0.08) 0%,
+    transparent 68%
+  );
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: -1;
+}
 .block-list {
   list-style-type: disc;
   padding-left: 60px;
