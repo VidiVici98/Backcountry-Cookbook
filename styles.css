@@ -782,14 +782,74 @@ header h1 {
 .quote .hw-visual {
   display: inline;
 }
+/* Base word transform — CSS custom properties injected by applyHandwrittenVariation() */
 .block-quote .hw-word,
 .quote .hw-word {
   display: inline-block;
   vertical-align: baseline;
   white-space: nowrap;
   transform-origin: center bottom;
-  transform: rotate(var(--hw-rotation, 0deg)) translateY(var(--hw-shift, 0px));
+  position: relative;
+  transform:
+    rotate(var(--hw-rotation, 0deg))
+    translateX(var(--hw-shift-x, 0px))
+    translateY(var(--hw-shift-y, 0px))
+    scale(var(--hw-scale, 1));
   letter-spacing: var(--hw-spacing, 0em);
+  /* Fallback fill color (matches base .block-quote/.quote rule) for browsers
+     where background-clip: text is unavailable */
+  color: hsla(222, 25%, 30%, 0.55);
+}
+/* Ink / graphite texture: gradient anchored per word so it reads as a
+   continuous ink sheet across the whole quote, not per-word resets. */
+@supports (-webkit-background-clip: text) {
+  .block-quote .hw-word,
+  .quote .hw-word {
+    --hw-ink-base:      hsla(222, 25%, 26%, 0.90);
+    --hw-ink-dark:      hsla(222, 28%, 14%, 0.96);
+    --hw-ink-light:     hsla(218, 18%, 38%, 0.80);
+    --hw-texture-scale: 220px;
+    background-image:
+      linear-gradient(
+        128deg,
+        var(--hw-ink-dark)   0%,
+        var(--hw-ink-base)  38%,
+        var(--hw-ink-light) 66%,
+        var(--hw-ink-dark)  100%
+      );
+    background-size:     var(--hw-texture-scale) var(--hw-texture-scale);
+    background-position: calc(-1 * var(--hw-noise-x, 0px))
+                         calc(-1 * var(--hw-noise-y, 0px));
+    -webkit-background-clip: text;
+    background-clip:         text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+/* Ink bleed / pressure layer: faint duplicate word slightly offset behind
+   each span to simulate graphite catching paper fibres.  Only active when
+   applyHandwrittenVariation() has set the data-word attribute. */
+.block-quote .hw-word[data-word]::before,
+.quote .hw-word[data-word]::before {
+  content:         attr(data-word);
+  position:        absolute;
+  left:            var(--hw-bleed-offset, 0.2px);
+  top:             var(--hw-bleed-offset, 0.2px);
+  opacity:         var(--hw-bleed-opacity, 0.12);
+  filter:          blur(var(--hw-bleed-blur, 0.25px));
+  pointer-events:  none;
+  user-select:     none;
+  font:            inherit;
+  letter-spacing:  inherit;
+  white-space:     nowrap;
+  /* Explicit fill prevents inheriting transparent text-fill from parent */
+  color:                   var(--hw-ink-dark, hsla(222, 28%, 14%, 0.96));
+  -webkit-text-fill-color: var(--hw-ink-dark, hsla(222, 28%, 14%, 0.96));
+  z-index: -1;
+}
+/* Remove conflicting text-shadow once handwriting variation is active */
+.block-quote.handwritten-varied,
+.quote.handwritten-varied {
+  text-shadow: none;
 }
 .block-list {
   list-style-type: disc;
