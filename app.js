@@ -1011,16 +1011,19 @@ const HW_VARIATION_CONFIG = {
   // Intensity presets: each value controls the strength of one effect component.
   presets: {
     light: {
-      arcStrength:      1.2,   // max px baseline arc influence on y
-      arcTangentFactor: 0.25,  // fraction of arc slope applied as rotation (deg)
-      wordRotation:     0.5,   // max ±deg random rotation per word
-      wordShiftY:       0.6,   // max ±px random y-noise per word
-      wordShiftX:       0.3,   // max ±px random x-noise per word
-      letterSpacing:    0.014, // max ±em letter-spacing variation
-      scaleRange:       0.012, // max ±fraction scale variation
+      arcStrength:      10.0,   // max px baseline arc influence on y
+      arcTangentFactor: 0.95,  // fraction of arc slope applied as rotation (deg)
+      wordRotation:     5.0,   // max ±deg random rotation per word
+      wordShiftY:       3.5,   // max ±px random y-noise per word
+      wordShiftX:       3.0,   // max ±px random x-noise per word
+      letterSpacing:    0.03, // max ±em letter-spacing variation
+      scaleRange:       0.017, // max ±fraction scale variation
       bleedOpacity:     0.10,
       bleedBlur:        '0.20px',
       bleedOffset:      '0.14px',
+      quoteOffsetRange:   90,  // max ±px horizontal offset for whole quote
+      quoteRotationRange: 2.7, // max ±deg rotation for whole quote (centered at -1.5°)
+      lineOffsetRange:    20,  // max ±px line-start horizontal offset per line
     },
     medium: {
       arcStrength:      2.0,
@@ -1033,6 +1036,9 @@ const HW_VARIATION_CONFIG = {
       bleedOpacity:     0.14,
       bleedBlur:        '0.28px',
       bleedOffset:      '0.20px',
+      quoteOffsetRange:   12,
+      quoteRotationRange: 2.0,
+      lineOffsetRange:    10,
     },
     rough: {
       arcStrength:      3.0,
@@ -1045,12 +1051,15 @@ const HW_VARIATION_CONFIG = {
       bleedOpacity:     0.18,
       bleedBlur:        '0.40px',
       bleedOffset:      '0.28px',
+      quoteOffsetRange:   15,
+      quoteRotationRange: 3.0,
+      lineOffsetRange:    16,
     },
   },
   // Default intensity per selector; override per-element with data-handwriting-intensity
-  defaults: { '.block-quote': 'medium', '.quote': 'light' },
+  defaults: { '.block-quote': 'light', '.quote': 'light' },
   textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
-  bleedEnabled:   true,  // faint duplicate layer simulating ink bleed / pressure
+  bleedEnabled:   true,   // faint duplicate layer simulating ink bleed / pressure
   debug:          false, // set true to log processing details to console
 };
 // Knuth multiplicative constant: distributes sequential element indices
@@ -1086,11 +1095,44 @@ function _hwWrapTextNodes(root, wordSpans) {
 // Measure word positions, group into visual lines, then apply the full set of
 // combined arc + per-word CSS custom properties.  RNG calls are consumed in
 // wordSpans (document) order so the sequence is stable regardless of layout.
+//
+// Model hierarchy (outer → inner):
+//   1. Quote-level writer model  — single arc direction, amplitude, peak center,
+//      asymmetry, base slant, and vertical drift; derived once per quote.
+//   2. Line-level variation      — small perturbations within the quote model;
+//      never inverts arc direction; uses a per-line sub-rng.
+//   3. Word position along path  — t normalised against quote container width
+//      so short lines read as part of the same continuous path.
+//   4. Word-level imperfection   — small jitter from main rng (5 calls/word).
+//
+// Collision safety: effective arc amplitude is clamped so no word can shift
+// more than 35% of the smallest line gap, preventing line overlap.
+// Scale variation is disabled in this pass; the scale rng slot is consumed
+// for sequence stability so it can be re-enabled later without drift.
 function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
   if (!wordSpans.length) return;
-  const elRect = el.getBoundingClientRect();
-  const rects  = wordSpans.map(function (s) { return s.getBoundingClientRect(); });
-  // Group words into visual lines by y-centre proximity
+  const elRect     = el.getBoundingClientRect();
+  const quoteWidth = Math.max(elRect.width, 1);
+  const rects      = wordSpans.map(function (s) { return s.getBoundingClientRect(); });
+
+  // ── 1. Quote-level writer model ──────────────────────────────────────────
+  // Uses a separate sub-rng so these draws don't shift the per-word sequence.
+  const qr = _hwSeededRng((elSeed ^ 0x9b2a4c3e) >>> 0);
+  // Arc direction is fixed for every line in this quote — no per-line inversion.
+  // +1 → middle rises above edges (start lower, peak higher, end lower).
+  const quoteArcDir  = qr() > 0.5 ? 1 : +1;
+  const quoteAmpMult = 0.75 + qr() * 0.25;           // amplitude multiplier  [0.75, 1.00]
+  const quoteCenter  = 0.42 + qr() * 0.16;           // peak x-position       [0.42, 0.58]
+  const quoteAsym    = (qr() - 0.5) * 0.28;          // left/right asymmetry  [±0.14]
+  const quoteSlant   = (qr() - 0.5) * preset.wordRotation * 0.25; // base writing tilt
+  const quoteDriftPx = (qr() - 0.5) * 1.2;           // vertical drift/line   [±0.6 px]
+  // Whole-quote horizontal offset and rotation — applied directly to element
+  const quoteOffsetX  = (qr() - 0.5) * 2 * preset.quoteOffsetRange;
+  const quoteRotation = (qr() - 0.5) * 2 * preset.quoteRotationRange - 1.5;
+  el.style.setProperty('--hw-quote-offset-x', quoteOffsetX.toFixed(2) + 'px');
+  el.style.setProperty('--hw-quote-rotation', quoteRotation.toFixed(3) + 'deg');
+
+  // ── 2a. Group words into visual lines ────────────────────────────────────
   const lineGroups = [];
   const wordToLine = []; // parallel to wordSpans
   rects.forEach(function (rect, i) {
@@ -1110,49 +1152,143 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
     matched.words.push({ rect: rect, idx: i });
     wordToLine.push(matched);
   });
-  // Sort each line left→right; compute stable per-line arc parameters
+  // Sort line groups by vertical position; assign stable lineIndex
+  lineGroups.sort(function (a, b) { return a.yCenterRef - b.yCenterRef; });
+  lineGroups.forEach(function (line, li) { line.lineIndex = li; });
+
+  // ── 2b. Collision safety ─────────────────────────────────────────────────
+  // Arc displacement is clamped to ≤35% of the smallest gap between adjacent
+  // line centres so lines cannot visually overlap even with large debug values.
+  let minLineGap = Infinity;
+  for (let g = 1; g < lineGroups.length; g++) {
+    const gap = lineGroups[g].yCenterRef - lineGroups[g - 1].yCenterRef;
+    if (gap > 0 && gap < minLineGap) minLineGap = gap;
+  }
+  const maxSafeArcY = minLineGap === Infinity
+    ? preset.arcStrength
+    : Math.min(preset.arcStrength * quoteAmpMult, minLineGap * 0.35);
+
+  // ── 2c. Per-line model (inherits quote model) ─────────────────────────────
   lineGroups.forEach(function (line, lineIdx) {
     line.words.sort(function (a, b) { return a.rect.left - b.rect.left; });
-    const lineSeed = (elSeed ^ (lineIdx * 0x9e3779b9 + 0x6c62272e)) >>> 0;
-    const lr = _hwSeededRng(lineSeed);
     line.lineLeft  = line.words[0].rect.left;
     line.lineWidth = Math.max(
       line.words[line.words.length - 1].rect.right - line.lineLeft, 1
     );
-    // Arc direction: ±[0.4, 1.0] — gentle and occasionally near-flat
-    line.arcDir   = (lr() > 0.5 ? 1 : -1) * (0.4 + lr() * 0.6);
-    // Subtle overall line tilt: ±0.25 deg
-    line.lineTilt = (lr() - 0.5) * 0.5;
+    const lineSeed = (elSeed ^ (lineIdx * 0x9e3779b9 + 0x6c62272e)) >>> 0;
+    const lr = _hwSeededRng(lineSeed);
+    // Arc direction always inherited — never inverted per line
+    line.arcDir    = quoteArcDir;
+    // Small amplitude variation: ±15% around quote base
+    line.ampMult   = quoteAmpMult * (1 + (lr() - 0.5) * 0.30);
+    // Small peak-center shift: ±8% around quote center, clamped to [0.2, 0.8]
+    line.center    = Math.max(0.2, Math.min(0.8, quoteCenter + (lr() - 0.5) * 0.16));
+    // Small asymmetry variation
+    line.asymmetry = quoteAsym + (lr() - 0.5) * 0.12;
+    // Line tilt: quote base slant + tiny per-line wobble
+    line.lineTilt  = quoteSlant + (lr() - 0.5) * 0.35;
+    // Vertical offset accumulates naturally per line (wrist drift)
+    line.vertOffset  = lineIdx * quoteDriftPx;
+    // Per-line horizontal start offset — breaks typeset alignment
+    line.lineOffsetX = (lr() - 0.5) * 2 * preset.lineOffsetRange;
   });
+
   if (HW_VARIATION_CONFIG.debug) {
-    console.log('[HW] Lines detected:', lineGroups.length);
+    console.log(
+      '[HW] Lines:', lineGroups.length,
+      '| arcDir:', quoteArcDir,
+      '| minGap:', minLineGap === Infinity ? '—' : minLineGap.toFixed(1) + 'px',
+      '| maxSafeArcY:', maxSafeArcY.toFixed(2) + 'px',
+      '| center:', quoteCenter.toFixed(3),
+      '| drift:', quoteDriftPx.toFixed(2) + 'px/line'
+    );
   }
-  // Apply transforms in document order so the rng sequence is always stable
+
+  // ── 3 & 4. Per-word transforms ───────────────────────────────────────────
+  // Always 5 rng() calls per word to keep the sequence stable across refactors.
   wordSpans.forEach(function (span, i) {
     const rect = rects[i];
     const line = wordToLine[i];
-    // 5 rng() calls per word — always consumed in document order
-    const wordRot = (rng() - 0.5) * 2 * preset.wordRotation;
-    const wordY   = (rng() - 0.5) * 2 * preset.wordShiftY;
-    const wordX   = (rng() - 0.5) * 2 * preset.wordShiftX;
-    const spacing = (rng() - 0.5) * 2 * preset.letterSpacing;
-    const scale   = 1 + (rng() - 0.5) * 2 * preset.scaleRange;
-    // Arc: sine curve across the line (0 at edges, peak at centre)
-    const t    = (rect.left + rect.width * 0.5 - line.lineLeft) / line.lineWidth;
-    const arcY = preset.arcStrength * line.arcDir * Math.sin(t * Math.PI);
-    // Arc tangent → slight rotation tracking the curve shape
-    const arcSlope     = preset.arcStrength * line.arcDir * Math.PI * Math.cos(t * Math.PI) / line.lineWidth;
-    const arcTangentDeg = Math.atan(arcSlope) * (180 / Math.PI) * preset.arcTangentFactor;
-    // Precision: 3dp for rotation (smooth deg), 2dp for px, 4dp for em/scale
-    span.style.setProperty('--hw-rotation', (line.lineTilt + arcTangentDeg + wordRot).toFixed(3) + 'deg');
-    span.style.setProperty('--hw-shift-y',  (arcY + wordY).toFixed(2)   + 'px');
-    span.style.setProperty('--hw-shift-x',  wordX.toFixed(2)            + 'px');
-    span.style.setProperty('--hw-spacing',  spacing.toFixed(4)          + 'em');
-    span.style.setProperty('--hw-scale',    scale.toFixed(4));
+    // 7 rng() draws per word: 4 position/rotation + 1 scale slot + 2 shading/texture
+    const wordRot     = (rng() - 0.5) * 2 * preset.wordRotation * 0.4; // imperfection only
+    const wordY       = (rng() - 0.5) * 2 * preset.wordShiftY;
+    const wordX       = (rng() - 0.5) * 2 * preset.wordShiftX;
+    const spacing     = (rng() - 0.5) * 2 * preset.letterSpacing;
+    void rng();                                      // scale slot — consumed for stability
+    const wordOpacity   = 0.62 + rng() * 0.38;       // [0.62, 1.00] wide pressure range
+    const gradientAngle = 128 + (rng() - 0.5) * 80;  // [88°, 168°]  wide stroke direction
+    const pressure      = 0.30 + rng() * 0.70;        // [0.30, 1.00] pencil pressure: 0=light touch
+    const grainPos      = 28  + rng() * 38;            // [28%, 66%]   cross-grain streak position
+
+    // Normalised x-position relative to the full quote container, not the
+    // individual line width — ensures coherent arc across all lines including
+    // short continuation lines.
+    const wordCenterX = rect.left + rect.width * 0.5;
+    const t = Math.max(0, Math.min(1, (wordCenterX - elRect.left) / quoteWidth));
+
+    // Asymmetric sine-peak: rises from 0 at left edge, peaks at line.center,
+    // falls back to 0 at right edge.  arcT ∈ [0, 1].
+    const c = line.center;
+    const arcT = t <= c
+      ? Math.sin((t / c)           * (Math.PI * 0.5))
+      : Math.sin(((1 - t) / (1 - c)) * (Math.PI * 0.5));
+
+    // Effective amplitude: clamped by collision-safety limit
+    const effArc = Math.min(preset.arcStrength * line.ampMult, maxSafeArcY);
+
+    // arcY: negative CSS Y = visually UP.
+    // quoteArcDir +1 → peak goes UP → start/end lower, middle higher.
+    const arcY = -effArc * line.arcDir * arcT + line.vertOffset;
+
+    // Derivative of arcT w.r.t. t (normalised), for tangent-based rotation
+    let dArcT_dt;
+    if (t <= c) {
+      dArcT_dt =  (Math.PI * 0.5) / c         * Math.cos((t / c)           * (Math.PI * 0.5));
+    } else {
+      dArcT_dt = -(Math.PI * 0.5) / (1 - c)   * Math.cos(((1 - t) / (1 - c)) * (Math.PI * 0.5));
+    }
+    // Convert to px/px slope then to degrees; negative because arcY is negated
+    const arcSlope_px   = -effArc * line.arcDir * dArcT_dt / quoteWidth;
+    const arcTangentDeg = Math.atan(arcSlope_px) * (180 / Math.PI) * preset.arcTangentFactor;
+
+    // Rotation: path tangent is the primary signal; word imperfection is noise
+    const finalRot = line.lineTilt + arcTangentDeg + wordRot;
+
+    span.style.setProperty('--hw-rotation',     finalRot.toFixed(3)                    + 'deg');
+    span.style.setProperty('--hw-shift-y',      (arcY + wordY).toFixed(2)              + 'px');
+    span.style.setProperty('--hw-shift-x',      (wordX + line.lineOffsetX).toFixed(2)  + 'px');
+    span.style.setProperty('--hw-spacing',      spacing.toFixed(4)                     + 'em');
+    span.style.setProperty('--hw-scale',        '1.0000'); // scale disabled for this pass
+    span.style.setProperty('--hw-word-opacity', wordOpacity.toFixed(3));
     if (HW_VARIATION_CONFIG.textureEnabled) {
-      // Anchor ink texture so it reads as continuous across the whole quote
+      // Graphite color: pressure 0=light touch (lighter grey), 1=heavy press (deep charcoal)
+      // Lightness ranges: dark [12%,26%], mid [26%,44%], light [48%,62%], grain [38%,50%]
+      const darkL  = Math.round(12 + (1 - pressure) * 14);
+      const midL   = Math.round(26 + (1 - pressure) * 18);
+      const lightL = Math.round(48 + (1 - pressure) * 14);
+      const grainL = Math.round(38 + (1 - pressure) * 12);
+      span.style.setProperty('--hw-ink-dark-c',  'hsla(28, 10%, '  + darkL  + '%, 0.97)');
+      span.style.setProperty('--hw-ink-mid-c',   'hsla(24,  9%, '  + midL   + '%, 0.89)');
+      span.style.setProperty('--hw-ink-light-c', 'hsla(200, 6%, '  + lightL + '%, 0.74)');
+      span.style.setProperty('--hw-ink-grain-c', 'hsla(30, 14%, '  + grainL + '%, 0.60)');
+      span.style.setProperty('--hw-grain-pos',   grainPos.toFixed(1) + '%');
+      span.style.setProperty('--hw-gradient-angle', gradientAngle.toFixed(1) + 'deg');
+      // Main texture: anchored to word position so gradient reads continuous across quote
       span.style.setProperty('--hw-noise-x', (rect.left - elRect.left).toFixed(1) + 'px');
       span.style.setProperty('--hw-noise-y', (rect.top  - elRect.top ).toFixed(1) + 'px');
+      // Cross-grain offset: shifted relative to main so streaks hit different spots
+      span.style.setProperty('--hw-grain-x', ((rect.left - elRect.left) * 0.55 + rect.width  * 0.4).toFixed(1) + 'px');
+      span.style.setProperty('--hw-grain-y', ((rect.top  - elRect.top ) * 0.55 + rect.height * 0.5).toFixed(1) + 'px');
+    }
+    if (HW_VARIATION_CONFIG.debug) {
+      span.dataset.hwLine   = line.lineIndex;
+      span.dataset.hwT      = t.toFixed(3);
+      span.dataset.hwArcT   = arcT.toFixed(3);
+      span.dataset.hwArcY   = arcY.toFixed(2);
+      span.dataset.hwAmpEff = effArc.toFixed(3);
+      span.dataset.hwShiftX = (wordX + line.lineOffsetX).toFixed(2);
+      span.dataset.hwShiftY = (arcY + wordY).toFixed(2);
+      span.dataset.hwRot    = finalRot.toFixed(3);
     }
   });
 }

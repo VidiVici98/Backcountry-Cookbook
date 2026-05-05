@@ -765,17 +765,21 @@ header h1 {
 .quote {
   margin: 0 90px var(--space-lg) 90px;
   padding-left: 1rem;
-  border-left: 3px solid hsla(35, 40%, 30%, 0.3);
+  padding-right: 1rem;
   font-size: 36px;
   font-style: italic;
   line-height: .75;
-  color: hsla(222, 25%, 30%, .55);
+  color: hsla(28, 10%, 20%, .60);
   text-shadow: 0 1px 1px hsl(180, 25%, 12%, .5),
                1px 2px 3px hsl(180, 25%, 12%, .5);
   max-width: var(--max-prose-width);
   break-inside: avoid;
   page-break-inside: avoid;
   font-family: 'SquarePeg';
+  transform: rotate(var(--hw-quote-rotation, -2deg)) translateX(var(--hw-quote-offset-x, 0px));
+  position: relative;
+  overflow: visible;
+  letter-spacing: -0.05em;
 }
 /* Handwritten variation spans — scoped strictly to quote elements */
 .block-quote .hw-visual,
@@ -786,7 +790,7 @@ header h1 {
 .block-quote .hw-word,
 .quote .hw-word {
   display: inline-block;
-  vertical-align: baseline;
+  vertical-align: top;
   white-space: nowrap;
   transform-origin: center bottom;
   position: relative;
@@ -796,30 +800,41 @@ header h1 {
     translateY(var(--hw-shift-y, 0px))
     scale(var(--hw-scale, 1));
   letter-spacing: var(--hw-spacing, 0em);
-  /* Fallback fill color (matches base .block-quote/.quote rule) for browsers
-     where background-clip: text is unavailable */
-  color: hsla(222, 25%, 30%, 0.55);
+  opacity: var(--hw-word-opacity, 1);
+  /* Fallback fill color for browsers without background-clip: text */
+  color: hsla(28, 10%, 22%, 0.85);
 }
-/* Ink / graphite texture: gradient anchored per word so it reads as a
-   continuous ink sheet across the whole quote, not per-word resets. */
+/* Graphite-on-parchment texture: two-layer gradient clipped to text.
+   Layer 1 — primary deposit: main diagonal stroke shading varying per word.
+   Layer 2 — cross-grain: perpendicular paper-tooth streaks at a smaller scale.
+   All color stops and positions are injected per-word by applyHandwrittenVariation(). */
 @supports (-webkit-background-clip: text) {
   .block-quote .hw-word,
   .quote .hw-word {
-    --hw-ink-base:      hsla(222, 25%, 26%, 0.90);
-    --hw-ink-dark:      hsla(222, 28%, 14%, 0.96);
-    --hw-ink-light:     hsla(218, 18%, 38%, 0.80);
-    --hw-texture-scale: 220px;
+    --hw-texture-scale: 420px;
+    --hw-grain-scale:   180px;
     background-image:
+      /* Primary graphite deposit — stroke direction varies per word */
       linear-gradient(
-        128deg,
-        var(--hw-ink-dark)   0%,
-        var(--hw-ink-base)  38%,
-        var(--hw-ink-light) 66%,
-        var(--hw-ink-dark)  100%
+        var(--hw-gradient-angle, 128deg),
+        var(--hw-ink-dark-c,  hsla(28, 10%, 14%, 0.97))   0%,
+        var(--hw-ink-mid-c,   hsla(24,  9%, 30%, 0.89))  38%,
+        var(--hw-ink-light-c, hsla(200, 6%, 54%, 0.74))  64%,
+        var(--hw-ink-dark-c,  hsla(28, 10%, 14%, 0.97))  100%
+      ),
+      /* Cross-grain: paper tooth catching graphite at a perpendicular angle */
+      linear-gradient(
+        calc(var(--hw-gradient-angle, 128deg) + 85deg),
+        transparent                                          0%,
+        var(--hw-ink-grain-c, hsla(30, 14%, 42%, 0.60))    var(--hw-grain-pos, 48%),
+        transparent                                          100%
       );
-    background-size:     var(--hw-texture-scale) var(--hw-texture-scale);
-    background-position: calc(-1 * var(--hw-noise-x, 0px))
-                         calc(-1 * var(--hw-noise-y, 0px));
+    background-size:
+      var(--hw-texture-scale) var(--hw-texture-scale),
+      var(--hw-grain-scale)   var(--hw-grain-scale);
+    background-position:
+      calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px)),
+      calc(-1 * var(--hw-grain-x, 0px))   calc(-1 * var(--hw-grain-y, 0px));
     -webkit-background-clip: text;
     background-clip:         text;
     -webkit-text-fill-color: transparent;
@@ -842,8 +857,8 @@ header h1 {
   letter-spacing:  inherit;
   white-space:     nowrap;
   /* Explicit fill prevents inheriting transparent text-fill from parent */
-  color:                   var(--hw-ink-dark, hsla(222, 28%, 14%, 0.96));
-  -webkit-text-fill-color: var(--hw-ink-dark, hsla(222, 28%, 14%, 0.96));
+  color:                   var(--hw-ink-dark-c, hsla(28, 10%, 14%, 0.96));
+  -webkit-text-fill-color: var(--hw-ink-dark-c, hsla(28, 10%, 14%, 0.96));
   z-index: -1;
 }
 /* Remove conflicting text-shadow once handwriting variation is active */
