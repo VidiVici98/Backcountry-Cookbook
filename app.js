@@ -523,7 +523,7 @@ container.appendChild(inner);
 function renderQuote(block) {
   const el = document.createElement('blockquote');
   el.className = 'block block-quote';
-  el.textContent = safeString(block.text);
+  setInlineFormattedText(el, block.text);
   return el;
 }
 function renderList(block) {
@@ -1006,57 +1006,194 @@ function _hwHashString(str) {
   }
   return hash;
 }
-// Range constants for the variation effect (module-scope for reuse and clarity)
-const HW_ROTATION_RANGE  = 3.0;   // total degrees span (±1.5 deg per word)
-const HW_SHIFT_RANGE     = 4.0;   // total pixel span   (±2.0 px per word)
-const HW_SPACING_MAX     = 0.04;  // max added letter-spacing (em)
-const HW_SPACING_MIN     = 0.01;  // amount subtracted to allow tighter spacing
+// Configuration for the handwriting simulation — tune these to adjust the effect.
+const HW_VARIATION_CONFIG = {
+  // Intensity presets: each value controls the strength of one effect component.
+  presets: {
+    light: {
+      arcStrength:      1.2,   // max px baseline arc influence on y
+      arcTangentFactor: 0.25,  // fraction of arc slope applied as rotation (deg)
+      wordRotation:     0.5,   // max ±deg random rotation per word
+      wordShiftY:       0.6,   // max ±px random y-noise per word
+      wordShiftX:       0.3,   // max ±px random x-noise per word
+      letterSpacing:    0.014, // max ±em letter-spacing variation
+      scaleRange:       0.012, // max ±fraction scale variation
+      bleedOpacity:     0.10,
+      bleedBlur:        '0.20px',
+      bleedOffset:      '0.14px',
+    },
+    medium: {
+      arcStrength:      2.0,
+      arcTangentFactor: 0.35,
+      wordRotation:     0.8,
+      wordShiftY:       0.8,
+      wordShiftX:       0.4,
+      letterSpacing:    0.020,
+      scaleRange:       0.015,
+      bleedOpacity:     0.14,
+      bleedBlur:        '0.28px',
+      bleedOffset:      '0.20px',
+    },
+    rough: {
+      arcStrength:      3.0,
+      arcTangentFactor: 0.50,
+      wordRotation:     1.2,
+      wordShiftY:       1.2,
+      wordShiftX:       0.6,
+      letterSpacing:    0.025,
+      scaleRange:       0.020,
+      bleedOpacity:     0.18,
+      bleedBlur:        '0.40px',
+      bleedOffset:      '0.28px',
+    },
+  },
+  // Default intensity per selector; override per-element with data-handwriting-intensity
+  defaults: { '.block-quote': 'medium', '.quote': 'light' },
+  textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
+  bleedEnabled:   true,  // faint duplicate layer simulating ink bleed / pressure
+  debug:          false, // set true to log processing details to console
+};
 // Knuth multiplicative constant: distributes sequential element indices
 // uniformly across the 32-bit seed space before mixing with the text hash
 const HW_INDEX_MULTIPLIER = 2654435761;
+// Walk all text nodes inside root and replace each word with a .hw-word span.
+// Space tokens become plain text nodes so CSS handles line-wrapping naturally.
+// Collects created word spans into wordSpans (document order).
+function _hwWrapTextNodes(root, wordSpans) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue && node.nodeValue.trim()) textNodes.push(node);
+  }
+  textNodes.forEach(function (textNode) {
+    const frag = document.createDocumentFragment();
+    textNode.nodeValue.split(/(\s+)/).forEach(function (token) {
+      if (/^\s+$/.test(token)) {
+        frag.appendChild(document.createTextNode(token));
+      } else if (token.length > 0) {
+        const span = document.createElement('span');
+        span.className = 'hw-word';
+        span.textContent = token;
+        if (HW_VARIATION_CONFIG.bleedEnabled) span.dataset.word = token;
+        wordSpans.push(span);
+        frag.appendChild(span);
+      }
+    });
+    textNode.parentNode.replaceChild(frag, textNode);
+  });
+}
+// Measure word positions, group into visual lines, then apply the full set of
+// combined arc + per-word CSS custom properties.  RNG calls are consumed in
+// wordSpans (document) order so the sequence is stable regardless of layout.
+function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
+  if (!wordSpans.length) return;
+  const elRect = el.getBoundingClientRect();
+  const rects  = wordSpans.map(function (s) { return s.getBoundingClientRect(); });
+  // Group words into visual lines by y-centre proximity
+  const lineGroups = [];
+  const wordToLine = []; // parallel to wordSpans
+  rects.forEach(function (rect, i) {
+    const yc = rect.top + rect.height * 0.5;
+    let matched = null;
+    for (let g = 0; g < lineGroups.length; g++) {
+      if (Math.abs(lineGroups[g].yCenterRef - yc) < rect.height * 0.6) {
+        matched = lineGroups[g]; break;
+      }
+    }
+    if (!matched) {
+      matched = { yCenterRef: yc, words: [] };
+      lineGroups.push(matched);
+    }
+    matched.words.push({ rect: rect, idx: i });
+    wordToLine.push(matched);
+  });
+  // Sort each line left→right; compute stable per-line arc parameters
+  lineGroups.forEach(function (line, lineIdx) {
+    line.words.sort(function (a, b) { return a.rect.left - b.rect.left; });
+    const lineSeed = (elSeed ^ (lineIdx * 0x9e3779b9 + 0x6c62272e)) >>> 0;
+    const lr = _hwSeededRng(lineSeed);
+    line.lineLeft  = line.words[0].rect.left;
+    line.lineWidth = Math.max(
+      line.words[line.words.length - 1].rect.right - line.lineLeft, 1
+    );
+    // Arc direction: ±[0.4, 1.0] — gentle and occasionally near-flat
+    line.arcDir   = (lr() > 0.5 ? 1 : -1) * (0.4 + lr() * 0.6);
+    // Subtle overall line tilt: ±0.25 deg
+    line.lineTilt = (lr() - 0.5) * 0.5;
+  });
+  if (HW_VARIATION_CONFIG.debug) {
+    console.log('[HW] Lines detected:', lineGroups.length);
+  }
+  // Apply transforms in document order so the rng sequence is always stable
+  wordSpans.forEach(function (span, i) {
+    const rect = rects[i];
+    const line = wordToLine[i];
+    // 5 rng() calls per word — always consumed in document order
+    const wordRot = (rng() - 0.5) * 2 * preset.wordRotation;
+    const wordY   = (rng() - 0.5) * 2 * preset.wordShiftY;
+    const wordX   = (rng() - 0.5) * 2 * preset.wordShiftX;
+    const spacing = (rng() - 0.5) * 2 * preset.letterSpacing;
+    const scale   = 1 + (rng() - 0.5) * 2 * preset.scaleRange;
+    // Arc: sine curve across the line (0 at edges, peak at centre)
+    const t    = (rect.left + rect.width * 0.5 - line.lineLeft) / line.lineWidth;
+    const arcY = preset.arcStrength * line.arcDir * Math.sin(t * Math.PI);
+    // Arc tangent → slight rotation tracking the curve shape
+    const arcSlope     = preset.arcStrength * line.arcDir * Math.PI * Math.cos(t * Math.PI) / line.lineWidth;
+    const arcTangentDeg = Math.atan(arcSlope) * (180 / Math.PI) * preset.arcTangentFactor;
+    span.style.setProperty('--hw-rotation', (line.lineTilt + arcTangentDeg + wordRot).toFixed(3) + 'deg');
+    span.style.setProperty('--hw-shift-y',  (arcY + wordY).toFixed(2)   + 'px');
+    span.style.setProperty('--hw-shift-x',  wordX.toFixed(2)            + 'px');
+    span.style.setProperty('--hw-spacing',  spacing.toFixed(4)          + 'em');
+    span.style.setProperty('--hw-scale',    scale.toFixed(4));
+    if (HW_VARIATION_CONFIG.textureEnabled) {
+      // Anchor ink texture so it reads as continuous across the whole quote
+      span.style.setProperty('--hw-noise-x', (rect.left - elRect.left).toFixed(1) + 'px');
+      span.style.setProperty('--hw-noise-y', (rect.top  - elRect.top ).toFixed(1) + 'px');
+    }
+  });
+}
 // Apply subtle handwritten visual variation to .block-quote and .quote elements.
 // Idempotent: elements already processed carry the .handwritten-varied class.
 // Preserves accessible text via aria-label so screen readers use the original text.
+// Preserves inline emphasis (em/strong) by cloning children and walking text nodes.
 function applyHandwrittenVariation() {
   document.querySelectorAll('.block-quote, .quote').forEach(function (el, elIdx) {
     if (el.classList.contains('handwritten-varied')) return;
+    // Per-element opt-out: data-handwriting="off" or .no-handwriting-variation
+    if (el.dataset.handwriting === 'off' || el.classList.contains('no-handwriting-variation')) return;
     const originalText = el.textContent.trim();
     if (!originalText) return;
-    // Derive a stable, content-based seed
-    const seed = (_hwHashString(originalText) + elIdx * HW_INDEX_MULTIPLIER) >>> 0;
-    const rng = _hwSeededRng(seed);
-    // Store original text for accessibility and debugging
-    el.setAttribute('aria-label', originalText);
+    // Resolve intensity preset; data-handwriting-intensity overrides selector default
+    const intensityKey = el.dataset.handwritingIntensity ||
+      (el.classList.contains('block-quote') ? HW_VARIATION_CONFIG.defaults['.block-quote']
+                                            : HW_VARIATION_CONFIG.defaults['.quote']);
+    const preset = HW_VARIATION_CONFIG.presets[intensityKey] || HW_VARIATION_CONFIG.presets.medium;
+    // Derive stable, content-based seed
+    const elSeed = (_hwHashString(originalText) + elIdx * HW_INDEX_MULTIPLIER) >>> 0;
+    const rng    = _hwSeededRng(elSeed);
+    // Preserve original text for accessibility and debugging
+    el.setAttribute('aria-label',         originalText);
     el.setAttribute('data-original-text', originalText);
-    // Build the visual container; hidden from assistive tech since aria-label covers it
+    // Build the visual wrapper; hidden from assistive tech since aria-label covers it
     const visual = document.createElement('span');
     visual.className = 'hw-visual';
     visual.setAttribute('aria-hidden', 'true');
-    // Split on whitespace runs, preserving them as real text nodes so CSS handles
-    // line-wrapping naturally (words break at spaces, not mid-span)
-    originalText.split(/(\s+)/).forEach(function (token) {
-      if (/^\s+$/.test(token)) {
-        visual.appendChild(document.createTextNode(token));
-      } else if (token.length > 0) {
-        // Center range around 0: [0,1) → [-0.5, 0.5) → [-range/2, range/2)
-        const rotation = (rng() - 0.5) * HW_ROTATION_RANGE;
-        const shift    = (rng() - 0.5) * HW_SHIFT_RANGE;
-        // Shift range to allow tighter spacing: [0, max) → [-min, max-min)
-        const spacing  = (rng() * HW_SPACING_MAX) - HW_SPACING_MIN;
-        const wordSpan = document.createElement('span');
-        wordSpan.className = 'hw-word';
-        wordSpan.textContent = token;
-        // Set variation as CSS custom properties; the actual transforms are
-        // declared in styles.css, keeping styling logic out of JavaScript
-        wordSpan.style.setProperty('--hw-rotation', rotation.toFixed(3) + 'deg');
-        wordSpan.style.setProperty('--hw-shift', shift.toFixed(2) + 'px');
-        wordSpan.style.setProperty('--hw-spacing', spacing.toFixed(4) + 'em');
-        visual.appendChild(wordSpan);
-      }
+    // Clone existing children into visual — preserves inline em/strong markup
+    Array.from(el.childNodes).forEach(function (n) {
+      visual.appendChild(n.cloneNode(true));
     });
-    // Replace element content with the decorated visual wrapper
+    // Wrap individual words in .hw-word spans while keeping markup structure intact
+    const wordSpans = [];
+    _hwWrapTextNodes(visual, wordSpans);
     el.replaceChildren(visual);
     el.classList.add('handwritten-varied');
+    // Measure layout and apply combined arc + per-word transforms
+    _hwApplyTransforms(el, wordSpans, rng, preset, elSeed);
+    if (HW_VARIATION_CONFIG.debug) {
+      console.log('[HW] Processed quote #' + elIdx + ' (' + intensityKey + '): "' +
+        originalText.slice(0, 50) + (originalText.length > 50 ? '\u2026' : '') + '"');
+    }
   });
 }
 // -----------------------------
