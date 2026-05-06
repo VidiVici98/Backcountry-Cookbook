@@ -11,114 +11,114 @@
       "One-Pot"
     ]
   },
- "meta": {
-  "calories": 900,
-  "packedWeight": "6–8 oz",
-  "cookingTime": "~20–30 min"
-},
-"content": {
-  "left": {
-    "cookingImplements": [
-      "Medium Pot or Bowl",
-      "Frying Pan",
-      "Spatula or utensil"
-    ],
-    "ingredients": [
-      {
-        "quantity": 3,
-        "unit": "ounces",
-        "item": "Pancake Mix"
-      },
-      {
-        "quantity": 1,
-        "unit": "packet",
-        "item": "Carnation Essentials"
-      },
-      {
-        "quantity": 6,
-        "unit": "ounces",
-        "item": "Water"
-      }
-    ]
+  "meta": {
+    "calories": 900,
+    "packedWeight": "6–8 oz",
+    "cookingTime": "~20–30 min"
   },
-  "right": {
-    "steps": [
-      "Mix pancake mix, drink mix, and water until smooth batter forms.",
-      "Heat lightly oiled pan over moderate heat.",
-      "Pour batter into small rounds and cook until **bubbles form and edges set.**",
-      "Flip and cook until browned and cooked through."
-    ],
-    "note": "**Keep heat moderate**—too hot will burn the outside before the inside cooks. **Smaller pancakes cook more evenly** and are easier to manage."
-  }
-},
-"quote": "Simple batter, steady heat—pancakes don’t need much to come together on the trail.",
-"variation": {
-  "title": "Johnny Cakes",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "substitute",
-        "item": "Pancake Mix -> Corn Flour Mix"
-      }
-    ],
-    "steps": [
-      "Prepare batter slightly thicker than standard pancake mix.",
-      "Cook in smaller portions over moderate heat.",
-      "Allow a bit more time per side to develop structure and slight crisping."
-    ]
-  },
-  "note": "Johnny cakes are denser and benefit from **slower cooking** to avoid a **raw center.**"
-},
- "continuation": {
-  "tips": [
-    {
-      "type": "section",
-      "heading": "Batter Consistency Control",
-      "content": "The most important variable in pancakes is the **batter consistency itself.** In the field, you don’t have precise measuring tools, so learning to recognize the right consistency is key."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Too thick → uneven cooking, raw centers",
-        "Too thin → spreads too much, difficult to flip",
-        "Ideal batter flows slowly but holds shape"
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Medium Pot or Bowl",
+        "Frying Pan",
+        "Spatula or utensil"
+      ],
+      "ingredients": [
+        {
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Pancake Mix"
+        },
+        {
+          "quantity": 1,
+          "unit": "packet",
+          "item": "Carnation Essentials"
+        },
+        {
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Water"
+        }
       ]
     },
-    {
-      "type": "section",
-      "heading": "Heat Management Without a Stove Dial",
-      "content": "Backcountry stoves often lack precise heat control, making pancakes one of the easiest foods to burn. **Managing heat indirectly** is more reliable than trying to cook over active flame."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Preheat pan, then reduce heat before cooking",
-        "Move pan on and off heat to control temperature",
-        "Cook slower for better results"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Pan Surface & Oil Control",
-      "content": "A proper cooking surface is critical. Thin cookware heats unevenly and increases the chance of burning or sticking."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Light oil coating prevents sticking",
-        "Too much oil leads to fried, uneven texture",
-        "Wipe excess oil instead of pouring more",
-        "Hot spots are common—rotate pan if needed"
-      ]
-    },
-    {
-      "type": "callout",
-      "variant": "tip",
-      "text": "**Wait for bubbles to form and edges to set.** Flip once—**avoid repeated flipping.** Pressing pancakes reduces fluffiness"
+    "right": {
+      "steps": [
+        "Mix pancake mix, drink mix, and water until smooth batter forms.",
+        "Heat lightly oiled pan over moderate heat.",
+        "Pour batter into small rounds and cook until **bubbles form and edges set.**",
+        "Flip and cook until browned and cooked through."
+      ],
+      "note": "**Keep heat moderate**—too hot will burn the outside before the inside cooks. **Smaller pancakes cook more evenly** and are easier to manage."
     }
-  ]
-}
+  },
+  "quote": "Simple batter, steady heat—pancakes don’t need much to come together on the trail.",
+  "variation": {
+    "title": "Johnny Cakes",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Pancake Mix -> Corn Flour Mix"
+        }
+      ],
+      "steps": [
+        "Prepare batter slightly thicker than standard pancake mix.",
+        "Cook in smaller portions over moderate heat.",
+        "Allow a bit more time per side to develop structure and slight crisping."
+      ]
+    },
+    "note": "Johnny cakes are denser and benefit from **slower cooking** to avoid a **raw center.**"
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "section",
+        "heading": "Batter Consistency Control",
+        "content": "The most important variable in pancakes is the **batter consistency itself.** In the field, you don’t have precise measuring tools, so learning to recognize the right consistency is key."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Too thick → uneven cooking, raw centers",
+          "Too thin → spreads too much, difficult to flip",
+          "Ideal batter flows slowly but holds shape"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Management Without a Stove Dial",
+        "content": "Backcountry stoves often lack precise heat control, making pancakes one of the easiest foods to burn. **Managing heat indirectly** is more reliable than trying to cook over active flame."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Preheat pan, then reduce heat before cooking",
+          "Move pan on and off heat to control temperature",
+          "Cook slower for better results"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Pan Surface & Oil Control",
+        "content": "A proper cooking surface is critical. Thin cookware heats unevenly and increases the chance of burning or sticking."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Light oil coating prevents sticking",
+          "Too much oil leads to fried, uneven texture",
+          "Wipe excess oil instead of pouring more",
+          "Hot spots are common—rotate pan if needed"
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "**Wait for bubbles to form and edges to set.** Flip once—**avoid repeated flipping.** Pressing pancakes reduces fluffiness"
+      }
+    ]
+  }
 }

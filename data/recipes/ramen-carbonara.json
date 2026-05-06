@@ -11,107 +11,142 @@
     ]
   },
   "meta": {
-  "calories": 950,
-  "packedWeight": "5–7 oz",
-  "cookingTime": "~10–15 min"
-},
-"content": {
-  "left": {
-    "cookingImplements": [
-      "Medium Pot"
-    ],
-    "ingredients": [
-      {
-        "quantity": 1,
-        "unit": "package",
-        "item": "Instant Ramen"
-      },
-      {
-        "quantity": 1,
-        "unit": "ounce",
-        "item": "Bacon Bits"
-      },
-      {
-        "quantity": 6,
-        "unit": "ounces",
-        "item": "Water"
-      }
-    ]
+    "calories": 950,
+    "packedWeight": "5–7 oz",
+    "cookingTime": "~10–15 min"
   },
-  "right": {
-    "steps": [
-      "Bring water to a **boil** and cook ramen noodles until **just tender.**",
-      "**Reduce heat or remove from heat**, leaving a small amount of liquid.",
-      "Stir in seasoning packet and bacon bits.",
-      "**Let sit briefly** to thicken into a lightly coated, creamy-style finish."
-    ],
-    "note": "**Avoid high heat** after adding seasoning to prevent drying out. **Leaving a little water** creates a better coating."
-  }
-},
-"quote": "A small tweak turns basic ramen into something that actually feels like a meal.",
-"variation": {
-  "title": "Creamy Ramen Carbonara",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "add",
-        "item": "powdered milk or cream mix",
-        "quantity": 2,
-        "unit": "tablespoons"
-      }
-    ],
-    "steps": [
-      "Stir milk powder into the noodles after cooking with a small splash of water.",
-      "Mix until a thicker, creamier sauce forms before serving."
-    ]
-  },
-  "note": "Creates a richer, more traditional *carbonara-style* texture without fresh ingredients."
-},
-  "continuation": {
-    "tips": [
-    {
-      "type": "section",
-      "heading": "Emulsions (Why It Works)",
-      "content": ""
-    },
-    {
-      "type": "paragraph",
-      "text": "You’re combining fat (cheese/oil), water (ramen water), and egg into a single coating. **Starchy noodle water is what holds it together—plain water won’t.**"
-    },
-    {
-      "type": "table",
-      "headers": ["Problem", "Cause", "Fix"],
-      "rows": [
-        ["Scrambled egg", "Too hot", "Remove from heat sooner"],
-        ["Greasy", "No starch water", "Add 15 ml (1 tbsp) + stir"],
-        ["Clumpy", "Too dry", "Add 15 ml water + stir"],
-        ["Too thin", "Too much water", "Let sit 1–2 min"]
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Medium Pot"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Instant Ramen"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "Bacon Bits"
+        },
+        {
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Water"
+        }
       ]
     },
-    {
-      "type": "section",
-      "heading": "Residual Heat Cooking",
-      "content": ""
-    },
-    {
-      "type": "paragraph",
-      "text": "**Finish the dish off the flame.** The noodles and pot hold enough heat to thicken the sauce without scrambling it. **Too much heat ruins it; too little won’t set it.**"
-    },
-    {
-      "type": "table",
-      "headers": ["When You Add Sauce", "Result"],
-      "rows": [
-        ["On flame", "Scrambled egg, grainy"],
-        ["Immediately off heat", "Risky but workable"],
-        ["30–60 sec off heat", "Best result"],
-        ["Too long off heat", "Thin, weak sauce"]
-      ]
-    },
-    {
-      "type": "callout",
-      "variant": "tip",
-      "text": "**Kill heat, wait ~30 seconds**, then **stir constantly** while adding sauce."
+    "right": {
+      "steps": [
+        "Bring water to a **boil** and cook ramen noodles until **just tender.**",
+        "**Reduce heat or remove from heat**, leaving a small amount of liquid.",
+        "Stir in seasoning packet and bacon bits.",
+        "**Let sit briefly** to thicken into a lightly coated, creamy-style finish."
+      ],
+      "note": "**Avoid high heat** after adding seasoning to prevent drying out. **Leaving a little water** creates a better coating."
     }
-    ] 
+  },
+  "quote": "A small tweak turns basic ramen into something that actually feels like a meal.",
+  "variation": {
+    "title": "Creamy Ramen Carbonara",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "powdered milk or cream mix",
+          "quantity": 2,
+          "unit": "tablespoons"
+        }
+      ],
+      "steps": [
+        "Stir milk powder into the noodles after cooking with a small splash of water.",
+        "Mix until a thicker, creamier sauce forms before serving."
+      ]
+    },
+    "note": "Creates a richer, more traditional *carbonara-style* texture without fresh ingredients."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "section",
+        "heading": "Emulsions (Why It Works)",
+        "content": ""
+      },
+      {
+        "type": "paragraph",
+        "text": "You’re combining fat (cheese/oil), water (ramen water), and egg into a single coating. **Starchy noodle water is what holds it together—plain water won’t.**"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "Scrambled egg",
+            "Too hot",
+            "Remove from heat sooner"
+          ],
+          [
+            "Greasy",
+            "No starch water",
+            "Add 15 ml (1 tbsp) + stir"
+          ],
+          [
+            "Clumpy",
+            "Too dry",
+            "Add 15 ml water + stir"
+          ],
+          [
+            "Too thin",
+            "Too much water",
+            "Let sit 1–2 min"
+          ]
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Residual Heat Cooking",
+        "content": ""
+      },
+      {
+        "type": "paragraph",
+        "text": "**Finish the dish off the flame.** The noodles and pot hold enough heat to thicken the sauce without scrambling it. **Too much heat ruins it; too little won’t set it.**"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "When You Add Sauce",
+          "Result"
+        ],
+        "rows": [
+          [
+            "On flame",
+            "Scrambled egg, grainy"
+          ],
+          [
+            "Immediately off heat",
+            "Risky but workable"
+          ],
+          [
+            "30–60 sec off heat",
+            "Best result"
+          ],
+          [
+            "Too long off heat",
+            "Thin, weak sauce"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "**Kill heat, wait ~30 seconds**, then **stir constantly** while adding sauce."
+      }
+    ]
   }
 }

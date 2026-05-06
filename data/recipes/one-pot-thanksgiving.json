@@ -86,80 +86,79 @@
     },
     "note": "Cuts carried powder weight and still keeps a savory profile when you want a **lighter packout**."
   },
-"continuation": {
-  "tips": [
-    {
-      "type": "section",
-      "heading": "One-Pot, Multiple Cook Times",
-      "content": "Not everything cooks at the same speed. Adding ingredients in the wrong order leads to overcooked proteins, broken starches, or underhydrated components."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "**Start with ingredients that require the longest cook time**",
-        "Add faster-cooking components later in the process",
-        "**Delay delicate ingredients** to avoid breakdown",
-        "Think in stages instead of one-step cooking"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Preventing a Single-Texture Meal",
-      "content": "When multiple starches cook together, they tend to blend into a uniform, soft texture. Without control, everything turns into the same consistency."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Add starches in stages to preserve variation",
-        "Avoid overmixing once ingredients soften",
-        "Use different starch types for contrast",
-        "Let some components remain slightly firmer"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "One-Pot Failures",
-      "content": "Most problems come from trying to cook everything at once instead of managing each component."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "list",
-          "heading": "Uneven Cooking",
-          "variant": "compact",
-          "items": [
-            "Ingredients added at the same time",
-            "Different cook times ignored",
-            "Fix by staging additions"
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Texture Collapse",
-          "variant": "compact",
-          "items": [
-            "Overmixing or overcooking",
-            "Too many starches softening together",
-            "Reduce stirring and control timing"
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Too Dry or Too Wet",
-          "variant": "compact",
-          "items": [
-            "Incorrect water balance",
-            "Ingredients absorbing unevenly",
-            "Adjust gradually and allow resting"
-          ]
-        }
-      ]
-    }
-  ]
-}
+  "continuation": {
+    "blocks": [
+      {
+        "type": "section",
+        "heading": "One-Pot, Multiple Cook Times",
+        "content": "Not everything cooks at the same speed. Adding ingredients in the wrong order leads to overcooked proteins, broken starches, or underhydrated components."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "**Start with ingredients that require the longest cook time**",
+          "Add faster-cooking components later in the process",
+          "**Delay delicate ingredients** to avoid breakdown",
+          "Think in stages instead of one-step cooking"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Preventing a Single-Texture Meal",
+        "content": "When multiple starches cook together, they tend to blend into a uniform, soft texture. Without control, everything turns into the same consistency."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Add starches in stages to preserve variation",
+          "Avoid overmixing once ingredients soften",
+          "Use different starch types for contrast",
+          "Let some components remain slightly firmer"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "One-Pot Failures",
+        "content": "Most problems come from trying to cook everything at once instead of managing each component."
+      },
+      {
+        "type": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Uneven Cooking",
+            "variant": "compact",
+            "items": [
+              "Ingredients added at the same time",
+              "Different cook times ignored",
+              "Fix by staging additions"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Texture Collapse",
+            "variant": "compact",
+            "items": [
+              "Overmixing or overcooking",
+              "Too many starches softening together",
+              "Reduce stirring and control timing"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Too Dry or Too Wet",
+            "variant": "compact",
+            "items": [
+              "Incorrect water balance",
+              "Ingredients absorbing unevenly",
+              "Adjust gradually and allow resting"
+            ]
+          }
+        ]
+      }
+    ]
   }
-
+}

@@ -85,37 +85,57 @@
     "note": ""
   },
   "continuation": {
-    "tips": [
-  {
-    "type": "section",
-    "heading": "Cooking Eggs Without Burning or Sticking",
-    "content": "Start with **low heat** and preheat the pan with **~1 tbsp oil.** Once eggs are added, **reduce heat or briefly remove the pan** from the flame to prevent burning."
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "If the bottom is cooking too fast, **lift the pan off heat.** Residual heat will continue cooking without burning."
-  },
-  {
-    "type": "section",
-    "heading": "Cheese Types and Melt Behavior",
-    "content": "Cheese affects both texture and structure. Use **moderate amounts (~20–30 g per 2–3 eggs)** and **add after eggs begin to set** so it melts without separating or burning."
-  },
-  {
-    "type": "table",
-    "headers": ["Cheese Type", "Melt Behavior", "Result"],
-    "rows": [
-              ["Hard (cheddar, parmesan)", "Slow melt", "Adds structure, firmer texture"],
-              ["Semi-soft (mozzarella)", "Even melt", "Balanced texture"],
-              ["Soft / processed", "Fast melt", "Creamy, softer result"],
-              ["Large chunks", "Uneven melt", "Cold spots, overcooked eggs"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "**Overcooked eggs become rubbery** and can release water. **Remove from heat slightly early.**"
-  }
+    "blocks": [
+      {
+        "type": "section",
+        "heading": "Cooking Eggs Without Burning or Sticking",
+        "content": "Start with **low heat** and preheat the pan with **~1 tbsp oil.** Once eggs are added, **reduce heat or briefly remove the pan** from the flame to prevent burning."
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "If the bottom is cooking too fast, **lift the pan off heat.** Residual heat will continue cooking without burning."
+      },
+      {
+        "type": "section",
+        "heading": "Cheese Types and Melt Behavior",
+        "content": "Cheese affects both texture and structure. Use **moderate amounts (~20–30 g per 2–3 eggs)** and **add after eggs begin to set** so it melts without separating or burning."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Cheese Type",
+          "Melt Behavior",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Hard (cheddar, parmesan)",
+            "Slow melt",
+            "Adds structure, firmer texture"
+          ],
+          [
+            "Semi-soft (mozzarella)",
+            "Even melt",
+            "Balanced texture"
+          ],
+          [
+            "Soft / processed",
+            "Fast melt",
+            "Creamy, softer result"
+          ],
+          [
+            "Large chunks",
+            "Uneven melt",
+            "Cold spots, overcooked eggs"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "warning",
+        "text": "**Overcooked eggs become rubbery** and can release water. **Remove from heat slightly early.**"
+      }
     ]
   }
 }

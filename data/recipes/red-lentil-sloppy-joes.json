@@ -71,32 +71,32 @@
     }
   },
   "quote": "These plant-based sloppy joes are hearty, affordable, and easy to cook with simple dry ingredients.",
-     "variation": {
-      "title": "Lentil Sloppy Joe Patties",
-      "changes": {
-        "ingredients": [
-          {
-            "action": "add",
-            "item": "instant breadcrumbs or crushed crackers",
-            "quantity": 0.25,
-            "unit": "cup"
-          },
-          {
-            "action": "add",
-            "item": "oil",
-            "quantity": 1,
-            "unit": "tbsp"
-          }
-        ],
-        "steps": [
-          "Cook mixture thicker than normal to reduce moisture.",
-          "Mix in crumbs to bind into a firm consistency.",
-          "Form into patties and cook on foil or pan until lightly crisped on the outside."
-        ]
-      }
-    },
+  "variation": {
+    "title": "Lentil Sloppy Joe Patties",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "instant breadcrumbs or crushed crackers",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "action": "add",
+          "item": "oil",
+          "quantity": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "steps": [
+        "Cook mixture thicker than normal to reduce moisture.",
+        "Mix in crumbs to bind into a firm consistency.",
+        "Form into patties and cook on foil or pan until lightly crisped on the outside."
+      ]
+    }
+  },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "section",
         "heading": "Replacing Meat Texture",
@@ -104,11 +104,27 @@
       },
       {
         "type": "table",
-        "headers": ["Approach", "Result", "Notes"],
+        "headers": [
+          "Approach",
+          "Result",
+          "Notes"
+        ],
         "rows": [
-          ["Higher water + longer cook", "Soft, uniform mash", "Easier but less texture"],
-          ["Lower water + shorter cook", "Thicker, some structure", "Closer to “meaty”"],
-          ["Over-stirring", "Breaks structure", "Leads to mush"]
+          [
+            "Higher water + longer cook",
+            "Soft, uniform mash",
+            "Easier but less texture"
+          ],
+          [
+            "Lower water + shorter cook",
+            "Thicker, some structure",
+            "Closer to “meaty”"
+          ],
+          [
+            "Over-stirring",
+            "Breaks structure",
+            "Leads to mush"
+          ]
         ]
       },
       {
@@ -118,14 +134,38 @@
       },
       {
         "type": "table",
-        "headers": ["Function", "Standard", "Trail Substitutes"],
+        "headers": [
+          "Function",
+          "Standard",
+          "Trail Substitutes"
+        ],
         "rows": [
-              ["Tomato base", "Tomato sauce/paste", "Tomato paste packets, powdered tomato, ketchup"],
-              ["Sweet", "Brown sugar", "Sugar packets, honey, drink mix"],
-              ["Acid", "Vinegar", "Mustard packets, vinegar packets, hot sauce"],
-              ["Salt/umami", "Worcestershire", "Soy sauce, bouillon, ramen seasoning"],
-              ["Fat (optional)", "Oil or meat fat", "Olive oil, butter powder"]
-         ]
+          [
+            "Tomato base",
+            "Tomato sauce/paste",
+            "Tomato paste packets, powdered tomato, ketchup"
+          ],
+          [
+            "Sweet",
+            "Brown sugar",
+            "Sugar packets, honey, drink mix"
+          ],
+          [
+            "Acid",
+            "Vinegar",
+            "Mustard packets, vinegar packets, hot sauce"
+          ],
+          [
+            "Salt/umami",
+            "Worcestershire",
+            "Soy sauce, bouillon, ramen seasoning"
+          ],
+          [
+            "Fat (optional)",
+            "Oil or meat fat",
+            "Olive oil, butter powder"
+          ]
+        ]
       }
     ]
   }

@@ -84,20 +84,36 @@
     "note": "Use this when you want a *milder berry flavor* and lower seed texture for easier drinking."
   },
   "continuation": {
-    "tips": [
-      "Not All Protien Powder Is Created Equally",
-      "Whey Protien - ",
-      "Peanut Butter Powder - ",
-      "Powdered Milk - ",
-      "Fortified Meal Replacement Mixes - "
-    ],
-    "tricks": [
-      "**Two Vanilla Carnation Essentials + Two Instant Espresso Packets + 700ml Cool Water** = Instant Breakfast on the Go."
-    ],
-    "notes": [
-      "While mixes like these are certainly versatile in the kitchen, its also a good idea to keep a few other assorted drink mixes on hand like Liquid IV, Kool-Aid, or coffee. If you ever need to chemically purify drinking water, these drink mixes can help mask the chlorine after-taste.",
-      "**Strenuous activity** will increase your body's demand for protein and adding a **fortified drink mix** can help bridge the gap."
-    ],
-    "troubleshooting": []
+    "blocks": [
+      {
+        "type": "list",
+        "heading": "Tips",
+        "variant": "compact",
+        "items": [
+          "Not All Protein Powder Is Created Equally",
+          "Whey Protein - ",
+          "Peanut Butter Powder - ",
+          "Powdered Milk - ",
+          "Fortified Meal Replacement Mixes - "
+        ]
+      },
+      {
+        "type": "list",
+        "heading": "Tricks",
+        "variant": "compact",
+        "items": [
+          "**Two Vanilla Carnation Essentials + Two Instant Espresso Packets + 700ml Cool Water** = Instant Breakfast on the Go."
+        ]
+      },
+      {
+        "type": "list",
+        "heading": "Field Notes",
+        "variant": "compact",
+        "items": [
+          "While mixes like these are certainly versatile in the kitchen, its also a good idea to keep a few other assorted drink mixes on hand like Liquid IV, Kool-Aid, or coffee. If you ever need to chemically purify drinking water, these drink mixes can help mask the chlorine after-taste.",
+          "**Strenuous activity** will increase your body's demand for protein and adding a **fortified drink mix** can help bridge the gap."
+        ]
+      }
+    ]
   }
 }

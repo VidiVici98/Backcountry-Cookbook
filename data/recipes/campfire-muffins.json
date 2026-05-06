@@ -68,7 +68,7 @@
     "note": "Use this when you want extra calories and *morale* on cold mornings; chips **melt well in the steam-bake setup.**"
   },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "intro",
         "text": "Campfire muffins cooked in an oven bag rely on **contained boiling** rather than direct heat. The dough sets through **sustained hot water and trapped steam**, creating an even cook without burning. Success comes from **sealing, temperature control, and proper dough hydration.**"

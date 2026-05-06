@@ -544,7 +544,7 @@ header h1 {
 
    2. Field-guide / continuation pages: these pages are intentionally dense
       and often contain several `section`-type blocks inside the continuation
-      tips array.  The 90px margin stacks up quickly and pushes content past
+      blocks array.  The 90px margin stacks up quickly and pushes content past
       the 1056px page boundary, clipping items at the bottom.  Suppress it.
    ──────────────────────────────────────────────────────────────────────── */
 .page-content-wrapper > .block-section:first-child .section-heading {

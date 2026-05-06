@@ -77,7 +77,7 @@
     "note": ""
   },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "section",
         "heading": "Ingredient Selection",
@@ -86,9 +86,9 @@
       {
         "type": "list",
         "items": [
-          "Dry base \u2192 structure and bulk (oats, crushed nuts, powders)",
-          "Binder \u2192 cohesion and primary energy delivery (nut butter, honey, fruit paste)",
-          "Add-ins \u2192 fast energy, flavor, and texture (dried fruit, chocolate, seeds)"
+          "Dry base → structure and bulk (oats, crushed nuts, powders)",
+          "Binder → cohesion and primary energy delivery (nut butter, honey, fruit paste)",
+          "Add-ins → fast energy, flavor, and texture (dried fruit, chocolate, seeds)"
         ]
       },
       {
@@ -103,13 +103,11 @@
           "Honey or syrups improve binding and quick energy but increase stickiness and heat sensitivity",
           "Fruit pastes (dates, etc.) create softer texture and natural sweetness, but can become overly dense if overused"
         ]
-      }
-    ],
-    "notes": [
+      },
       {
         "type": "section",
         "heading": "Environmental Sensitivity",
-        "content": "Energy balls are highly sensitive to temperature because their structure depends on fats and sugars, both of which change behavior as conditions shift. In **hot environments**, binders begin to soften\u2014nut butters loosen and can become oily, while honey-based mixes turn sticky or tacky. This often leads to **loss of shape**, messy handling, and ingredients separating under pressure, especially if the mixture was already on the softer side. In **cold conditions**, the opposite happens: fats solidify, causing the balls to harden and become dense or difficult to bite. Mixes intended for heat should **lean slightly drier and more structured**, with fewer melt-prone ingredients and a stronger base to maintain form. For cold conditions, **softer binders and less compression** help keep the texture bite-friendly, even when temperatures drop."
+        "content": "Energy balls are highly sensitive to temperature because their structure depends on fats and sugars, both of which change behavior as conditions shift. In **hot environments**, binders begin to soften—nut butters loosen and can become oily, while honey-based mixes turn sticky or tacky. This often leads to **loss of shape**, messy handling, and ingredients separating under pressure, especially if the mixture was already on the softer side. In **cold conditions**, the opposite happens: fats solidify, causing the balls to harden and become dense or difficult to bite. Mixes intended for heat should **lean slightly drier and more structured**, with fewer melt-prone ingredients and a stronger base to maintain form. For cold conditions, **softer binders and less compression** help keep the texture bite-friendly, even when temperatures drop."
       }
     ]
   }

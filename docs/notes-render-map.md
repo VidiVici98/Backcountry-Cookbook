@@ -61,7 +61,7 @@ Maps each HTML element that JS depends on to its selector and current status.
 | JSON fields read | See recipe schema in `notes-js.md` |
 | CSS classes emitted | `page`, `recipe`, `hero`, `tags-container`, `ip-tag`, `title-wrapper`, `title`, `meta`, `content`, `left`, `right`, `note`, `quote`, `variation-section`, `variation-tape`, `variation-section-title`, `variation-card-body`, `variation-section-body`, `field-guide-link` |
 | CSS classes with rules | All listed above have CSS rules ✓ |
-| Continuation classes emitted | `page-continuation`, `field-guide-page`, `field-guide-inner`, `field-guide-header`, `field-guide-title`, `continuation-section`, `recipe-tips`, `recipe-tricks`, `recipe-troubleshooting`, `recipe-substitutions`, `recipe-notes`, `quick-fix` |
+| Continuation classes emitted | `page-continuation`, `field-guide-page`, `field-guide-inner`, `field-guide-title` (new block path); additionally `continuation-section`, `recipe-tips`, `recipe-tricks`, `recipe-troubleshooting`, `recipe-substitutions`, `recipe-notes`, `quick-fix` (legacy fallback only) |
 | CSS classes with rules | All continuation classes have CSS rules ✓ |
 
 ---

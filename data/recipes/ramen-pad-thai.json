@@ -83,7 +83,7 @@
     "note": "Use this variation for **no-stove lunches** or **strict fuel days**; longer soak time gives full noodle hydration."
   },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "section",
         "heading": "Water Reduction (Pad Thai vs Ramen)",
@@ -91,13 +91,33 @@
       },
       {
         "type": "table",
-        "headers": ["Method", "Water Used", "Result"],
+        "headers": [
+          "Method",
+          "Water Used",
+          "Result"
+        ],
         "rows": [
-              ["Standard ramen", "350–500 ml", "Soupy, broth-based"],
-              ["Reduced water cook", "200–250 ml", "Thicker, sauce-friendly"],
-              ["Cook + drain", "Cook full, drain most", "Best control for sauce dishes"],
-              ["Too much water left", ">250 ml remaining", "Thin, diluted flavor"]
+          [
+            "Standard ramen",
+            "350–500 ml",
+            "Soupy, broth-based"
+          ],
+          [
+            "Reduced water cook",
+            "200–250 ml",
+            "Thicker, sauce-friendly"
+          ],
+          [
+            "Cook + drain",
+            "Cook full, drain most",
+            "Best control for sauce dishes"
+          ],
+          [
+            "Too much water left",
+            ">250 ml remaining",
+            "Thin, diluted flavor"
           ]
+        ]
       },
       {
         "type": "section",
@@ -106,15 +126,43 @@
       },
       {
         "type": "table",
-        "headers": ["Function", "Traditional", "Trail Substitutes"],
+        "headers": [
+          "Function",
+          "Traditional",
+          "Trail Substitutes"
+        ],
         "rows": [
-              ["Sweet", "Palm sugar", "Sugar, honey, drink mix"],
-              ["Sour", "Tamarind", "Lime powder, vinegar packet, citrus drink mix"],
-              ["Salty / umami", "Fish sauce", "Soy sauce packet, ramen seasoning, bouillon"],
-              ["Fat", "Peanut oil", "Peanut butter, oil packet"],
-              ["Protein", "Shrimp / tofu", "Jerky, tuna, powdered eggs"],
-              ["Crunch / texture", "Peanuts", "Crushed nuts, chips"]
+          [
+            "Sweet",
+            "Palm sugar",
+            "Sugar, honey, drink mix"
+          ],
+          [
+            "Sour",
+            "Tamarind",
+            "Lime powder, vinegar packet, citrus drink mix"
+          ],
+          [
+            "Salty / umami",
+            "Fish sauce",
+            "Soy sauce packet, ramen seasoning, bouillon"
+          ],
+          [
+            "Fat",
+            "Peanut oil",
+            "Peanut butter, oil packet"
+          ],
+          [
+            "Protein",
+            "Shrimp / tofu",
+            "Jerky, tuna, powdered eggs"
+          ],
+          [
+            "Crunch / texture",
+            "Peanuts",
+            "Crushed nuts, chips"
           ]
+        ]
       }
     ]
   }

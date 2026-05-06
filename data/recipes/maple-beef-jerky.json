@@ -11,66 +11,66 @@
     ]
   },
   "meta": {
-  "calories": 1100,
-  "packedWeight": "8–10 oz",
-  "cookingTime": "~6–10 hrs"
-},
-"content": {
-  "left": {
-    "cookingImplements": [
-      "Dehydrator",
-      "Food Processor",
-      "Large Mixing Bowl"
-    ],
-    "ingredients": [
-      {
-        "quantity": 2,
-        "unit": "pounds",
-        "item": "Lean Ground Beef"
-      },
-      {
-        "quantity": 0.25,
-        "unit": "cup",
-        "item": "Maple Syrup"
-      },
-      {
-        "quantity": 1,
-        "unit": "tablespoon",
-        "item": "Salt"
-      }
-    ]
+    "calories": 1100,
+    "packedWeight": "8–10 oz",
+    "cookingTime": "~6–10 hrs"
   },
-  "right": {
-    "steps": [
-      "Mix ground beef, maple syrup, and salt thoroughly until evenly combined.",
-      "Process mixture briefly for a smoother, more uniform texture (optional).",
-      "Form into **thin strips** or press flat onto dehydrator trays.",
-      "**Dehydrate at low temperature** until **fully dried and firm**, checking periodically."
-    ],
-    "note": "**Keep strips thin** for even drying. Jerky should be **dry but slightly flexible, not brittle.**"
-  }
-},
-"quote": "Sweet, salty, and built to last—real trail food starts before you leave.",
-"variation": {
-  "title": "Maple Pepper Jerky",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "add",
-        "item": "black pepper",
-        "quantity": 1,
-        "unit": "tablespoon"
-      }
-    ],
-    "steps": [
-      "Add black pepper to the mixture before forming strips.",
-      "Continue as normal through forming and dehydrating."
-    ]
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dehydrator",
+        "Food Processor",
+        "Large Mixing Bowl"
+      ],
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "pounds",
+          "item": "Lean Ground Beef"
+        },
+        {
+          "quantity": 0.25,
+          "unit": "cup",
+          "item": "Maple Syrup"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Salt"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Mix ground beef, maple syrup, and salt thoroughly until evenly combined.",
+        "Process mixture briefly for a smoother, more uniform texture (optional).",
+        "Form into **thin strips** or press flat onto dehydrator trays.",
+        "**Dehydrate at low temperature** until **fully dried and firm**, checking periodically."
+      ],
+      "note": "**Keep strips thin** for even drying. Jerky should be **dry but slightly flexible, not brittle.**"
+    }
   },
-  "note": "Adds a *sharp, contrasting* bite to **balance the sweetness.**"
-},
+  "quote": "Sweet, salty, and built to last—real trail food starts before you leave.",
+  "variation": {
+    "title": "Maple Pepper Jerky",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "black pepper",
+          "quantity": 1,
+          "unit": "tablespoon"
+        }
+      ],
+      "steps": [
+        "Add black pepper to the mixture before forming strips.",
+        "Continue as normal through forming and dehydrating."
+      ]
+    },
+    "note": "Adds a *sharp, contrasting* bite to **balance the sweetness.**"
+  },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "intro",
         "text": "Beef jerky is one of the most reliable trail proteins, but it works best when you treat it as a component—not a standalone food. How you cut it, carry it, and pair it determines whether it’s easy fuel or something you stop wanting to eat."
@@ -82,13 +82,28 @@
       },
       {
         "type": "table",
-        "headers": ["Method", "Time", "Result"],
+        "headers": [
+          "Method",
+          "Time",
+          "Result"
+        ],
         "rows": [
-            ["Added to hot soup", "5–10 min", "Softened, flavorful"],
-            ["Covered with hot water", "10–15 min", "More tender, less chewy"],
-            ["Cold soak", "30–60 min", "Softer but still firm"]
+          [
+            "Added to hot soup",
+            "5–10 min",
+            "Softened, flavorful"
+          ],
+          [
+            "Covered with hot water",
+            "10–15 min",
+            "More tender, less chewy"
+          ],
+          [
+            "Cold soak",
+            "30–60 min",
+            "Softer but still firm"
           ]
-        
+        ]
       },
       {
         "type": "section",
@@ -97,12 +112,28 @@
       },
       {
         "type": "table",
-        "headers": ["Condition", "Shelf Life", "Notes"],
+        "headers": [
+          "Condition",
+          "Shelf Life",
+          "Notes"
+        ],
         "rows": [
-            ["Low fat, well dried", "1–2 weeks (trail)", "Most stable"],
-            ["Moderate fat", "5–7 days", "Monitor smell/texture"],
-            ["High fat or soft", "2–4 days", "Spoils faster, use early"]
+          [
+            "Low fat, well dried",
+            "1–2 weeks (trail)",
+            "Most stable"
+          ],
+          [
+            "Moderate fat",
+            "5–7 days",
+            "Monitor smell/texture"
+          ],
+          [
+            "High fat or soft",
+            "2–4 days",
+            "Spoils faster, use early"
           ]
+        ]
       },
       {
         "type": "callout",

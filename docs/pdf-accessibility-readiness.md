@@ -31,11 +31,7 @@ This table documents the intended accessible rendering for each major JSON field
 | `variation.changes.ingredients[]` | `<ul> > <li>` | Action-prefixed items (Add/Remove/Substitute) |
 | `variation.changes.steps[]` | `<p>` per step | **Not wrapped in `<ol>`** — see § 4 |
 | `variation.note` | `<p class="variation-section-body">` | Plain paragraph |
-| `continuation.tips[]` | `<section> > <h2>Tips</h2> > <ul>` | Section with heading; correct |
-| `continuation.tricks[]` | `<section> > <h2>Tricks</h2> > <ul>` | Section with heading; correct |
-| `continuation.troubleshooting[]` | `<section> > <h2>Troubleshooting</h2> > <ul>` | Items get `.quick-fix` class |
-| `continuation.substitutions[]` | `<section> > <ul>` | Missing heading — see § 4 |
-| `continuation.notes[]` | `<section> > <h2>Field Notes</h2> > <ul>` | Section with heading; correct |
+| `continuation.blocks[]` | Dispatched via `renderBlock()` | Block-based; renders as the appropriate block element for each block type |
 
 ### 1.2 Content Pages (`type: "content"`)
 

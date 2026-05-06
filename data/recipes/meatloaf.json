@@ -56,7 +56,7 @@
     },
     "right": {
       "steps": [
-        "At home, saut\u00e9 chopped bell peppers and onions until tender.",
+        "At home, sauté chopped bell peppers and onions until tender.",
         "Add ground beef and cook until browned, then stir in tomato paste and ketchup.",
         "Spread the mixture on dehydrator trays and **dry 10 to 12 hours until brittle.**",
         "In camp, add water and simmer until the meatloaf mix is fully rehydrated."
@@ -66,34 +66,46 @@
   },
   "quote": "Prepared ahead and dehydrated, this meatloaf meal brings serious comfort to high-mile days.",
   "continuation": {
-    "tips": [
-  {
-    "type": "intro",
-    "text": "Dehydrated meatloaf is only as good as how well you **remove fat, control thickness, and finish drying.** Most failures come from **moisture or fat left behind**, not the recipe itself."
-  },
-  {
-    "type": "section",
-    "heading": "Prep for Dehydration",
-    "content": "Use **lean ground beef (90/10 or leaner)** to reduce spoilage risk. After cooking, **blot the mixture thoroughly** to remove surface fat. For better fat separation, **chill or freeze the cooked mixture for ~30 minutes**, then blot again before dehydrating."
-  },
-  {
-    "type": "section",
-    "heading": "Storage and Shelf Life",
-    "content": ""
-  },
-  {
-    "type": "table",
-    "headers": ["Storage Method", "Shelf Life", "Notes"],
-    "rows": [
-      ["Sealed (no oxygen control)", "1–2 weeks", "Short-term use only"],
-      ["Vacuum sealed / O2 absorber", "2–3 weeks", "More stable"]
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "warning",
-    "text": "**Fat is the limiting factor for shelf life.** Even small amounts left in the meat can reduce storage time significantly."
-  }
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Dehydrated meatloaf is only as good as how well you **remove fat, control thickness, and finish drying.** Most failures come from **moisture or fat left behind**, not the recipe itself."
+      },
+      {
+        "type": "section",
+        "heading": "Prep for Dehydration",
+        "content": "Use **lean ground beef (90/10 or leaner)** to reduce spoilage risk. After cooking, **blot the mixture thoroughly** to remove surface fat. For better fat separation, **chill or freeze the cooked mixture for ~30 minutes**, then blot again before dehydrating."
+      },
+      {
+        "type": "section",
+        "heading": "Storage and Shelf Life",
+        "content": ""
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Storage Method",
+          "Shelf Life",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Sealed (no oxygen control)",
+            "1–2 weeks",
+            "Short-term use only"
+          ],
+          [
+            "Vacuum sealed / O2 absorber",
+            "2–3 weeks",
+            "More stable"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "warning",
+        "text": "**Fat is the limiting factor for shelf life.** Even small amounts left in the meat can reduce storage time significantly."
+      }
     ]
   }
 }

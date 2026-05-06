@@ -64,7 +64,7 @@ The project uses **vanilla JavaScript** with no framework or build tools. All re
 - **Status:** Active but possibly redundant. Adds no behavior beyond `safeString`. **Audit candidate:** could be collapsed into `safeString` or given real sanitization logic.
 
 #### `hasContinuationContent(continuation)`
-- **Purpose:** Returns `true` if a recipe's `continuation` object contains any non-empty lists (tips, tricks, troubleshooting, substitutions, notes).
+- **Purpose:** Returns `true` if a recipe's `continuation` object contains renderable content. Checks for the new `blocks` array first, then falls back to legacy categorized fields (tips, tricks, troubleshooting, substitutions, notes) for backward compatibility.
 - **Inputs:** `continuation` — object from recipe JSON.
 - **Returns:** Boolean.
 - **Touches DOM:** No.
@@ -120,25 +120,22 @@ The project uses **vanilla JavaScript** with no framework or build tools. All re
 ### Section: RENDERERS — Continuation / Field Guide
 
 #### `renderContinuationSubsection(id, icon, title, items, cssClass)`
-- **Purpose:** Creates a continuation sub-section (tips, tricks, troubleshooting, etc.) supporting mixed content: plain strings render as `<ul><li>`, block objects render recursively via `renderBlock()`.
-- **Inputs:** `id` (string), `icon` (string — currently always empty), `title` (string — currently unused in output), `items` (array of strings or block objects), `cssClass` (string).
+- **Purpose:** Creates a continuation sub-section supporting mixed content: plain strings render as `<ul><li>`, block objects render recursively via `renderBlock()`. Used only for legacy (non-block) continuation data.
+- **Inputs:** `id` (string), `icon` (string — always empty), `title` (string), `items` (array of strings or block objects), `cssClass` (string).
 - **Returns:** `<section class="continuation-section {cssClass}">` DOM element.
 - **Touches DOM:** Yes.
 - **Renders blocks:** Yes — recursively calls `renderBlock()` for object items.
-- **Status:** Active. Note: `icon` and `title` parameters are accepted but `icon` is always `''` (see `FIELD_GUIDE_ICONS`) and `title` does not appear in the rendered output — only `id` and `cssClass` are used.
+- **Status:** Active (legacy fallback only). Used when `continuation.blocks` is absent.
 
 #### `renderContinuationPage(data, recipeName)`
-- **Purpose:** Creates a full field guide continuation page for a recipe. Renders tips, tricks, troubleshooting, substitutions, and notes sections.
+- **Purpose:** Creates a full field guide continuation page for a recipe. If `continuation.blocks` is present, renders blocks directly via `renderBlock()`. Falls back to the legacy categorized structure (tips, tricks, troubleshooting, substitutions, notes) for backward compatibility.
 - **Inputs:** `data` — full recipe JSON (`data.continuation`); `recipeName` — string for page title.
 - **Returns:** `<section class="page page-continuation field-guide-page">` DOM element, or `null` if no continuation content.
 - **Touches DOM:** Yes.
-- **Reads JSON:** Yes (`data.continuation.tips`, `.tricks`, `.troubleshooting`, `.substitutions`, `.notes`).
-- **Renders blocks:** Yes — continuation items can be block objects; delegates to `renderContinuationSubsection` → `renderBlock`.
-- **CSS classes emitted:** `page-continuation`, `field-guide-page`, `field-guide-inner`, `field-guide-header`, `field-guide-title`, `continuation-section`, `recipe-tips`, `recipe-tricks`, `recipe-troubleshooting`, `recipe-substitutions`, `recipe-notes`, `quick-fix`
+- **Reads JSON:** Yes — primary: `data.continuation.blocks`; legacy fallback: `.tips`, `.tricks`, `.troubleshooting`, `.substitutions`, `.notes`.
+- **Renders blocks:** Yes — delegates to `renderBlock()` for each block in `continuation.blocks`, or via `renderContinuationSubsection` for legacy structure.
+- **CSS classes emitted:** `page-continuation`, `field-guide-page`, `field-guide-inner`, `field-guide-header`, `field-guide-title` (new path); additionally `continuation-section`, `recipe-tips`, `recipe-tricks`, `recipe-troubleshooting`, `recipe-substitutions`, `recipe-notes`, `quick-fix` (legacy path only)
 - **Status:** Active.
-- **Audit note:** `FIELD_GUIDE_ICONS` constant defines icon strings for all subsection types but all values are empty strings `''`. Icon functionality is vestigial or was never implemented.
-- **Audit note:** A `sections[]` array is built (listing fg-tips, fg-tricks, etc. objects) but is never used in the output. It appears to be leftover from a planned navigation feature.
-- **Audit note:** `substitutions` is not included in the `sections[]` array even though it renders, creating an inconsistency.
 
 ---
 
@@ -400,7 +397,7 @@ All classes produced by the renderer. Classes grouped by component:
 `ip-tag`, `variation-section`, `variation-tape`, `variation-section-title`, `variation-card-body`, `variation-section-body`, `field-guide-link`
 
 ### Continuation / Field Guide
-`field-guide-inner`, `field-guide-header`, `field-guide-title`, `continuation-section`, `recipe-tips`, `recipe-tricks`, `recipe-troubleshooting`, `recipe-substitutions`, `recipe-notes`, `quick-fix`
+`field-guide-inner`, `field-guide-header`, `field-guide-title` (new block path); additionally `continuation-section`, `recipe-tips`, `recipe-tricks`, `recipe-troubleshooting`, `recipe-substitutions`, `recipe-notes`, `quick-fix` (legacy fallback only)
 
 ### Block Types
 `block`, `block-intro`, `block-paragraph`, `block-section`, `section-heading`, `section-content`, `block-callout`, `callout-note`, `callout-tip`, `callout-warning`, `callout-text`, `block-quote`, `block-list-container`, `block-list-heading`, `block-list`, `block-list--spaced`, `block-list--compact`, `block-subsection`, `block-subsection-title`, `block-checklist`, `checklist-item`, `checkbox`, `block-table-wrapper`, `block-table`, `block-grid`, `grid-column`
@@ -496,7 +493,7 @@ All 10 block types have both a renderer and documented usage in JSON content.
   },
   "quote": "",
   "variation": { "title": "", "content": "", "changes": { "ingredients": [], "steps": [] }, "note": "" },
-  "continuation": { "tips": [], "tricks": [], "troubleshooting": [], "substitutions": [], "notes": [] }
+  "continuation": { "blocks": [] }
 }
 ```
 
