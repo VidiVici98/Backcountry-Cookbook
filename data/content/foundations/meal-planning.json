@@ -412,15 +412,24 @@
     ]
   },
   {
-    "type": "image",
-    "src": "assets/images/mail-drop-map.png",
-    "alt": "Trail map with mileage between mail drop towns, town resupply stops, and food days marked",
-    "height": "300px",
-    "align": "center"  
-  },
-  {
-    "type": "quote",
-    "text": "Mail drops are best when they solve a specific resupply problem—not when they replace every town stop by default."
-  }
+    "type": "grid",
+    "columns": 2,
+    "items": [
+        {
+          "type": "image",
+          "src": "assets/images/mail-drop-map.png",
+          "alt": "Trail map with mileage between mail drop towns, town resupply stops, and food days marked",
+          "height": "250px"
+        },
+        {
+          "type": "quote",
+          "text": "Mail drops are best when they solve a specific resupply problem—not when they replace every town stop by default.",
+          "marginLeft": "30px",
+          "marginRight": "0px",
+          "marginTop": "100px"
+
+        }
+      ]
+    }
   ]
 }

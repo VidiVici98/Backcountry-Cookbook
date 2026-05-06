@@ -39,8 +39,12 @@
   font-family: 'SquarePeg';
   src: url(/assets/fonts/Square_Peg/SquarePeg-Regular.ttf) format("truetype");
 }
+@font-face {
+  font-family: 'CormorantGaramond';
+  src: url(/assets/fonts/Cormorant_Garamond/CormorantGaramond-Regular.ttf) format("truetype");
+}
 body {
-  font-family: serif;
+  font-family: CormorantGaramond;
   font-size: var(--step-0);
   line-height: 1.6;
   box-sizing: border-box;

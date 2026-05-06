@@ -1135,7 +1135,19 @@ function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
   // Whole-quote horizontal offset and rotation — applied directly to element
   const quoteOffsetX  = (qr() - 0.5) * 2 * preset.quoteOffsetRange;
   const quoteRotation = (qr() - 0.5) * 2 * preset.quoteRotationRange - 1.5;
-  el.style.setProperty('--hw-quote-offset-x', quoteOffsetX.toFixed(2) + 'px');
+  // Clamp offset so the quote respects a 20px minimum margin from each page edge.
+  // Skip clamping when marginLeft or marginRight are manually set via inline style.
+  let clampedOffsetX = quoteOffsetX;
+  if (!el.style.marginLeft && !el.style.marginRight) {
+    const pageEl   = el.closest('.page');
+    const pageRect = pageEl ? pageEl.getBoundingClientRect() : null;
+    if (pageRect) {
+      const minOffset = (pageRect.left + 20) - elRect.left;
+      const maxOffset = (pageRect.right - 20) - elRect.right;
+      clampedOffsetX = Math.max(minOffset, Math.min(maxOffset, quoteOffsetX));
+    }
+  }
+  el.style.setProperty('--hw-quote-offset-x', clampedOffsetX.toFixed(2) + 'px');
   el.style.setProperty('--hw-quote-rotation', quoteRotation.toFixed(3) + 'deg');
 
   // ── 2a. Group words into visual lines ────────────────────────────────────
