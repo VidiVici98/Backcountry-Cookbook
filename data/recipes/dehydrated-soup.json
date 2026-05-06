@@ -11,67 +11,67 @@
       "One-Pot"
     ]
   },
- "meta": {
-  "calories": 950,
-  "packedWeight": "6–8 oz",
-  "cookingTime": "~15–20 min"
-},
-"content": {
-  "left": {
-    "cookingImplements": [
-      "Dehydrator",
-      "Medium Pot",
-      "Mixing Bowl"
-    ],
-    "ingredients": [
-      {
-        "quantity": 1,
-        "unit": "cup",
-        "item": "cooked shredded chicken (dehydrated)"
-      },
-      {
-        "quantity": 1,
-        "unit": "cup",
-        "item": "mixed dehydrated vegetables"
-      },
-      {
-        "quantity": 2,
-        "unit": "tablespoons",
-        "item": "bouillon powder"
-      }
-    ]
+  "meta": {
+    "calories": 950,
+    "packedWeight": "6–8 oz",
+    "cookingTime": "~15–20 min"
   },
-  "right": {
-    "steps": [
-      "**Dehydrate cooked chicken and vegetables until fully dry.**",
-      "Combine all dry ingredients into a single mix for storage.",
-      "Add water and bring to a boil when ready to cook.",
-      "Simmer until **ingredients are rehydrated** and broth develops."
-    ],
-    "note": "**Let sit covered** after cooking to fully rehydrate. Add extra water for a lighter soup or **cook down** for a thicker consistency."
-  }
-},
-"quote": "Light to carry, easy to build—real food just waiting for water.",
-"variation": {
-  "title": "Hearty Chicken & Rice Soup",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "add",
-        "item": "instant rice",
-        "quantity": 0.5,
-        "unit": "cup"
-      }
-    ],
-    "steps": [
-      "Add rice during cooking and allow it to absorb liquid.",
-      "Let sit covered briefly after cooking to finish rehydration."
-    ]
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dehydrator",
+        "Medium Pot",
+        "Mixing Bowl"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "cooked shredded chicken (dehydrated)"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "mixed dehydrated vegetables"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "bouillon powder"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "**Dehydrate cooked chicken and vegetables until fully dry.**",
+        "Combine all dry ingredients into a single mix for storage.",
+        "Add water and bring to a boil when ready to cook.",
+        "Simmer until **ingredients are rehydrated** and broth develops."
+      ],
+      "note": "**Let sit covered** after cooking to fully rehydrate. Add extra water for a lighter soup or **cook down** for a thicker consistency."
+    }
   },
-  "note": "Adds substance and turns a light soup into a **full meal**."
-},
+  "quote": "Light to carry, easy to build—real food just waiting for water.",
+  "variation": {
+    "title": "Hearty Chicken & Rice Soup",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "instant rice",
+          "quantity": 0.5,
+          "unit": "cup"
+        }
+      ],
+      "steps": [
+        "Add rice during cooking and allow it to absorb liquid.",
+        "Let sit covered briefly after cooking to finish rehydration."
+      ]
+    },
+    "note": "Adds substance and turns a light soup into a **full meal**."
+  },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "section",
         "heading": "Preparing Soup for Dehydration",
@@ -94,40 +94,80 @@
       },
       {
         "type": "table",
-        "headers": ["Ingredient", "Prep Before Drying", "Rehydrated Texture", "Use / Avoid"],
+        "headers": [
+          "Ingredient",
+          "Prep Before Drying",
+          "Rehydrated Texture",
+          "Use / Avoid"
+        ],
         "rows": [
-          ["Carrots", "Diced (5–8 mm)", "Slight bite", "Use for texture"],
-          ["Onions", "Finely chopped", "Fully soft", "Good base flavor"],
-          ["Onions", "Large pieces", "Stringy", "Avoid"],
-          ["Beans", "Fully cooked + mashed", "Smooth", "Best option"],
-          ["Tomatoes", "Blended", "Even consistency", "Ideal"],
-          ["Tomatoes", "Chunks", "Skin separation", "Avoid"],
-          ["Leafy greens", "Finely chopped", "Soft but thin", "Use sparingly"]
+          [
+            "Carrots",
+            "Diced (5–8 mm)",
+            "Slight bite",
+            "Use for texture"
+          ],
+          [
+            "Onions",
+            "Finely chopped",
+            "Fully soft",
+            "Good base flavor"
+          ],
+          [
+            "Onions",
+            "Large pieces",
+            "Stringy",
+            "Avoid"
+          ],
+          [
+            "Beans",
+            "Fully cooked + mashed",
+            "Smooth",
+            "Best option"
+          ],
+          [
+            "Tomatoes",
+            "Blended",
+            "Even consistency",
+            "Ideal"
+          ],
+          [
+            "Tomatoes",
+            "Chunks",
+            "Skin separation",
+            "Avoid"
+          ],
+          [
+            "Leafy greens",
+            "Finely chopped",
+            "Soft but thin",
+            "Use sparingly"
+          ]
         ]
       },
-            {
+      {
         "type": "grid",
         "columns": 2,
         "items": [
-                  {
-                    "type": "list",
-                    "heading": "Powders",
-                    "variant": "compact",
-                    "items": [
-                      "Mixes evenly with water",
-                      "Can clump if not stirred well"
-                    ]
-                  },
-                  {
-                    "type": "list",
-                    "heading": "Flakes",
-                    "variant": "compact",
-                    "items": [
-                      "Easier to portion by sight",
-                      "Less prone to clumping"
-                    ]
-                  }
-                ]
+          {
+            "type": "list",
+            "heading": "Powders",
+            "variant": "compact",
+            "items": [
+              "Mixes evenly with water",
+              "Can clump if not stirred well"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Flakes",
+            "variant": "compact",
+            "items": [
+              "Easier to portion by sight",
+              "Less prone to clumping"
+            ]
+          }
+        ]
       }
     ]
   }

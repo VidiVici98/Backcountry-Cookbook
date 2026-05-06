@@ -78,21 +78,40 @@
     "note": ""
   },
   "continuation": {
-    "tips": [
-      "**Add cream-style corn first** and let it simmer before adding instant potatoes \u2014 the starch thickens fast.",
-      "**Stir constantly** once instant potatoes go in to prevent lumps and avoid scorching.",
-      "Grate cheddar from a block rather than using pre-shredded for a smoother, creamier melt."
-    ],
-    "tricks": [
-      "Stir in a tablespoon of powdered butter with the instant potatoes for a richer, more filling chowder.",
-      "Use only a **gentle simmer** \u2014 a **rolling boil makes instant potatoes clump** before they fully absorb."
-    ],
-    "troubleshooting": [
-      "**Chowder too thick:** whisk in 1\u20132oz hot water a little at a time until the consistency loosens.",
-      "**Lumpy texture:** whisk briskly right after adding potatoes \u2014 lumps form if they sit undisturbed even briefly."
-    ],
-    "notes": [
-      "Doubles easily for a group \u2014 use a 1-liter pot and add water proportionally."
+    "blocks": [
+      {
+        "type": "list",
+        "heading": "Tips",
+        "variant": "compact",
+        "items": [
+          "**Add cream-style corn first** and let it simmer before adding instant potatoes — the starch thickens fast.",
+          "**Stir constantly** once instant potatoes go in to prevent lumps and avoid scorching.",
+          "Grate cheddar from a block rather than using pre-shredded for a smoother, creamier melt."
+        ]
+      },
+      {
+        "type": "list",
+        "heading": "Tricks",
+        "variant": "compact",
+        "items": [
+          "Stir in a tablespoon of powdered butter with the instant potatoes for a richer, more filling chowder.",
+          "Use only a **gentle simmer** — a **rolling boil makes instant potatoes clump** before they fully absorb."
+        ]
+      },
+      {
+        "type": "list",
+        "heading": "Troubleshooting",
+        "variant": "compact",
+        "items": [
+          "**Chowder too thick:** whisk in 1–2oz hot water a little at a time until the consistency loosens.",
+          "**Lumpy texture:** whisk briskly right after adding potatoes — lumps form if they sit undisturbed even briefly."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "note",
+        "text": "Doubles easily for a group — use a 1-liter pot and add water proportionally."
+      }
     ]
   }
 }

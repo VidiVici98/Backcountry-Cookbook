@@ -91,56 +91,56 @@
     "note": ""
   },
   "continuation": {
-  "tips": [
-    {
-      "type": "intro",
-      "text": "Unstuffed peppers work because they combine grains, vegetables, and protein into a single pot—but that also makes them easy to ruin. Without **proper sequencing and moisture control**, the result is either undercooked rice, mushy vegetables, or flat flavor. The goal is to **keep components distinct** while still forming a cohesive meal."
-    },
-    {
-      "type": "section",
-      "heading": "Grain-First Cooking Strategy",
-      "content": "Rice or pasta forms the base of the meal and requires the most controlled cooking. Everything else depends on getting this right first."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Start grains with full water and heat first",
-        "Avoid adding vegetables too early",
-        "Let grains reach near-done before layering other ingredients",
-        "Undercook slightly to allow finishing with other components"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Vegetable Timing & Texture",
-      "content": "Peppers and other vegetables cook much faster than grains. Adding them at the wrong time leads to loss of structure and flavor."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Add vegetables after grains have softened",
-        "Use larger cuts to preserve texture",
-        "Avoid over-stirring once vegetables are added",
-        "Fresh vs dehydrated vegetables require different timing"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Flavor Layering Without Sautéing",
-      "content": "Without a proper sauté step, flavors must be built differently. Timing and distribution matter more than technique."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "**Add base seasoning early** with grains",
-        "**Adjust salt after full hydration**",
-        "Use fats late to carry and round flavor",
-        "Avoid dumping all seasoning in at once"
-      ]
-    }
-  ]
-}
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Unstuffed peppers work because they combine grains, vegetables, and protein into a single pot—but that also makes them easy to ruin. Without **proper sequencing and moisture control**, the result is either undercooked rice, mushy vegetables, or flat flavor. The goal is to **keep components distinct** while still forming a cohesive meal."
+      },
+      {
+        "type": "section",
+        "heading": "Grain-First Cooking Strategy",
+        "content": "Rice or pasta forms the base of the meal and requires the most controlled cooking. Everything else depends on getting this right first."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Start grains with full water and heat first",
+          "Avoid adding vegetables too early",
+          "Let grains reach near-done before layering other ingredients",
+          "Undercook slightly to allow finishing with other components"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Vegetable Timing & Texture",
+        "content": "Peppers and other vegetables cook much faster than grains. Adding them at the wrong time leads to loss of structure and flavor."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Add vegetables after grains have softened",
+          "Use larger cuts to preserve texture",
+          "Avoid over-stirring once vegetables are added",
+          "Fresh vs dehydrated vegetables require different timing"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Flavor Layering Without Sautéing",
+        "content": "Without a proper sauté step, flavors must be built differently. Timing and distribution matter more than technique."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "**Add base seasoning early** with grains",
+          "**Adjust salt after full hydration**",
+          "Use fats late to carry and round flavor",
+          "Avoid dumping all seasoning in at once"
+        ]
+      }
+    ]
+  }
 }

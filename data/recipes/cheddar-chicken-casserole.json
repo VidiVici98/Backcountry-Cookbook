@@ -11,175 +11,175 @@
       "Make-Ahead"
     ]
   },
- "meta": {
-  "calories": 1100,
-  "packedWeight": "12–14 oz",
-  "cookingTime": "~25–30 min"
-},
-"content": {
-  "left": {
-    "cookingImplements": [
-      "Medium Pot",
-      "Lid or foil cover",
-      "Stirring utensil"
-    ],
-    "ingredients": [
-      {
-        "quantity": 1,
-        "unit": "pouch",
-        "item": "Chicken"
-      },
-      {
-        "quantity": 0.5,
-        "unit": "cup",
-        "item": "Instant Rice"
-      },
-      {
-        "quantity": 6,
-        "unit": "ounces",
-        "item": "Cheddar Cheese"
-      },
-      {
-        "quantity": 1,
-        "unit": "sleeve",
-        "item": "Crackers"
-      },
-      {
-        "quantity": 1,
-        "unit": "cup",
-        "item": "Water"
-      }
-    ]
+  "meta": {
+    "calories": 1100,
+    "packedWeight": "12–14 oz",
+    "cookingTime": "~25–30 min"
   },
-  "right": {
-    "steps": [
-      "Bring water to a **boil** and stir in rice, then **remove from heat and cover** to absorb.",
-      "Add chicken and stir to combine with the rice base.",
-      "Mix in cheddar cheese until **melted and cohesive.**",
-      "Top with crushed crackers, cover briefly, and let sit to set before serving."
-    ],
-    "note": "**Keep heat low** once cheese is added. **Letting it rest** helps the casserole firm up and prevents a soupy texture."
-  }
-},
-"quote": "A real base changes everything—this eats like a meal, not just a mix.",
-"variation": {
-  "title": "Chicken & Potato Casserole",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "substitute",
-        "item": "Instant Rice -> Dehydrated Hash Browns"
-      }
-    ],
-    "steps": [
-      "Soak hash browns briefly before cooking.",
-      "Cook with slightly more water until softened before adding chicken.",
-      "Continue as normal, adding cheese and topping with crackers."
-    ]
-  },
-  "note": "Heavier and **more structured** than rice, with a more traditional casserole feel."
-},
-  "continuation": {
-  "tips": [
-    {
-      "type": "intro",
-      "text": "Cheese in the backcountry isn’t just a topping—it’s a **fat and protein system** that affects texture, flavor, and calorie density. Without controlled kitchen heat, cheese behaves very differently, and managing how it **melts, binds, and distributes** is what separates a cohesive meal from a greasy one."
-    },
-    {
-      "type":"section",
-      "heading": "Not All Cheese Is Created Equally"
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Medium Pot",
+        "Lid or foil cover",
+        "Stirring utensil"
+      ],
+      "ingredients": [
         {
-          "type": "list",
-          "heading": "Hard Cheeses",
-          "variant": "compact",
-          "items": [
-            "Short-term shelf stable",
-            "Sliceable and holds structure",
-            "Limited melt without strong heat",
-            "Best for wraps and layering"
-          ]
+          "quantity": 1,
+          "unit": "pouch",
+          "item": "Chicken"
         },
         {
-          "type": "list",
-          "heading": "Powdered Cheese",
-          "variant": "compact",
-          "items": [
-            "Lightweight and long shelf life",
-            "Works well for sauces",
-            "Can clump if added incorrectly",
-            "Flavor can become artificial if overused"
-          ]
+          "quantity": 0.5,
+          "unit": "cup",
+          "item": "Instant Rice"
         },
         {
-          "type": "list",
-          "heading": "Processed / Shelf-Stable",
-          "variant": "compact",
-          "items": [
-            "Melts easily with low heat",
-            "High fat content improves texture",
-            "Heavier and can be messy",
-            "Good for creamy consistency"
-          ]
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
         },
         {
-          "type": "list",
-          "heading": "Freeze-Dried / Specialty",
-          "variant": "compact",
-          "items": [
-            "Very lightweight",
-            "Long shelf life",
-            "Texture varies after rehydration",
-            "Often more expensive"
-          ]
+          "quantity": 1,
+          "unit": "sleeve",
+          "item": "Crackers"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Water"
         }
       ]
     },
-    {
-      "type": "section",
-      "heading": "Common Failure Points",
-      "content": "Most issues with cheese come from heat mismanagement or poor integration into the meal."
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "list",
-          "heading": "Clumping",
-          "variant": "compact",
-          "items": [
-            "**Add gradually** instead of all at once",
-            "Mix with liquid before adding",
-            "Stir consistently but gently"
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "Greasy Texture",
-          "variant": "compact",
-          "items": [
-            "**Reduce heat to prevent separation**",
-            "Add starch to help bind oils",
-            "Avoid overusing high-fat cheeses"
-          ]
-        },
-        {
-          "type": "list",
-          "heading": "No Melt",
-          "variant": "compact",
-          "items": [
-            "Use smaller pieces or thinner layers",
-            "**Cover and let sit** to trap heat",
-            "Allow more time instead of increasing heat"
-          ]
-        }
-      ]
+    "right": {
+      "steps": [
+        "Bring water to a **boil** and stir in rice, then **remove from heat and cover** to absorb.",
+        "Add chicken and stir to combine with the rice base.",
+        "Mix in cheddar cheese until **melted and cohesive.**",
+        "Top with crushed crackers, cover briefly, and let sit to set before serving."
+      ],
+      "note": "**Keep heat low** once cheese is added. **Letting it rest** helps the casserole firm up and prevents a soupy texture."
     }
-  ]
-}
+  },
+  "quote": "A real base changes everything—this eats like a meal, not just a mix.",
+  "variation": {
+    "title": "Chicken & Potato Casserole",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Instant Rice -> Dehydrated Hash Browns"
+        }
+      ],
+      "steps": [
+        "Soak hash browns briefly before cooking.",
+        "Cook with slightly more water until softened before adding chicken.",
+        "Continue as normal, adding cheese and topping with crackers."
+      ]
+    },
+    "note": "Heavier and **more structured** than rice, with a more traditional casserole feel."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Cheese in the backcountry isn’t just a topping—it’s a **fat and protein system** that affects texture, flavor, and calorie density. Without controlled kitchen heat, cheese behaves very differently, and managing how it **melts, binds, and distributes** is what separates a cohesive meal from a greasy one."
+      },
+      {
+        "type": "section",
+        "heading": "Not All Cheese Is Created Equally"
+      },
+      {
+        "type": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Hard Cheeses",
+            "variant": "compact",
+            "items": [
+              "Short-term shelf stable",
+              "Sliceable and holds structure",
+              "Limited melt without strong heat",
+              "Best for wraps and layering"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Powdered Cheese",
+            "variant": "compact",
+            "items": [
+              "Lightweight and long shelf life",
+              "Works well for sauces",
+              "Can clump if added incorrectly",
+              "Flavor can become artificial if overused"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Processed / Shelf-Stable",
+            "variant": "compact",
+            "items": [
+              "Melts easily with low heat",
+              "High fat content improves texture",
+              "Heavier and can be messy",
+              "Good for creamy consistency"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Freeze-Dried / Specialty",
+            "variant": "compact",
+            "items": [
+              "Very lightweight",
+              "Long shelf life",
+              "Texture varies after rehydration",
+              "Often more expensive"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Common Failure Points",
+        "content": "Most issues with cheese come from heat mismanagement or poor integration into the meal."
+      },
+      {
+        "type": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Clumping",
+            "variant": "compact",
+            "items": [
+              "**Add gradually** instead of all at once",
+              "Mix with liquid before adding",
+              "Stir consistently but gently"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Greasy Texture",
+            "variant": "compact",
+            "items": [
+              "**Reduce heat to prevent separation**",
+              "Add starch to help bind oils",
+              "Avoid overusing high-fat cheeses"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "No Melt",
+            "variant": "compact",
+            "items": [
+              "Use smaller pieces or thinner layers",
+              "**Cover and let sit** to trap heat",
+              "Allow more time instead of increasing heat"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

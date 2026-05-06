@@ -82,7 +82,7 @@
     "note": "Use this in **cold weather** when you want a *hotter, heartier* burrito and have a little extra fuel."
   },
   "continuation": {
-    "": [
+    "blocks": [
       {
         "type": "intro",
         "text": "Legumes—especially beans and lentils—are one of the most efficient protein systems available for backcountry cooking. They offer a rare combination of **high satiety, long shelf life, low cost,** and versatility, all without requiring refrigeration. But their real value isn’t just nutrition—it’s control."
@@ -143,44 +143,43 @@
         ]
       },
       {
-          "type": "section",
-          "heading": "Water, Heat, and Texture Control",
-          "content": ""
-        },
-        {
-          "type": "grid",
-          "columns": 3,
-          "items": [
-            {
-             "type": "list",
-             "heading": "Water Ratios",
-             "variant": "compact",
-             "items": [
-                "Too little → gritty texture",
-                "Too much → soupy consistency"
-              ]
-            },
-            {
-                  "type": "list",
-                  "heading": "Simmer",
-                  "variant": "compact",
-                  "items": [
-                    "High heat isn’t always better",
-                    "Gentle simmer or pre-soaking often works best"
-                  ]
-            },
-            {
-                  "type": "list",
-                  "heading": "Timing",
-                  "variant": "compact",
-                  "items": [
-                    "**Let beans sit covered** after adding water",
-                    "**Stirring too early** can break structure"
-                  ]
-            }
-          ]
-        }
-
-      ]
+        "type": "section",
+        "heading": "Water, Heat, and Texture Control",
+        "content": ""
+      },
+      {
+        "type": "grid",
+        "columns": 3,
+        "items": [
+          {
+            "type": "list",
+            "heading": "Water Ratios",
+            "variant": "compact",
+            "items": [
+              "Too little → gritty texture",
+              "Too much → soupy consistency"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Simmer",
+            "variant": "compact",
+            "items": [
+              "High heat isn’t always better",
+              "Gentle simmer or pre-soaking often works best"
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Timing",
+            "variant": "compact",
+            "items": [
+              "**Let beans sit covered** after adding water",
+              "**Stirring too early** can break structure"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

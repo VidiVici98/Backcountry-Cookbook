@@ -142,6 +142,9 @@ function assignPageIds(pages, baseId) {
 }
 function hasContinuationContent(continuation) {
   if (!continuation) return false;
+  // New block-based structure
+  if (Array.isArray(continuation.blocks) && continuation.blocks.length > 0) return true;
+  // Legacy: backward compat with old categorized structure
   const { tips, tricks, troubleshooting, substitutions, notes } = continuation;
   return (
     normalizeArray(tips).length > 0 ||
@@ -340,14 +343,6 @@ function renderContinuationSubsection(id, icon, title, items, cssClass) {
 function renderContinuationPage(data, recipeName) {
   if (!hasContinuationContent(data?.continuation)) return null;
   const c = data.continuation;
-  /* AUDIT: unreferenced constant or helper — all FIELD_GUIDE_ICONS values are empty strings; icons never render; constant is vestigial [High confidence] — manual review required */
-  const FIELD_GUIDE_ICONS = {
-    tips: '',
-    tricks: '',
-    troubleshooting: '',
-    substitutions: '',
-    notes: ''
-  };
   const page = document.createElement('section');
   page.className = 'page page-continuation field-guide-page';
   const inner = document.createElement('div');
@@ -359,55 +354,58 @@ function renderContinuationPage(data, recipeName) {
   h1.textContent = `${sanitizeText(recipeName)} — Field Guide`;
   header.appendChild(h1);
   inner.appendChild(header);
-  /* AUDIT: supports removed or undocumented structure — sections[] array is built inside renderContinuationPage but never referenced in rendered output [High confidence] — manual review required */
-  const sections = [];
-  if (normalizeArray(c.tips).length > 0) sections.push({ id: 'fg-tips', label: 'Tips' });
-  if (normalizeArray(c.tricks).length > 0) sections.push({ id: 'fg-tricks', label: 'Tricks' });
-  if (normalizeArray(c.troubleshooting).length > 0) sections.push({ id: 'fg-troubleshooting', label: 'Troubleshooting' });
-  if (normalizeArray(c.notes).length > 0) sections.push({ id: 'fg-notes', label: 'Field Notes' });
-  const tips = normalizeArray(c.tips);
-  if (tips.length > 0) {
-    inner.appendChild(renderContinuationSubsection('fg-tips', FIELD_GUIDE_ICONS.tips, 'Tips', tips, 'recipe-tips'));
-  }
-  const tricks = normalizeArray(c.tricks);
-  if (tricks.length > 0) {
-    inner.appendChild(renderContinuationSubsection('fg-tricks', FIELD_GUIDE_ICONS.tricks, 'Tricks', tricks, 'recipe-tricks'));
-  }
-  const troubleshooting = normalizeArray(c.troubleshooting);
-  if (troubleshooting.length > 0) {
-    const section = renderContinuationSubsection(
-      'fg-troubleshooting',
-      FIELD_GUIDE_ICONS.troubleshooting,
-      'Troubleshooting',
-      troubleshooting,
-      'recipe-troubleshooting'
-    );
-    const ul = section.querySelector('ul');
-    if (ul) {
-      Array.from(ul.querySelectorAll('li')).forEach(li => {
-        li.className = 'quick-fix';
-      });
-    }
-    inner.appendChild(section);
-  }
-  if (Array.isArray(c.substitutions) && c.substitutions.length > 0) {
-    const subsSection = document.createElement('section');
-    subsSection.className = 'continuation-section recipe-substitutions';
-    subsSection.id = 'fg-substitutions';
-    const ul = document.createElement('ul');
-    c.substitutions.forEach(sub => {
-      const li = document.createElement('li');
-      const ingredient = sanitizeText(sub?.ingredient || '');
-      const alts = normalizeArray(sub?.alternatives).map(a => sanitizeText(a)).join(', ');
-      li.textContent = `${ingredient} → ${alts}`;
-      ul.appendChild(li);
+  if (Array.isArray(c.blocks) && c.blocks.length > 0) {
+    // New block-based structure: render blocks directly
+    c.blocks.forEach(block => {
+      const el = renderBlock(block);
+      if (el) inner.appendChild(el);
     });
-    subsSection.appendChild(ul);
-    inner.appendChild(subsSection);
-  }
-  const notes = normalizeArray(c.notes);
-  if (notes.length > 0) {
-    inner.appendChild(renderContinuationSubsection('fg-notes', FIELD_GUIDE_ICONS.notes, 'Field Notes', notes, 'recipe-notes'));
+  } else {
+    // Legacy fallback: render old categorized structure
+    const tips = normalizeArray(c.tips);
+    if (tips.length > 0) {
+      inner.appendChild(renderContinuationSubsection('fg-tips', '', 'Tips', tips, 'recipe-tips'));
+    }
+    const tricks = normalizeArray(c.tricks);
+    if (tricks.length > 0) {
+      inner.appendChild(renderContinuationSubsection('fg-tricks', '', 'Tricks', tricks, 'recipe-tricks'));
+    }
+    const troubleshooting = normalizeArray(c.troubleshooting);
+    if (troubleshooting.length > 0) {
+      const section = renderContinuationSubsection(
+        'fg-troubleshooting',
+        '',
+        'Troubleshooting',
+        troubleshooting,
+        'recipe-troubleshooting'
+      );
+      const ul = section.querySelector('ul');
+      if (ul) {
+        Array.from(ul.querySelectorAll('li')).forEach(li => {
+          li.className = 'quick-fix';
+        });
+      }
+      inner.appendChild(section);
+    }
+    if (Array.isArray(c.substitutions) && c.substitutions.length > 0) {
+      const subsSection = document.createElement('section');
+      subsSection.className = 'continuation-section recipe-substitutions';
+      subsSection.id = 'fg-substitutions';
+      const ul = document.createElement('ul');
+      c.substitutions.forEach(sub => {
+        const li = document.createElement('li');
+        const ingredient = sanitizeText(sub?.ingredient || '');
+        const alts = normalizeArray(sub?.alternatives).map(a => sanitizeText(a)).join(', ');
+        li.textContent = `${ingredient} → ${alts}`;
+        ul.appendChild(li);
+      });
+      subsSection.appendChild(ul);
+      inner.appendChild(subsSection);
+    }
+    const notes = normalizeArray(c.notes);
+    if (notes.length > 0) {
+      inner.appendChild(renderContinuationSubsection('fg-notes', '', 'Field Notes', notes, 'recipe-notes'));
+    }
   }
   page.appendChild(inner);
   return page;

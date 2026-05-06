@@ -57,10 +57,10 @@
         "Divide into **1-cup portions** and seal in individual zip-lock bags.",
         "Store in a cool, dry place until departure."
       ],
-      "note": "Makes ~7 cups. Scale freely \u2014 **the ratios matter more than the volumes.**"
+      "note": "Makes ~7 cups. Scale freely — **the ratios matter more than the volumes.**"
     }
   },
-  "quote": "Trail mix is democracy in a bag \u2014 everyone has a vote on what goes in.",
+  "quote": "Trail mix is democracy in a bag — everyone has a vote on what goes in.",
   "variation": {
     "title": "Savory GORP",
     "changes": {
@@ -95,7 +95,7 @@
     "note": "Great when *sweet fatigue* hits on longer trips."
   },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "callout",
         "variant": "tip",
@@ -104,18 +104,16 @@
       {
         "type": "list",
         "items": [
-          "**Pre-portion into daily servings** \u2014 it prevents mindless grazing from a shared bag.",
-          "Toast raw oats and nuts at **325\u00b0F for 10 minutes** before mixing to deepen flavor.",
+          "**Pre-portion into daily servings** — it prevents mindless grazing from a shared bag.",
+          "Toast raw oats and nuts at **325°F for 10 minutes** before mixing to deepen flavor.",
           "Add dried citrus zest, coconut flakes, or espresso chips for complexity.",
           "Label bags by day so the fun mix stays for the summit and the boring one goes on day one."
         ]
-      }
-    ],
-    "notes": [
+      },
       {
         "type": "section",
         "heading": "A Brief History",
-        "content": "GORP \u2014 Good Old Raisins and Peanuts \u2014 has been a trail staple since at least the early 1900s. The name itself was popularized in Woodall's Campground Directory and cemented by Appalachian Trail thru-hikers in the 1960s\u201370s. The formula is intentionally informal: any mix of dried fruit, nuts, grains, and sweets earns the name. Modern variations include everything from M&Ms to wasabi peas, but the underlying logic \u2014 calorie-dense, no-cook, shelf-stable \u2014 has never changed."
+        "content": "GORP — Good Old Raisins and Peanuts — has been a trail staple since at least the early 1900s. The name itself was popularized in Woodall's Campground Directory and cemented by Appalachian Trail thru-hikers in the 1960s–70s. The formula is intentionally informal: any mix of dried fruit, nuts, grains, and sweets earns the name. Modern variations include everything from M&Ms to wasabi peas, but the underlying logic — calorie-dense, no-cook, shelf-stable — has never changed."
       },
       {
         "type": "callout",

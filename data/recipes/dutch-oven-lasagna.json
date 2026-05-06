@@ -11,82 +11,82 @@
       "Advanced"
     ]
   },
-"meta": {
-  "calories": 1000,
-  "packedWeight": "12–14 oz",
-  "cookingTime": "~90min"
-},
-"content": {
-  "left": {
-    "cookingImplements": [
-      "Dutch Oven"
-    ],
-    "ingredients": [
-      {
-        "quantity": 1,
-        "unit": "package",
-        "item": "Par Cooked Lasagna Noodles"
-      },
-      {
-        "quantity": 4,
-        "unit": "tablespoons",
-        "item": "Tomato Sauce Powder"
-      },
-      {
-        "quantity": 4,
-        "unit": "ounces",
-        "item": "Summer Sausage"
-      },
-      {
-        "quantity": 3,
-        "unit": "ounces",
-        "item": "Ricotta Cheese"
-      },
-      {
-        "quantity": 2,
-        "unit": "tablespoons",
-        "item": "Parmesan Cheese"
-      },
-      {
-        "quantity": 12,
-        "unit": "ounces",
-        "item": "Water"
-      }
-    ]
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "12–14 oz",
+    "cookingTime": "~90min"
   },
-  "right": {
-    "steps": [
-      "Rehydrate tomato sauce powder with water to form a smooth sauce.",
-      "Slice sausage and prepare ricotta mixture.",
-      "**Layer noodles, sauce, sausage, and cheese** in the Dutch oven.",
-      "**Cover and cook over low, steady heat** until noodles are tender and layers are heated through."
-    ],
-    "note": "**Maintain low, even heat** to avoid burning the bottom. **Rotate occasionally** if cooking over coals."
-  }
-},
-"quote": "Layering takes time, but the payoff is a real meal, not just trail food.",
-"variation": {
-  "title": "Skillet Lasagna (No Layer Method)",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "add",
-        "item": "extra water",
-        "quantity": 0.5,
-        "unit": "cup"
-      }
-    ],
-    "steps": [
-      "Break noodles into pieces instead of layering.",
-      "Combine all ingredients with additional water in the pot.",
-      "Cook as a single mixture, stirring occasionally until noodles are tender.",
-      "Let sit briefly to thicken before serving."
-    ]
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Dutch Oven"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "package",
+          "item": "Par Cooked Lasagna Noodles"
+        },
+        {
+          "quantity": 4,
+          "unit": "tablespoons",
+          "item": "Tomato Sauce Powder"
+        },
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Summer Sausage"
+        },
+        {
+          "quantity": 3,
+          "unit": "ounces",
+          "item": "Ricotta Cheese"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Parmesan Cheese"
+        },
+        {
+          "quantity": 12,
+          "unit": "ounces",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Rehydrate tomato sauce powder with water to form a smooth sauce.",
+        "Slice sausage and prepare ricotta mixture.",
+        "**Layer noodles, sauce, sausage, and cheese** in the Dutch oven.",
+        "**Cover and cook over low, steady heat** until noodles are tender and layers are heated through."
+      ],
+      "note": "**Maintain low, even heat** to avoid burning the bottom. **Rotate occasionally** if cooking over coals."
+    }
   },
-  "note": "Faster and more forgiving than layered lasagna, with **less risk of burning**."
-},
+  "quote": "Layering takes time, but the payoff is a real meal, not just trail food.",
+  "variation": {
+    "title": "Skillet Lasagna (No Layer Method)",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "extra water",
+          "quantity": 0.5,
+          "unit": "cup"
+        }
+      ],
+      "steps": [
+        "Break noodles into pieces instead of layering.",
+        "Combine all ingredients with additional water in the pot.",
+        "Cook as a single mixture, stirring occasionally until noodles are tender.",
+        "Let sit briefly to thicken before serving."
+      ]
+    },
+    "note": "Faster and more forgiving than layered lasagna, with **less risk of burning**."
+  },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "intro",
         "text": "Dutch oven lasagna in the backcountry relies on **layering, retained heat, and indirect cooking** rather than constant stirring. Success comes from **building structure before heat is applied** and maintaining **even temperature** so the dish cooks through without burning."

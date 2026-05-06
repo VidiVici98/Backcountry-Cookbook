@@ -85,21 +85,40 @@
     "note": "This keeps **protein high** while **dropping meat weight** and simplifying storage on longer trips."
   },
   "continuation": {
-    "tips": [
-      "**Pre-soak dried kidney beans for at least 10 minutes** in cold water before cooking to shorten simmer time.",
-      "**Cut fuel use** by bringing to a full boil, then insulating the pot in a sleeping bag or pack for **10 minutes.**"
-    ],
-    "tricks": [
-      "Layer cheese on top after mixing and replace the lid for 1 minute to melt it cleanly without stirring.",
-      "Tomato powder packs lighter than paste and **dissolves better at altitude** \u2014 swap **1 tablespoon per tablespoon** of paste.",
-      "For a group meal, double the recipe and use a 2-liter pot; cook time stays nearly the same."
-    ],
-    "troubleshooting": [
-      "**Pasta still firm after 10 minutes:** add 1\u20132oz water, cover, and insulate 5 more minutes.",
-      "**Beans still crunchy:** they needed a longer presoak; next time **soak overnight** in a sealed bag."
-    ],
-    "notes": [
-      "Works as a **cold-soak** if you use small pasta and soaked beans \u2014 **soak everything 45\u201360 minutes** in cold water."
+    "blocks": [
+      {
+        "type": "list",
+        "heading": "Tips",
+        "variant": "compact",
+        "items": [
+          "**Pre-soak dried kidney beans for at least 10 minutes** in cold water before cooking to shorten simmer time.",
+          "**Cut fuel use** by bringing to a full boil, then insulating the pot in a sleeping bag or pack for **10 minutes.**"
+        ]
+      },
+      {
+        "type": "list",
+        "heading": "Tricks",
+        "variant": "compact",
+        "items": [
+          "Layer cheese on top after mixing and replace the lid for 1 minute to melt it cleanly without stirring.",
+          "Tomato powder packs lighter than paste and **dissolves better at altitude** — swap **1 tablespoon per tablespoon** of paste.",
+          "For a group meal, double the recipe and use a 2-liter pot; cook time stays nearly the same."
+        ]
+      },
+      {
+        "type": "list",
+        "heading": "Troubleshooting",
+        "variant": "compact",
+        "items": [
+          "**Pasta still firm after 10 minutes:** add 1–2oz water, cover, and insulate 5 more minutes.",
+          "**Beans still crunchy:** they needed a longer presoak; next time **soak overnight** in a sealed bag."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "note",
+        "text": "Works as a **cold-soak** if you use small pasta and soaked beans — **soak everything 45–60 minutes** in cold water."
+      }
     ]
   }
 }

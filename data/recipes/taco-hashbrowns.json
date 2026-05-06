@@ -64,31 +64,31 @@
   },
   "quote": "",
   "variation": {
-  "title": "Hashbrown Shepherd’s Skillet",
-  "changes": {
-    "ingredients": [
-      {
-        "action": "add",
-        "item": "dried ground beef",
-        "quantity": 2,
-        "unit": "oz"
-      },
-      {
-        "action": "add",
-        "item": "water or broth",
-        "quantity": 0.5,
-        "unit": "cup"
-      }
-    ],
-    "steps": [
-      "Cook beef with added liquid to form a base layer.",
-      "Add hashbrowns on top and allow to absorb moisture.",
-      "Let sit briefly to thicken into a dense, layered meal."
-    ]
-  }
-},
+    "title": "Hashbrown Shepherd’s Skillet",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "dried ground beef",
+          "quantity": 2,
+          "unit": "oz"
+        },
+        {
+          "action": "add",
+          "item": "water or broth",
+          "quantity": 0.5,
+          "unit": "cup"
+        }
+      ],
+      "steps": [
+        "Cook beef with added liquid to form a base layer.",
+        "Add hashbrowns on top and allow to absorb moisture.",
+        "Let sit briefly to thicken into a dense, layered meal."
+      ]
+    }
+  },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "section",
         "heading": "Rehydration (Getting Them Ready to Cook)",
@@ -96,11 +96,26 @@
       },
       {
         "type": "table",
-        "headers": ["Method", "Water", "Time", "Result"],
+        "headers": [
+          "Method",
+          "Water",
+          "Time",
+          "Result"
+        ],
         "rows": [
-            ["Hot soak", "~240 ml per 1/2 cup dry", "10–15 min", "Fast, even hydration"],
-            ["Cold soak", "~240 ml per 1/2 cup dry", "20–30 min", "Works, slightly less even"]
+          [
+            "Hot soak",
+            "~240 ml per 1/2 cup dry",
+            "10–15 min",
+            "Fast, even hydration"
+          ],
+          [
+            "Cold soak",
+            "~240 ml per 1/2 cup dry",
+            "20–30 min",
+            "Works, slightly less even"
           ]
+        ]
       },
       {
         "type": "section",

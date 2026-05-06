@@ -69,17 +69,6 @@
     "note": ""
   },
   "continuation": {
-    "tips": [
-      "Add tips here"
-    ],
-    "tricks": [
-      "Add tricks here"
-    ],
-    "troubleshooting": [
-      "Add troubleshooting items here"
-    ],
-    "notes": [
-      "Optional field notes here"
-    ]
+    "blocks": []
   }
 }

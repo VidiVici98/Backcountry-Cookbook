@@ -78,16 +78,16 @@
     "note": "Use this variation for **no-stove lunches** or **strict fuel days**; **longer soak time** gives full noodle hydration."
   },
   "continuation": {
-    "tips": [
+    "blocks": [
       {
         "type": "section",
         "heading": "Rest-and-Stir",
-        "content": "Most failures come from **dumping all liquid in at once.** That leads to uneven hydration\u2014some parts turn creamy while others stay powdery or clumpy. Better field method:"
+        "content": "Most failures come from **dumping all liquid in at once.** That leads to uneven hydration—some parts turn creamy while others stay powdery or clumpy. Better field method:"
       },
       {
         "type": "list",
         "itms": [
-          "**Mix all dry components thoroughly first** (this prevents \u201csweet pockets\u201d)",
+          "**Mix all dry components thoroughly first** (this prevents “sweet pockets”)",
           "**Add liquid in small stages** rather than all at once",
           "Stir aggressively, scraping edges and bottom to prevent dry layering",
           "Let it sit briefly, then re-stir before eating to even out texture"
@@ -97,9 +97,7 @@
         "type": "section",
         "heading": "",
         "content": "This **rest-and-stir step** matters more **at altitude or in cold conditions**, where hydration slows down."
-      }
-    ],
-    "notes": [
+      },
       {
         "type": "section",
         "heading": "Pack Stability & Ingredient Handling",

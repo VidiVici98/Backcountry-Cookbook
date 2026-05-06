@@ -79,52 +79,52 @@
     },
     "note": ""
   },
-"continuation": {
-  "tips": [
-    {
-      "type": "intro",
-      "text": "In backcountry cooking, water isn’t just a cooking medium—**it determines whether your meal finishes as a broth, a sauce, or a failure.** With noodle-based meals like stroganoff or Alfredo-style ramen, the goal isn’t just to cook the noodles, but to **control how much liquid remains** and how that liquid interacts with starches, fats, and proteins."
-    },
-    {
-      "type": "section",
-      "heading": "Noodle Behavior & Timing",
-      "content": "Instant noodles cook quickly, but they continue absorbing water after heat is removed. Managing when they are added and how long they cook is critical to avoiding overly soft or broken texture."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Undercook slightly to account for resting absorption",
-        "Avoid aggressive stirring once softened",
-        "**Overcooked noodles cannot be fixed—only prevented**"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Building a Sauce Instead of a Broth",
-      "content": "For stroganoff and Alfredo-style meals, the goal is a cohesive sauce rather than a thin soup. This requires controlling both water quantity and when thickening elements are introduced."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "Allow gentle reduction during cooking",
-        "Add sauce powders after initial hydration",
-        "Delay fats to prevent separation"
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Jerky Rehydration",
-      "content": "Jerky behaves differently than most ingredients and must be managed carefully to avoid toughness or uneven texture."
-    },
-    {
-      "type": "list",
-      "variant": "compact",
-      "items": [
-        "**Add early** to allow proper softening",
-        "Cut into smaller pieces for better texture",
-        "Benefits from resting time after cooking"
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "In backcountry cooking, water isn’t just a cooking medium—**it determines whether your meal finishes as a broth, a sauce, or a failure.** With noodle-based meals like stroganoff or Alfredo-style ramen, the goal isn’t just to cook the noodles, but to **control how much liquid remains** and how that liquid interacts with starches, fats, and proteins."
+      },
+      {
+        "type": "section",
+        "heading": "Noodle Behavior & Timing",
+        "content": "Instant noodles cook quickly, but they continue absorbing water after heat is removed. Managing when they are added and how long they cook is critical to avoiding overly soft or broken texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Undercook slightly to account for resting absorption",
+          "Avoid aggressive stirring once softened",
+          "**Overcooked noodles cannot be fixed—only prevented**"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Building a Sauce Instead of a Broth",
+        "content": "For stroganoff and Alfredo-style meals, the goal is a cohesive sauce rather than a thin soup. This requires controlling both water quantity and when thickening elements are introduced."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Allow gentle reduction during cooking",
+          "Add sauce powders after initial hydration",
+          "Delay fats to prevent separation"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Jerky Rehydration",
+        "content": "Jerky behaves differently than most ingredients and must be managed carefully to avoid toughness or uneven texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "**Add early** to allow proper softening",
+          "Cut into smaller pieces for better texture",
+          "Benefits from resting time after cooking"
         ]
       }
     ]

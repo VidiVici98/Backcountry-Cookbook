@@ -73,45 +73,61 @@
   },
   "quote": "These savory buns pack cheeseburger flavor into a warm, hand-held meal that travels well in cold weather.",
   "continuation": {
-    "tips": [
-  {
-    "type": "section",
-    "heading": "Sealing and Resting",
-    "content": "**Baozi must be sealed tightly** to survive steam pressure. **Pinch seams firmly** and twist closed at the top. After filling, **let them rest ~5 minutes** so the dough relaxes and the seal sets—this reduces splitting during steaming."
-  },
-  {
-    "type": "section",
-    "heading": "Steaming Setup",
-    "content": "Steam should be **steady but not aggressive.** Use a barrier (cloth or rack) to keep baozi off direct heat and prevent scorching. Maintain a **gentle simmer** rather than a **rolling boil** to ensure even cooking inside and out."
-  },
-  {
-    "type": "table",
-    "headers": ["Setup", "Target", "Failure Result"],
-    "rows": [
-      ["Heat level", "Gentle simmer", "Outside cooked, inside raw"],
-      ["Base layer", "Cloth or rack", "Burning or sticking"],
-      ["Spacing", "Slight gaps between baozi", "Sticking together"]
-    ]
-  },
-  {
-    "type": "section",
-    "heading": "Field Steamers",
-    "content": "You don’t need specialized gear. A pot with a rack or improvised barrier works well. For larger batches, a Dutch oven with a small rack over coals provides stable, even steam."
-  },
-  {
-    "type": "list",
-    "variant": "compact",
-    "items": [
-      "Pot + rack or cloth barrier",
-      "Metal cup or ring as a stand",
-      "Dutch oven with rack for larger batches"
-    ]
-  },
-  {
-    "type": "callout",
-    "variant": "tip",
-    "text": "If unsure on heat, **err on the lower side** and extend steaming time slightly—**high heat is more likely to ruin the batch** than low heat."
-  } 
+    "blocks": [
+      {
+        "type": "section",
+        "heading": "Sealing and Resting",
+        "content": "**Baozi must be sealed tightly** to survive steam pressure. **Pinch seams firmly** and twist closed at the top. After filling, **let them rest ~5 minutes** so the dough relaxes and the seal sets—this reduces splitting during steaming."
+      },
+      {
+        "type": "section",
+        "heading": "Steaming Setup",
+        "content": "Steam should be **steady but not aggressive.** Use a barrier (cloth or rack) to keep baozi off direct heat and prevent scorching. Maintain a **gentle simmer** rather than a **rolling boil** to ensure even cooking inside and out."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Setup",
+          "Target",
+          "Failure Result"
+        ],
+        "rows": [
+          [
+            "Heat level",
+            "Gentle simmer",
+            "Outside cooked, inside raw"
+          ],
+          [
+            "Base layer",
+            "Cloth or rack",
+            "Burning or sticking"
+          ],
+          [
+            "Spacing",
+            "Slight gaps between baozi",
+            "Sticking together"
+          ]
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Field Steamers",
+        "content": "You don’t need specialized gear. A pot with a rack or improvised barrier works well. For larger batches, a Dutch oven with a small rack over coals provides stable, even steam."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Pot + rack or cloth barrier",
+          "Metal cup or ring as a stand",
+          "Dutch oven with rack for larger batches"
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "If unsure on heat, **err on the lower side** and extend steaming time slightly—**high heat is more likely to ruin the batch** than low heat."
+      }
     ]
   }
 }
