@@ -86,7 +86,7 @@
       },
       {
         "type": "list",
-        "itms": [
+        "items": [
           "**Mix all dry components thoroughly first** (this prevents “sweet pockets”)",
           "**Add liquid in small stages** rather than all at once",
           "Stir aggressively, scraping edges and bottom to prevent dry layering",
