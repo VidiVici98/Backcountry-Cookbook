@@ -40,7 +40,10 @@
       "_comment": "callout (note) — Informational callout.",
       "type": "callout",
       "variant": "note",
-      "text": "This is a note callout. Use for supplemental information."
+      "text": "This is a note callout. Use for supplemental information.",
+      "rotation": 0,
+      "marginLeft": "60px",
+      "marginRight": "80px"
     },
 
     {

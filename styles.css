@@ -563,6 +563,8 @@ header h1 {
              warning (urgent red card)
    ============================================================ */
 .block-callout {
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: -0.5deg;
   position: relative;
   padding: 12px 20px 13px 20px;
   background-color: #f6edd8;
@@ -581,7 +583,7 @@ header h1 {
     -1px 1px 2px rgba(0,0,0,0.07),
     3px 5px 14px rgba(0,0,0,0.20),
     inset 4px 0 5px rgba(0,0,0,0.04);
-  transform: rotate(-0.5deg);
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   break-inside: avoid;
   page-break-inside: avoid;
   margin-right: 80px;
@@ -616,7 +618,7 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 2.5px solid hsla(35, 40%, 30%, 0.5);
-  transform: none;
+  --callout-base-rotation: 0deg;
   overflow: visible;
 }
 .callout-tip {
@@ -636,7 +638,7 @@ header h1 {
     -1px 1px 2px rgba(0,0,0,0.07),
     3px 6px 16px rgba(0,0,0,0.22),
     inset 4px 0 5px rgba(0,0,0,0.04);
-  transform: rotate(0.4deg); /* leans the opposite direction */
+  --callout-base-rotation: 0.4deg; /* leans the opposite direction */
 }
 .callout-tip::before {
   content: 'Trail Tip';
@@ -656,6 +658,8 @@ header h1 {
    Print-safe: Chromium PDF export
    ============================================================ */
 .callout-warning-wrapper {
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: -1.5deg;
   position: relative;
   display: block;
   overflow: visible;
@@ -664,7 +668,7 @@ header h1 {
   border: none;
   padding: 0;
   box-shadow: none;
-  transform: rotate(-1.5deg);
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   filter: drop-shadow(4px 4px 6px rgba(0,0,0,.65));
   break-inside: avoid;
   page-break-inside: avoid;
@@ -750,7 +754,7 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 4px groove hsla(35, 40%, 30%, 0.5);
-  transform: none;
+  --callout-base-rotation: 0deg;
   overflow: visible;
   margin-right: 60px;
   margin-left: 60px;
@@ -1282,6 +1286,8 @@ header h1 {
    body wrapper owns horizontal insets and the bottom safe padding.
    ============================================================ */
 .variation-section {
+  --variation-random-rotation: 0deg;
+  --variation-base-rotation: 1.5deg;
   --vc-header-height: 38px;
   --vc-body-gap: 4px;        /* gap between header zone bottom and first body line */
   --vc-bottom-safe: 42px;    /* padding below body text; keeps text above the curled edge */
@@ -1301,7 +1307,7 @@ header h1 {
               0 0 0 1px rgba(0,0,0,0.1);
   border-radius: 6px;
   border:1px groove #44444435;
-  transform: rotate(1.5deg) translateX(-18px);
+  transform: rotate(calc(var(--variation-base-rotation) + var(--variation-random-rotation))) translateX(-18px);
   transform-origin: center;
   font-size: var(--step--1, 0.875em);
   line-height: 1.5;
@@ -1701,7 +1707,7 @@ header h1 {
     page-break-before: auto;
   }
   .page {
-    width: auto;
+    width: 816px;
     height: 1056px;
     min-height: 0;
     margin: 0 !important;
