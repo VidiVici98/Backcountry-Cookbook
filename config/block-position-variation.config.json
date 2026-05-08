@@ -1,0 +1,15 @@
+{
+  "pageInsetPx": 20,
+  "callout": {
+    "marginShiftMin": -12,
+    "marginShiftMax": 12,
+    "rotationMin": -0.9,
+    "rotationMax": 0.9
+  },
+  "recipeVariationCard": {
+    "marginShiftMin": -10,
+    "marginShiftMax": 10,
+    "rotationMin": -0.8,
+    "rotationMax": 0.8
+  }
+}

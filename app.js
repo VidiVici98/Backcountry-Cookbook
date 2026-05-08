@@ -87,11 +87,20 @@ function applyBlockLayout(el, block) {
 if (!el || !block) return el;
 if (block.marginTop) el.style.marginTop = safeString(block.marginTop);
 if (block.marginBottom) el.style.marginBottom = safeString(block.marginBottom);
-if (block.marginLeft) el.style.marginLeft = safeString(block.marginLeft);
-if (block.marginRight) el.style.marginRight = safeString(block.marginRight);
+if (block.marginLeft) {
+el.style.marginLeft = safeString(block.marginLeft);
+el.dataset.marginLeftOverride = 'true';
+}
+if (block.marginRight) {
+el.style.marginRight = safeString(block.marginRight);
+el.dataset.marginRightOverride = 'true';
+}
 if (block.width) el.style.width = safeString(block.width);
 if (block.maxWidth) el.style.maxWidth = safeString(block.maxWidth);
 if (block.minHeight) el.style.minHeight = safeString(block.minHeight);
+if (_positionParseNumber(block.rotation) !== null) {
+el.dataset.rotation = safeString(block.rotation);
+}
 if (block.align === 'center') {
 el.style.marginLeft = 'auto';
 el.style.marginRight = 'auto';
@@ -232,15 +241,15 @@ function renderRecipe(data, template) {
       ol.innerHTML = '';
       data.content.right.steps.forEach(s => {
         const li = document.createElement('li');
-        li.textContent = safeString(s);
+        setInlineFormattedText(li, s);
         ol.appendChild(li);
       });
     }
     const note = right.querySelector('.note');
-    if (note) note.textContent = safeString(data.content.right.note);
+    if (note) setInlineFormattedText(note, data.content.right.note);
   }
   const quote = el.querySelector('.quote');
-  if (quote) quote.textContent = safeString(data?.quote);
+  if (quote) setInlineFormattedText(quote, data?.quote);
   const variation = data?.variation;
   if (variation && (variation.content || variation.changes)) {
     const variationSection = document.createElement('div');
@@ -253,7 +262,7 @@ function renderRecipe(data, template) {
     variationSection.appendChild(tapeEl);
     const varTitle = document.createElement('h3');
     varTitle.className = 'variation-section-title';
-    varTitle.textContent = sanitizeText(variation.title || 'Variation');
+    setInlineFormattedText(varTitle, variation.title || 'Variation');
     variationSection.appendChild(varTitle);
     // Inner safe writing area: all body content goes inside this wrapper
     const bodyWrapper = document.createElement('div');
@@ -261,7 +270,7 @@ function renderRecipe(data, template) {
     if (variation.content) {
       const varBody = document.createElement('p');
       varBody.className = 'variation-section-body';
-      varBody.textContent = sanitizeText(variation.content);
+      setInlineFormattedText(varBody, variation.content);
       bodyWrapper.appendChild(varBody);
     } else if (variation.changes) {
       const changes = variation.changes;
@@ -272,12 +281,12 @@ function renderRecipe(data, template) {
           const action = safeString(change.action);
           if (action === 'add') {
             const parts = [safeString(change.quantity || ''), safeString(change.unit || ''), sanitizeText(change.item || '')].filter(Boolean);
-            li.textContent = `Add: ${parts.join(' ')}`;
+            setInlineFormattedText(li, `Add: ${parts.join(' ')}`);
           } else if (action === 'remove') {
-            li.textContent = `Remove: ${sanitizeText(change.item || '')}`;
+            setInlineFormattedText(li, `Remove: ${sanitizeText(change.item || '')}`);
           } else {
             // substitute: item field contains "old -> new"
-            li.textContent = sanitizeText(change.item || '').replace(' -> ', ' → ');
+            setInlineFormattedText(li, sanitizeText(change.item || '').replace(' -> ', ' → '));
           }
           ul.appendChild(li);
         });
@@ -287,7 +296,7 @@ function renderRecipe(data, template) {
         changes.steps.forEach(step => {
           const p = document.createElement('p');
           p.className = 'variation-section-body';
-          p.textContent = sanitizeText(step);
+          setInlineFormattedText(p, step);
           bodyWrapper.appendChild(p);
         });
       }
@@ -295,10 +304,11 @@ function renderRecipe(data, template) {
     if (variation.note) {
       const noteEl = document.createElement('p');
       noteEl.className = 'variation-section-body';
-      noteEl.textContent = sanitizeText(variation.note);
+      setInlineFormattedText(noteEl, variation.note);
       bodyWrapper.appendChild(noteEl);
     }
     variationSection.appendChild(bodyWrapper);
+    applyBlockLayout(variationSection, variation);
     el.appendChild(variationSection);
   }
   if (hasContinuationContent(data?.continuation)) {
@@ -476,7 +486,7 @@ function renderSection(block) {
   if (block.heading) {
     const heading = document.createElement('h2');
     heading.className = 'section-heading';
-    heading.textContent = safeString(block.heading);
+    setInlineFormattedText(heading, block.heading);
     container.appendChild(heading);
   }
   if (block.content) {
@@ -539,7 +549,7 @@ const CALLOUT_LABELS = {
     if (block.title) {
       const title = document.createElement('div');
       title.className = 'callout-title';
-      title.textContent = safeString(block.title);
+      setInlineFormattedText(title, block.title);
       container.appendChild(title);
     }
     const inner = document.createElement('p');
@@ -562,7 +572,7 @@ function renderList(block) {
   if (block.heading) {
     const heading = document.createElement('h4');
     heading.className = 'block-list-heading';
-    heading.textContent = safeString(block.heading);
+    setInlineFormattedText(heading, block.heading);
     container.appendChild(heading);
   }
   const ul = document.createElement('ul');
@@ -584,7 +594,7 @@ function renderSubsection(block) {
   if (block.title) {
     const heading = document.createElement('h3');
     heading.className = 'block-subsection-title';
-    heading.textContent = safeString(block.title);
+    setInlineFormattedText(heading, block.title);
     container.appendChild(heading);
   }
   if (Array.isArray(block.content)) {
@@ -625,7 +635,7 @@ function renderTable(block) {
     block.headers.forEach(header => {
       const th = document.createElement('th');
       th.setAttribute('scope', 'col');
-      th.textContent = safeString(header);
+      setInlineFormattedText(th, header);
       headerRow.appendChild(th);
     });
     thead.appendChild(headerRow);
@@ -679,7 +689,7 @@ function renderImage(block) {
   if (block.caption) {
     const caption = document.createElement('figcaption');
     caption.className = 'image-caption';
-    caption.textContent = safeString(block.caption);
+    setInlineFormattedText(caption, block.caption);
     container.appendChild(caption);
   }
   return container;
@@ -949,6 +959,118 @@ function renderContent(data) {
     result.appendChild(page);
   });
   return result;
+}
+const BLOCK_POSITION_VARIATION_DEFAULTS = {
+  pageInsetPx: 20,
+  callout: {
+    marginShiftMin: -12,
+    marginShiftMax: 12,
+    rotationMin: -0.9,
+    rotationMax: 0.9
+  },
+  recipeVariationCard: {
+    marginShiftMin: -10,
+    marginShiftMax: 10,
+    rotationMin: -0.8,
+    rotationMax: 0.8
+  }
+};
+let BLOCK_POSITION_VARIATION_CONFIG = JSON.parse(JSON.stringify(BLOCK_POSITION_VARIATION_DEFAULTS));
+
+function _positionParseNumber(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+  if (typeof value !== 'string') return null;
+  const parsed = parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function _positionToPx(value) {
+  const parsed = parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function _positionRandomInRange(rng, min, max) {
+  const low = Math.min(min, max);
+  const high = Math.max(min, max);
+  return low + (high - low) * rng();
+}
+
+function _positionGroupConfig(groupKey) {
+  const defaults = BLOCK_POSITION_VARIATION_DEFAULTS[groupKey] || {};
+  const config = BLOCK_POSITION_VARIATION_CONFIG[groupKey] || {};
+  return {
+    marginShiftMin: _positionParseNumber(config.marginShiftMin) ?? defaults.marginShiftMin,
+    marginShiftMax: _positionParseNumber(config.marginShiftMax) ?? defaults.marginShiftMax,
+    rotationMin: _positionParseNumber(config.rotationMin) ?? defaults.rotationMin,
+    rotationMax: _positionParseNumber(config.rotationMax) ?? defaults.rotationMax
+  };
+}
+
+async function loadBlockPositionVariationConfig() {
+  const config = await loadJSON('config/block-position-variation.config.json');
+  if (!config || typeof config !== 'object') return;
+  BLOCK_POSITION_VARIATION_CONFIG = {
+    ...BLOCK_POSITION_VARIATION_DEFAULTS,
+    ...config,
+    callout: {
+      ...BLOCK_POSITION_VARIATION_DEFAULTS.callout,
+      ...(config.callout || {})
+    },
+    recipeVariationCard: {
+      ...BLOCK_POSITION_VARIATION_DEFAULTS.recipeVariationCard,
+      ...(config.recipeVariationCard || {})
+    }
+  };
+}
+
+function applyCardPositionVariation() {
+  const pageInsetPx = _positionParseNumber(BLOCK_POSITION_VARIATION_CONFIG.pageInsetPx) ?? BLOCK_POSITION_VARIATION_DEFAULTS.pageInsetPx;
+  const entries = [
+    {
+      selector: '.block-callout',
+      groupKey: 'callout',
+      rotationCssVar: '--callout-random-rotation'
+    },
+    {
+      selector: '.variation-section',
+      groupKey: 'recipeVariationCard',
+      rotationCssVar: '--variation-random-rotation'
+    }
+  ];
+
+  entries.forEach(({ selector, groupKey, rotationCssVar }) => {
+    const groupConfig = _positionGroupConfig(groupKey);
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      // Deterministic seeding keeps each element's jitter stable across renders
+      // while still producing unique values per selector group and position.
+      const seedSource = `${groupKey}|${idx}`;
+      const rng = _hwSeededRng(_hwHashString(seedSource) >>> 0);
+
+      const hasManualMarginOverride = el.dataset.marginLeftOverride === 'true' || el.dataset.marginRightOverride === 'true';
+      if (!hasManualMarginOverride) {
+        let shift = _positionRandomInRange(rng, groupConfig.marginShiftMin, groupConfig.marginShiftMax);
+        const pageEl = el.closest('.page');
+        const pageRect = pageEl ? pageEl.getBoundingClientRect() : null;
+        const elRect = el.getBoundingClientRect();
+        if (pageRect) {
+          const minShift = (pageRect.left + pageInsetPx) - elRect.left;
+          const maxShift = (pageRect.right - pageInsetPx) - elRect.right;
+          shift = Math.max(minShift, Math.min(maxShift, shift));
+        }
+        const computed = getComputedStyle(el);
+        const baseMarginLeft = _positionToPx(computed.marginLeft);
+        const baseMarginRight = _positionToPx(computed.marginRight);
+        el.style.marginLeft = `${(baseMarginLeft + shift).toFixed(2)}px`;
+        el.style.marginRight = `${(baseMarginRight - shift).toFixed(2)}px`;
+      }
+
+      const manualRotation = _positionParseNumber(el.dataset.rotation);
+      const rotation = manualRotation !== null
+        ? manualRotation
+        : _positionRandomInRange(rng, groupConfig.rotationMin, groupConfig.rotationMax);
+      el.style.setProperty(rotationCssVar, `${rotation.toFixed(3)}deg`);
+    });
+  });
 }
 // -----------------------------
 // HANDWRITTEN VARIATION
@@ -1529,6 +1651,7 @@ function setRenderStatus(state) {
 }
 async function initManifestRender() {
   setRenderStatus('loading');
+  await loadBlockPositionVariationConfig();
   const manifest = await loadManifest();
   if (!manifest.length) return;
   const book = document.getElementById('book');
@@ -1713,7 +1836,9 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     const headerH = Math.max(Math.round(bodyH * 0.3004), 38);
     card.style.setProperty('--vc-header-height', headerH + 'px');
   });
-  // Step 7: Apply deterministic handwritten visual variation to all quote elements
+  // Step 7: Apply deterministic paper-slip variation to callouts and variation cards
+  applyCardPositionVariation();
+  // Step 8: Apply deterministic handwritten visual variation to all quote elements
   applyHandwrittenVariation();
   setRenderStatus('ready');
 }
