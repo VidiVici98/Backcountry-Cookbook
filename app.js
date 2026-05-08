@@ -490,7 +490,9 @@ function renderSection(block) {
 function renderCallout(block) {
   const container = document.createElement('div');
   const variant = block.variant || 'note';
-  container.className = `block block-callout callout-${variant}`;
+  container.className = variant === 'warning'
+    ? 'callout-warning'
+    : `block block-callout callout-${variant}`;
   // The callout type label is rendered visually via CSS ::before, which may not
   // survive into PDF tag trees. This sr-only span ensures AT and PDFs see it.
 const CALLOUT_LABELS = {
@@ -528,6 +530,11 @@ const CALLOUT_LABELS = {
     frameEl.className = 'callout-frame';
     frameEl.setAttribute('aria-hidden', 'true');
     container.appendChild(frameEl);
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'block block-callout callout-warning-wrapper';
+    wrapper.appendChild(container);
+    return wrapper;
   } else {
     if (block.title) {
       const title = document.createElement('div');
