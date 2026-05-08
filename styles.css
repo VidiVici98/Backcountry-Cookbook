@@ -646,6 +646,9 @@ header h1 {
   letter-spacing: 0.12em;
 
 }
+/* ============================================================
+   OLD .callout-warning — commented out (gradient-based design)
+   ============================================================
 .callout-warning {
   background-color: #f4e5df;
   padding-left: 40px;
@@ -697,6 +700,180 @@ header h1 {
   transform: rotate(-0.2deg);
   font-family: Fredericka;
   letter-spacing: 0.12em;
+}
+   ============================================================ */
+
+/* ============================================================
+   CALLOUT-WARNING — VINTAGE FIELD-MANUAL CAUTION PLACARD
+   True scooped/ticket outer silhouette via CSS mask-image:
+     callout-warning-mask.svg  — white filled scooped shape
+     callout-warning-frame.svg — double-ring scooped border overlay
+   Muted rust-oxide left flex panel with chevron right edge
+   CAUTION label centered with CSS triple-line ornaments
+   Print-safe: Chromium PDF export
+   ============================================================ */
+
+/* Container: flex row — ::before = rust panel (in-flow flex item)
+ *            ::after = warning icon (absolutely positioned)
+ * mask-image clips the entire element + children to scooped shape  */
+.callout-warning {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  position: relative;
+
+  background-color: hsl(42, 28%, 90%);
+  background-image: none;
+  border: none;
+
+  /* True scooped silhouette — masks entire element including children */
+  -webkit-mask-image: url('/assets/icons/callout-warning-mask.svg');
+          mask-image: url('/assets/icons/callout-warning-mask.svg');
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+
+  /* Drop shadow follows masked (scooped) silhouette via filter   */
+  filter:
+    drop-shadow(3px 5px 14px rgba(0, 0, 0, 0.22))
+    drop-shadow(1px 2px 4px  rgba(0, 0, 0, 0.12));
+
+  /* Reset conflicting base .block-callout styles */
+  padding: 0;
+  transform: none;
+  border-radius: 0;
+  overflow: hidden;
+
+  /* Inherits margin-right/left from .block-callout */
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Muted rust-oxide left panel — in-flow flex item               *
+ * Mask clips its corners to the same scooped shape as the rest  */
+.callout-warning::before {
+  content: '';
+  flex: 0 0 99px;
+  align-self: stretch;
+  min-height: 80px;
+
+  /* Muted rust-oxide base — no repeating-line texture          */
+  background-color: hsl(5, 40%, 27%);
+  background-image: linear-gradient(
+    to bottom,
+    hsla(5, 42%, 38%, 0.4) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+
+  /* Chevron right edge: narrows to a point at mid-height        */
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+
+  font-size: 0;
+  letter-spacing: 0;
+  border-bottom: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Warning icon — assets/icons/warning.svg, parchment-cream     */
+.callout-warning::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 54px;
+  height: 54px;
+  transform: translateY(-50%);
+
+  background-color: hsl(40, 22%, 80%);
+
+  -webkit-mask-image: url('/assets/icons/warning.svg');
+          mask-image: url('/assets/icons/warning.svg');
+  -webkit-mask-size: 54px 54px;
+          mask-size: 54px 54px;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Right-side content wrapper: CAUTION label + body text        */
+.callout-warning .callout-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CAUTION heading — centered, CSS triple-line ornaments        */
+.callout-warning .callout-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px 8px 14px;
+  font-family: Fredericka, Georgia, serif;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: hsl(5, 40%, 27%);
+}
+
+/* Triple-line ornament: three stacked horizontal CSS bars      *
+ * Middle bar is longest (full pseudo-element width).           *
+ * Top and bottom bars are shorter, centered via background     *
+ * position. No typed dash characters involved.                 */
+.callout-warning .callout-label::before,
+.callout-warning .callout-label::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  width: 30px;
+  height: 12px;
+  background:
+    /* top line — narrower, horizontally centered */
+    linear-gradient(hsl(5, 40%, 27%), hsl(5, 40%, 27%)) 50% 0   / 18px 1.5px no-repeat,
+    /* middle line — full width (longest) */
+    linear-gradient(hsl(5, 40%, 27%), hsl(5, 40%, 27%)) 50% 50% / 30px 1.5px no-repeat,
+    /* bottom line — narrower, horizontally centered */
+    linear-gradient(hsl(5, 40%, 27%), hsl(5, 40%, 27%)) 50% 100% / 18px 1.5px no-repeat;
+}
+
+/* Body text — sits below the CAUTION label inside .callout-body */
+.callout-warning .callout-text {
+  padding: 0 18px 14px 14px;
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: hsl(28, 10%, 20%);
+  line-height: var(--line-height-base);
+  word-wrap: break-word;
+}
+
+/* Old text-content CAUTION heading — explicitly suppressed     *
+ * (.callout-text::before was previously used for the label;    *
+ *  now replaced by the real .callout-label element)            */
+.callout-warning .callout-text::before {
+  content: none;
+}
+
+/* SVG frame overlay — scooped double border, full element size *
+ * inset: 0 so frame paths align with the mask boundary exactly */
+.callout-warning .callout-frame {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/icons/callout-warning-frame.svg') no-repeat center / 100% 100%;
+  pointer-events: none;
+  z-index: 3;
 }
 .callout-copyright  {
   background-color: transparent;

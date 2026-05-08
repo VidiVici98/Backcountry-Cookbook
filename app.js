@@ -504,17 +504,42 @@ const CALLOUT_LABELS = {
   labelEl.className = 'sr-only';
   labelEl.textContent = labelText + ': ';
   container.appendChild(labelEl);
-  if (block.title) {
-  const title = document.createElement('div');
-  title.className = 'callout-title';
-  title.textContent = safeString(block.title);
-  container.appendChild(title);
-}
+  if (variant === 'warning') {
+    // Warning variant: wrap right-side content in .callout-body so the
+    // .callout-label heading and .callout-text stack vertically as a single
+    // flex child.  .callout-frame overlays the SVG placard border on top.
+    const body = document.createElement('div');
+    body.className = 'callout-body';
 
-const inner = document.createElement('p');
-inner.className = 'callout-text';
-setInlineFormattedText(inner, block.text);
-container.appendChild(inner);
+    const headingEl = document.createElement('div');
+    headingEl.className = 'callout-label';
+    headingEl.setAttribute('aria-hidden', 'true'); // sr-only span already covers a11y
+    headingEl.textContent = 'CAUTION';
+    body.appendChild(headingEl);
+
+    const inner = document.createElement('p');
+    inner.className = 'callout-text';
+    setInlineFormattedText(inner, block.text);
+    body.appendChild(inner);
+
+    container.appendChild(body);
+
+    const frameEl = document.createElement('div');
+    frameEl.className = 'callout-frame';
+    frameEl.setAttribute('aria-hidden', 'true');
+    container.appendChild(frameEl);
+  } else {
+    if (block.title) {
+      const title = document.createElement('div');
+      title.className = 'callout-title';
+      title.textContent = safeString(block.title);
+      container.appendChild(title);
+    }
+    const inner = document.createElement('p');
+    inner.className = 'callout-text';
+    setInlineFormattedText(inner, block.text);
+    container.appendChild(inner);
+  }
   return container;
 }
 function renderQuote(block) {

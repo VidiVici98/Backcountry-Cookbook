@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 600 100"
+     preserveAspectRatio="none"
+     width="100%" height="100%">
+  <!--
+    Callout-warning placard frame.
+    Transparent center, no fill, no icon, no text, no background.
+    Two concentric paths matching the scooped silhouette of
+    callout-warning-mask.svg (same viewBox, same corner arc convention).
+
+    Arc convention: overall path is CW; each corner arc is CCW (sweep=0)
+    with center at the inset-rectangle's own corner → concave scooped look.
+
+    Outer path: 1.5 px inset all sides, corner arc r=12
+      Centers: (1.5,1.5) (598.5,1.5) (598.5,98.5) (1.5,98.5)
+    Inner path: 7.5 px inset all sides, corner arc r=6
+      Centers: (7.5,7.5) (592.5,7.5) (592.5,92.5) (7.5,92.5)
+
+    Visual gap on straight edges ≈ 6 px → clean placard double-ring.
+    vector-effect keeps stroke widths fixed when element is resized.
+  -->
+
+  <!-- Outer border ring — dark sepia, 1.5 px -->
+  <path
+    fill="none"
+    stroke="#3d2416"
+    stroke-width="1.5"
+    vector-effect="non-scaling-stroke"
+    d="M 13.5,1.5
+       L 586.5,1.5
+       A 12,12 0 0 0 598.5,13.5
+       L 598.5,86.5
+       A 12,12 0 0 0 586.5,98.5
+       L 13.5,98.5
+       A 12,12 0 0 0 1.5,86.5
+       L 1.5,13.5
+       A 12,12 0 0 0 13.5,1.5
+       Z"
+  />
+
+  <!-- Inner border ring — muted rust/brown, 1 px at 55% opacity -->
+  <path
+    fill="none"
+    stroke="#5c2b1e"
+    stroke-opacity="0.55"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+    d="M 13.5,7.5
+       L 586.5,7.5
+       A 6,6 0 0 0 592.5,13.5
+       L 592.5,86.5
+       A 6,6 0 0 0 586.5,92.5
+       L 13.5,92.5
+       A 6,6 0 0 0 7.5,86.5
+       L 7.5,13.5
+       A 6,6 0 0 0 13.5,7.5
+       Z"
+  />
+</svg>
