@@ -87,12 +87,18 @@ function applyBlockLayout(el, block) {
 if (!el || !block) return el;
 if (block.marginTop) el.style.marginTop = safeString(block.marginTop);
 if (block.marginBottom) el.style.marginBottom = safeString(block.marginBottom);
-if (block.marginLeft) el.style.marginLeft = safeString(block.marginLeft);
-if (block.marginRight) el.style.marginRight = safeString(block.marginRight);
+if (block.marginLeft) {
+el.style.marginLeft = safeString(block.marginLeft);
+el.dataset.marginLeftOverride = 'true';
+}
+if (block.marginRight) {
+el.style.marginRight = safeString(block.marginRight);
+el.dataset.marginRightOverride = 'true';
+}
 if (block.width) el.style.width = safeString(block.width);
 if (block.maxWidth) el.style.maxWidth = safeString(block.maxWidth);
 if (block.minHeight) el.style.minHeight = safeString(block.minHeight);
-if (block.rotation !== undefined && block.rotation !== null && block.rotation !== '') {
+if (_positionParseNumber(block.rotation) !== null) {
 el.dataset.rotation = safeString(block.rotation);
 }
 if (block.align === 'center') {
@@ -1035,10 +1041,13 @@ function applyCardPositionVariation() {
   entries.forEach(({ selector, groupKey, rotationCssVar }) => {
     const groupConfig = _positionGroupConfig(groupKey);
     document.querySelectorAll(selector).forEach((el, idx) => {
-      const seedSource = `${groupKey}|${idx}|${safeString(el.textContent).trim().slice(0, 160)}`;
+      // Deterministic seeding keeps each element's jitter stable across renders
+      // while still producing unique values per selector group and position.
+      const seedSource = `${groupKey}|${idx}`;
       const rng = _hwSeededRng(_hwHashString(seedSource) >>> 0);
 
-      if (!el.style.marginLeft && !el.style.marginRight) {
+      const hasManualMarginOverride = el.dataset.marginLeftOverride === 'true' || el.dataset.marginRightOverride === 'true';
+      if (!hasManualMarginOverride) {
         let shift = _positionRandomInRange(rng, groupConfig.marginShiftMin, groupConfig.marginShiftMax);
         const pageEl = el.closest('.page');
         const pageRect = pageEl ? pageEl.getBoundingClientRect() : null;

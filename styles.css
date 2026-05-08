@@ -1707,6 +1707,7 @@ header h1 {
     page-break-before: auto;
   }
   .page {
+    /* Keep print output fixed to Letter page box (8.5in × 11in at 96dpi). */
     width: 816px;
     height: 1056px;
     min-height: 0;
