@@ -53,6 +53,9 @@
   "quote": "",
   "variation": {
     "title": "",
+    "rotation": 0,
+    "marginLeft": "",
+    "marginRight": "",
     "changes": {
       "ingredients": [
         {

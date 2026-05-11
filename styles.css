@@ -144,9 +144,8 @@ header h1 {
 }
 .page.recipe {
   position: relative;
-  height: auto;
-  min-height: 1056px;
-  overflow: visible;
+  height:  1056px;
+  overflow: hidden;
   padding: 0;
   font-family: Georgia, serif;
   filter: none;
@@ -563,6 +562,8 @@ header h1 {
              warning (urgent red card)
    ============================================================ */
 .block-callout {
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: -0.5deg;
   position: relative;
   padding: 12px 20px 13px 20px;
   background-color: #f6edd8;
@@ -581,7 +582,7 @@ header h1 {
     -1px 1px 2px rgba(0,0,0,0.07),
     3px 5px 14px rgba(0,0,0,0.20),
     inset 4px 0 5px rgba(0,0,0,0.04);
-  transform: rotate(-0.5deg);
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   break-inside: avoid;
   page-break-inside: avoid;
   margin-right: 80px;
@@ -616,35 +617,111 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 2.5px solid hsla(35, 40%, 30%, 0.5);
-  transform: none;
+  --callout-base-rotation: 0deg;
   overflow: visible;
 }
-.callout-tip {
-  background-color: hsl(104, 27%, 90%);
-  background-image:
-    repeating-linear-gradient(128deg,
-                                transparent,
-                                transparent 2px,
-                                rgba(0,0,0,0.010) 2px,
-                                rgba(0,0,0,0.010) 3px),
-    linear-gradient(to bottom,
-                      transparent 70%,
-                      rgba(0,0,0,0.03) 100%
-                    );
-  border-left: 5px solid #2a5c38;
-  box-shadow:
-    -1px 1px 2px rgba(0,0,0,0.07),
-    3px 6px 16px rgba(0,0,0,0.22),
-    inset 4px 0 5px rgba(0,0,0,0.04);
-  transform: rotate(0.4deg); /* leans the opposite direction */
+/* ============================================================
+   CALLOUT-TIP — TRAIL TIP SVG-FRAME PLACARD
+   Parchment frame with circular hiking-figure icon on the left.
+   Asset: callout-trail-tip.svg (viewBox 596.38 × 96.95, same as warning).
+   Drop-shadow via filter: drop-shadow() on wrapper; no box-shadow on inner.
+   Print-safe: Chromium PDF export.
+   ============================================================ */
+.callout-tip-wrapper {
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: 0.4deg;
+  position: relative;
+  display: block;
+  overflow: visible;
+  background: transparent;
+  background-image: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
+  filter: drop-shadow(3px 3px 5px rgba(0,0,0,.55));
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
+.callout-tip-wrapper::before {
+  content: none;
+}
+.callout-tip {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  position: relative;
+  background-color: transparent;
+  background-image: url("/assets/icons/callout-trail-tip.svg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: none;
+  padding: 10px;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+/* Left spacer — reserves the circular icon panel baked into the SVG.
+   Icon circle ends at ~x 89 of 596.38-unit viewBox; body starts at ~x 104
+   (≈17.4 % of width). Fixed 110 px suits typical content-column widths. */
 .callout-tip::before {
-  content: 'Trail Tip';
-  color: hsl(140, 35%, 25%);
-  border-bottom-color: hsla(140, 35%, 25%, 0.5);
-  font-family: Fredericka;
-  letter-spacing: 0.12em;
-
+  content: '';
+  flex: 0 0 110px;
+  align-self: stretch;
+  min-height: 80px;
+  font-size: 0;
+  letter-spacing: 0;
+  border-bottom: none;
+  margin: 0;
+  padding: 0;
+}
+.callout-tip .callout-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.callout-tip .callout-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0 0 0;
+  font-family: Fredericka, Georgia, serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: hsl(130, 25%, 22%);
+}
+.callout-tip .callout-label::before,
+.callout-tip .callout-label::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  width: 30px;
+  height: 12px;
+  background:
+    linear-gradient(hsl(130, 25%, 22%), hsl(130, 25%, 22%)) 50% 0   / 18px 1.5px no-repeat,
+    linear-gradient(hsl(130, 25%, 22%), hsl(130, 25%, 22%)) 50% 50% / 30px 1.5px no-repeat,
+    linear-gradient(hsl(130, 25%, 22%), hsl(130, 25%, 22%)) 50% 100% / 18px 1.5px no-repeat;
+}
+.callout-tip .callout-text {
+  padding: 0 18px 14px 14px;
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-style: italic;
+  font-family: DoublePica;
+  color: hsl(28, 10%, 20%);
+  line-height: 1.25;
+  word-wrap: break-word;
+}
+.callout-tip .callout-text::before {
+  content: none;
 }
 /* ============================================================
    CALLOUT-WARNING — VINTAGE FIELD-MANUAL CAUTION PLACARD
@@ -656,6 +733,8 @@ header h1 {
    Print-safe: Chromium PDF export
    ============================================================ */
 .callout-warning-wrapper {
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: -1.5deg;
   position: relative;
   display: block;
   overflow: visible;
@@ -664,7 +743,7 @@ header h1 {
   border: none;
   padding: 0;
   box-shadow: none;
-  transform: rotate(-1.5deg);
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   filter: drop-shadow(4px 4px 6px rgba(0,0,0,.65));
   break-inside: avoid;
   page-break-inside: avoid;
@@ -678,7 +757,7 @@ header h1 {
   align-items: stretch;
   position: relative;
   background-color: transparent;
-  background-image: url("/assets/icons/callout-warning-frame1.svg");
+  background-image: url("/assets/icons/callout-warning-frame3.svg");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   border: none;
@@ -750,7 +829,7 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 4px groove hsla(35, 40%, 30%, 0.5);
-  transform: none;
+  --callout-base-rotation: 0deg;
   overflow: visible;
   margin-right: 60px;
   margin-left: 60px;
@@ -1049,7 +1128,6 @@ header h1 {
 .variation-section .block:last-child {
   margin-bottom: 0;
 }
-.variation-section ul,
 .variation-section ol {
   font-size: var(--step--1, 0.875em);
   padding-left: var(--space-md);
@@ -1275,36 +1353,31 @@ header h1 {
   color: #222;
 }
 /* ============================================================
-   VARIATION SECTION SAFE-AREA CUSTOM PROPERTIES
-   Header band occupies ~23% of card height at background-size 100% 100%.
-   These values are calibrated so body text clears the band for typical
-   card heights (160–360px). The header zone is fixed-height; the
-   body wrapper owns horizontal insets and the bottom safe padding.
+   VARIATION SECTION — fork.svg background frame
+   The SVG frame fills 100% × 100% of the container via background-size.
+   --vc-header-height is set by JS to match a proportional title zone.
+   --vc-inset-h clears the beveled corner edges horizontally.
+   --vc-bottom-safe keeps body text above the frame's bottom border.
    ============================================================ */
 .variation-section {
+  --variation-random-rotation: 0deg;
+  --variation-base-rotation: 1.5deg;
   --vc-header-height: 38px;
-  --vc-body-gap: 4px;        /* gap between header zone bottom and first body line */
-  --vc-bottom-safe: 42px;    /* padding below body text; keeps text above the curled edge */
-  --vc-inset-h: 40px;        /* horizontal inset; clears worn side edges */
+  --vc-body-gap: 0px;        /* gap between title and first body line */
+  --vc-bottom-safe: 14px;    /* padding below body text; keeps text above frame bottom edge */
+  --vc-inset-h: 40px;        /* horizontal inset; clears beveled corner edges */
   position: relative;
   overflow: visible;
-  min-height: 165px;
-  margin: var(--space-lg) 80px var(--space-lg) 60px;
-  padding: 0;   
-  background: linear-gradient(23deg,
-                               hsla(156, 5%, 70%, 0.8), 
-                               hsla(140, 10%, 85%, 0.7), 
-                               hsla(150, 5%, 75%, .75)
-                              );
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.15),
-              0 4px 12px rgba(0,0,0,0.25),
-              0 0 0 1px rgba(0,0,0,0.1);
-  border-radius: 6px;
-  border:1px groove #44444435;
-  transform: rotate(1.5deg) translateX(-18px);
+  height: fit-content;
+  margin: var(--space-lg) 80px 0 60px;
+  padding: 10px 0 8px;
+  background: url(assets/icons/fork.svg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: rotate(calc(var(--variation-base-rotation) + var(--variation-random-rotation))) translateX(-18px);
   transform-origin: center;
   font-size: var(--step--1, 0.875em);
-  line-height: 1.5;
+  line-height: 1;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -1318,12 +1391,10 @@ header h1 {
   display: flex;
   align-items: center;
   height: var(--vc-header-height);
-  margin:4px 0;
+  margin:4px 0 0 30px;
   padding: 0 var(--vc-inset-h);
-  background: hsla(35, 40%, 25%, 0.9);
-  border-top: 2px dashed hsla(48, 30%, 18%, 0.8);
-  border-bottom: 2px dashed hsla(48, 30%, 18%, 0.8);
-  color: #f2e6cc;
+  background: transparent;
+  color: #252525;
   font-family: DoublePica;
   font-size: 15px;
   font-weight: 700;
@@ -1331,6 +1402,15 @@ header h1 {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.40);
+}
+.variation-section-title::before {
+  content: url(assets/icons/crossed-fork-icon.svg);
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  display: block;
 }
 .variation-card-body {
   padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
@@ -1341,15 +1421,16 @@ header h1 {
   font-size: 11pt;
   font-style: italic;
   color: #2e2116;
-  margin: 0 0 0px 0;
+  margin: 0;
   padding: 0;
-  line-height: 1.6;
+  line-height: 1;
 }
 .variation-section ul {
   margin: 0;
   padding: 0;
   list-style: none;
   font-style: italic;
+  font-size: 11pt;
   color: #2e2116;
   font-weight: normal;
 }
@@ -1701,7 +1782,8 @@ header h1 {
     page-break-before: auto;
   }
   .page {
-    width: auto;
+    /* Keep print output fixed to Letter page box (8.5in × 11in at 96dpi). */
+    width: 816px;
     height: 1056px;
     min-height: 0;
     margin: 0 !important;
