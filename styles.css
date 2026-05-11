@@ -210,7 +210,7 @@ header h1 {
 }
 .hero img {
   width: 50%;
-  height: 325px;
+  height: 300px;
   object-fit: cover;
   left: 50%;
   transform: translateX(50%);
@@ -247,7 +247,7 @@ header h1 {
 }
 .title {
   position: absolute;
-  bottom: -35px;
+  bottom: -5px;
   left: 15%;
   right: 15%;
   z-index: 2;
@@ -272,12 +272,12 @@ header h1 {
 }
 .title-wrapper {
   position: relative;
-  transform: translateY(-20px);
+  transform: translateY(10px);
 }
 .title-wrapper .left-svg {
   position: absolute;
   left: -95px;
-  top: -155px;
+  top: -165px;
   z-index: 1;
   transform: scale(.35);
   opacity: 0.9;
@@ -285,7 +285,7 @@ header h1 {
 .title-wrapper .right-svg {
   position:absolute;
   left: 500px;
-  top: -155px;
+  top: -165px;
   z-index: 1;
   transform: scale(.35);
   opacity: 0.9;
@@ -387,7 +387,7 @@ header h1 {
   font-size: 13pt;
 }
 .left ul li {
-  line-height: 1.5;
+  line-height: 1.35;
   margin-bottom: var(--space-xs);
   margin-left: 0px;
   padding-left: 10px;
@@ -426,24 +426,24 @@ header h1 {
 .right ol li {
   counter-increment: recipe-steps;
   overflow: hidden;
-  line-height: 1.65;
+  line-height: 1.35;
   color: #1a1208;
   padding: 4px 2px 4px 0;
-  border-bottom: 2px dashed #c9b45ecc;
+  border-bottom: 2px dashed hsla(35, 40%, 40%, 0.8);
 }
 .right ol li::before {
   content: counter(recipe-steps, upper-roman);
   float: left;
   width: 30px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20px;
+  font-family: Fredericka;
+  font-size: 24px;
   font-weight: 700;
   font-style: normal;
   color: #8b6914;
   text-align: center;
   padding-right: 8px;
   line-height: 1.4;
-  text-shadow: 0 1px 1px rgba(0,0,0,0.18);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.75);
 }
 .right ol li:last-child {
   margin-bottom: 0;
@@ -452,11 +452,13 @@ header h1 {
 }
 .note {
   z-index: 100;
-  margin-top: 12px;
+  margin-top: 2px;
   margin-left: -25px;
-  padding-right: 30px;
-  font-size: 11pt;
+  padding-right: 10px;
+  font-size: 10.5pt;
+  line-height: 1.15;
   font-style: italic;
+  color: hsla(28, 10%, 20%, .8);
 }
 .ip-tag {
   display: inline-flex;
@@ -590,6 +592,7 @@ header h1 {
   page-break-inside: avoid;
   margin-right: 80px;
   margin-left: 60px;
+  margin-top: 10px;
   margin-bottom: var(--space-md);
   overflow: hidden;
 }
@@ -1141,7 +1144,7 @@ header h1 {
 }
 .variation-section li {
   margin-bottom: var(--space-xs);
-  line-height: 1.45;
+  line-height: 1.15;
 }
 .grid-column {
   display: flex;
@@ -1382,13 +1385,15 @@ header h1 {
   padding: 10px 0 8px;
   background: url(assets/icons/fork.svg);
   background-size: 100% 100%;
+  background-blend-mode: multiply;
   background-repeat: no-repeat;
   transform: rotate(calc(var(--variation-base-rotation) + var(--variation-random-rotation))) translateX(-18px);
   transform-origin: center;
   font-size: var(--step--1, 0.875em);
-  line-height: 1;
+  line-height: 1.1;
   break-inside: avoid;
   page-break-inside: avoid;
+  filter: drop-shadow(2px 4px 3px #252525bb)
 }
 .variation-tape {
   display: none;
@@ -1400,26 +1405,43 @@ header h1 {
   display: flex;
   align-items: center;
   height: var(--vc-header-height);
-  margin:4px 0 0 30px;
+  margin:2px 0 2px 60px;
   padding: 0 var(--vc-inset-h);
   background: transparent;
-  color: #252525;
+  color: hsl(35, 40%, 15%);
   font-family: DoublePica;
   font-size: 15px;
   font-weight: 700;
   font-style: normal;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.40);
+  letter-spacing: 0.16em;
+  text-shadow: 0 1px 1px hsl(35, 40%, 25%);
 }
 .variation-section-title::before {
   content: url(assets/icons/crossed-fork-icon.svg);
-  height: 40px;
-  width: 40px;
+  height: 50px;
+  width: 50px;
   position: absolute;
   left: 10px;
   top: 12px;
   display: block;
+  z-index: 100;
+}
+.variation-section-title::after {
+  content: "";
+  position: absolute;
+  left: 59px;
+  top: 41px;
+  width: 450px;
+  height: 2px;
+  background: radial-gradient(circle at 20% 50%, hsla(45, 40%, 30%, 0.35), transparent 55%),
+             linear-gradient(to right,
+                              hsla(70, 60%, 15%, 0.8),
+                              hsla(65, 50%, 20%, 0.5)
+                            );
+  filter: blur(0.3px);
+  opacity: 0.95;
+  border-radius: 69px;
 }
 .variation-card-body {
   padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
@@ -1429,30 +1451,31 @@ header h1 {
 .variation-section-body {
   font-size: 11pt;
   font-style: italic;
-  color: #2e2116;
+  color: hsl(38, 40%, 10%);
   margin: 0;
   padding: 0;
-  line-height: 1;
+  line-height: 1.15;
 }
 .variation-section ul {
-  margin: 0;
+  margin: 0 0 0 20px;
   padding: 0;
   list-style: none;
   font-style: italic;
   font-size: 11pt;
-  color: #2e2116;
+  color: hsl(38, 40%, 10%);
   font-weight: normal;
 }
 .variation-section ul li {
   position: relative;
-  padding: 3px 0 3px 20px;
-  line-height: 1.55;
+  padding: 1px 0 0px 15px;
+  line-height: 1.1;
 }
 .variation-section ul li::before {
-  content: '→';
+  content: "✦";
   position: absolute;
   left: 0;
-  color: hsl(22, 52%, 36%);
+  color: hsl(65, 50%, 30%);
+  text-shadow:0 0 2px #111111;
   font-style: normal;
   font-weight: bold;
   font-size: 11px;
