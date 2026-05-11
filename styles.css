@@ -564,6 +564,8 @@ header h1 {
 .block-callout {
   --callout-random-rotation: 0deg;
   --callout-base-rotation: -0.5deg;
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: -0.5deg;
   position: relative;
   padding: 12px 20px 13px 20px;
   background-color: #f6edd8;
@@ -582,6 +584,7 @@ header h1 {
     -1px 1px 2px rgba(0,0,0,0.07),
     3px 5px 14px rgba(0,0,0,0.20),
     inset 4px 0 5px rgba(0,0,0,0.04);
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   break-inside: avoid;
   page-break-inside: avoid;
@@ -617,7 +620,7 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 2.5px solid hsla(35, 40%, 30%, 0.5);
-  --callout-base-rotation: 0deg;
+  transform: none;
   overflow: visible;
 }
 /* ============================================================
@@ -735,6 +738,8 @@ header h1 {
 .callout-warning-wrapper {
   --callout-random-rotation: 0deg;
   --callout-base-rotation: -1.5deg;
+  --callout-random-rotation: 0deg;
+  --callout-base-rotation: -1.5deg;
   position: relative;
   display: block;
   overflow: visible;
@@ -743,6 +748,7 @@ header h1 {
   border: none;
   padding: 0;
   box-shadow: none;
+  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   filter: drop-shadow(4px 4px 6px rgba(0,0,0,.65));
   break-inside: avoid;
@@ -829,6 +835,7 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 4px groove hsla(35, 40%, 30%, 0.5);
+  --callout-base-rotation: 0deg;
   --callout-base-rotation: 0deg;
   overflow: visible;
   margin-right: 60px;
@@ -1362,6 +1369,8 @@ header h1 {
 .variation-section {
   --variation-random-rotation: 0deg;
   --variation-base-rotation: 1.5deg;
+  --variation-random-rotation: 0deg;
+  --variation-base-rotation: 1.5deg;
   --vc-header-height: 38px;
   --vc-body-gap: 0px;        /* gap between title and first body line */
   --vc-bottom-safe: 14px;    /* padding below body text; keeps text above frame bottom edge */
@@ -1784,6 +1793,8 @@ header h1 {
   .page {
     /* Keep print output fixed to Letter page box (8.5in × 11in at 96dpi). */
     width: 816px;
+    /* Keep print output fixed to Letter page box (8.5in × 11in at 96dpi). */
+    width: 816px;
     height: 1056px;
     min-height: 0;
     margin: 0 !important;
@@ -1920,3 +1931,4 @@ header h1 {
     padding-bottom: 14px;
   }
 }
+
