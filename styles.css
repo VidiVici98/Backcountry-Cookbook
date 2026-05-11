@@ -1422,9 +1422,9 @@ header h1 {
   --variation-divider-y: calc(100% - 0.08em);
 
   /* Ink / paper tones */
-  --variation-divider-ink: 42 35 22;
-  --variation-divider-warm-ink: 82 66 38;
-  --variation-divider-faint: 126 105 63;
+  --variation-divider-ink: 42, 35, 22;
+  --variation-divider-warm-ink: 82, 66, 38;
+  --variation-divider-faint: 126, 105, 63;
 
   position: relative;
   display: block;
@@ -2170,4 +2170,3 @@ header h1 {
     padding-bottom: 14px;
   }
 }
-
