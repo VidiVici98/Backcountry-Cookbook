@@ -1416,14 +1416,15 @@ header h1 {
   text-transform: uppercase;
   letter-spacing: 0.16em;
   text-shadow: 0 1px 1px hsl(35, 40%, 25%);
+  position: relative;
 }
 .variation-section-title::before {
   content: url(assets/icons/crossed-fork-icon.svg);
   height: 50px;
   width: 50px;
   position: absolute;
-  left: 10px;
-  top: 12px;
+  left: -50px;
+  top: 0px;
   display: block;
   z-index: 100;
 }
