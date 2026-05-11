@@ -874,7 +874,7 @@ header h1 {
 }
 .block-quote,
 .quote {
-  margin: 0 90px var(--space-lg) 90px;
+  margin: 0 90px 10px 90px;
   padding-left: 1rem;
   padding-right: 1rem;
   font-size: 36px;
@@ -1380,11 +1380,10 @@ header h1 {
   --vc-inset-h: 40px;        /* horizontal inset; clears beveled corner edges */
   position: relative;
   overflow: visible;
-  height: fit-content;
-  margin: var(--space-lg) 80px 0 60px;
+  margin: 8px 80px 0 60px;
   padding: 10px 0 8px;
-  background: url(assets/icons/fork.svg);
-  background-size: 100% 100%;
+  background: url(assets/icons/frame.png);
+  background-size: 683px 224px;
   background-blend-mode: multiply;
   background-repeat: no-repeat;
   transform: rotate(calc(var(--variation-base-rotation) + var(--variation-random-rotation))) translateX(-18px);
@@ -1393,7 +1392,7 @@ header h1 {
   line-height: 1.1;
   break-inside: avoid;
   page-break-inside: avoid;
-  filter: drop-shadow(2px 4px 3px #252525bb)
+  filter: drop-shadow(2px 4px 3px hsla(35, 40%, 30%, 0.5));
 }
 .variation-tape {
   display: none;
@@ -1405,7 +1404,7 @@ header h1 {
   display: flex;
   align-items: center;
   height: var(--vc-header-height);
-  margin:2px 0 2px 60px;
+  margin:2px 0 -2px 75px;
   padding: 0 var(--vc-inset-h);
   background: transparent;
   color: hsl(35, 40%, 15%);
@@ -1414,72 +1413,289 @@ header h1 {
   font-weight: 700;
   font-style: normal;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  text-shadow: 0 1px 1px hsl(35, 40%, 25%);
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 1px hsla(35, 40%, 25%, .75),
+                1px 2px 1px hsla(35, 40%, 10%, .5);
+    /* Tune these first */
+  --variation-divider-left: 0px;
+  --variation-divider-width: min(68%, 34rem);
+  --variation-divider-y: calc(100% - 0.08em);
+
+  /* Ink / paper tones */
+  --variation-divider-ink: 42 35 22;
+  --variation-divider-warm-ink: 82 66 38;
+  --variation-divider-faint: 126 105 63;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-bottom: 0.28em;
+  isolation: isolate;
 }
 .variation-section-title::before {
-  content: url(assets/icons/crossed-fork-icon.svg);
-  height: 50px;
-  width: 50px;
+  content: url(assets/icons/icon-backup.svg);
   position: absolute;
-  left: 10px;
-  top: 12px;
+  left: 24px;
+  top: 0px;
   display: block;
   z-index: 100;
 }
+
+
 .variation-section-title::after {
   content: "";
   position: absolute;
-  left: 59px;
+  left: var(--variation-divider-left);
+  top: var(--variation-divider-y);
+  width: var(--variation-divider-width);
+  height: 0.62rem;
+
+  pointer-events: none;
+  opacity: 0.82;
+
+  background-repeat: no-repeat;
+
+  /*
+    Layer order:
+    1–7: organic thickened ink patches
+    8–10: broken primary line
+    11: faint lower ghost line
+    12: tiny speckle/drag texture
+  */
+  background-image:
+    radial-gradient(
+      ellipse 3.8rem 0.22rem at 13% 46%,
+      rgba(var(--variation-divider-ink), 0.62) 0%,
+      rgba(var(--variation-divider-ink), 0.42) 34%,
+      rgba(var(--variation-divider-ink), 0.14) 61%,
+      transparent 78%
+    ),
+
+    radial-gradient(
+      ellipse 2.4rem 0.18rem at 18% 52%,
+      rgba(var(--variation-divider-ink), 0.40) 0%,
+      rgba(var(--variation-divider-ink), 0.18) 48%,
+      transparent 76%
+    ),
+
+    radial-gradient(
+      ellipse 2.1rem 0.16rem at 31% 47%,
+      rgba(var(--variation-divider-warm-ink), 0.28) 0%,
+      rgba(var(--variation-divider-warm-ink), 0.12) 54%,
+      transparent 78%
+    ),
+
+    radial-gradient(
+      ellipse 3.2rem 0.14rem at 47% 50%,
+      rgba(var(--variation-divider-ink), 0.22) 0%,
+      rgba(var(--variation-divider-ink), 0.10) 56%,
+      transparent 82%
+    ),
+
+    radial-gradient(
+      ellipse 2.8rem 0.13rem at 66% 48%,
+      rgba(var(--variation-divider-ink), 0.18) 0%,
+      rgba(var(--variation-divider-ink), 0.08) 55%,
+      transparent 84%
+    ),
+
+    radial-gradient(
+      ellipse 1.8rem 0.12rem at 78% 52%,
+      rgba(var(--variation-divider-warm-ink), 0.20) 0%,
+      rgba(var(--variation-divider-warm-ink), 0.08) 52%,
+      transparent 78%
+    ),
+
+    radial-gradient(
+      ellipse 1.2rem 0.10rem at 91% 49%,
+      rgba(var(--variation-divider-ink), 0.13) 0%,
+      transparent 75%
+    ),
+
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--variation-divider-ink), 0.08) 1.5%,
+      rgba(var(--variation-divider-ink), 0.42) 3.5%,
+      rgba(var(--variation-divider-ink), 0.72) 7.5%,
+      rgba(var(--variation-divider-ink), 0.68) 11.5%,
+      rgba(var(--variation-divider-ink), 0.28) 12.6%,
+      transparent 13.1%,
+      rgba(var(--variation-divider-ink), 0.60) 13.8%,
+      rgba(var(--variation-divider-ink), 0.82) 17.5%,
+      rgba(var(--variation-divider-ink), 0.56) 21%,
+      rgba(var(--variation-divider-ink), 0.16) 22.4%,
+      rgba(var(--variation-divider-ink), 0.62) 23.3%,
+      rgba(var(--variation-divider-ink), 0.68) 31%,
+      rgba(var(--variation-divider-ink), 0.22) 33%,
+      rgba(var(--variation-divider-ink), 0.58) 34.4%,
+      rgba(var(--variation-divider-ink), 0.64) 45%,
+      rgba(var(--variation-divider-ink), 0.24) 46.2%,
+      rgba(var(--variation-divider-ink), 0.56) 47.5%,
+      rgba(var(--variation-divider-ink), 0.60) 58%,
+      rgba(var(--variation-divider-ink), 0.20) 60.5%,
+      rgba(var(--variation-divider-ink), 0.50) 62%,
+      rgba(var(--variation-divider-ink), 0.46) 74%,
+      rgba(var(--variation-divider-ink), 0.18) 77%,
+      rgba(var(--variation-divider-ink), 0.34) 81%,
+      rgba(var(--variation-divider-ink), 0.24) 88%,
+      rgba(var(--variation-divider-ink), 0.10) 94%,
+      transparent 100%
+    ),
+
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--variation-divider-faint), 0.15) 4%,
+      rgba(var(--variation-divider-faint), 0.28) 16%,
+      rgba(var(--variation-divider-faint), 0.10) 28%,
+      rgba(var(--variation-divider-faint), 0.20) 43%,
+      rgba(var(--variation-divider-faint), 0.08) 59%,
+      rgba(var(--variation-divider-faint), 0.14) 72%,
+      transparent 96%
+    ),
+
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--variation-divider-ink), 0.10) 6%,
+      transparent 9%,
+      rgba(var(--variation-divider-ink), 0.16) 14%,
+      transparent 18%,
+      rgba(var(--variation-divider-ink), 0.12) 27%,
+      transparent 31%,
+      rgba(var(--variation-divider-ink), 0.10) 44%,
+      transparent 49%,
+      rgba(var(--variation-divider-ink), 0.08) 67%,
+      transparent 73%,
+      rgba(var(--variation-divider-ink), 0.08) 86%,
+      transparent 100%
+    ),
+
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--variation-divider-ink), 0.13) 8%,
+      rgba(var(--variation-divider-ink), 0.20) 20%,
+      rgba(var(--variation-divider-ink), 0.08) 38%,
+      rgba(var(--variation-divider-ink), 0.14) 61%,
+      rgba(var(--variation-divider-ink), 0.06) 80%,
+      transparent 100%
+    ),
+
+    repeating-linear-gradient(
+      90deg,
+      rgba(var(--variation-divider-ink), 0.12) 0px,
+      rgba(var(--variation-divider-ink), 0.12) 1px,
+      transparent 1px,
+      transparent 5px,
+      rgba(var(--variation-divider-ink), 0.06) 5px,
+      rgba(var(--variation-divider-ink), 0.06) 6px,
+      transparent 6px,
+      transparent 13px
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 2px,
+    100% 1px,
+    100% 1px,
+    100% 1px,
+    100% 3px;
+
+  background-position:
+    center,
+    center,
+    center,
+    center,
+    center,
+    center,
+    center,
+    50% 48%,
+    50% 55%,
+    50% 41%,
+    50% 62%,
+    50% 50%;
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 3%,
+    black 88%,
+    rgba(0, 0, 0, 0.72) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 3%,
+    black 88%,
+    rgba(0, 0, 0, 0.72) 94%,
+    transparent 100%
+  );
+
+  transform: translateY(0.04em);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+/*.variation-section-title::after {
+  content: "";
+  position: absolute;
+  left: 98px;
   top: 41px;
-  width: 450px;
+  width: 300px;
   height: 2px;
-  background: radial-gradient(circle at 20% 50%, hsla(45, 40%, 30%, 0.35), transparent 55%),
+  background: radial-gradient(circle at 20% 50%, hsla(45, 40%, 30%, 0.25), transparent 55%),
              linear-gradient(to right,
-                              hsla(70, 60%, 15%, 0.8),
-                              hsla(65, 50%, 20%, 0.5)
+                              hsla(70, 60%, 15%, 0.5),
+                              hsla(65, 50%, 20%, 0.15)
                             );
   filter: blur(0.3px);
   opacity: 0.95;
   border-radius: 69px;
-}
+} */
 .variation-card-body {
   padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
   box-sizing: border-box;
-  transform: translateX(12px);
+  transform: translateX(-10px) translateY(4px);
 }
 .variation-section-body {
   font-size: 11pt;
   font-style: italic;
-  color: hsl(38, 40%, 10%);
+  color: hsl(38, 50%, 10%);
   margin: 0;
-  padding: 0;
+  padding: 0 0 4px 0;
   line-height: 1.15;
 }
 .variation-section ul {
-  margin: 0 0 0 20px;
+  margin: 0 0 0 90px;
   padding: 0;
   list-style: none;
   font-style: italic;
   font-size: 11pt;
-  color: hsl(38, 40%, 10%);
-  font-weight: normal;
+  color: hsl(38, 60%, 15%);
+  font-weight: bold;
 }
 .variation-section ul li {
   position: relative;
-  padding: 1px 0 0px 15px;
+  padding: 0 0 0px 15px;
   line-height: 1.1;
 }
 .variation-section ul li::before {
   content: "✦";
   position: absolute;
-  left: 0;
+  left: 4px;
   color: hsl(65, 50%, 30%);
   text-shadow:0 0 2px #111111;
   font-style: normal;
   font-weight: bold;
   font-size: 11px;
-  top: 3px;
 }
 .field-guide-link {
   text-align: right;

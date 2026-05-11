@@ -7,8 +7,8 @@
     "rotationMax": 0.9
   },
   "recipeVariationCard": {
-    "marginShiftMin": -10,
-    "marginShiftMax": 10,
+    "marginShiftMin": -5,
+    "marginShiftMax": 5,
     "rotationMin": -0.8,
     "rotationMax": 0.8
   }

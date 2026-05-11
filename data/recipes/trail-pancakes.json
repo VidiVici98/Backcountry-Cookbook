@@ -58,7 +58,7 @@
       "ingredients": [
         {
           "action": "substitute",
-          "item": "Pancake Mix -> Corn Flour Mix"
+          "item": "Pancake Mix ⇆ Corn Flour Mix"
         }
       ],
       "steps": [
