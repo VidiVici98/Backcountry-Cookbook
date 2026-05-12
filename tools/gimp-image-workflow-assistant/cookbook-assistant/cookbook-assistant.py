@@ -952,6 +952,9 @@ class AssistantState:
             'resize_after_w':        None,
             'resize_after_h':        None,
             'last_resize_at':        None,
+            # --- Crash recovery ---
+            'recovered_at':          None,
+            'recovery_note':         None,
         }
 
     def _rel(self, abs_path):
@@ -992,7 +995,8 @@ class AssistantState:
                             'resize_status', 'last_resize_action',
                             'last_resize_result', 'resize_before_w',
                             'resize_before_h', 'resize_after_w',
-                            'resize_after_h', 'last_resize_at'):
+                            'resize_after_h', 'last_resize_at',
+                            'recovered_at', 'recovery_note'):
                     if key in saved:
                         entry[key] = saved[key]
         # Re-append entries for files that disappeared since last scan
@@ -1141,6 +1145,8 @@ class AssistantState:
                     'output_height': e.get('output_height'),
                     'cleanup_done':  e.get('cleanup_done', False),
                     'cleanup_at':    e.get('cleanup_at'),
+                    'recovered_at':  e.get('recovered_at'),
+                    'recovery_note': e.get('recovery_note'),
                 }
                 for e in self._queue
             ],
@@ -1239,7 +1245,8 @@ class AssistantState:
                             'resize_status', 'last_resize_action',
                             'last_resize_result', 'resize_before_w',
                             'resize_before_h', 'resize_after_w',
-                            'resize_after_h', 'last_resize_at'):
+                            'resize_after_h', 'last_resize_at',
+                            'recovered_at', 'recovery_note'):
                     if key in saved:
                         entry[key] = saved[key]
 
@@ -1276,6 +1283,8 @@ class AssistantState:
                 missing.setdefault('resize_after_w', None)
                 missing.setdefault('resize_after_h', None)
                 missing.setdefault('last_resize_at', None)
+                missing.setdefault('recovered_at', None)
+                missing.setdefault('recovery_note', None)
                 self._queue.append(missing)
 
         # Crash recovery: if status was 'exporting' when GIMP last exited,
@@ -1284,20 +1293,55 @@ class AssistantState:
             if (entry.get('status') == self.STATUS_EXPORTING
                     or entry.get('export_status') == 'exporting'):
                 out = entry.get('output_path')
+                now = _now_iso()
                 if out and os.path.isfile(out) and os.path.getsize(out) > 0:
                     entry['status']        = self.STATUS_DONE
                     entry['export_status'] = 'exported'
+                    entry['recovered_at']  = now
+                    entry['recovery_note'] = 'crash-recovery: output verified'
                     entry['notes'].append(
                         'crash-recovery: output verified, promoted to done at '
-                        + _now_iso()
+                        + now
                     )
+                    if self._manifest_path:
+                        try:
+                            _log_path = os.path.join(
+                                os.path.dirname(self._manifest_path),
+                                'assistant-operations.log'
+                            )
+                            _img = os.path.basename(entry.get('path', '?'))
+                            with open(_log_path, 'a', encoding='utf-8') as _lf:
+                                _lf.write(
+                                    now + '  |  ' + _img
+                                    + '  |  crash-recovery  |  '
+                                    + 'DONE (output verified)\n'
+                                )
+                        except Exception:
+                            pass
                 else:
                     entry['status']        = self.STATUS_REVISIT
                     entry['export_status'] = 'export_error'
+                    entry['recovered_at']  = now
+                    entry['recovery_note'] = 'crash-recovery: export incomplete'
                     entry['notes'].append(
                         'crash-recovery: export interrupted, marked revisit at '
-                        + _now_iso()
+                        + now
                     )
+                    if self._manifest_path:
+                        try:
+                            _log_path = os.path.join(
+                                os.path.dirname(self._manifest_path),
+                                'assistant-operations.log'
+                            )
+                            _img = os.path.basename(entry.get('path', '?'))
+                            with open(_log_path, 'a', encoding='utf-8') as _lf:
+                                _lf.write(
+                                    now + '  |  ' + _img
+                                    + '  |  crash-recovery  |  '
+                                    + 'REVISIT (export incomplete)\n'
+                                )
+                        except Exception:
+                            pass
 
         # Restore position to the previously active image
         saved_image_path = data.get('current_image_path')
@@ -1316,10 +1360,10 @@ class AssistantState:
 
     def _load_rendered_sizes(self):
         """Read reports/rendered-image-sizes.json; returns image list or [] on error."""
-        if not self._repo_root:
+        if not self.repo_root:
             return []
         sizes_path = os.path.join(
-            self._repo_root, 'reports', 'rendered-image-sizes.json'
+            self.repo_root, 'reports', 'rendered-image-sizes.json'
         )
         if not os.path.isfile(sizes_path):
             return []
@@ -1399,6 +1443,7 @@ class AssistantDialog:
         # so hook callbacks receive the correct image rather than guessing from
         # an unordered Gimp.get_images() list.
         self._current_gimp_image = None
+        self._status_strip = None
         self._build_dialog()
 
     def _build_dialog(self):
@@ -1436,7 +1481,28 @@ class AssistantDialog:
         rescan_btn.connect('clicked', self._on_rescan)
         header_box.pack_end(rescan_btn, False, False, 0)
 
+        tools_btn = Gtk.Button(label='Tools ▼')
+        tools_btn.set_tooltip_text(
+            'Manifest tools: repair, summary, errors, backup'
+        )
+        tools_btn.connect('clicked', self._on_tools_clicked)
+        header_box.pack_end(tools_btn, False, False, 0)
+
         content.pack_start(header_box, False, False, 0)
+        content.pack_start(
+            Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 0
+        )
+
+        # -- Status info strip ---------------------------------------------
+        self._status_strip = Gtk.Label(label='')
+        self._status_strip.set_xalign(0.0)
+        self._status_strip.set_use_markup(True)
+        self._status_strip.set_line_wrap(True)
+        self._status_strip.set_margin_top(4)
+        self._status_strip.set_margin_start(12)
+        self._status_strip.set_margin_end(12)
+        self._status_strip.set_margin_bottom(4)
+        content.pack_start(self._status_strip, False, False, 0)
         content.pack_start(
             Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 0
         )
@@ -1562,6 +1628,7 @@ class AssistantDialog:
 
         content.pack_start(action_box, False, False, 0)
 
+        self._dialog.connect('key-press-event', self._on_key_press)
         self._dialog.show_all()
         self._refresh_ui()
 
@@ -1632,6 +1699,34 @@ class AssistantDialog:
                     'Follow the description and use the action buttons below.'
                 )
 
+        # Status info strip
+        if self._status_strip is not None:
+            entry = self.state.current_image_entry()
+            if entry:
+                src_w  = entry.get('source_width')
+                src_h  = entry.get('source_height')
+                rec_w  = entry.get('recommended_width')
+                rec_h  = entry.get('recommended_height')
+                exp_st = entry.get('export_status') or 'not exported'
+                rs     = entry.get('resize_status') or ''
+                parts  = []
+                if src_w and src_h:
+                    parts.append(f'src: {src_w}\u00d7{src_h}')
+                if rec_w and rec_h:
+                    parts.append(f'target: {rec_w}\u00d7{rec_h} (rec +5%)')
+                parts.append(f'export: {exp_st}')
+                line = '  \u00b7  '.join(parts)
+                warn = ''
+                if rs == 'UNDERSIZED_FOR_300PPI':
+                    warn = '  <span foreground="#f44336">\u26a0 UNDERSIZED</span>'
+                elif rs == 'OVERSIZED_CAN_DOWNSCALE':
+                    warn = '  <span foreground="#ff9800">\u2b07 OVERSIZED</span>'
+                elif rs == 'MULTIPLE_RENDER_SIZES_USE_LARGEST':
+                    warn = '  <span foreground="#ff9800">\u26a0 MULTIPLE SIZES</span>'
+                self._status_strip.set_markup(line + warn)
+            else:
+                self._status_strip.set_markup('')
+
     # -- Event handlers -----------------------------------------------------
 
     def _on_step_row_activated(self, listbox, row):
@@ -1660,11 +1755,13 @@ class AssistantDialog:
     def _on_skip_image(self, _btn):
         self.state.set_current_status(AssistantState.STATUS_SKIPPED)
         self.state.save_manifest()
+        self._log_op('skip')
         self._advance_and_open()
 
     def _on_mark_revisit(self, _btn):
         self.state.set_current_status(AssistantState.STATUS_REVISIT)
         self.state.save_manifest()
+        self._log_op('mark-revisit')
         self._advance_and_open()
 
     def _on_mark_done(self, _btn):
@@ -1689,6 +1786,7 @@ class AssistantDialog:
                 return
         self.state.set_current_status(AssistantState.STATUS_DONE)
         self.state.save_manifest()
+        self._log_op('mark-done')
         self._advance_and_open()
 
     def _on_launch_step(self, _btn):
@@ -1716,6 +1814,10 @@ class AssistantDialog:
     def _on_rescan(self, _btn):
         self.state.rescan()
         self.state.save_manifest()
+        self._log_op('rescan',
+                     f'{self.state.total_count} total, '
+                     f'{self.state.pending_count} pending, '
+                     f'{self.state.done_count} done')
         self._refresh_ui()
         self._show_info(
             'Rescan Complete',
@@ -1791,6 +1893,7 @@ class AssistantDialog:
         entry['last_updated']  = _now_iso()
         entry['notes'].append('export error: ' + error_msg)
         self.state.save_manifest()
+        self._log_op('export-error', error_msg)
         self._refresh_ui()
         self._show_error(
             'Export failed — image remains active.\n\n' + error_msg
@@ -1866,6 +1969,38 @@ class AssistantDialog:
                 return
             overwrite_note = 'overwrite at ' + _now_iso()
 
+        # Disk space check (non-fatal: warns operator if < 100 MB free)
+        out_dir = os.path.dirname(out_path)
+        try:
+            _chk = out_dir
+            while _chk and not os.path.exists(_chk):
+                _chk = os.path.dirname(_chk)
+            if _chk:
+                _st = os.statvfs(_chk)
+                _free_mb = (_st.f_bavail * _st.f_frsize) / (1024 * 1024)
+                if _free_mb < 100:
+                    _dlg = Gtk.MessageDialog(
+                        transient_for=self._dialog, modal=True,
+                        message_type=Gtk.MessageType.WARNING,
+                        buttons=Gtk.ButtonsType.NONE,
+                        text='Low Disk Space Warning',
+                    )
+                    _dlg.format_secondary_text(
+                        f'Only {_free_mb:.0f} MB free on the output volume.\n\n'
+                        'Export may fail if space runs out mid-write.\n'
+                        'Proceed anyway or cancel to free up space first?'
+                    )
+                    _dlg.add_button('Cancel', Gtk.ResponseType.CANCEL)
+                    _dlg.add_button('Proceed', Gtk.ResponseType.OK)
+                    _resp = _dlg.run()
+                    _dlg.destroy()
+                    if _resp != Gtk.ResponseType.OK:
+                        return
+        except Exception:
+            pass  # non-fatal: skip disk check if statvfs unavailable
+
+        self._log_op('export-start', out_path)
+
         # Pre-export: set crash-recovery sentinel
         entry['status']        = AssistantState.STATUS_EXPORTING
         entry['export_status'] = 'exporting'
@@ -1874,7 +2009,6 @@ class AssistantDialog:
         self._refresh_ui()
 
         # Ensure output directory exists
-        out_dir = os.path.dirname(out_path)
         try:
             os.makedirs(out_dir, exist_ok=True)
         except Exception as exc:
@@ -1919,6 +2053,8 @@ class AssistantDialog:
         if overwrite_note:
             entry['notes'].append(overwrite_note)
         self.state.save_manifest()
+        _dim_detail = f'{out_w}x{out_h} {out_size} bytes -> {out_path}'
+        self._log_op('export-done', _dim_detail)
 
         # Cleanup: delete review-source copy
         cleanup_msg = '  Review-source copy deleted.'
@@ -1998,6 +2134,200 @@ class AssistantDialog:
         dlg.format_secondary_text(message)
         dlg.run()
         dlg.destroy()
+
+    # -- Operation log -------------------------------------------------------
+
+    def _log_op(self, action, detail=''):
+        """Append a timestamped line to reports/assistant-operations.log."""
+        if not self.state.repo_root:
+            return
+        log_path = os.path.join(
+            self.state.repo_root, 'reports', 'assistant-operations.log'
+        )
+        entry = self.state.current_image_entry()
+        name = os.path.basename(entry['path']) if entry else '-'
+        line = (
+            _now_iso() + '  |  ' + name + '  |  '
+            + action + '  |  ' + detail + '\n'
+        )
+        try:
+            with open(log_path, 'a', encoding='utf-8') as fh:
+                fh.write(line)
+        except Exception:
+            pass
+
+    # -- Keyboard shortcuts --------------------------------------------------
+
+    def _on_key_press(self, widget, event):
+        """Handle keyboard shortcuts for the main assistant dialog.
+
+        No modifier:
+            L  — Launch current step
+            E  — Export PNG
+            D  — Mark Done
+            R  — Mark Revisit
+            S  — Skip Image
+            F5 — Rescan
+
+        Ctrl:
+            Ctrl+Right — Next Step
+            Ctrl+Left  — Prev Step
+            Ctrl+N     — Open Next Pending
+        """
+        key  = event.keyval
+        mods = event.state & Gtk.accelerator_get_default_mod_mask()
+        CTRL = Gdk.ModifierType.CONTROL_MASK
+        if mods == 0:
+            if key in (Gdk.KEY_l, Gdk.KEY_L):
+                self._on_launch_step(None)
+                return True
+            if key in (Gdk.KEY_e, Gdk.KEY_E):
+                self._on_export_png()
+                return True
+            if key in (Gdk.KEY_d, Gdk.KEY_D):
+                self._on_mark_done(None)
+                return True
+            if key in (Gdk.KEY_r, Gdk.KEY_R):
+                self._on_mark_revisit(None)
+                return True
+            if key in (Gdk.KEY_s, Gdk.KEY_S):
+                self._on_skip_image(None)
+                return True
+            if key == Gdk.KEY_F5:
+                self._on_rescan(None)
+                return True
+        elif mods == CTRL:
+            if key == Gdk.KEY_Right:
+                self._on_next_step(None)
+                return True
+            if key == Gdk.KEY_Left:
+                self._on_prev_step(None)
+                return True
+            if key in (Gdk.KEY_n, Gdk.KEY_N):
+                self._advance_and_open()
+                return True
+        return False
+
+    # -- Manifest safety tools -----------------------------------------------
+
+    def _on_tools_clicked(self, btn):
+        """Show the Tools dropdown menu."""
+        menu = Gtk.Menu()
+
+        item_repair = Gtk.MenuItem(label='\u21ba  Repair / Rebuild Manifest')
+        item_repair.connect('activate', self._on_repair_manifest)
+        menu.append(item_repair)
+
+        item_summary = Gtk.MenuItem(label='\U0001f4ca  Show Summary Counts')
+        item_summary.connect('activate', self._on_show_summary)
+        menu.append(item_summary)
+
+        item_errors = Gtk.MenuItem(label='\u26a0  Show Errors / Revisit Items')
+        item_errors.connect('activate', self._on_show_errors)
+        menu.append(item_errors)
+
+        menu.append(Gtk.SeparatorMenuItem())
+
+        item_backup = Gtk.MenuItem(label='\U0001f4be  Backup Manifest Now')
+        item_backup.connect('activate', self._on_backup_manifest)
+        menu.append(item_backup)
+
+        menu.show_all()
+        menu.popup_at_widget(
+            btn, Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST, None
+        )
+
+    def _on_repair_manifest(self, _item=None):
+        """Rescan source folder and normalize all manifest entries."""
+        self.state.rescan()
+        self.state.save_manifest()
+        self._log_op('repair-manifest')
+        self._refresh_ui()
+        self._show_info(
+            'Manifest Repaired',
+            f'Rescanned source folder and normalised all entries.\n\n'
+            f'{self.state.total_count} images total\n'
+            f'{self.state.pending_count} pending  \u00b7  '
+            f'{self.state.done_count} done'
+        )
+
+    def _on_show_summary(self, _item=None):
+        """Show a modal dialog with per-status image counts."""
+        statuses = [
+            AssistantState.STATUS_PENDING,
+            AssistantState.STATUS_DONE,
+            AssistantState.STATUS_REVISIT,
+            AssistantState.STATUS_SKIPPED,
+            AssistantState.STATUS_ERROR,
+            AssistantState.STATUS_MISSING,
+            AssistantState.STATUS_EXPORTING,
+        ]
+        counts = {}
+        for e in self.state.queue:
+            s = e.get('status', 'unknown')
+            counts[s] = counts.get(s, 0) + 1
+        lines = [f'Total images: {self.state.total_count}\n']
+        for s in statuses:
+            n = counts.get(s, 0)
+            if n > 0:
+                lines.append(f'  {s}: {n}')
+        for s, n in counts.items():
+            if s not in statuses:
+                lines.append(f'  {s}: {n}')
+        self._show_info('Queue Summary', '\n'.join(lines))
+
+    def _on_show_errors(self, _item=None):
+        """Show a modal list of ERROR, REVISIT, and MISSING images."""
+        problem_statuses = (
+            AssistantState.STATUS_ERROR,
+            AssistantState.STATUS_REVISIT,
+            AssistantState.STATUS_MISSING,
+        )
+        problems = [
+            e for e in self.state.queue
+            if e.get('status') in problem_statuses
+        ]
+        if not problems:
+            self._show_info(
+                'No Problems Found',
+                'No images are marked as ERROR, REVISIT, or MISSING.'
+            )
+            return
+        lines = []
+        for e in problems:
+            lines.append(
+                f'[{e.get("status", "?").upper()}]  '
+                f'{os.path.basename(e["path"])}'
+            )
+            for note in e.get('notes', [])[-2:]:
+                lines.append(f'    \u2192 {note}')
+        self._show_info(
+            f'Problems ({len(problems)} images)',
+            '\n'.join(lines)
+        )
+
+    def _on_backup_manifest(self, _item=None):
+        """Copy the current manifest to a timestamped backup file."""
+        if not self.state._manifest_path:
+            self._show_error('No manifest path configured.')
+            return
+        if not os.path.isfile(self.state._manifest_path):
+            self._show_error(
+                'Manifest file does not exist yet.\n'
+                'Process at least one image to create it.'
+            )
+            return
+        ts = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
+        backup_path = self.state._manifest_path + '.bak.' + ts
+        try:
+            shutil.copy2(self.state._manifest_path, backup_path)
+            self._log_op('backup-manifest', backup_path)
+            self._show_info(
+                'Backup Created',
+                f'Manifest backed up to:\n{backup_path}'
+            )
+        except Exception as exc:
+            self._show_error(f'Backup failed:\n{exc}')
 
     # -- Public interface ---------------------------------------------------
 
