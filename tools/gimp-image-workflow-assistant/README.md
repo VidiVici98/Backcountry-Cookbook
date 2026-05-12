@@ -197,7 +197,6 @@ nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 │ ✓ 2. Crop …      │ [▶ Instructions / ▶ Launch]                 │
 │ ► 3. Levels      │ [recommendations + cohesion warnings]        │
 │ • 4. Curves      │                                             │
-│ 4. Curves        │                                             │
 │ …                │                                             │
 ├──────────────────┴─────────────────────────────────────────────┤
 │ ← Prev Step  Next Step →      ⏭ Skip  ⚑ Revisit  ⬆ Export  ✓ │

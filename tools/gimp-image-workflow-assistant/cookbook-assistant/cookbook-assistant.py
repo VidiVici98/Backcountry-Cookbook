@@ -100,6 +100,15 @@ try:
 except Exception:
     pass
 
+SNAPSHOT_LAYER_NAME = '__assistant_original_snapshot__'
+STEP_COLOR_COMPLETED = '#2e7d32'
+STEP_COLOR_ACTIVE = '#1565c0'
+STEP_COLOR_PENDING = '#888888'
+COHESION_SAMPLE_SIZE = 12
+COHESION_BRIGHTNESS_DELTA = 0.15
+COHESION_CONTRAST_DELTA = 0.08
+COHESION_SATURATION_DELTA = 0.11
+
 
 # ---------------------------------------------------------------------------
 # Repository detection
@@ -1710,8 +1719,8 @@ class AssistantState:
         elif saturation < 0.08:
             hue_hint.append('Saturation is low; small bump may improve cohesion if needed.')
 
-        cohesion = self._cohesion_warnings(stats, current_path=path)
-        entry['cohesion_warnings'] = cohesion
+        cohesion_warnings = self._cohesion_warnings(stats, current_path=path)
+        entry['cohesion_warnings'] = cohesion_warnings
 
         rec = {
             'generated_at': _now_iso(),
@@ -1732,7 +1741,7 @@ class AssistantState:
             },
             'levels_hints': level_hint,
             'hue_hints': hue_hint,
-            'cohesion_warnings': cohesion,
+            'cohesion_warnings': cohesion_warnings,
         }
         entry['recommendation_snapshot'] = rec
         return rec
@@ -1751,7 +1760,7 @@ class AssistantState:
             if b is None or c is None or s is None:
                 continue
             recent.append((b, c, s))
-        recent = recent[-12:]
+        recent = recent[-COHESION_SAMPLE_SIZE:]
         if len(recent) < 3:
             return []
 
@@ -1763,17 +1772,17 @@ class AssistantState:
         b = stats.get('brightness')
         c = stats.get('contrast')
         s = stats.get('saturation')
-        if b is not None and abs(b - avg_b) > 0.15:
+        if b is not None and abs(b - avg_b) > COHESION_BRIGHTNESS_DELTA:
             if b < avg_b:
                 warnings.append('Current image is significantly darker than recent processed images.')
             else:
                 warnings.append('Current image is significantly brighter than recent processed images.')
-        if c is not None and abs(c - avg_c) > 0.08:
+        if c is not None and abs(c - avg_c) > COHESION_CONTRAST_DELTA:
             if c < avg_c:
                 warnings.append('Contrast is lower than recent session norms.')
             else:
                 warnings.append('Contrast is higher than recent session norms.')
-        if s is not None and abs(s - avg_s) > 0.11:
+        if s is not None and abs(s - avg_s) > COHESION_SATURATION_DELTA:
             if s < avg_s:
                 warnings.append('Saturation is much lower than recent recipe illustrations.')
             else:
@@ -1914,7 +1923,7 @@ class AssistantDialog:
         # so hook callbacks receive the correct image rather than guessing from
         # an unordered Gimp.get_images() list.
         self._current_gimp_image = None
-        self._snapshot_layer_name = '__assistant_original_snapshot__'
+        self._snapshot_layer_name = SNAPSHOT_LAYER_NAME
         self._showing_original = False
         self._saved_layer_visibility = None
         self._queue_mode = 'pending'
@@ -2187,15 +2196,15 @@ class AssistantDialog:
             if label is not None:
                 if i < current_idx:
                     label.set_markup(
-                        f'<span foreground="#2e7d32">\u2713 {GLib.markup_escape_text(step.label)}</span>'
+                        f'<span foreground="{STEP_COLOR_COMPLETED}">\u2713 {GLib.markup_escape_text(step.label)}</span>'
                     )
                 elif i == current_idx:
                     label.set_markup(
-                        f'<span foreground="#1565c0"><b>\u25b6 {GLib.markup_escape_text(step.label)}</b></span>'
+                        f'<span foreground="{STEP_COLOR_ACTIVE}"><b>\u25b6 {GLib.markup_escape_text(step.label)}</b></span>'
                     )
                 else:
                     label.set_markup(
-                        f'<span foreground="#888888">\u2022 {GLib.markup_escape_text(step.label)}</span>'
+                        f'<span foreground="{STEP_COLOR_PENDING}">\u2022 {GLib.markup_escape_text(step.label)}</span>'
                     )
             if i == current_idx:
                 ctx.add_class('cookbook-step-active')
