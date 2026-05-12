@@ -82,8 +82,9 @@ gi.require_version('Gimp', '3.0')
 gi.require_version('GimpUi', '3.0')
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
+gi.require_version('GdkPixbuf', '2.0')
 
-from gi.repository import Gimp, GimpUi, Gtk, Gdk, GLib, Gio, GObject
+from gi.repository import Gimp, GimpUi, Gtk, Gdk, GLib, Gio, GObject, GdkPixbuf
 import os
 import sys
 import json
@@ -91,6 +92,7 @@ import datetime
 import tempfile
 import shutil
 import struct
+import math
 
 try:
     with open(_LOG, 'a') as _lf:
@@ -511,7 +513,7 @@ def hook_set_300_ppi(image, drawable, parent=None):
         Gimp.message(f'Set resolution failed: {exc}')
 
 
-def hook_unsharp_mask(image, drawable, parent=None):
+def hook_unsharp_mask(image, drawable, parent=None, state=None, image_path=None):
     """REAL \u2014 Unsharp Mask: parameter dialog \u2192 DrawableFilter (GIMP 3 native).
 
     Primary:  gegl:unsharp-mask via Gimp.DrawableFilter.
@@ -538,10 +540,37 @@ def hook_unsharp_mask(image, drawable, parent=None):
     box.set_margin_start(16)
     box.set_margin_end(16)
 
+    suggested = None
+    if state is not None:
+        entry = state.current_entry
+        rec = entry.get('recommendation_snapshot') if entry else None
+        if rec:
+            suggested = rec.get('sharpen')
+
+    default_radius = 0.5
+    default_amount = 0.50
+    default_threshold = 0
+    suggestion_lines = []
+    if suggested:
+        default_radius = suggested.get('radius', default_radius)
+        default_amount = suggested.get('amount', default_amount)
+        default_threshold = suggested.get('threshold', default_threshold)
+        suggestion_lines.append(
+            f'Recommended start: Radius {default_radius:.2f}  \u00b7  '
+            f'Amount {default_amount:.2f}  \u00b7  Threshold {default_threshold}'
+        )
+        for warn in suggested.get('warnings', []):
+            suggestion_lines.append('\u26a0 ' + warn)
+
     tip = Gtk.Label(
-        label='AI sketch defaults: Radius 0.5  \u00b7  Amount 0.50  \u00b7  Threshold 0'
+        label=(
+            '\n'.join(suggestion_lines)
+            if suggestion_lines
+            else 'AI sketch defaults: Radius 0.5  \u00b7  Amount 0.50  \u00b7  Threshold 0'
+        )
     )
     tip.set_xalign(0.0)
+    tip.set_line_wrap(True)
     box.pack_start(tip, False, False, 0)
     box.pack_start(
         Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 4
@@ -553,7 +582,7 @@ def hook_unsharp_mask(image, drawable, parent=None):
     r_lbl.set_xalign(1.0)
     grid.attach(r_lbl, 0, 0, 1, 1)
     r_spin = Gtk.SpinButton.new_with_range(0.1, 10.0, 0.1)
-    r_spin.set_value(0.5)
+    r_spin.set_value(default_radius)
     r_spin.set_digits(1)
     grid.attach(r_spin, 1, 0, 1, 1)
 
@@ -561,7 +590,7 @@ def hook_unsharp_mask(image, drawable, parent=None):
     a_lbl.set_xalign(1.0)
     grid.attach(a_lbl, 0, 1, 1, 1)
     a_spin = Gtk.SpinButton.new_with_range(0.0, 5.0, 0.05)
-    a_spin.set_value(0.50)
+    a_spin.set_value(default_amount)
     a_spin.set_digits(2)
     grid.attach(a_spin, 1, 1, 1, 1)
 
@@ -569,7 +598,7 @@ def hook_unsharp_mask(image, drawable, parent=None):
     t_lbl.set_xalign(1.0)
     grid.attach(t_lbl, 0, 2, 1, 1)
     t_spin = Gtk.SpinButton.new_with_range(0, 255, 1)
-    t_spin.set_value(0)
+    t_spin.set_value(default_threshold)
     grid.attach(t_spin, 1, 2, 1, 1)
 
     box.pack_start(grid, False, False, 0)
@@ -868,6 +897,106 @@ def _read_png_dims(path):
         return None, None
 
 
+def _clamp(value, lo, hi):
+    return max(lo, min(hi, value))
+
+
+def _safe_float(value, digits=3):
+    try:
+        return round(float(value), digits)
+    except Exception:
+        return None
+
+
+def _normalize_image_path(path):
+    return (path or '').replace('\\', '/').lower()
+
+
+def _compute_pixbuf_stats(path, sample_size=128):
+    """Compute lightweight image stats from a downscaled pixbuf."""
+    try:
+        pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            path, sample_size, sample_size, True
+        )
+    except Exception:
+        return None
+
+    width = pixbuf.get_width()
+    height = pixbuf.get_height()
+    channels = pixbuf.get_n_channels()
+    rowstride = pixbuf.get_rowstride()
+    has_alpha = pixbuf.get_has_alpha()
+    pixels = pixbuf.get_pixels()
+
+    if not pixels or width <= 0 or height <= 0:
+        return None
+
+    lum_values = []
+    sat_values = []
+    alpha_values = []
+    gray_delta_sum = 0.0
+    edge_sum = 0.0
+    edge_count = 0
+    luma_rows = [[0.0] * width for _ in range(height)]
+
+    for y in range(height):
+        base = y * rowstride
+        for x in range(width):
+            i = base + (x * channels)
+            r = pixels[i] / 255.0
+            g = pixels[i + 1] / 255.0
+            b = pixels[i + 2] / 255.0
+            a = (pixels[i + 3] / 255.0) if has_alpha and channels >= 4 else 1.0
+
+            lum = (0.2126 * r + 0.7152 * g + 0.0722 * b)
+            cmax = max(r, g, b)
+            cmin = min(r, g, b)
+            sat = 0.0 if cmax == 0 else (cmax - cmin) / cmax
+
+            lum_values.append(lum)
+            sat_values.append(sat)
+            alpha_values.append(a)
+            gray_delta_sum += abs(r - g) + abs(g - b) + abs(r - b)
+            luma_rows[y][x] = lum
+
+    for y in range(height):
+        for x in range(width):
+            v = luma_rows[y][x]
+            if x > 0:
+                edge_sum += abs(v - luma_rows[y][x - 1])
+                edge_count += 1
+            if y > 0:
+                edge_sum += abs(v - luma_rows[y - 1][x])
+                edge_count += 1
+
+    n = len(lum_values)
+    if n == 0:
+        return None
+
+    lum_mean = sum(lum_values) / n
+    sat_mean = sum(sat_values) / n
+    alpha_mean = sum(alpha_values) / n
+    var = sum((v - lum_mean) ** 2 for v in lum_values) / n
+    lum_std = math.sqrt(var)
+    gray_score = _clamp((gray_delta_sum / (n * 3.0)) * 1.5, 0.0, 1.0)
+    edge_detail = _clamp((edge_sum / edge_count) if edge_count else 0.0, 0.0, 1.0)
+    alpha_coverage = _clamp(
+        sum(1 for a in alpha_values if a > 0.01) / n, 0.0, 1.0
+    )
+
+    return {
+        'sample_width': width,
+        'sample_height': height,
+        'brightness': _safe_float(lum_mean),
+        'contrast': _safe_float(lum_std),
+        'saturation': _safe_float(sat_mean),
+        'alpha_mean': _safe_float(alpha_mean),
+        'alpha_coverage': _safe_float(alpha_coverage),
+        'edge_detail': _safe_float(edge_detail),
+        'grayscale_score': _safe_float(gray_score),
+        'is_grayscale_like': bool(gray_score < 0.08 and sat_mean < 0.12),
+    }
+
 # Assistant state (in-memory queue manager)
 # ---------------------------------------------------------------------------
 
@@ -955,6 +1084,17 @@ class AssistantState:
             # --- Crash recovery ---
             'recovered_at':          None,
             'recovery_note':         None,
+            # --- Analysis / recommendation snapshot ---
+            'analysis_brightness':   None,
+            'analysis_contrast':     None,
+            'analysis_saturation':   None,
+            'analysis_alpha_coverage': None,
+            'analysis_edge_detail':  None,
+            'analysis_grayscale_like': None,
+            'analysis_at':           None,
+            'analysis_snapshot':     None,
+            'recommendation_snapshot': None,
+            'cohesion_warnings':     [],
         }
 
     def _rel(self, abs_path):
@@ -995,8 +1135,13 @@ class AssistantState:
                             'resize_status', 'last_resize_action',
                             'last_resize_result', 'resize_before_w',
                             'resize_before_h', 'resize_after_w',
-                            'resize_after_h', 'last_resize_at',
-                            'recovered_at', 'recovery_note'):
+                             'resize_after_h', 'last_resize_at',
+                            'recovered_at', 'recovery_note',
+                            'analysis_brightness', 'analysis_contrast',
+                            'analysis_saturation', 'analysis_alpha_coverage',
+                            'analysis_edge_detail', 'analysis_grayscale_like',
+                            'analysis_at', 'analysis_snapshot',
+                            'recommendation_snapshot', 'cohesion_warnings'):
                     if key in saved:
                         entry[key] = saved[key]
         # Re-append entries for files that disappeared since last scan
@@ -1023,6 +1168,27 @@ class AssistantState:
     def done_count(self):
         return sum(1 for e in self._queue if e['status'] == self.STATUS_DONE)
 
+    @property
+    def revisit_count(self):
+        return sum(1 for e in self._queue if e['status'] == self.STATUS_REVISIT)
+
+    @property
+    def error_count(self):
+        return sum(1 for e in self._queue if e['status'] == self.STATUS_ERROR)
+
+    @property
+    def processed_count(self):
+        return sum(
+            1 for e in self._queue
+            if e['status'] in (
+                self.STATUS_DONE,
+                self.STATUS_SKIPPED,
+                self.STATUS_REVISIT,
+                self.STATUS_ERROR,
+                self.STATUS_MISSING,
+            )
+        )
+
     def current_image_entry(self):
         if 0 <= self._queue_index < len(self._queue):
             return self._queue[self._queue_index]
@@ -1044,6 +1210,36 @@ class AssistantState:
         """Move queue index to the next pending image.  Returns True if found."""
         for i in range(self._queue_index + 1, len(self._queue)):
             if self._queue[i]['status'] == self.STATUS_PENDING:
+                self._queue_index = i
+                self._step_index = 0
+                return True
+        return False
+
+    def _find_next_index_by_status(self, status, start_index=None, wrap=False):
+        if not self._queue:
+            return None
+        if start_index is None:
+            start_index = self._queue_index
+        for i in range(start_index + 1, len(self._queue)):
+            if self._queue[i]['status'] == status:
+                return i
+        if wrap:
+            for i in range(0, start_index + 1):
+                if self._queue[i]['status'] == status:
+                    return i
+        return None
+
+    def open_next_revisit(self, wrap=True):
+        idx = self._find_next_index_by_status(self.STATUS_REVISIT, wrap=wrap)
+        if idx is None:
+            return False
+        self._queue_index = idx
+        self._step_index = 0
+        return True
+
+    def open_first_revisit(self):
+        for i, entry in enumerate(self._queue):
+            if entry['status'] == self.STATUS_REVISIT:
                 self._queue_index = i
                 self._step_index = 0
                 return True
@@ -1147,6 +1343,16 @@ class AssistantState:
                     'cleanup_at':    e.get('cleanup_at'),
                     'recovered_at':  e.get('recovered_at'),
                     'recovery_note': e.get('recovery_note'),
+                    'analysis_brightness': e.get('analysis_brightness'),
+                    'analysis_contrast': e.get('analysis_contrast'),
+                    'analysis_saturation': e.get('analysis_saturation'),
+                    'analysis_alpha_coverage': e.get('analysis_alpha_coverage'),
+                    'analysis_edge_detail': e.get('analysis_edge_detail'),
+                    'analysis_grayscale_like': e.get('analysis_grayscale_like'),
+                    'analysis_at': e.get('analysis_at'),
+                    'analysis_snapshot': e.get('analysis_snapshot'),
+                    'recommendation_snapshot': e.get('recommendation_snapshot'),
+                    'cohesion_warnings': e.get('cohesion_warnings', []),
                 }
                 for e in self._queue
             ],
@@ -1246,7 +1452,12 @@ class AssistantState:
                             'last_resize_result', 'resize_before_w',
                             'resize_before_h', 'resize_after_w',
                             'resize_after_h', 'last_resize_at',
-                            'recovered_at', 'recovery_note'):
+                            'recovered_at', 'recovery_note',
+                            'analysis_brightness', 'analysis_contrast',
+                            'analysis_saturation', 'analysis_alpha_coverage',
+                            'analysis_edge_detail', 'analysis_grayscale_like',
+                            'analysis_at', 'analysis_snapshot',
+                            'recommendation_snapshot', 'cohesion_warnings'):
                     if key in saved:
                         entry[key] = saved[key]
 
@@ -1285,6 +1496,16 @@ class AssistantState:
                 missing.setdefault('last_resize_at', None)
                 missing.setdefault('recovered_at', None)
                 missing.setdefault('recovery_note', None)
+                missing.setdefault('analysis_brightness', None)
+                missing.setdefault('analysis_contrast', None)
+                missing.setdefault('analysis_saturation', None)
+                missing.setdefault('analysis_alpha_coverage', None)
+                missing.setdefault('analysis_edge_detail', None)
+                missing.setdefault('analysis_grayscale_like', None)
+                missing.setdefault('analysis_at', None)
+                missing.setdefault('analysis_snapshot', None)
+                missing.setdefault('recommendation_snapshot', None)
+                missing.setdefault('cohesion_warnings', [])
                 self._queue.append(missing)
 
         # Crash recovery: if status was 'exporting' when GIMP last exited,
@@ -1408,6 +1629,253 @@ class AssistantState:
                 return dict(record)
         return None
 
+    def compute_recommendations_for_entry(self, entry):
+        """Compute lightweight adjustment recommendations for one queue entry."""
+        if not entry:
+            return {}
+
+        path = entry.get('path')
+        stats = _compute_pixbuf_stats(path) if path and os.path.isfile(path) else None
+        if not stats:
+            entry['recommendation_snapshot'] = {
+                'generated_at': _now_iso(),
+                'warnings': ['Image analysis unavailable; using manual judgment only.'],
+            }
+            return entry['recommendation_snapshot']
+
+        entry['analysis_brightness'] = stats.get('brightness')
+        entry['analysis_contrast'] = stats.get('contrast')
+        entry['analysis_saturation'] = stats.get('saturation')
+        entry['analysis_alpha_coverage'] = stats.get('alpha_coverage')
+        entry['analysis_edge_detail'] = stats.get('edge_detail')
+        entry['analysis_grayscale_like'] = stats.get('is_grayscale_like')
+        entry['analysis_at'] = _now_iso()
+        entry['analysis_snapshot'] = dict(stats)
+
+        brightness = stats.get('brightness') or 0.5
+        contrast = stats.get('contrast') or 0.15
+        saturation = stats.get('saturation') or 0.1
+        edge = stats.get('edge_detail') or 0.1
+        grayscale_like = bool(stats.get('is_grayscale_like'))
+
+        resize = self.get_target_size(path) if path else None
+        src_w = entry.get('source_width') or 1
+        src_h = entry.get('source_height') or 1
+        rec_w = resize.get('recommended_width') if resize else None
+        rec_h = resize.get('recommended_height') if resize else None
+        if rec_w and rec_h:
+            scale_factor = max(rec_w / float(src_w), rec_h / float(src_h))
+        else:
+            scale_factor = 1.0
+
+        bc_brightness = int(_clamp(round((0.55 - brightness) * 60), -40, 40))
+        bc_contrast = int(_clamp(round((0.18 - contrast) * -120), -40, 60))
+        sat_adjust = int(_clamp(round((0.16 - saturation) * 120), -40, 45))
+
+        sharpen_amount = 0.45
+        sharpen_radius = 0.5
+        sharpen_threshold = 0
+        sharpen_warnings = []
+        if scale_factor < 0.85:
+            delta = 1.0 - scale_factor
+            sharpen_amount += delta * 0.9
+            sharpen_radius = 0.5 + delta * 0.4
+        elif scale_factor > 1.05:
+            sharpen_amount = 0.35
+            sharpen_radius = 0.45
+            sharpen_warnings.append('Upscale detected: avoid aggressive sharpening artifacts.')
+        if edge < 0.06:
+            sharpen_amount += 0.2
+            sharpen_warnings.append('Low edge detail detected: use moderate sharpening to recover softness.')
+        elif edge > 0.2:
+            sharpen_amount -= 0.2
+            sharpen_threshold = 2
+            sharpen_warnings.append('Already detailed/noisy image: keep sharpening light.')
+        sharpen_amount = _clamp(round(sharpen_amount, 2), 0.2, 1.4)
+        sharpen_radius = _clamp(round(sharpen_radius, 2), 0.3, 1.3)
+
+        level_hint = []
+        if brightness < 0.35:
+            level_hint.append('Image trends dark; lift midtones or white point slightly.')
+        elif brightness > 0.78:
+            level_hint.append('Image trends bright; pull white point/midtones down slightly.')
+        if contrast < 0.11:
+            level_hint.append('Low tonal separation; consider a gentle S-curve or black-point pull.')
+
+        hue_hint = []
+        if grayscale_like:
+            hue_hint.append('Mostly grayscale/sketch-like; colorize is optional, keep saturation restrained.')
+        elif saturation > 0.32:
+            hue_hint.append('Saturation is already high; avoid further boosts.')
+        elif saturation < 0.08:
+            hue_hint.append('Saturation is low; small bump may improve cohesion if needed.')
+
+        cohesion = self._cohesion_warnings(stats, current_path=path)
+        entry['cohesion_warnings'] = cohesion
+
+        rec = {
+            'generated_at': _now_iso(),
+            'brightness_contrast': {
+                'brightness': bc_brightness,
+                'contrast': bc_contrast,
+            },
+            'hue_saturation': {
+                'saturation_adjust': sat_adjust,
+                'grayscale_like': grayscale_like,
+            },
+            'sharpen': {
+                'radius': sharpen_radius,
+                'amount': sharpen_amount,
+                'threshold': sharpen_threshold,
+                'scale_factor': round(scale_factor, 3),
+                'warnings': sharpen_warnings,
+            },
+            'levels_hints': level_hint,
+            'hue_hints': hue_hint,
+            'cohesion_warnings': cohesion,
+        }
+        entry['recommendation_snapshot'] = rec
+        return rec
+
+    def _cohesion_warnings(self, stats, current_path=None):
+        """Compare current image stats to recent completed images."""
+        recent = []
+        for item in self._queue:
+            if item.get('path') == current_path:
+                continue
+            if item.get('status') != self.STATUS_DONE:
+                continue
+            b = item.get('analysis_brightness')
+            c = item.get('analysis_contrast')
+            s = item.get('analysis_saturation')
+            if b is None or c is None or s is None:
+                continue
+            recent.append((b, c, s))
+        recent = recent[-12:]
+        if len(recent) < 3:
+            return []
+
+        avg_b = sum(x[0] for x in recent) / len(recent)
+        avg_c = sum(x[1] for x in recent) / len(recent)
+        avg_s = sum(x[2] for x in recent) / len(recent)
+
+        warnings = []
+        b = stats.get('brightness')
+        c = stats.get('contrast')
+        s = stats.get('saturation')
+        if b is not None and abs(b - avg_b) > 0.15:
+            if b < avg_b:
+                warnings.append('Current image is significantly darker than recent processed images.')
+            else:
+                warnings.append('Current image is significantly brighter than recent processed images.')
+        if c is not None and abs(c - avg_c) > 0.08:
+            if c < avg_c:
+                warnings.append('Contrast is lower than recent session norms.')
+            else:
+                warnings.append('Contrast is higher than recent session norms.')
+        if s is not None and abs(s - avg_s) > 0.11:
+            if s < avg_s:
+                warnings.append('Saturation is much lower than recent recipe illustrations.')
+            else:
+                warnings.append('Saturation is much higher than recent recipe illustrations.')
+        return warnings
+
+    def generate_cleanup_reports(self):
+        """Write lightweight queue/review cleanup reports under reports/."""
+        if not self.repo_root:
+            return None
+        reports_dir = os.path.join(self.repo_root, 'reports')
+        os.makedirs(reports_dir, exist_ok=True)
+
+        rendered = self._load_rendered_sizes()
+        rendered_srcs = {
+            _normalize_image_path(r.get('src'))
+            for r in rendered
+            if isinstance(r, dict) and r.get('src')
+        }
+
+        manifest_paths = []
+        pending_items = []
+        revisit_items = []
+        error_items = []
+        never_rendered = []
+        for entry in self._queue:
+            path = entry.get('path')
+            manifest_paths.append(_normalize_image_path(path))
+            status = entry.get('status')
+            if status == self.STATUS_PENDING:
+                pending_items.append(path)
+            elif status == self.STATUS_REVISIT:
+                revisit_items.append(path)
+            elif status == self.STATUS_ERROR:
+                error_items.append(path)
+            rs = entry.get('resize_status')
+            if rs == 'NEVER_RENDERED':
+                never_rendered.append(path)
+            elif rendered_srcs and _normalize_image_path(path) not in rendered_srcs:
+                never_rendered.append(path)
+
+        dup_map = {}
+        for p in manifest_paths:
+            dup_map[p] = dup_map.get(p, 0) + 1
+        duplicate_paths = [p for p, n in dup_map.items() if n > 1]
+
+        review_source_unused = [
+            p for p in never_rendered if '/assets/images-review-source/' in _normalize_image_path(p)
+        ]
+
+        report = {
+            'generated_at': _now_iso(),
+            'total_images': len(self._queue),
+            'pending_count': len(pending_items),
+            'revisit_count': len(revisit_items),
+            'error_count': len(error_items),
+            'never_rendered_count': len(never_rendered),
+            'duplicate_path_count': len(duplicate_paths),
+            'pending_items': pending_items,
+            'revisit_items': revisit_items,
+            'error_items': error_items,
+            'never_rendered_items': never_rendered,
+            'unused_review_source_items': review_source_unused,
+            'duplicate_paths': duplicate_paths,
+        }
+
+        json_path = os.path.join(reports_dir, 'assistant-cleanup-report.json')
+        md_path = os.path.join(reports_dir, 'assistant-cleanup-report.md')
+        with open(json_path, 'w', encoding='utf-8') as fh:
+            json.dump(report, fh, indent=2)
+            fh.write('\n')
+
+        lines = [
+            '# Assistant Cleanup Report',
+            '',
+            f'- Generated: {report["generated_at"]}',
+            f'- Total images: {report["total_images"]}',
+            f'- Pending: {report["pending_count"]}',
+            f'- Revisit: {report["revisit_count"]}',
+            f'- Error: {report["error_count"]}',
+            f'- Never rendered: {report["never_rendered_count"]}',
+            f'- Duplicate paths: {report["duplicate_path_count"]}',
+        ]
+        def _append_section(title, items):
+            lines.append('')
+            lines.append(title)
+            if items:
+                lines.extend(f'- {p}' for p in items)
+            else:
+                lines.append('- (none)')
+        _append_section('## Pending', pending_items)
+        _append_section('## Revisit', revisit_items)
+        _append_section('## Error', error_items)
+        _append_section('## Never Rendered in Cookbook Output', never_rendered)
+        _append_section('## Unused Review-Source Images', review_source_unused)
+        _append_section('## Duplicate Paths', duplicate_paths)
+        lines.append('')
+        with open(md_path, 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(lines))
+
+        return {'json_path': json_path, 'md_path': md_path, 'data': report}
+
 
 # ---------------------------------------------------------------------------
 # GTK 3 Assistant Dialog
@@ -1437,12 +1905,19 @@ class AssistantDialog:
         self._dialog = None
         self._step_rows = []
         self._detail_label = None
+        self._recommendation_label = None
         self._queue_label = None
         self._launch_btn = None
+        self._use_suggestion_btn = None
+        self._toggle_compare_btn = None
         # Tracks the Gimp.Image handle most recently opened by this assistant
         # so hook callbacks receive the correct image rather than guessing from
         # an unordered Gimp.get_images() list.
         self._current_gimp_image = None
+        self._snapshot_layer_name = '__assistant_original_snapshot__'
+        self._showing_original = False
+        self._saved_layer_visibility = None
+        self._queue_mode = 'pending'
         self._status_strip = None
         self._build_dialog()
 
@@ -1528,6 +2003,7 @@ class AssistantDialog:
             row = Gtk.ListBoxRow()
             lbl = Gtk.Label(label=step.label)
             lbl.set_xalign(0.0)
+            lbl.set_use_markup(True)
             lbl.set_margin_top(6)
             lbl.set_margin_bottom(6)
             lbl.set_margin_start(10)
@@ -1535,6 +2011,7 @@ class AssistantDialog:
             lbl.set_line_wrap(True)
             row.add(lbl)
             row.step_index = i
+            row.step_label = lbl
             self._step_list_box.add(row)
             self._step_rows.append(row)
 
@@ -1562,6 +2039,16 @@ class AssistantDialog:
         detail_scroll.add(self._detail_label)
         detail_vbox.pack_start(detail_scroll, True, True, 0)
 
+        self._recommendation_label = Gtk.Label(label='')
+        self._recommendation_label.set_xalign(0.0)
+        self._recommendation_label.set_line_wrap(True)
+        self._recommendation_label.set_selectable(True)
+        self._recommendation_label.set_margin_start(10)
+        self._recommendation_label.set_margin_end(8)
+        self._recommendation_label.set_margin_bottom(4)
+        self._recommendation_label.set_use_markup(True)
+        detail_vbox.pack_start(self._recommendation_label, False, False, 0)
+
         # Launch button — active only when step has a wired hook
         self._launch_btn = Gtk.Button(label='▶  Launch GIMP Dialog for This Step')
         self._launch_btn.set_tooltip_text(
@@ -1572,6 +2059,14 @@ class AssistantDialog:
         self._launch_btn.set_margin_end(0)
         self._launch_btn.connect('clicked', self._on_launch_step)
         detail_vbox.pack_start(self._launch_btn, False, False, 0)
+
+        self._use_suggestion_btn = Gtk.Button(label='⚡ Use Suggested Values')
+        self._use_suggestion_btn.set_tooltip_text(
+            'Quickly apply suggested values for supported steps.\n'
+            'Values are never applied without a confirm action.'
+        )
+        self._use_suggestion_btn.connect('clicked', self._on_use_suggestion)
+        detail_vbox.pack_start(self._use_suggestion_btn, False, False, 0)
 
         paned.pack2(detail_vbox, resize=True, shrink=False)
         content.pack_start(paned, True, True, 0)
@@ -1610,6 +2105,18 @@ class AssistantDialog:
         revisit_btn.connect('clicked', self._on_mark_revisit)
         action_box.pack_start(revisit_btn, False, False, 0)
 
+        next_revisit_btn = Gtk.Button(label='↪  Open Next Revisit')
+        next_revisit_btn.set_tooltip_text('Jump to the next revisit item')
+        next_revisit_btn.connect('clicked', self._on_open_next_revisit)
+        action_box.pack_start(next_revisit_btn, False, False, 0)
+
+        process_revisit_btn = Gtk.Button(label='⟳  Process Revisit Queue')
+        process_revisit_btn.set_tooltip_text(
+            'Switch queue mode to revisit-only and open revisit items in sequence'
+        )
+        process_revisit_btn.connect('clicked', self._on_process_revisit_queue)
+        action_box.pack_start(process_revisit_btn, False, False, 0)
+
         export_btn = Gtk.Button(label='⬆  Export PNG')
         export_btn.set_tooltip_text(
             'Export the reviewed image to assets/images-optimized/\n'
@@ -1625,6 +2132,13 @@ class AssistantDialog:
         done_btn.get_style_context().add_class('suggested-action')
         done_btn.connect('clicked', self._on_mark_done)
         action_box.pack_start(done_btn, False, False, 0)
+
+        self._toggle_compare_btn = Gtk.Button(label='⇄  Show Original')
+        self._toggle_compare_btn.set_tooltip_text(
+            'Toggle between original snapshot and current edited state'
+        )
+        self._toggle_compare_btn.connect('clicked', self._on_toggle_compare)
+        action_box.pack_start(self._toggle_compare_btn, False, False, 0)
 
         content.pack_start(action_box, False, False, 0)
 
@@ -1652,8 +2166,11 @@ class AssistantDialog:
             name = os.path.basename(entry['path'])
             self._queue_label.set_markup(
                 f'<b>Image {pos} of {total}</b>  ·  <tt>{name}</tt>{status_badge}'
-                f'  <span foreground="#888888">— {self.state.pending_count} pending'
-                f', {self.state.done_count} done</span>'
+                f'  <span foreground="#888888">— processed {self.state.processed_count}/{self.state.total_count}'
+                f' · pending {self.state.pending_count}'
+                f' · revisit {self.state.revisit_count}'
+                f' · errors {self.state.error_count}'
+                f' · mode {self._queue_mode}</span>'
             )
         else:
             self._queue_label.set_markup(
@@ -1665,6 +2182,21 @@ class AssistantDialog:
         current_idx = self.state.step_index
         for i, row in enumerate(self._step_rows):
             ctx = row.get_style_context()
+            step = self.state.workflow_steps[i]
+            label = row.step_label if hasattr(row, 'step_label') else None
+            if label is not None:
+                if i < current_idx:
+                    label.set_markup(
+                        f'<span foreground="#2e7d32">\u2713 {GLib.markup_escape_text(step.label)}</span>'
+                    )
+                elif i == current_idx:
+                    label.set_markup(
+                        f'<span foreground="#1565c0"><b>\u25b6 {GLib.markup_escape_text(step.label)}</b></span>'
+                    )
+                else:
+                    label.set_markup(
+                        f'<span foreground="#888888">\u2022 {GLib.markup_escape_text(step.label)}</span>'
+                    )
             if i == current_idx:
                 ctx.add_class('cookbook-step-active')
             else:
@@ -1679,6 +2211,11 @@ class AssistantDialog:
             self._detail_label.set_text(step.description)
             has_hook = step.launch_hook is not None
             self._launch_btn.set_sensitive(has_hook)
+            rec_text = self._recommendation_text_for_step(step, entry)
+            self._recommendation_label.set_markup(
+                GLib.markup_escape_text(rec_text) if rec_text else ''
+            )
+            self._use_suggestion_btn.set_sensitive(step.key in ('scale', 'sharpen'))
             if has_hook:
                 if step.hook_is_real:
                     self._launch_btn.set_label(f'▶  Launch: {step.label}')
@@ -1698,6 +2235,10 @@ class AssistantDialog:
                     'This step does not require a separate GIMP dialog.\n'
                     'Follow the description and use the action buttons below.'
                 )
+        else:
+            self._detail_label.set_text('')
+            self._recommendation_label.set_markup('')
+            self._use_suggestion_btn.set_sensitive(False)
 
         # Status info strip
         if self._status_strip is not None:
@@ -1723,9 +2264,17 @@ class AssistantDialog:
                     warn = '  <span foreground="#ff9800">\u2b07 OVERSIZED</span>'
                 elif rs == 'MULTIPLE_RENDER_SIZES_USE_LARGEST':
                     warn = '  <span foreground="#ff9800">\u26a0 MULTIPLE SIZES</span>'
+                coh = entry.get('cohesion_warnings') or []
+                if coh:
+                    warn += '  <span foreground="#f44336">\u26a0 COHESION DRIFT</span>'
                 self._status_strip.set_markup(line + warn)
             else:
                 self._status_strip.set_markup('')
+
+        if self._toggle_compare_btn is not None:
+            self._toggle_compare_btn.set_label(
+                '⇄  Show Current' if self._showing_original else '⇄  Show Original'
+            )
 
     # -- Event handlers -----------------------------------------------------
 
@@ -1791,6 +2340,7 @@ class AssistantDialog:
 
     def _on_launch_step(self, _btn):
         """Dispatch the GIMP operation hook for the current step."""
+        self._ensure_current_view()
         step = self.state.current_step
         if step and step.launch_hook:
             if step.key == 'export':
@@ -1798,7 +2348,7 @@ class AssistantDialog:
                 return
             image = self._current_gimp_image
             drawable = image.get_active_drawable() if image else None
-            if step.key == 'scale':
+            if step.key in ('scale', 'sharpen'):
                 image_path = (
                     self.state.current_entry.get('path')
                     if self.state.current_entry else None
@@ -1825,6 +2375,195 @@ class AssistantDialog:
             f'{self.state.pending_count} pending  ·  {self.state.done_count} done'
         )
 
+    def _activate_current_step_action(self):
+        step = self.state.current_step
+        if not step:
+            return
+        if step.key == 'done':
+            self._on_mark_done(None)
+            return
+        if step.key == 'export':
+            self._on_export_png()
+            return
+        if step.launch_hook:
+            self._on_launch_step(None)
+            return
+        self._on_next_step(None)
+
+    def _on_open_next_revisit(self, _btn=None):
+        found = self.state.open_next_revisit(wrap=True)
+        if not found:
+            self._show_info('Revisit Queue', 'No revisit items found.')
+            return
+        self.state.save_manifest()
+        self._open_image(self.state.current_image_path())
+        self._log_op('open-next-revisit')
+        self._refresh_ui()
+
+    def _on_process_revisit_queue(self, _btn=None):
+        self._queue_mode = 'revisit'
+        found = self.state.open_first_revisit()
+        if not found:
+            self._show_info('Revisit Queue', 'No revisit items are currently queued.')
+            self._queue_mode = 'pending'
+            return
+        self.state.save_manifest()
+        self._open_image(self.state.current_image_path())
+        self._log_op('process-revisit-queue')
+        self._refresh_ui()
+
+    def _on_use_suggestion(self, _btn=None):
+        step = self.state.current_step
+        if not step:
+            return
+        if step.key in ('scale', 'sharpen'):
+            self._on_launch_step(None)
+        else:
+            self._show_info(
+                'Suggestions',
+                'Suggested values are currently available for Scale and Sharpen steps.'
+            )
+
+    def _recommendation_text_for_step(self, step, entry):
+        if not entry or not step:
+            return ''
+        rec = entry.get('recommendation_snapshot') or {}
+        lines = []
+        if step.key == 'scale':
+            rw = entry.get('recommended_width')
+            rh = entry.get('recommended_height')
+            if rw and rh:
+                lines.append(f'Recommended resize start: {rw}×{rh} px (+5% headroom).')
+        elif step.key == 'levels':
+            for s in rec.get('levels_hints', []):
+                lines.append('• ' + s)
+        elif step.key == 'brightness_contrast':
+            bc = rec.get('brightness_contrast', {})
+            if bc:
+                lines.append(
+                    'Recommended Brightness/Contrast start: '
+                    f'Brightness {bc.get("brightness", 0)}, '
+                    f'Contrast {bc.get("contrast", 0)}.'
+                )
+        elif step.key == 'hue_saturation':
+            hs = rec.get('hue_saturation', {})
+            if hs:
+                lines.append(
+                    f'Recommended saturation adjustment start: {hs.get("saturation_adjust", 0)}.'
+                )
+            for s in rec.get('hue_hints', []):
+                lines.append('• ' + s)
+        elif step.key == 'sharpen':
+            shp = rec.get('sharpen', {})
+            if shp:
+                lines.append(
+                    'Recommended sharpen start: '
+                    f'Radius {shp.get("radius", 0.5)}, '
+                    f'Amount {shp.get("amount", 0.5)}, '
+                    f'Threshold {shp.get("threshold", 0)}.'
+                )
+            for s in shp.get('warnings', []) if shp else []:
+                lines.append('⚠ ' + s)
+        for w in rec.get('cohesion_warnings', []):
+            lines.append('⚠ ' + w)
+        return '\n'.join(lines)
+
+    def _iter_layers(self, image):
+        try:
+            layers = image.get_layers()
+            return list(layers) if layers else []
+        except Exception:
+            return []
+
+    def _find_snapshot_layer(self, image):
+        for layer in self._iter_layers(image):
+            try:
+                if layer.get_name() == self._snapshot_layer_name:
+                    return layer
+            except Exception:
+                continue
+        return None
+
+    def _ensure_snapshot_layer(self, image):
+        if image is None:
+            return None
+        existing = self._find_snapshot_layer(image)
+        if existing is not None:
+            return existing
+        try:
+            active = image.get_active_drawable()
+            snap = Gimp.Layer.new_from_drawable(active, image)
+            snap.set_name(self._snapshot_layer_name)
+            snap.set_visible(False)
+            image.insert_layer(snap, None, 0)
+            return snap
+        except Exception:
+            return None
+
+    def _reset_compare_state(self):
+        self._showing_original = False
+        self._saved_layer_visibility = None
+
+    def _on_toggle_compare(self, _btn=None):
+        image = self._current_gimp_image
+        if image is None:
+            self._show_error('No active image loaded for comparison.')
+            return
+        snapshot = self._ensure_snapshot_layer(image)
+        if snapshot is None:
+            self._show_error(
+                'Could not create in-memory original snapshot layer for this image.'
+            )
+            return
+
+        layers = self._iter_layers(image)
+        if not self._showing_original:
+            self._saved_layer_visibility = []
+            for layer in layers:
+                vis = False
+                try:
+                    vis = bool(layer.get_visible())
+                except Exception:
+                    pass
+                self._saved_layer_visibility.append((layer, vis))
+                try:
+                    layer.set_visible(layer == snapshot)
+                except Exception:
+                    pass
+            self._showing_original = True
+        else:
+            if self._saved_layer_visibility:
+                for layer, vis in self._saved_layer_visibility:
+                    try:
+                        layer.set_visible(vis)
+                    except Exception:
+                        pass
+            else:
+                for layer in layers:
+                    try:
+                        layer.set_visible(layer != snapshot)
+                    except Exception:
+                        pass
+            self._showing_original = False
+            self._saved_layer_visibility = None
+
+        try:
+            if self._showing_original:
+                image.set_active_layer(snapshot)
+            else:
+                for layer in layers:
+                    if layer != snapshot:
+                        image.set_active_layer(layer)
+                        break
+        except Exception:
+            pass
+        Gimp.displays_flush()
+        self._refresh_ui()
+
+    def _ensure_current_view(self):
+        if self._showing_original:
+            self._on_toggle_compare(None)
+
     # -- Image loading helpers ----------------------------------------------
 
     def _get_active_gimp_image(self):
@@ -1847,6 +2586,7 @@ class AssistantDialog:
             )
             if image:
                 self._current_gimp_image = image
+                self._reset_compare_state()
                 Gimp.Display.new(image)
                 Gimp.displays_flush()
                 if entry and entry['path'] == path:
@@ -1858,7 +2598,9 @@ class AssistantDialog:
                         entry['source_height'] = image.get_height()
                     except Exception:
                         pass
+                    self.state.compute_recommendations_for_entry(entry)
                 self.state.save_manifest()
+                self._ensure_snapshot_layer(image)
                 return image
         except Exception as exc:
             if entry and entry['path'] == path:
@@ -1913,6 +2655,7 @@ class AssistantDialog:
         8. Advance to next pending image.
         """
         entry = self.state.current_image_entry()
+        self._ensure_current_view()
         if not entry:
             self._show_error('No image is active in the queue.')
             return
@@ -2092,7 +2835,13 @@ class AssistantDialog:
 
     def _advance_and_open(self):
         """Move to the next pending image and open it, or signal completion."""
-        found = self.state.advance_to_next_pending()
+        if self._queue_mode == 'revisit':
+            found = self.state.open_next_revisit(wrap=False)
+            if not found:
+                self._queue_mode = 'pending'
+                found = self.state.advance_to_next_pending()
+        else:
+            found = self.state.advance_to_next_pending()
         if found:
             self._open_image(self.state.current_image_path())
             self._refresh_ui()
@@ -2162,14 +2911,17 @@ class AssistantDialog:
         """Handle keyboard shortcuts for the main assistant dialog.
 
         No modifier:
+            Left/Right — Prev/Next Step
+            Enter      — Run current step action
             L  — Launch current step
             E  — Export PNG
             D  — Mark Done
             R  — Mark Revisit
             S  — Skip Image
+            B  — Toggle Original/Current compare
             F5 — Rescan
 
-        Ctrl:
+        Ctrl/Alt:
             Ctrl+Right — Next Step
             Ctrl+Left  — Prev Step
             Ctrl+N     — Open Next Pending
@@ -2177,7 +2929,17 @@ class AssistantDialog:
         key  = event.keyval
         mods = event.state & Gtk.accelerator_get_default_mod_mask()
         CTRL = Gdk.ModifierType.CONTROL_MASK
+        ALT = Gdk.ModifierType.MOD1_MASK
         if mods == 0:
+            if key == Gdk.KEY_Right:
+                self._on_next_step(None)
+                return True
+            if key == Gdk.KEY_Left:
+                self._on_prev_step(None)
+                return True
+            if key in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+                self._activate_current_step_action()
+                return True
             if key in (Gdk.KEY_l, Gdk.KEY_L):
                 self._on_launch_step(None)
                 return True
@@ -2193,10 +2955,13 @@ class AssistantDialog:
             if key in (Gdk.KEY_s, Gdk.KEY_S):
                 self._on_skip_image(None)
                 return True
+            if key in (Gdk.KEY_b, Gdk.KEY_B):
+                self._on_toggle_compare(None)
+                return True
             if key == Gdk.KEY_F5:
                 self._on_rescan(None)
                 return True
-        elif mods == CTRL:
+        elif mods in (CTRL, ALT):
             if key == Gdk.KEY_Right:
                 self._on_next_step(None)
                 return True
@@ -2225,6 +2990,10 @@ class AssistantDialog:
         item_errors = Gtk.MenuItem(label='\u26a0  Show Errors / Revisit Items')
         item_errors.connect('activate', self._on_show_errors)
         menu.append(item_errors)
+
+        item_cleanup = Gtk.MenuItem(label='\U0001f9f9  Generate Cleanup Report')
+        item_cleanup.connect('activate', self._on_generate_cleanup_report)
+        menu.append(item_cleanup)
 
         menu.append(Gtk.SeparatorMenuItem())
 
@@ -2328,6 +3097,30 @@ class AssistantDialog:
             )
         except Exception as exc:
             self._show_error(f'Backup failed:\n{exc}')
+
+    def _on_generate_cleanup_report(self, _item=None):
+        result = self.state.generate_cleanup_reports()
+        if not result:
+            self._show_error('Could not generate cleanup report (repository path missing).')
+            return
+        data = result.get('data', {})
+        self._log_op(
+            'cleanup-report',
+            f'pending={data.get("pending_count", 0)} '
+            f'revisit={data.get("revisit_count", 0)} '
+            f'error={data.get("error_count", 0)} '
+            f'never_rendered={data.get("never_rendered_count", 0)}'
+        )
+        self._show_info(
+            'Cleanup Report Generated',
+            f'JSON: {result["json_path"]}\n'
+            f'Markdown: {result["md_path"]}\n\n'
+            f'Pending: {data.get("pending_count", 0)}\n'
+            f'Revisit: {data.get("revisit_count", 0)}\n'
+            f'Error: {data.get("error_count", 0)}\n'
+            f'Never rendered: {data.get("never_rendered_count", 0)}\n'
+            f'Duplicate paths: {data.get("duplicate_path_count", 0)}'
+        )
 
     # -- Public interface ---------------------------------------------------
 

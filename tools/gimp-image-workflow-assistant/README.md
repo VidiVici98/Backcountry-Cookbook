@@ -24,6 +24,8 @@ to `assets/images-optimized/`, and advances to the next image.
 13. [Final Handoff Process](#13-final-handoff-process)
 14. [End-to-End Validation Checklist](#14-end-to-end-validation-checklist)
 15. [Troubleshooting](#15-troubleshooting)
+16. [Recommendation Engine & Cohesion Warnings](#16-recommendation-engine--cohesion-warnings)
+17. [Stability Notes (Chromebook / Crostini)](#17-stability-notes-chromebook--crostini)
 
 ---
 
@@ -159,17 +161,22 @@ All shortcuts are active when the main assistant dialog has focus.
 
 | Key | Action |
 |-----|--------|
+| **← / →** | Prev / Next workflow step |
+| **Enter** | Launch/apply/confirm action for current step |
 | **L** | Launch current step dialog |
 | **E** | Export PNG |
 | **D** | Mark Done |
 | **R** | Mark Revisit |
 | **S** | Skip Image |
+| **B** | Toggle Original ↔ Current comparison |
 | **F5** | Rescan source folder |
-| **Ctrl + →** | Next Step |
-| **Ctrl + ←** | Prev Step |
+| **Ctrl + → / Ctrl + ←** | Modifier fallback for step navigation |
+| **Alt + → / Alt + ←** | Modifier fallback for step navigation |
 | **Ctrl + N** | Open Next Pending image |
 
-Note: letter shortcuts (L, E, D, R, S) fire without modifier because the
+Tab navigation remains available for button/control focus traversal.
+
+Note: letter shortcuts (L, E, D, R, S, B) fire without modifier because the
 main dialog contains no text entry fields.  They will not interfere with
 nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 
@@ -179,7 +186,7 @@ nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 
 ```
 ┌────────────────────────────────────────────────────────────────┐
-│ Image 12 of 97  ·  foo.png  [PENDING]  — 44 pending, 52 done  │  ← header
+│ Image 12 of 97  ·  foo.png  [PENDING]  — processed 53/97 ...  │  ← header
 │ Tools ▼                                              ↺ Rescan  │
 ├────────────────────────────────────────────────────────────────┤
 │ src: 1024×768  ·  target: 2344×1758 (rec +5%)  ·  export: …   │  ← status strip
@@ -187,7 +194,9 @@ nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 ├──────────────────┬─────────────────────────────────────────────┤
 │ 1. Open Image    │ Step description text                       │
 │ 2. Crop …        │                                             │
-│ ► 3. Levels      │ [▶ Instructions / ▶ Launch]                 │
+│ ✓ 2. Crop …      │ [▶ Instructions / ▶ Launch]                 │
+│ ► 3. Levels      │ [recommendations + cohesion warnings]        │
+│ • 4. Curves      │                                             │
 │ 4. Curves        │                                             │
 │ …                │                                             │
 ├──────────────────┴─────────────────────────────────────────────┤
@@ -195,7 +204,8 @@ nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 └────────────────────────────────────────────────────────────────┘
 ```
 
-**Header:** Current image filename, status badge, and queue summary counts.
+**Header:** Current image filename, status badge, and session summary counts
+(processed/total, pending, revisit, errors, queue mode).
 
 Status badges:
 - (none) = PENDING
@@ -216,7 +226,15 @@ The status strip is populated once rendered-size data is available
 (after `npm run update:image-targets`).  It is blank if the data has
 not been generated yet.
 
-**Step sidebar:** Active step highlighted in blue.  Click any row to jump.
+**Step sidebar:**  
+- **✓ green** = completed steps  
+- **► blue** = current active step  
+- **• muted** = pending steps  
+Click any row to jump directly.
+
+**Comparison toggle:** `⇄ Show Original / Show Current` switches between an
+in-memory original snapshot layer and the live edited view (no large autosave
+PNGs written).
 
 **Action bar:**
 - **← Prev Step / Next Step →** — navigate steps
@@ -236,6 +254,7 @@ Click **Tools ▼** in the header to open the tools menu:
 | **↺ Repair / Rebuild Manifest** | Re-scans source folder, merges with saved status, normalises all fields. Use if the manifest appears out of sync with disk. |
 | **📊 Show Summary Counts** | Modal dialog with per-status image counts (pending, done, revisit, skipped, error, missing). |
 | **⚠ Show Errors / Revisit Items** | Lists all ERROR, REVISIT, and MISSING images with their last two log notes. |
+| **🧹 Generate Cleanup Report** | Writes `reports/assistant-cleanup-report.json` and `.md` with pending/revisit/error/unused/never-rendered/duplicate-path summaries. |
 | **💾 Backup Manifest Now** | Copies `reports/image-review-manifest.json` to `.bak.YYYYMMDDHHMMSS`. Safe to run at any time. |
 
 **Recommended practice:**
@@ -262,8 +281,10 @@ Click **Tools ▼** in the header to open the tools menu:
 3. Work through steps 2–9 in order:
    - Click the step row in the sidebar to select it
    - Click **▶ Instructions** (manual steps) or **▶ Launch** (real hooks)
+   - Read step recommendation text (levels / brightness / saturation / sharpen)
+   - Use **⚡ Use Suggested Values** for Scale/Sharpen quick-starts when useful
    - Perform the operation in GIMP
-   - Press **Ctrl+→** (or click Next Step →) to advance
+   - Press **→** (or click Next Step →) to advance
 4. At step 10 (Export PNG): press **E** or click **⬆ Export PNG**
    - Confirm overwrite if prompted
    - If disk space < 100 MB, a warning dialog appears — cancel and free space first
@@ -281,6 +302,8 @@ Click **Tools ▼** in the header to open the tools menu:
 - Press **R** to mark an image for revisit (stays in queue, flagged orange)
 - Press **S** to skip it (grey badge, not counted in pending)
 - Use Tools ▼ → Show Errors / Revisit Items to list all flagged images
+- Use **↪ Open Next Revisit** to jump to the next deferred image
+- Use **⟳ Process Revisit Queue** to run revisit items in sequence
 
 ### Session end
 
@@ -597,3 +620,50 @@ Close GIMP, reopen, and let the assistant perform automatic crash recovery
 at startup.  Or: use Tools ▼ → Repair / Rebuild Manifest to normalise the
 stuck entries, then manually re-export the affected images.
 
+---
+
+## 16. Recommendation Engine & Cohesion Warnings
+
+The assistant now performs a lightweight per-image analysis pass on open
+(downscaled sampling only) and generates **recommendations only**:
+
+- brightness / luminance estimate
+- contrast estimate
+- saturation estimate
+- alpha coverage estimate
+- edge/detail estimate
+- grayscale/sketch-like detection
+
+It surfaces starting-point guidance for:
+
+- Levels hints
+- Brightness/Contrast values
+- Hue-Saturation suggestions
+- Sharpen (radius/amount/threshold) with resize-aware warnings
+
+It also runs session cohesion checks against recent processed images and warns
+about strong drift (much brighter/darker/more/less saturated/contrast).
+
+Important:
+- Recommendations are never auto-applied destructively.
+- Operator judgment remains final.
+- Use `⚡ Use Suggested Values` only as a quick starting point.
+
+---
+
+## 17. Stability Notes (Chromebook / Crostini)
+
+This workflow is optimized for low-resource and crash-prone environments:
+
+- Original/current comparison uses an in-memory snapshot layer (no large disk autosaves).
+- Analysis uses small downscaled sampling; no heavy background loops.
+- Manifest writes remain atomic.
+- Crash recovery keeps `EXPORTING` interruptions recoverable.
+- Cleanup reports are lightweight files under `reports/`.
+
+Recommended operator habits:
+
+1. Keep one active image session at a time.
+2. Use Revisit queue mode instead of blocking on difficult images.
+3. Generate cleanup report before handoff.
+4. Back up the manifest at session start/end.

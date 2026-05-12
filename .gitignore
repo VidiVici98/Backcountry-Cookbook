@@ -34,6 +34,8 @@ ehthumbs.db
 *.tmp
 *.temp
 .cache/
+__pycache__/
+*.pyc
 
 # Print output — ignore intermediate chunk files, retain final book PDF
 exports/book.part-*.pdf
