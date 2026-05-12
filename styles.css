@@ -1400,38 +1400,6 @@ header h1 {
 .variation-section::after {
   content: none;
 }
-/* .variation-section-title-wrapper — superseded by .variation-title-wrap;
-   veil is now handled via .variation-title-text::before for correct z-order.
-.variation-section-title-wrapper {
-  position: relative;
-  z-index: 300;
-}
-.variation-section-title-wrapper::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -0.55em;
-  right: -0.8em;
-  top: -0.4em;
-  bottom: -0.22em;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 68% 58% at 38% 48%,
-      rgba(238, 225, 185, 0.62) 0%,
-      rgba(238, 225, 185, 0.34) 42%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 82% 48% at 58% 56%,
-      rgba(220, 201, 150, 0.24) 0%,
-      rgba(220, 201, 150, 0.12) 48%,
-      transparent 84%
-    );
-
-  filter: blur(2.5px);
-}
-*/
 .variation-section-title {
   display: flex;
   align-items: center;
@@ -1441,7 +1409,7 @@ header h1 {
   margin:6px 0 4px 60px;
   padding: 0 var(--vc-inset-h);
   border-radius: 15px;
-  width: 270px;
+  width: fit-content;
   color: hsl(35, 40%, 15%);
   font-family: DoublePica;
   font-size: 15px;
@@ -1455,16 +1423,13 @@ header h1 {
 .variation-section-title::before {
   content: url(assets/icons/crossed-fork-icon.svg);
   position: absolute;
-  /* Adjusted from left:26px / top:10px (section-relative) to h3-relative.
-     h3 left-padding-edge is 60px from section; h3 top-padding-edge is 16px from section.
-     left: 26 - 60 = -34px  |  top: 10 - 16 = -6px */
-  left: -34px;
-  top: -6px;
+  left: -24px;
+  top: 0px;
   display: block;
   z-index: 0;
   mix-blend-mode: multiply;
   transform: scale(1.3) rotate(5deg);
-  opacity: .7;
+  opacity: .6;
 }
 .variation-section-title::after {
   content: url(assets/icons/divider.png);
@@ -1476,8 +1441,8 @@ header h1 {
   transform: scaleY(.5);
   -webkit-mask-image: linear-gradient(
           to right,
-                    rgba(0, 0, 0, 0.68) 0%,
-          rgba(0, 0, 0, 0.8) 5%,
+          rgba(0, 0, 0, 0.68) 0%,
+          rgba(0, 0, 0, 0.80) 5%,
           rgba(0, 0, 0, 0.86) 58%,
           rgba(0, 0, 0, 0.78) 61%,
           rgba(0, 0, 0, 0.90) 64%,
@@ -1489,11 +1454,10 @@ header h1 {
           rgba(0, 0, 0, 0.22) 89%,
           rgba(0, 0, 0, 0.27) 92%,
           rgba(0, 0, 0, 0.10) 96%,
-          transparent 100%
-              );
+          transparent 100%);
   mask-image: linear-gradient(
           to right,
-                    rgba(0, 0, 0, 0.7)  0%,
+          rgba(0, 0, 0, 0.7)  0%,
           rgba(0, 0, 0, 0.76) 8%,
           rgba(0, 0, 0, 0.96) 58%,
           rgba(0, 0, 0, 0.78) 61%,
@@ -1507,27 +1471,21 @@ header h1 {
           rgba(0, 0, 0, 0.22) 89%,
           rgba(0, 0, 0, 0.27) 92%,
           rgba(0, 0, 0, 0.10) 96%,
-          transparent 100%
-        );
+          transparent 100%);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   z-index: 100;
-  /* Adjusted from left:110px / top:38px (section-relative) to h3-relative.
-     left: 110 - 60 = 50px  |  top: 38 - 16 = 22px */
   left: 30px;
   top: 22px;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-
-/* ── variation title-wrap / title-text veil ────────────────────────────── */
 .variation-title-wrap {
   position: relative;
   isolation: isolate;
 }
-
 .variation-title-text {
   position: relative;
   z-index: 3;
@@ -1535,7 +1493,6 @@ header h1 {
   isolation: isolate;
   left: 18px;
 }
-
 .variation-title-text::before {
   content: "";
   position: absolute;
@@ -1543,35 +1500,24 @@ header h1 {
   z-index: -1;
   border-radius: 25%;
   pointer-events: none;
-  /* Span sits at padding-left:25px inside h3. Icon ::before is at left:-34px on h3,
-     so icon is at -(34+25)= -59px from span left edge = ~-3.9rem @15px.
-     Extend to -4.4rem to fully cover icon + a little breathing room. */
   left:   var(--vt-veil-left,   -0.5rem);
   right:  var(--vt-veil-right,  -0.5rem);
   top:    var(--vt-veil-top,    -0.65em);
   bottom: var(--vt-veil-bottom, -0.45em);
-
-  /* Light warm parchment — matches rgba(238,225,185) used elsewhere in the card system.
-     Must be high-lightness to actually lift over the dark h3 background (#25252550). */
   background: radial-gradient(
     ellipse 62% 95% at var(--vt-veil-cx, 22%) 52%,
     hsla(44, 58%, 82%, 0.8) 0%,
     hsla(42, 52%, 79%, 0.68)  38%,
     hsla(40, 46%, 75%, 0.3)  62%,
-    transparent               84%
-  );
-
-  /* 7px blur: smooth enough to kill hard edges, small enough to preserve the gradient. */
-   filter: blur(var(--vt-veil-blur, 7px)); 
-
+    transparent 84%);
+  filter: blur(var(--vt-veil-blur, 7px)); 
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-/* ── end variation title veil ───────────────────────────────────────────── */
 .variation-card-body {
   padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
   box-sizing: border-box;
-  transform: translateX(-10px);
+  transform: translateX(10px);
 }
 .variation-section-body {
   font-size: 11pt;

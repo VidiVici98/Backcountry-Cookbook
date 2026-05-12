@@ -1,5 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+# ---------------------------------------------------------------------------
+# Early startup log — written BEFORE any GI imports.
+# If this entry appears in /tmp/cookbook-gimp-plugin.log after launching GIMP
+# the file is being executed by GIMP.  Missing = plugin discovery problem.
+# ---------------------------------------------------------------------------
+import os as _os
+import sys as _sys
+
+_LOG = '/tmp/cookbook-gimp-plugin.log'
+try:
+    with open(_LOG, 'a') as _f:
+        _f.write(
+            f'[cookbook-assistant] EXECUTED'
+            f' | PID={_os.getpid()}'
+            f' | interpreter={_sys.executable}'
+            f' | file={__file__}\n'
+        )
+except Exception:
+    pass
+
 """
 Backcountry Cookbook — GIMP Image Workflow Assistant
 =====================================================
@@ -62,9 +83,20 @@ gi.require_version('GimpUi', '3.0')
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
 
-from gi.repository import Gimp, GimpUi, Gtk, Gdk, GLib, Gio
+from gi.repository import Gimp, GimpUi, Gtk, Gdk, GLib, Gio, GObject
 import os
 import sys
+import json
+import datetime
+import tempfile
+import shutil
+import struct
+
+try:
+    with open(_LOG, 'a') as _lf:
+        _lf.write('[cookbook-assistant] GI imports OK\n')
+except Exception:
+    pass
 
 
 # ---------------------------------------------------------------------------
@@ -101,6 +133,508 @@ def _find_repo_root():
 
 
 # ---------------------------------------------------------------------------
+# Workflow operation hooks
+# ---------------------------------------------------------------------------
+# All hooks share the signature:  hook(image, drawable, parent=None)
+#
+# hook_is_real = True  — opens a real input dialog and calls a GIMP API
+# hook_is_real = False — shows manual instructions; GIMP 3.2 does not expose
+#                        Colors-menu filters as callable PDB dialogs from a
+#                        plugin process
+# ---------------------------------------------------------------------------
+
+def _show_manual_fallback(parent, step_name, menu_path, detail_text):
+    """Modal dialog guiding the operator to perform a step manually in GIMP."""
+    dlg = Gtk.MessageDialog(
+        transient_for=parent,
+        modal=True,
+        message_type=Gtk.MessageType.INFO,
+        buttons=Gtk.ButtonsType.OK,
+        text=step_name,
+    )
+    dlg.format_secondary_text(
+        f'Open in GIMP:  {menu_path}\n\n'
+        f'{detail_text}\n\n'
+        'Perform the adjustment in the GIMP image window, then return\n'
+        'here and click  Next Step \u2192  to continue.'
+    )
+    dlg.run()
+    dlg.destroy()
+
+
+def _hook_no_image(parent, step_name):
+    """Warning shown when a hook fires before any image has been loaded."""
+    dlg = Gtk.MessageDialog(
+        transient_for=parent,
+        modal=True,
+        message_type=Gtk.MessageType.WARNING,
+        buttons=Gtk.ButtonsType.OK,
+        text=f'{step_name} \u2014 No Image Open',
+    )
+    dlg.format_secondary_text(
+        'No image is loaded in the assistant queue.\n\n'
+        'Add PNG files to  assets/images-review-source/  and click \u21ba Rescan,\n'
+        'or confirm the image has opened in GIMP from Step 1.'
+    )
+    dlg.run()
+    dlg.destroy()
+
+
+# -- Manual fallback hooks (GIMP 3.2: Colors-menu dialogs not openable from plugin) --
+
+def hook_crop(image, drawable, parent=None):
+    """FALLBACK \u2014 Crop / canvas resize: manual GIMP instructions."""
+    _show_manual_fallback(
+        parent=parent,
+        step_name='Crop / Padding / Borders',
+        menu_path='Image \u2192 Canvas Size\u2026   or   Image \u2192 Autocrop Image',
+        detail_text=(
+            'Options:\n'
+            '  \u2022 Image \u2192 Canvas Size\u2026       adjust canvas edges / offsets\n'
+            '  \u2022 Image \u2192 Autocrop Image     trim empty/transparent borders\n'
+            '  \u2022 Crop tool (Shift+C)        draw a crop rectangle manually\n\n'
+            'Do NOT flatten the image if it has an alpha transparency channel.'
+        ),
+    )
+
+
+def hook_levels(image, drawable, parent=None):
+    """FALLBACK \u2014 Levels: manual GIMP instructions."""
+    _show_manual_fallback(
+        parent=parent,
+        step_name='Levels',
+        menu_path='Colors \u2192 Levels\u2026',
+        detail_text=(
+            'Set black point, white point, and midtone gamma.\n\n'
+            'For AI sketch assets:\n'
+            '  \u2022 Pull the Input black point slider right to remove\n'
+            '    muddy grey midtones and increase ink contrast.\n'
+            '  \u2022 Leave the alpha channel untouched.'
+        ),
+    )
+
+
+def hook_curves(image, drawable, parent=None):
+    """FALLBACK \u2014 Curves: manual GIMP instructions."""
+    _show_manual_fallback(
+        parent=parent,
+        step_name='Curves',
+        menu_path='Colors \u2192 Curves\u2026',
+        detail_text=(
+            'Fine-tune tonal response beyond what Levels provides.\n\n'
+            'Tip: an S-curve adds snap to sketch ink lines without\n'
+            'blowing white areas on transparency-backed assets.'
+        ),
+    )
+
+
+def hook_brightness_contrast(image, drawable, parent=None):
+    """FALLBACK \u2014 Brightness/Contrast: manual GIMP instructions."""
+    _show_manual_fallback(
+        parent=parent,
+        step_name='Brightness / Contrast',
+        menu_path='Colors \u2192 Brightness-Contrast\u2026',
+        detail_text=(
+            'Apply final brightness and contrast tweaks.\n\n'
+            'Caution: watch for blown highlights on transparency-backed\n'
+            'sketches.  Keep the alpha channel visually clean.'
+        ),
+    )
+
+
+def hook_hue_saturation(image, drawable, parent=None):
+    """FALLBACK \u2014 Hue-Saturation / Colorize: manual GIMP instructions."""
+    _show_manual_fallback(
+        parent=parent,
+        step_name='Hue-Saturation / Colorize',
+        menu_path='Colors \u2192 Hue-Saturation\u2026   or   Colors \u2192 Colorize\u2026',
+        detail_text=(
+            'Hue-Saturation: adjust hue, saturation, and lightness globally\n'
+            'or per channel.\n\n'
+            'Colorize: for sepia-toned monochrome sketches\n'
+            '  Hue \u2248 25  \u00b7  Saturation \u2248 40  \u00b7  Lightness = 0'
+        ),
+    )
+
+
+# -- Real hooks (operator-confirmed dialogs + direct GI / PDB calls) ----------
+
+def _do_gimp_scale(image, new_w, new_h):
+    """Scale *image* to new_w×new_h using Cubic interpolation inside an undo group."""
+    image.undo_group_start()
+    try:
+        pdb = Gimp.get_pdb()
+        try:
+            pdb.run_procedure('gimp-image-scale-full', [
+                GObject.Value(Gimp.Image, image),
+                GObject.Value(GObject.TYPE_INT, new_w),
+                GObject.Value(GObject.TYPE_INT, new_h),
+                GObject.Value(Gimp.InterpolationType,
+                              Gimp.InterpolationType.CUBIC),
+            ])
+        except Exception:
+            Gimp.context_set_interpolation(Gimp.InterpolationType.CUBIC)
+            pdb = Gimp.get_pdb()
+            pdb.run_procedure('gimp-image-scale', [
+                GObject.Value(Gimp.Image, image),
+                GObject.Value(GObject.TYPE_INT, new_w),
+                GObject.Value(GObject.TYPE_INT, new_h),
+            ])
+        Gimp.displays_flush()
+    finally:
+        image.undo_group_end()
+
+
+def hook_scale_image(image, drawable, parent=None, state=None, image_path=None):
+    """REAL — Scale Image dialog with target-size guidance.
+
+    If *state* and *image_path* are provided (injected by _on_launch_step),
+    the dialog shows current/required/recommended print dimensions from
+    reports/rendered-image-sizes.json and offers an 'Apply Recommended Resize'
+    one-click button.
+
+    No pixels change without explicit operator confirmation.
+    Upscale is always warned.  Resize history is recorded in the manifest.
+    """
+    if image is None:
+        _hook_no_image(parent, 'Scale Image')
+        return
+
+    cur_w = image.get_width()
+    cur_h = image.get_height()
+
+    target = None
+    if state is not None and image_path is not None:
+        target = state.get_target_size(image_path)
+
+    APPLY_RECOMMENDED = 10
+
+    dlg = Gtk.Dialog(
+        title='Scale Image',
+        transient_for=parent,
+        modal=True,
+    )
+    if target and target.get('recommended_width'):
+        dlg.add_button('Apply Recommended Resize', APPLY_RECOMMENDED)
+    dlg.add_buttons('_Cancel', Gtk.ResponseType.CANCEL,
+                    '_Scale', Gtk.ResponseType.OK)
+    dlg.set_default_response(Gtk.ResponseType.OK)
+
+    box = dlg.get_content_area()
+    box.set_spacing(6)
+    box.set_margin_top(12)
+    box.set_margin_bottom(12)
+    box.set_margin_start(16)
+    box.set_margin_end(16)
+
+    info = Gtk.Label(label=f'Current size: {cur_w} × {cur_h} px')
+    info.set_xalign(0.0)
+    box.pack_start(info, False, False, 0)
+
+    if target:
+        req_w = target.get('required_width')
+        req_h = target.get('required_height')
+        rec_w = target.get('recommended_width')
+        rec_h = target.get('recommended_height')
+        css_w = target.get('rendered_css_width')
+        css_h = target.get('rendered_css_height')
+        res_status = target.get('resize_status', '')
+        multi = target.get('multiple_render_sizes', False)
+
+        if css_w and css_h:
+            lbl = Gtk.Label(
+                label=f'Rendered in book: {css_w} × {css_h} CSS px'
+                      f'  ({css_w / 96:.2f}" × {css_h / 96:.2f}")'
+            )
+            lbl.set_xalign(0.0)
+            box.pack_start(lbl, False, False, 0)
+        if req_w and req_h:
+            lbl = Gtk.Label(
+                label=f'Required (exact 300 PPI): {req_w} × {req_h} px'
+            )
+            lbl.set_xalign(0.0)
+            box.pack_start(lbl, False, False, 0)
+        if rec_w and rec_h:
+            lbl = Gtk.Label(
+                label=f'Recommended (+5% headroom): {rec_w} × {rec_h} px'
+            )
+            lbl.set_xalign(0.0)
+            box.pack_start(lbl, False, False, 0)
+        if res_status:
+            lbl = Gtk.Label(label=f'Status: {res_status}')
+            lbl.set_xalign(0.0)
+            box.pack_start(lbl, False, False, 0)
+        if multi:
+            lbl = Gtk.Label(
+                label='⚠ Image renders at multiple sizes — largest context used.'
+            )
+            lbl.set_xalign(0.0)
+            lbl.set_line_wrap(True)
+            box.pack_start(lbl, False, False, 0)
+        if rec_w and cur_w < rec_w:
+            lbl = Gtk.Label(
+                label='⚠ Upscaling: source smaller than recommended — quality may degrade.'
+            )
+            lbl.set_xalign(0.0)
+            lbl.set_line_wrap(True)
+            box.pack_start(lbl, False, False, 0)
+    else:
+        no_data = Gtk.Label(
+            label='No rendered-size data found.\n'
+                  'Run: npm run capture:rendered-sizes && npm run merge:rendered-sizes'
+        )
+        no_data.set_xalign(0.0)
+        no_data.set_line_wrap(True)
+        box.pack_start(no_data, False, False, 0)
+
+    box.pack_start(
+        Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 4
+    )
+    interp_note = Gtk.Label(label='Interpolation: Cubic  ·  Placed in undo history')
+    interp_note.set_xalign(0.0)
+    box.pack_start(interp_note, False, False, 0)
+    box.pack_start(
+        Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 4
+    )
+
+    grid = Gtk.Grid(column_spacing=8, row_spacing=6)
+    w_lbl = Gtk.Label(label='Target width (px):')
+    w_lbl.set_xalign(1.0)
+    grid.attach(w_lbl, 0, 0, 1, 1)
+    w_spin = Gtk.SpinButton.new_with_range(1, 32000, 1)
+    w_spin.set_value(cur_w)
+    grid.attach(w_spin, 1, 0, 1, 1)
+    h_lbl = Gtk.Label(label='Target height (px):')
+    h_lbl.set_xalign(1.0)
+    grid.attach(h_lbl, 0, 1, 1, 1)
+    h_spin = Gtk.SpinButton.new_with_range(1, 32000, 1)
+    h_spin.set_value(cur_h)
+    grid.attach(h_spin, 1, 1, 1, 1)
+    box.pack_start(grid, False, False, 0)
+    box.show_all()
+
+    resp  = dlg.run()
+    new_w = int(w_spin.get_value())
+    new_h = int(h_spin.get_value())
+    dlg.destroy()
+
+    if resp == Gtk.ResponseType.CANCEL:
+        return
+
+    action_label = 'manual'
+
+    if resp == APPLY_RECOMMENDED and target:
+        rec_w = target.get('recommended_width')
+        rec_h = target.get('recommended_height')
+        if rec_w and rec_h:
+            is_upscale = (cur_w < rec_w or cur_h < rec_h)
+            confirm_text = (
+                f'Resize from {cur_w}×{cur_h} px  →  {rec_w}×{rec_h} px?'
+            )
+            if is_upscale:
+                confirm_text += (
+                    '\n\n⚠ This is an UPSCALE.  Quality may degrade.  '
+                    'Proceed only if no higher-resolution source is available.'
+                )
+            confirm_dlg = Gtk.MessageDialog(
+                transient_for=parent,
+                modal=True,
+                message_type=Gtk.MessageType.QUESTION,
+                buttons=Gtk.ButtonsType.OK_CANCEL,
+                text=confirm_text,
+            )
+            confirm_dlg.set_title('Confirm Recommended Resize')
+            confirm_resp = confirm_dlg.run()
+            confirm_dlg.destroy()
+            if confirm_resp != Gtk.ResponseType.OK:
+                return
+            new_w = rec_w
+            new_h = rec_h
+            action_label = 'applied_recommended'
+
+    resize_result = 'error'
+    try:
+        _do_gimp_scale(image, new_w, new_h)
+        resize_result = 'done'
+    except Exception as exc:
+        Gimp.message(f'Scale Image failed: {exc}')
+
+    if state is not None and image_path is not None:
+        entry = state.current_entry
+        if entry is not None:
+            entry['last_resize_action'] = action_label
+            entry['last_resize_result'] = resize_result
+            entry['resize_before_w']    = cur_w
+            entry['resize_before_h']    = cur_h
+            entry['resize_after_w']     = new_w if resize_result == 'done' else cur_w
+            entry['resize_after_h']     = new_h if resize_result == 'done' else cur_h
+            entry['last_resize_at']     = _now_iso()
+            state.save_manifest()
+
+def hook_set_300_ppi(image, drawable, parent=None):
+    """REAL \u2014 Set 300 PPI: confirmation dialog \u2192 image.set_resolution().
+
+    Metadata-only \u2014 no pixel resampling occurs.  Fully undoable.
+    """
+    if image is None:
+        _hook_no_image(parent, 'Set 300 PPI Metadata')
+        return
+
+    try:
+        xres, yres = image.get_resolution()
+    except Exception:
+        xres = yres = 0.0
+
+    dlg = Gtk.MessageDialog(
+        transient_for=parent,
+        modal=True,
+        message_type=Gtk.MessageType.QUESTION,
+        buttons=Gtk.ButtonsType.OK_CANCEL,
+        text='Set 300 PPI Resolution Metadata',
+    )
+    dlg.format_secondary_text(
+        f'Current resolution : {xres:.0f} \u00d7 {yres:.0f} PPI\n'
+        f'Will set to        : 300 \u00d7 300 PPI\n\n'
+        'Metadata only \u2014 no pixels will be resampled.\n'
+        'The operation is placed in the undo history.'
+    )
+    resp = dlg.run()
+    dlg.destroy()
+
+    if resp != Gtk.ResponseType.OK:
+        return
+
+    try:
+        image.set_resolution(300.0, 300.0)
+        Gimp.displays_flush()
+    except Exception as exc:
+        Gimp.message(f'Set resolution failed: {exc}')
+
+
+def hook_unsharp_mask(image, drawable, parent=None):
+    """REAL \u2014 Unsharp Mask: parameter dialog \u2192 DrawableFilter (GIMP 3 native).
+
+    Primary:  gegl:unsharp-mask via Gimp.DrawableFilter.
+    Fallback: plug-in-unsharp-mask via PDB (GIMP 2 legacy, still present in 3.x).
+    Applied inside an undo group.  No pixels change without confirmation.
+    """
+    if image is None or drawable is None:
+        _hook_no_image(parent, 'Unsharp Mask')
+        return
+
+    dlg = Gtk.Dialog(
+        title='Unsharp Mask',
+        transient_for=parent,
+        modal=True,
+    )
+    dlg.add_buttons('_Cancel', Gtk.ResponseType.CANCEL,
+                    '_Apply', Gtk.ResponseType.OK)
+    dlg.set_default_response(Gtk.ResponseType.OK)
+
+    box = dlg.get_content_area()
+    box.set_spacing(8)
+    box.set_margin_top(12)
+    box.set_margin_bottom(12)
+    box.set_margin_start(16)
+    box.set_margin_end(16)
+
+    tip = Gtk.Label(
+        label='AI sketch defaults: Radius 0.5  \u00b7  Amount 0.50  \u00b7  Threshold 0'
+    )
+    tip.set_xalign(0.0)
+    box.pack_start(tip, False, False, 0)
+    box.pack_start(
+        Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 4
+    )
+
+    grid = Gtk.Grid(column_spacing=8, row_spacing=6)
+
+    r_lbl = Gtk.Label(label='Radius (std-dev):')
+    r_lbl.set_xalign(1.0)
+    grid.attach(r_lbl, 0, 0, 1, 1)
+    r_spin = Gtk.SpinButton.new_with_range(0.1, 10.0, 0.1)
+    r_spin.set_value(0.5)
+    r_spin.set_digits(1)
+    grid.attach(r_spin, 1, 0, 1, 1)
+
+    a_lbl = Gtk.Label(label='Amount (scale):')
+    a_lbl.set_xalign(1.0)
+    grid.attach(a_lbl, 0, 1, 1, 1)
+    a_spin = Gtk.SpinButton.new_with_range(0.0, 5.0, 0.05)
+    a_spin.set_value(0.50)
+    a_spin.set_digits(2)
+    grid.attach(a_spin, 1, 1, 1, 1)
+
+    t_lbl = Gtk.Label(label='Threshold (0\u2013255):')
+    t_lbl.set_xalign(1.0)
+    grid.attach(t_lbl, 0, 2, 1, 1)
+    t_spin = Gtk.SpinButton.new_with_range(0, 255, 1)
+    t_spin.set_value(0)
+    grid.attach(t_spin, 1, 2, 1, 1)
+
+    box.pack_start(grid, False, False, 0)
+    box.show_all()
+
+    resp      = dlg.run()
+    radius    = r_spin.get_value()
+    amount    = a_spin.get_value()
+    threshold = int(t_spin.get_value())
+    dlg.destroy()
+
+    if resp != Gtk.ResponseType.OK:
+        return
+
+    drawable = image.get_active_drawable()
+    err1 = err2 = None
+    try:
+        image.undo_group_start()
+        # GIMP 3 native: GEGL DrawableFilter
+        usm = Gimp.DrawableFilter.new(drawable, 'gegl:unsharp-mask', '')
+        cfg = usm.get_config()
+        cfg.set_property('std-dev',   radius)
+        cfg.set_property('scale',     amount)
+        cfg.set_property('threshold', threshold / 255.0)
+        drawable.merge_filter(usm)
+        Gimp.displays_flush()
+    except Exception as exc:
+        err1 = exc
+        try:
+            # Legacy PDB fallback
+            Gimp.get_pdb().run_procedure('plug-in-unsharp-mask', [
+                GObject.Value(Gimp.RunMode,        Gimp.RunMode.NONINTERACTIVE),
+                GObject.Value(Gimp.Image,          image),
+                GObject.Value(Gimp.Drawable,       drawable),
+                GObject.Value(GObject.TYPE_DOUBLE, radius),
+                GObject.Value(GObject.TYPE_DOUBLE, amount),
+                GObject.Value(GObject.TYPE_INT,    threshold),
+            ])
+            Gimp.displays_flush()
+        except Exception as exc2:
+            err2 = exc2
+    finally:
+        try:
+            image.undo_group_end()
+        except Exception:
+            pass
+
+    if err1 and err2:
+        Gimp.message(
+            f'Unsharp Mask could not be applied.\n'
+            f'DrawableFilter error: {err1}\n'
+            f'PDB fallback error: {err2}'
+        )
+
+
+def hook_export_png(image, drawable, parent=None):
+    """Placeholder — export is dispatched to AssistantDialog._on_export_png().
+
+    This stub keeps ``hook_is_real=True`` active so the Launch button is
+    enabled for step 10.  ``_on_launch_step`` special-cases ``key=='export'``
+    and calls the full dialog method instead of invoking this function.
+    """
+    pass  # real dispatch: AssistantDialog._on_launch_step → _on_export_png
+
+# ---------------------------------------------------------------------------
 # Workflow step definitions
 # ---------------------------------------------------------------------------
 
@@ -124,19 +658,18 @@ class WorkflowStep:
         See ``TODO: HOOK`` comments for wiring instructions.
     """
 
-    def __init__(self, key, label, description, launch_hook=None):
+    def __init__(self, key, label, description, launch_hook=None, hook_is_real=False):
         self.key = key
         self.label = label
         self.description = description
-        self.launch_hook = launch_hook  # TODO: HOOK — wire GIMP operation here
+        self.launch_hook = launch_hook
+        self.hook_is_real = hook_is_real  # True = real op dialog; False = manual fallback
 
 
 def _build_workflow_steps():
     """Return the canonical ordered list of per-image workflow steps.
 
-    This list is the single source of truth for step ordering.  Attach
-    ``launch_hook`` callables here as GIMP operations are automated in
-    later implementation passes.
+    This is the single source of truth for step ordering and hook wiring.
     """
     return [
         WorkflowStep(
@@ -145,9 +678,11 @@ def _build_workflow_steps():
             description=(
                 'The assistant opens images from the queue automatically.\n\n'
                 'Verify the image loaded correctly, the canvas dimensions look\n'
-                'reasonable, and transparency regions appear as expected.'
+                'reasonable, and transparency regions appear as expected.\n\n'
+                'If no image appears in GIMP, click \u21ba Rescan to refresh the\n'
+                'queue and confirm the source folder contains PNG files.'
             ),
-            # TODO: HOOK — reserved for re-open / force-reload logic if needed.
+            # No launch hook — image loading is automatic via the queue.
         ),
 
         WorkflowStep(
@@ -156,43 +691,43 @@ def _build_workflow_steps():
             description=(
                 'Inspect image edges for unwanted borders, excessive padding,\n'
                 'or ragged transparency margins.  Crop or canvas-resize as needed.\n\n'
-                'Tools:\n'
-                '  Image → Canvas Size…\n'
-                '  Tools → Transform Tools → Crop\n'
-                '  Script-Fu: (gimp-image-crop image w h x y)'
+                'Options in GIMP:\n'
+                '  Image \u2192 Canvas Size\u2026       adjust canvas edges / offsets\n'
+                '  Image \u2192 Autocrop Image     trim empty/transparent borders\n'
+                '  Crop tool (Shift+C)        draw a crop rectangle manually\n\n'
+                'Click \u25b6 Instructions for step-by-step guidance.'
             ),
-            # TODO: HOOK — launch gimp-image-crop dialog or Script-Fu canvas-size.
-            # Implementation: call Gimp.image_crop(image, new_w, new_h, offx, offy)
-            # after reading desired dimensions from operator input.
+            launch_hook=hook_crop,
+            hook_is_real=False,
         ),
 
         WorkflowStep(
             key='levels',
             label='3. Levels',
             description=(
-                'Adjust tonal range with Levels.  Set the black point, white\n'
-                'point, and midtone gamma to suit the sketch ink density.\n\n'
-                'Colors → Levels…\n\n'
-                'Tip: for AI sketch assets, pull black point right to remove\n'
-                'muddy grey midtones and increase contrast without color shift.'
+                'Adjust tonal range with Levels.\n\n'
+                'Colors \u2192 Levels\u2026\n\n'
+                'For AI sketch assets: pull the Input black point slider right\n'
+                'to remove muddy grey midtones and increase ink contrast.\n\n'
+                'Click \u25b6 Instructions for the exact menu path and tips.'
             ),
-            # TODO: HOOK — open the interactive Levels dialog via:
-            # Gimp.curves_spline / gimp-levels-stretch / gimp-drawable-levels
-            # In GIMP 3 Script-Fu: (gimp-levels drawable INPUT-LEVELS 0 255 1.0 0 255)
+            launch_hook=hook_levels,
+            hook_is_real=False,
         ),
 
         WorkflowStep(
             key='curves',
             label='4. Curves',
             description=(
-                'Fine-tune tonal response with Curves when Levels alone is not\n'
-                'sufficient.  Focus on ink density and highlight rolloff.\n\n'
-                'Colors → Curves…\n\n'
+                'Fine-tune tonal response with Curves when Levels alone is\n'
+                'insufficient.  Focus on ink density and highlight rolloff.\n\n'
+                'Colors \u2192 Curves\u2026\n\n'
                 'Tip: an S-curve adds snap to sketch lines without blowing\n'
-                'white areas on sketches with transparency backgrounds.'
+                'white areas on transparency-backed sketches.\n\n'
+                'Click \u25b6 Instructions for the exact menu path and tips.'
             ),
-            # TODO: HOOK — open Curves dialog via gimp-drawable-curves-spline
-            # or Gimp.curves_spline(drawable, Gimp.HistogramChannel.VALUE, ...)
+            launch_hook=hook_curves,
+            hook_is_real=False,
         ),
 
         WorkflowStep(
@@ -200,27 +735,29 @@ def _build_workflow_steps():
             label='5. Brightness / Contrast',
             description=(
                 'Apply final brightness and contrast adjustments.\n\n'
-                'Colors → Brightness-Contrast…\n\n'
+                'Colors \u2192 Brightness-Contrast\u2026\n\n'
                 'Caution: watch for blown highlights on transparency-backed\n'
-                'sketches.  Keep alpha channel visually clean.'
+                'sketches.  Keep the alpha channel visually clean.\n\n'
+                'Click \u25b6 Instructions for the exact menu path.'
             ),
-            # TODO: HOOK — Gimp.brightness_contrast(drawable, brightness, contrast)
-            # or gimp-drawable-brightness-contrast via PDB.
+            launch_hook=hook_brightness_contrast,
+            hook_is_real=False,
         ),
 
         WorkflowStep(
             key='hue_saturation',
             label='6. Hue-Saturation / Colorize',
             description=(
-                'Adjust hue, saturation, and lightness — or apply Colorize for\n'
-                'tinted monochrome sketches.\n\n'
-                'Colors → Hue-Saturation…\n'
-                'Colors → Colorize…\n\n'
-                'Tip: for sepia-toned sketch assets, use Colorize with\n'
-                'Hue ~25, Saturation ~40, Lightness 0.'
+                'Adjust hue, saturation, and lightness \u2014 or apply Colorize\n'
+                'for tinted monochrome sketches.\n\n'
+                'Colors \u2192 Hue-Saturation\u2026\n'
+                'Colors \u2192 Colorize\u2026\n\n'
+                'Tip: for sepia-toned sketch assets, use Colorize:\n'
+                '  Hue \u2248 25  \u00b7  Saturation \u2248 40  \u00b7  Lightness = 0\n\n'
+                'Click \u25b6 Instructions for the exact menu paths.'
             ),
-            # TODO: HOOK — gimp-drawable-hue-saturation or gimp-colorize-hsl
-            # Gimp.drawable_hue_saturation(drawable, hue_range, hue_offset, lightness, saturation, overlap)
+            launch_hook=hook_hue_saturation,
+            hook_is_real=False,
         ),
 
         WorkflowStep(
@@ -228,16 +765,14 @@ def _build_workflow_steps():
             label='7. Scale Image',
             description=(
                 'Scale to the target print dimensions for this image slot.\n\n'
-                'Image → Scale Image…\n'
-                'Resolution: 300 PPI  |  Interpolation: Cubic or Sinc (Lanczos)\n\n'
-                'Target size will be surfaced automatically here once renderer\n'
-                'integration is complete (see get_target_size() stub).\n\n'
-                'Current target: (check page-map.json or cookbook layout)'
+                'Resolution: 300 PPI  \u00b7  Interpolation: Cubic\n\n'
+                'To find the target size: check page-map.json or the cookbook\n'
+                'layout for the CSS pixel dimensions, then multiply by 300\u00f796\n'
+                'to convert to 300 PPI print pixels.\n\n'
+                'Click \u25b6 Launch to open the Scale dialog and apply.'
             ),
-            # TODO: HOOK — call AssistantState.get_target_size(image_name) to
-            # retrieve target_w, target_h at 300 PPI from the renderer page map.
-            # Then: Gimp.image_scale_full(image, target_w, target_h,
-            #                             Gimp.InterpolationType.CUBIC)
+            launch_hook=hook_scale_image,
+            hook_is_real=True,
         ),
 
         WorkflowStep(
@@ -246,13 +781,12 @@ def _build_workflow_steps():
             description=(
                 'Set the image resolution metadata to 300 PPI for correct\n'
                 'physical sizing in the print pipeline.\n\n'
-                'Image → Print Size…\n'
-                '  Set X resolution: 300  |  Y resolution: 300  |  pixels/in\n\n'
-                'Script-Fu equivalent:\n'
-                '  (gimp-image-set-resolution image 300 300)'
+                'This changes metadata only \u2014 no pixels are resampled.\n'
+                'The operation is fully undoable.\n\n'
+                'Click \u25b6 Launch to apply 300 PPI automatically.'
             ),
-            # TODO: HOOK — Gimp.image_set_resolution(image, 300.0, 300.0)
-            # This is a simple one-liner; candidate for early automation.
+            launch_hook=hook_set_300_ppi,
+            hook_is_real=True,
         ),
 
         WorkflowStep(
@@ -261,37 +795,32 @@ def _build_workflow_steps():
             description=(
                 'Apply sharpening after scaling to recover edge detail lost\n'
                 'during resampling.\n\n'
-                'Filters → Enhance → Unsharp Mask…\n\n'
                 'Typical values for AI sketch assets:\n'
-                '  Radius: 0.5 – 1.0\n'
-                '  Amount: 0.3 – 0.6\n'
-                '  Threshold: 0\n\n'
-                'Avoid over-sharpening thin ink lines on transparent backgrounds.'
+                '  Radius: 0.5  \u00b7  Amount: 0.50  \u00b7  Threshold: 0\n\n'
+                'Avoid over-sharpening thin ink lines on transparent backgrounds.\n\n'
+                'Click \u25b6 Launch to open the Unsharp Mask parameter dialog.'
             ),
-            # TODO: HOOK — plug-in-unsharp-mask or gimp-drawable-unsharp-mask
-            # Gimp.plug_in_unsharp_mask(image, drawable, radius, amount, threshold)
+            launch_hook=hook_unsharp_mask,
+            hook_is_real=True,
         ),
 
         WorkflowStep(
             key='export',
             label='10. Export PNG',
             description=(
-                'Export the reviewed image as a PNG into:\n'
-                '  assets/images/\n\n'
-                'File → Export As…  (or File → Overwrite if re-exporting)\n\n'
-                'Settings:\n'
-                '  Format: PNG\n'
-                '  Preserve transparency: yes\n'
-                '  Compression: 6 – 9 (lossless)\n'
-                '  No color profile embedding issues for print pipeline\n\n'
-                'Export automation will be wired here in a future pass.\n'
-                'Originals in images-review-source/ are never overwritten.'
+                'Export the reviewed image to assets/images-optimized/.\n\n'
+                'Preserves alpha/transparency and relative subfolder path.\n'
+                'Example:\n'
+                '  images-review-source/recipes/foo.png\n'
+                '  \u2192 images-optimized/recipes/foo.png\n\n'
+                'After export:\n'
+                '  \u2022 Output verified (size + dimensions recorded)\n'
+                '  \u2022 Review-source copy deleted to conserve storage\n'
+                '  \u2022 Next pending image opened automatically\n\n'
+                'Click \u25b6 Launch or the Export PNG button in the toolbar.'
             ),
-            # TODO: HOOK — auto-export via:
-            # Gimp.file_overwrite(Gimp.RunMode.NONINTERACTIVE, image,
-            #                     drawable, Gio.File.new_for_path(out_path))
-            # or file-png-save with transparency flags.
-            # out_path = os.path.join(repo_root, 'assets', 'images', basename)
+            launch_hook=hook_export_png,
+            hook_is_real=True,
         ),
 
         WorkflowStep(
@@ -299,7 +828,7 @@ def _build_workflow_steps():
             label='11. Mark Done & Open Next',
             description=(
                 'Mark this image as complete and load the next pending image.\n\n'
-                'Click "✓ Mark Done" below.\n\n'
+                'Click "\u2713 Mark Done" below.\n\n'
                 'The assistant will:\n'
                 '  1. Record this image as done in the queue\n'
                 '  2. Advance to the next pending image\n'
@@ -308,13 +837,37 @@ def _build_workflow_steps():
                 'Manifest persistence (saving progress across GIMP restarts)\n'
                 'will be wired in a future pass.'
             ),
-            # TODO: HOOK — persist status to workflow-state.json via
-            # AssistantState.save_manifest() before advancing the queue.
+            # No launch hook — completion is handled by the Mark Done button.
         ),
     ]
-
-
 # ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+
+def _now_iso():
+    """Return the current UTC time as an ISO-8601 string."""
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def _read_png_dims(path):
+    """Read PNG image dimensions without loading into GIMP.
+
+    Returns ``(width, height)`` as ints, or ``(None, None)`` on any error.
+    Reads the IHDR chunk at the fixed offset in the PNG binary format.
+    """
+    try:
+        with open(path, 'rb') as fh:
+            sig = fh.read(8)
+            if sig != b'\x89PNG\r\n\x1a\n':
+                return None, None
+            fh.read(4)   # IHDR chunk length
+            fh.read(4)   # chunk type 'IHDR'
+            w, h = struct.unpack('>II', fh.read(8))
+            return w, h
+    except Exception:
+        return None, None
+
+
 # Assistant state (in-memory queue manager)
 # ---------------------------------------------------------------------------
 
@@ -341,16 +894,71 @@ class AssistantState:
     STATUS_DONE    = 'done'
     STATUS_REVISIT = 'revisit'
     STATUS_SKIPPED = 'skipped'
+    STATUS_ERROR     = 'error'
+    STATUS_MISSING   = 'missing'
+    STATUS_EXPORTING = 'exporting'  # crash-recovery sentinel
 
-    def __init__(self, source_dir):
+    MANIFEST_VERSION = 1
+
+    def __init__(self, source_dir, repo_root=None):
         self.source_dir = source_dir
+        self.repo_root  = repo_root
         self.workflow_steps = _build_workflow_steps()
-        self._queue = []        # list of {'path': str, 'status': str}
+        self._queue = []        # list of rich entry dicts (see _make_entry)
         self._queue_index = 0   # current position in queue
         self._step_index = 0    # current workflow step index
+        self._manifest_path = (
+            os.path.join(repo_root, 'reports', 'image-review-manifest.json')
+            if repo_root else None
+        )
+        self._manifest_created = _now_iso()
         self._scan()
 
     # -- Queue management ---------------------------------------------------
+
+    @staticmethod
+    def _make_entry(path, status=None):
+        """Return a fresh, fully-populated queue entry for *path*."""
+        return {
+            'path':          path,
+            'status':        status or AssistantState.STATUS_PENDING,
+            'step_index':    0,
+            'last_opened':   None,
+            'last_updated':  None,
+            'notes':         [],
+            'source_width':  None,
+            'source_height': None,
+            'output_path':   None,
+            'export_status': None,
+            'exported_at':   None,
+            'output_size':   None,
+            'output_width':  None,
+            'output_height': None,
+            'cleanup_done':  False,
+            'cleanup_at':    None,
+            # --- Rendered-size / resize target fields ---
+            'rendered_css_width':    None,
+            'rendered_css_height':   None,
+            'required_width':        None,
+            'required_height':       None,
+            'recommended_width':     None,
+            'recommended_height':    None,
+            'resize_status':         None,
+            # --- Operator resize history ---
+            'last_resize_action':    None,
+            'last_resize_result':    None,
+            'resize_before_w':       None,
+            'resize_before_h':       None,
+            'resize_after_w':        None,
+            'resize_after_h':        None,
+            'last_resize_at':        None,
+        }
+
+    def _rel(self, abs_path):
+        """Return *abs_path* relative to repo_root, or abs_path itself."""
+        if self.repo_root and abs_path.startswith(self.repo_root):
+            return os.path.relpath(abs_path, self.repo_root)
+        return abs_path
 
     def _scan(self):
         """Recursively scan source_dir for PNG files and populate the queue."""
@@ -361,18 +969,39 @@ class AssistantState:
             dirs.sort()
             for fname in sorted(files):
                 if fname.lower().endswith('.png'):
-                    self._queue.append({
-                        'path': os.path.join(root, fname),
-                        'status': self.STATUS_PENDING,
-                    })
+                    self._queue.append(
+                        self._make_entry(os.path.join(root, fname))
+                    )
 
     def rescan(self):
-        """Re-scan source dir, preserving existing status entries by path."""
-        old_statuses = {e['path']: e['status'] for e in self._queue}
+        """Re-scan source dir, preserving existing entry data by path."""
+        old_entries = {e['path']: e for e in self._queue}
         self._scan()
         for entry in self._queue:
-            if entry['path'] in old_statuses:
-                entry['status'] = old_statuses[entry['path']]
+            if entry['path'] in old_entries:
+                saved = old_entries[entry['path']]
+                for key in ('status', 'step_index', 'last_opened',
+                            'last_updated', 'notes', 'source_width',
+                            'source_height', 'output_path',
+                            'export_status', 'exported_at', 'output_size',
+                            'output_width', 'output_height',
+                            'cleanup_done', 'cleanup_at',
+                            'rendered_css_width', 'rendered_css_height',
+                            'required_width', 'required_height',
+                            'recommended_width', 'recommended_height',
+                            'resize_status', 'last_resize_action',
+                            'last_resize_result', 'resize_before_w',
+                            'resize_before_h', 'resize_after_w',
+                            'resize_after_h', 'last_resize_at'):
+                    if key in saved:
+                        entry[key] = saved[key]
+        # Re-append entries for files that disappeared since last scan
+        current = {e['path'] for e in self._queue}
+        for saved_path, saved in old_entries.items():
+            if saved_path not in current:
+                missing = dict(saved)
+                missing['status'] = self.STATUS_MISSING
+                self._queue.append(missing)
 
     @property
     def queue(self):
@@ -430,6 +1059,13 @@ class AssistantState:
         return None
 
     @property
+    def current_entry(self):
+        """The manifest dict for the currently active image, or None."""
+        if 0 <= self._queue_index < len(self._queue):
+            return self._queue[self._queue_index]
+        return None
+
+    @property
     def step_index(self):
         return self._step_index
 
@@ -456,62 +1092,277 @@ class AssistantState:
     def reset_steps(self):
         self._step_index = 0
 
-    # -- Future extension stubs --------------------------------------------
+    # -- Manifest persistence ------------------------------------------------
+
+    def sync_step_to_entry(self):
+        """Copy the current step index into the active queue entry."""
+        entry = self.current_image_entry()
+        if entry is not None:
+            entry['step_index'] = self._step_index
+            entry['last_updated'] = _now_iso()
 
     def save_manifest(self):
-        """TODO: HOOK — persist queue state to workflow-state.json.
+        """Atomically persist queue state to the manifest JSON.
 
-        Implementation notes
-        --------------------
-        Write JSON to:
-            tools/gimp-image-workflow-assistant/workflow-state.json
-
-        Format::
-
-            {
-              "queue_index": 7,
-              "queue": [
-                {"path": "assets/images-review-source/foo.png", "status": "done"},
-                ...
-              ]
-            }
-
-        Call this after every ``set_current_status()`` invocation.
+        Uses write-to-temp + os.replace() so a crash during save cannot
+        leave a half-written manifest.  Safe to call after every action.
         """
-        pass  # Not implemented in initial pass
+        if not self._manifest_path:
+            return
+
+        self.sync_step_to_entry()
+        now = _now_iso()
+        current_entry = self.current_image_entry()
+
+        manifest = {
+            'schema_version':     self.MANIFEST_VERSION,
+            'generated':          self._manifest_created,
+            'updated':            now,
+            'source_folder':      self._rel(self.source_dir),
+            'output_folder':      'assets/images-optimized',
+            'current_image_path': current_entry['path'] if current_entry else None,
+            'current_step_index': self._step_index,
+            'images': [
+                {
+                    'path':          e['path'],
+                    'rel_path':      self._rel(e['path']),
+                    'status':        e['status'],
+                    'step_index':    e.get('step_index', 0),
+                    'last_opened':   e.get('last_opened'),
+                    'last_updated':  e.get('last_updated'),
+                    'notes':         e.get('notes', []),
+                    'source_width':  e.get('source_width'),
+                    'source_height': e.get('source_height'),
+                    'output_path':   e.get('output_path'),
+                    'export_status': e.get('export_status'),
+                    'exported_at':   e.get('exported_at'),
+                    'output_size':   e.get('output_size'),
+                    'output_width':  e.get('output_width'),
+                    'output_height': e.get('output_height'),
+                    'cleanup_done':  e.get('cleanup_done', False),
+                    'cleanup_at':    e.get('cleanup_at'),
+                }
+                for e in self._queue
+            ],
+        }
+
+        manifest_dir = os.path.dirname(self._manifest_path)
+        try:
+            os.makedirs(manifest_dir, exist_ok=True)
+            fd, tmp_path = tempfile.mkstemp(
+                dir=manifest_dir, suffix='.tmp',
+                prefix='image-review-manifest-'
+            )
+            try:
+                with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+                    json.dump(manifest, fh, indent=2)
+                    fh.write('\n')
+                    fh.flush()
+                    os.fsync(fh.fileno())
+                os.replace(tmp_path, self._manifest_path)
+            except Exception:
+                try:
+                    os.unlink(tmp_path)
+                except Exception:
+                    pass
+                raise
+        except Exception as exc:
+            try:
+                with open(_LOG, 'a') as lf:
+                    lf.write(
+                        '[cookbook-assistant] save_manifest FAILED: '
+                        + str(exc) + '\n'
+                    )
+            except Exception:
+                pass
 
     def load_manifest(self):
-        """TODO: HOOK — restore queue state from workflow-state.json on startup.
+        """Restore persisted queue state from the manifest JSON.
 
-        Implementation notes
-        --------------------
-        Read workflow-state.json, merge persisted statuses into the
-        freshly-scanned queue, and restore ``_queue_index``.
-        Call this once in ``CookbookAssistant._run_procedure()`` after
-        constructing ``AssistantState``.
+        Merge strategy:
+        - Images on disk AND in manifest: restore all saved fields.
+        - Images on disk but NOT in manifest: keep as pending (new).
+        - Images in manifest but NOT on disk: append as missing.
+        - Restore current_image_path and step index.
+
+        Malformed manifests are backed up and ignored so the assistant
+        remains usable even after a corrupt write.
         """
-        pass  # Not implemented in initial pass
+        if not self._manifest_path or not os.path.isfile(self._manifest_path):
+            return
 
-    def get_target_size(self, image_name):
-        """TODO: HOOK — return (width_px, height_px) at 300 PPI for this image.
+        try:
+            with open(self._manifest_path, encoding='utf-8') as fh:
+                data = json.load(fh)
+        except Exception as exc:
+            backup = self._manifest_path + '.bak'
+            try:
+                shutil.copy2(self._manifest_path, backup)
+            except Exception:
+                pass
+            try:
+                with open(_LOG, 'a') as lf:
+                    lf.write(
+                        '[cookbook-assistant] load_manifest: malformed, '
+                        'backed up to ' + backup + ': ' + str(exc) + '\n'
+                    )
+            except Exception:
+                pass
+            return
 
-        Integration target: ``scripts/page-map.json``, which is generated by
-        the existing ``npm run generate:page-map`` script
-        (``scripts/generate-page-map.js``).
+        if not isinstance(data, dict):
+            return
 
-        Implementation sketch
-        ---------------------
-        1. Read ``<repo>/scripts/page-map.json``.
-        2. Find the entry whose ``src`` (or equivalent key) matches
-           ``image_name``.
-        3. Convert rendered CSS dimensions (96 DPI screen resolution) to
-           300 PPI print pixels: ``print_px = round(css_px * 300 / 96)``.
-        4. Return ``(print_w, print_h)`` or ``None`` if not found.
+        if 'generated' in data:
+            self._manifest_created = data['generated']
 
-        Surface the return value in the Scale step description so the operator
-        can enter the correct dimensions without consulting the renderer.
+        saved_images = {}
+        for img in data.get('images', []):
+            if isinstance(img, dict) and 'path' in img:
+                saved_images[img['path']] = img
+
+        current_paths = {e['path'] for e in self._queue}
+
+        # Restore fields for images already in the scanned queue
+        for entry in self._queue:
+            saved = saved_images.get(entry['path'])
+            if saved:
+                for key in ('status', 'step_index', 'last_opened',
+                            'last_updated', 'notes', 'source_width',
+                            'source_height', 'output_path',
+                            'export_status', 'exported_at', 'output_size',
+                            'output_width', 'output_height',
+                            'cleanup_done', 'cleanup_at',
+                            'rendered_css_width', 'rendered_css_height',
+                            'required_width', 'required_height',
+                            'recommended_width', 'recommended_height',
+                            'resize_status', 'last_resize_action',
+                            'last_resize_result', 'resize_before_w',
+                            'resize_before_h', 'resize_after_w',
+                            'resize_after_h', 'last_resize_at'):
+                    if key in saved:
+                        entry[key] = saved[key]
+
+        # Append entries for images in the manifest that are now missing on disk
+        for saved_path, saved in saved_images.items():
+            if saved_path not in current_paths:
+                missing = dict(saved)
+                missing['status'] = self.STATUS_MISSING
+                missing.setdefault('step_index', 0)
+                missing.setdefault('last_opened', None)
+                missing.setdefault('last_updated', None)
+                missing.setdefault('notes', [])
+                missing.setdefault('source_width', None)
+                missing.setdefault('source_height', None)
+                missing.setdefault('output_path', None)
+                missing.setdefault('export_status', None)
+                missing.setdefault('exported_at', None)
+                missing.setdefault('output_size', None)
+                missing.setdefault('output_width', None)
+                missing.setdefault('output_height', None)
+                missing.setdefault('cleanup_done', False)
+                missing.setdefault('cleanup_at', None)
+                missing.setdefault('rendered_css_width', None)
+                missing.setdefault('rendered_css_height', None)
+                missing.setdefault('required_width', None)
+                missing.setdefault('required_height', None)
+                missing.setdefault('recommended_width', None)
+                missing.setdefault('recommended_height', None)
+                missing.setdefault('resize_status', None)
+                missing.setdefault('last_resize_action', None)
+                missing.setdefault('last_resize_result', None)
+                missing.setdefault('resize_before_w', None)
+                missing.setdefault('resize_before_h', None)
+                missing.setdefault('resize_after_w', None)
+                missing.setdefault('resize_after_h', None)
+                missing.setdefault('last_resize_at', None)
+                self._queue.append(missing)
+
+        # Crash recovery: if status was 'exporting' when GIMP last exited,
+        # check whether the output file was actually written.
+        for entry in self._queue:
+            if (entry.get('status') == self.STATUS_EXPORTING
+                    or entry.get('export_status') == 'exporting'):
+                out = entry.get('output_path')
+                if out and os.path.isfile(out) and os.path.getsize(out) > 0:
+                    entry['status']        = self.STATUS_DONE
+                    entry['export_status'] = 'exported'
+                    entry['notes'].append(
+                        'crash-recovery: output verified, promoted to done at '
+                        + _now_iso()
+                    )
+                else:
+                    entry['status']        = self.STATUS_REVISIT
+                    entry['export_status'] = 'export_error'
+                    entry['notes'].append(
+                        'crash-recovery: export interrupted, marked revisit at '
+                        + _now_iso()
+                    )
+
+        # Restore position to the previously active image
+        saved_image_path = data.get('current_image_path')
+        if saved_image_path:
+            for i, entry in enumerate(self._queue):
+                if entry['path'] == saved_image_path:
+                    self._queue_index = i
+                    self._step_index  = entry.get('step_index', 0)
+                    break
+        else:
+            self._step_index = data.get('current_step_index', 0)
+
+    # ------------------------------------------------------------------ #
+    #  Rendered-size lookup                                                #
+    # ------------------------------------------------------------------ #
+
+    def _load_rendered_sizes(self):
+        """Read reports/rendered-image-sizes.json; returns image list or [] on error."""
+        if not self._repo_root:
+            return []
+        sizes_path = os.path.join(
+            self._repo_root, 'reports', 'rendered-image-sizes.json'
+        )
+        if not os.path.isfile(sizes_path):
+            return []
+        try:
+            with open(sizes_path, encoding='utf-8') as fh:
+                data = json.load(fh)
+            return data.get('images', [])
+        except Exception:
+            return []
+
+    @staticmethod
+    def _norm_src(s):
+        """Normalise a path for loose matching (lower, forward-slash, no leading /)."""
+        if not s:
+            return ''
+        return s.replace('\\', '/').lstrip('/').lower()
+
+    def get_target_size(self, image_path):
+        """Return rendered-size record for *image_path*, or None if not found.
+
+        Looks up reports/rendered-image-sizes.json by path fragment or basename.
+        Handles images-review-source / images-optimized / images path variants.
+        Returns a copy of the record dict.
         """
-        return None  # Not implemented in initial pass
+        images = self._load_rendered_sizes()
+        if not images:
+            return None
+        src_norm = self._norm_src(image_path)
+        src_base = src_norm.split('/')[-1]
+        rendered_frags = {src_norm}
+        for folder in ('images-review-source', 'images-optimized', 'images'):
+            if folder in src_norm:
+                idx = src_norm.find(folder)
+                sub = src_norm[idx + len(folder):].lstrip('/')
+                rendered_frags.add('assets/images/' + sub)
+                rendered_frags.add('assets/images-optimized/' + sub)
+                break
+        for record in images:
+            rec_norm = self._norm_src(record.get('src', ''))
+            rec_base = rec_norm.split('/')[-1]
+            if rec_norm in rendered_frags or rec_base == src_base:
+                return dict(record)
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -693,9 +1544,17 @@ class AssistantDialog:
         revisit_btn.connect('clicked', self._on_mark_revisit)
         action_box.pack_start(revisit_btn, False, False, 0)
 
+        export_btn = Gtk.Button(label='⬆  Export PNG')
+        export_btn.set_tooltip_text(
+            'Export the reviewed image to assets/images-optimized/\n'
+            'then delete the review-source copy after verification.'
+        )
+        export_btn.connect('clicked', self._on_export_png)
+        action_box.pack_start(export_btn, False, False, 0)
+
         done_btn = Gtk.Button(label='✓  Mark Done')
         done_btn.set_tooltip_text(
-            'Mark this image as complete and load the next pending image'
+            'Mark this image as complete. Export first is recommended.'
         )
         done_btn.get_style_context().add_class('suggested-action')
         done_btn.connect('clicked', self._on_mark_done)
@@ -719,6 +1578,9 @@ class AssistantDialog:
                 AssistantState.STATUS_DONE:    ' <span foreground="#4caf50">[DONE]</span>',
                 AssistantState.STATUS_REVISIT: ' <span foreground="#ff9800">[REVISIT]</span>',
                 AssistantState.STATUS_SKIPPED: ' <span foreground="#9e9e9e">[SKIPPED]</span>',
+                AssistantState.STATUS_ERROR:     ' <span foreground="#f44336">[ERROR]</span>',
+                AssistantState.STATUS_MISSING:   ' <span foreground="#f44336">[MISSING]</span>',
+                AssistantState.STATUS_EXPORTING: ' <span foreground="#2196f3">[EXPORTING…]</span>',
             }.get(entry['status'], '')
             name = os.path.basename(entry['path'])
             self._queue_label.set_markup(
@@ -751,16 +1613,23 @@ class AssistantDialog:
             has_hook = step.launch_hook is not None
             self._launch_btn.set_sensitive(has_hook)
             if has_hook:
-                self._launch_btn.set_label(f'▶  Launch: {step.label}')
-                self._launch_btn.set_tooltip_text(
-                    'Click to open the GIMP dialog for this step automatically.'
-                )
+                if step.hook_is_real:
+                    self._launch_btn.set_label(f'▶  Launch: {step.label}')
+                    self._launch_btn.set_tooltip_text(
+                        'Opens a dialog to perform this operation directly in GIMP.'
+                    )
+                else:
+                    self._launch_btn.set_label(f'▶  Instructions: {step.label}')
+                    self._launch_btn.set_tooltip_text(
+                        'Shows step-by-step instructions for performing this operation\n'
+                        'in GIMP.  (The dialog cannot be opened programmatically\n'
+                        'from a plugin in GIMP 3.2.)'
+                    )
             else:
-                self._launch_btn.set_label('▶  Launch GIMP Dialog  (not yet wired)')
+                self._launch_btn.set_label('▶  No action for this step')
                 self._launch_btn.set_tooltip_text(
-                    'This step does not yet have an automated GIMP hook.\n'
-                    'Use the menu path shown in the description above,\n'
-                    'then click "Next Step →" when ready.'
+                    'This step does not require a separate GIMP dialog.\n'
+                    'Follow the description and use the action buttons below.'
                 )
 
     # -- Event handlers -----------------------------------------------------
@@ -769,10 +1638,12 @@ class AssistantDialog:
         """Clicking a step row jumps directly to that step."""
         if hasattr(row, 'step_index'):
             self.state.jump_to_step(row.step_index)
+            self.state.save_manifest()
             self._refresh_ui()
 
     def _on_prev_step(self, _btn):
         self.state.prev_step()
+        self.state.save_manifest()
         self._refresh_ui()
 
     def _on_next_step(self, _btn):
@@ -783,42 +1654,68 @@ class AssistantDialog:
                 'You have reached the last step.\n'
                 'Use "✓ Mark Done" to complete this image and open the next one.'
             )
+        self.state.save_manifest()
         self._refresh_ui()
 
     def _on_skip_image(self, _btn):
         self.state.set_current_status(AssistantState.STATUS_SKIPPED)
-        self.state.save_manifest()  # no-op in initial pass
+        self.state.save_manifest()
         self._advance_and_open()
 
     def _on_mark_revisit(self, _btn):
         self.state.set_current_status(AssistantState.STATUS_REVISIT)
-        self.state.save_manifest()  # no-op in initial pass
+        self.state.save_manifest()
         self._advance_and_open()
 
     def _on_mark_done(self, _btn):
+        entry = self.state.current_image_entry()
+        if entry and entry.get('export_status') != 'exported':
+            dlg = Gtk.MessageDialog(
+                transient_for=self._dialog,
+                modal=True,
+                message_type=Gtk.MessageType.QUESTION,
+                buttons=Gtk.ButtonsType.NONE,
+                text='Image Has Not Been Exported',
+            )
+            dlg.format_secondary_text(
+                'This image has not been exported to assets/images-optimized/ yet.\n\n'
+                'Export first (recommended) or mark done without exporting?'
+            )
+            dlg.add_button('Cancel', Gtk.ResponseType.CANCEL)
+            dlg.add_button('Mark Done Without Export', Gtk.ResponseType.OK)
+            resp = dlg.run()
+            dlg.destroy()
+            if resp != Gtk.ResponseType.OK:
+                return
         self.state.set_current_status(AssistantState.STATUS_DONE)
-        self.state.save_manifest()  # no-op in initial pass
+        self.state.save_manifest()
         self._advance_and_open()
 
     def _on_launch_step(self, _btn):
         """Dispatch the GIMP operation hook for the current step."""
         step = self.state.current_step
         if step and step.launch_hook:
-            # Use the image handle opened by this assistant so we operate on
-            # the correct image even when multiple images are open in GIMP.
+            if step.key == 'export':
+                self._on_export_png()
+                return
             image = self._current_gimp_image
             drawable = image.get_active_drawable() if image else None
-            step.launch_hook(image, drawable)
-        else:
-            self._show_info(
-                'Not Yet Wired',
-                'This step does not have an automated GIMP hook in this pass.\n\n'
-                'Use the menu path shown in the description to perform the\n'
-                'operation manually, then click "Next Step →" to continue.'
-            )
+            if step.key == 'scale':
+                image_path = (
+                    self.state.current_entry.get('path')
+                    if self.state.current_entry else None
+                )
+                step.launch_hook(
+                    image, drawable, parent=self._dialog,
+                    state=self.state, image_path=image_path,
+                )
+                self.state.save_manifest()
+            else:
+                step.launch_hook(image, drawable, parent=self._dialog)
 
     def _on_rescan(self, _btn):
         self.state.rescan()
+        self.state.save_manifest()
         self._refresh_ui()
         self._show_info(
             'Rescan Complete',
@@ -840,6 +1737,7 @@ class AssistantDialog:
 
     def _open_image(self, path):
         """Load a file into GIMP, create a display window, and track the handle."""
+        entry = self.state.current_image_entry()
         try:
             image = Gimp.file_load(
                 Gimp.RunMode.NONINTERACTIVE,
@@ -849,10 +1747,212 @@ class AssistantDialog:
                 self._current_gimp_image = image
                 Gimp.Display.new(image)
                 Gimp.displays_flush()
+                if entry and entry['path'] == path:
+                    now = _now_iso()
+                    entry['last_opened']  = now
+                    entry['last_updated'] = now
+                    try:
+                        entry['source_width']  = image.get_width()
+                        entry['source_height'] = image.get_height()
+                    except Exception:
+                        pass
+                self.state.save_manifest()
                 return image
         except Exception as exc:
+            if entry and entry['path'] == path:
+                entry['status'] = AssistantState.STATUS_ERROR
+                entry['notes'].append('open failed: ' + str(exc))
+                entry['last_updated'] = _now_iso()
+                self.state.save_manifest()
             self._show_error(f'Failed to open image:\n{path}\n\n{exc}')
         return None
+
+    # -- Export helpers -------------------------------------------------------
+
+    def _compute_output_path(self, source_path):
+        """Return the optimized output path for a review-source image.
+
+        Maps:  <source_dir>/sub/file.png
+        To:    <repo_root>/assets/images-optimized/sub/file.png
+        """
+        repo_root = self.state.repo_root
+        if not repo_root:
+            return None
+        try:
+            rel = os.path.relpath(source_path, self.state.source_dir)
+        except ValueError:
+            rel = os.path.basename(source_path)
+        return os.path.join(repo_root, 'assets', 'images-optimized', rel)
+
+    def _export_failed(self, entry, error_msg):
+        """Mark the active entry as export-error and show an error dialog."""
+        entry['status']        = AssistantState.STATUS_ERROR
+        entry['export_status'] = 'export_error'
+        entry['last_updated']  = _now_iso()
+        entry['notes'].append('export error: ' + error_msg)
+        self.state.save_manifest()
+        self._refresh_ui()
+        self._show_error(
+            'Export failed — image remains active.\n\n' + error_msg
+        )
+
+    def _on_export_png(self, _btn=None):
+        """Export the currently-open image to assets/images-optimized/.
+
+        Full pipeline:
+        1. Compute output path preserving relative subfolder.
+        2. Confirm overwrite if output already exists.
+        3. Set status=exporting (crash sentinel) and save manifest.
+        4. Export PNG via Gimp.file_overwrite.
+        5. Verify output (exists, nonzero, read dims).
+        6. Record metadata; set status=done; save manifest.
+        7. Delete review-source copy (cleanup).
+        8. Advance to next pending image.
+        """
+        entry = self.state.current_image_entry()
+        if not entry:
+            self._show_error('No image is active in the queue.')
+            return
+
+        image = self._current_gimp_image
+        if image is None:
+            self._show_error(
+                'No image is open in GIMP.\n'
+                'Use Step 1 to open the current image first.'
+            )
+            return
+
+        source_path = entry['path']
+        out_path = self._compute_output_path(source_path)
+        if out_path is None:
+            self._show_error(
+                'Cannot determine output path.\n'
+                'Repository root not found. Set COOKBOOK_REPO or re-run install.sh.'
+            )
+            return
+
+        # Safety: never write into assets/images/
+        repo_root = self.state.repo_root
+        if repo_root:
+            protected = os.path.normpath(
+                os.path.join(repo_root, 'assets', 'images')
+            )
+            if os.path.normpath(out_path).startswith(protected + os.sep):
+                self._show_error(
+                    'Export path resolves inside assets/images/ — protected folder.\n'
+                    'The assistant never overwrites source images.'
+                )
+                return
+
+        # Overwrite confirmation
+        overwrite_note = None
+        if os.path.isfile(out_path):
+            dlg = Gtk.MessageDialog(
+                transient_for=self._dialog,
+                modal=True,
+                message_type=Gtk.MessageType.QUESTION,
+                buttons=Gtk.ButtonsType.NONE,
+                text='Overwrite Existing File?',
+            )
+            dlg.format_secondary_text(
+                f'Output already exists:\n  {out_path}\n\n'
+                'Overwrite with the current reviewed image?'
+            )
+            dlg.add_button('Cancel', Gtk.ResponseType.CANCEL)
+            dlg.add_button('Overwrite', Gtk.ResponseType.OK)
+            resp = dlg.run()
+            dlg.destroy()
+            if resp != Gtk.ResponseType.OK:
+                return
+            overwrite_note = 'overwrite at ' + _now_iso()
+
+        # Pre-export: set crash-recovery sentinel
+        entry['status']        = AssistantState.STATUS_EXPORTING
+        entry['export_status'] = 'exporting'
+        entry['last_updated']  = _now_iso()
+        self.state.save_manifest()
+        self._refresh_ui()
+
+        # Ensure output directory exists
+        out_dir = os.path.dirname(out_path)
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+        except Exception as exc:
+            self._export_failed(entry, 'Could not create output directory: ' + str(exc))
+            return
+
+        # Export via GIMP
+        try:
+            drawable = image.get_active_drawable()
+            Gimp.file_overwrite(
+                Gimp.RunMode.NONINTERACTIVE,
+                image,
+                [drawable],
+                Gio.File.new_for_path(out_path),
+            )
+        except Exception as exc:
+            self._export_failed(entry, 'GIMP export failed: ' + str(exc))
+            return
+
+        # Verify output
+        if not os.path.isfile(out_path):
+            self._export_failed(entry, 'Output file does not exist after export')
+            return
+        out_size = os.path.getsize(out_path)
+        if out_size == 0:
+            self._export_failed(entry, 'Output file is empty (zero bytes)')
+            return
+
+        # Read dimensions from PNG binary header (no GIMP load needed)
+        out_w, out_h = _read_png_dims(out_path)
+
+        # Record success
+        now = _now_iso()
+        entry['status']        = AssistantState.STATUS_DONE
+        entry['export_status'] = 'exported'
+        entry['output_path']   = out_path
+        entry['exported_at']   = now
+        entry['output_size']   = out_size
+        entry['output_width']  = out_w
+        entry['output_height'] = out_h
+        entry['last_updated']  = now
+        if overwrite_note:
+            entry['notes'].append(overwrite_note)
+        self.state.save_manifest()
+
+        # Cleanup: delete review-source copy
+        cleanup_msg = '  Review-source copy deleted.'
+        try:
+            if os.path.isfile(source_path):
+                os.unlink(source_path)
+                entry['cleanup_done'] = True
+                entry['cleanup_at']   = _now_iso()
+                self.state.save_manifest()
+        except Exception as exc:
+            cleanup_msg = '  Warning: could not delete review-source copy (see manifest).'
+            entry['notes'].append('cleanup warning: ' + str(exc))
+            self.state.save_manifest()
+
+        # Advance to next pending image
+        found = self.state.advance_to_next_pending()
+        self.state.save_manifest()
+        if found:
+            self._open_image(self.state.current_image_path())
+        self._refresh_ui()
+
+        # Result summary
+        if out_w and out_h:
+            dim_msg = f'  {out_w} × {out_h} px  ·  {out_size:,} bytes'
+        else:
+            dim_msg = f'  {out_size:,} bytes'
+        self._show_info(
+            'Export Complete',
+            f'Exported to:\n  {out_path}\n\n'
+            f'{dim_msg}\n'
+            f'{cleanup_msg}'
+        )
+
+    # -- Image queue helpers --------------------------------------------------
 
     def _advance_and_open(self):
         """Move to the next pending image and open it, or signal completion."""
@@ -920,6 +2020,78 @@ MENU_LABEL     = 'Cookbook Workflow Assistant…'
 MENU_PATH      = '<Image>/Filters/Backcountry Cookbook'
 
 
+# ---------------------------------------------------------------------------
+# Module-level run function
+#
+# Must be a plain callable (not a bound method) — matches the pattern used
+# by all GIMP 3 built-in Python plugins (python-console, foggify, etc.).
+# Signature for Gimp.Procedure: (procedure, config, data)
+# ---------------------------------------------------------------------------
+
+def _cookbook_assistant_run(procedure, config, run_data):
+    """GIMP 3 run callback for cookbook-workflow-assistant."""
+    try:
+        with open('/tmp/cookbook-gimp-plugin.log', 'a') as _f:
+            _f.write('[cookbook-assistant] _cookbook_assistant_run() invoked\n')
+    except Exception:
+        pass
+
+    repo_root = _find_repo_root()
+
+    if repo_root is None:
+        GimpUi.init('cookbook-assistant')
+        dlg = Gtk.MessageDialog(
+            message_type=Gtk.MessageType.ERROR,
+            buttons=Gtk.ButtonsType.OK,
+            text='Repository Not Found',
+        )
+        dlg.format_secondary_text(
+            'Could not locate the Backcountry Cookbook repository root.\n\n'
+            'Options:\n'
+            '  1. Set the COOKBOOK_REPO environment variable to the full\n'
+            '     repository path before launching GIMP.\n'
+            '  2. Verify the plugin is installed inside the repository tree\n'
+            '     (see tools/gimp-image-workflow-assistant/README.md).\n\n'
+            'Expected marker file: data/index.json'
+        )
+        dlg.run()
+        dlg.destroy()
+        return procedure.new_return_values(
+            Gimp.PDBStatusType.EXECUTION_ERROR,
+            GLib.Error('cookbook-assistant', 0, 'Repository root not found'),
+        )
+
+    source_dir = os.path.join(repo_root, 'assets', 'images-review-source')
+
+    if not os.path.isdir(source_dir):
+        GimpUi.init('cookbook-assistant')
+        dlg = Gtk.MessageDialog(
+            message_type=Gtk.MessageType.WARNING,
+            buttons=Gtk.ButtonsType.OK,
+            text='Source Folder Missing',
+        )
+        dlg.format_secondary_text(
+            f'Expected source folder not found:\n  {source_dir}\n\n'
+            'Create the folder and add PNG images to begin.\n'
+            'The assistant will open with an empty queue.'
+        )
+        dlg.run()
+        dlg.destroy()
+        # Continue — AssistantState handles an empty source_dir gracefully.
+
+    state = AssistantState(source_dir, repo_root=repo_root)
+    state.load_manifest()
+    state.save_manifest()  # record launch event / register new images
+
+    assistant = AssistantDialog(state)
+    assistant.run()
+
+    return procedure.new_return_values(
+        Gimp.PDBStatusType.SUCCESS,
+        GLib.Error(),
+    )
+
+
 class CookbookAssistant(Gimp.PlugIn):
     """Backcountry Cookbook GIMP Workflow Assistant.
 
@@ -927,28 +2099,42 @@ class CookbookAssistant(Gimp.PlugIn):
 
         Filters → Backcountry Cookbook → Cookbook Workflow Assistant…
 
-    The sensitivity mask is set to ``ALWAYS`` so the menu item is enabled
-    even when no image is currently open in GIMP.
+    Gimp.Procedure is always-sensitive by default — no set_sensitivity_mask
+    needed.  Available even when no image is currently open in GIMP.
     """
 
+    # Required in GIMP 3.2: return (use_i18n, gettext_domain, locale_dir)
+    def do_set_i18n(self, name):
+        return True, 'gimp30-python', None
+
     def do_query_procedures(self):
+        try:
+            with open('/tmp/cookbook-gimp-plugin.log', 'a') as _f:
+                _f.write('[cookbook-assistant] do_query_procedures() called\n')
+        except Exception:
+            pass
         return [PROCEDURE_NAME]
 
     def do_create_procedure(self, name):
         if name != PROCEDURE_NAME:
             return None
 
+        try:
+            with open('/tmp/cookbook-gimp-plugin.log', 'a') as _f:
+                _f.write(f'[cookbook-assistant] do_create_procedure({name!r}) called\n')
+        except Exception:
+            pass
+
         procedure = Gimp.Procedure.new(
             self,
             name,
             Gimp.PDBProcType.PLUGIN,
-            self._run_procedure,
+            _cookbook_assistant_run,   # module-level function — required pattern
             None,
         )
         procedure.set_menu_label(MENU_LABEL)
-        procedure.add_menu_path(MENU_PATH)
         procedure.set_documentation(
-            'Backcountry Cookbook Image Workflow Assistant',
+            'Backcountry Cookbook Workflow Assistant',
             (
                 'Opens the guided per-image review workflow assistant. '
                 'Scans assets/images-review-source/ for pending PNG images '
@@ -961,64 +2147,29 @@ class CookbookAssistant(Gimp.PlugIn):
             'Backcountry Cookbook Project',
             '2025',
         )
-        # Available even with no image open (queue-first workflow)
-        procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.ALWAYS)
-        return procedure
 
-    def _run_procedure(self, procedure, run_mode, args, run_data):
-        repo_root = _find_repo_root()
-
-        if repo_root is None:
-            GimpUi.init('cookbook-assistant')
-            dlg = Gtk.MessageDialog(
-                message_type=Gtk.MessageType.ERROR,
-                buttons=Gtk.ButtonsType.OK,
-                text='Repository Not Found',
-            )
-            dlg.format_secondary_text(
-                'Could not locate the Backcountry Cookbook repository root.\n\n'
-                'Options:\n'
-                '  1. Set the COOKBOOK_REPO environment variable to the full\n'
-                '     repository path before launching GIMP.\n'
-                '  2. Verify the plugin is installed inside the repository tree\n'
-                '     (see tools/gimp-image-workflow-assistant/README.md).\n\n'
-                'Expected marker file: data/index.json'
-            )
-            dlg.run()
-            dlg.destroy()
-            return procedure.new_return_values(
-                Gimp.PDBStatusType.EXECUTION_ERROR,
-                GLib.Error('cookbook-assistant', 0, 'Repository root not found'),
-            )
-
-        source_dir = os.path.join(repo_root, 'assets', 'images-review-source')
-
-        if not os.path.isdir(source_dir):
-            GimpUi.init('cookbook-assistant')
-            dlg = Gtk.MessageDialog(
-                message_type=Gtk.MessageType.WARNING,
-                buttons=Gtk.ButtonsType.OK,
-                text='Source Folder Missing',
-            )
-            dlg.format_secondary_text(
-                f'Expected source folder not found:\n  {source_dir}\n\n'
-                'Create the folder and add PNG images to begin.\n'
-                'The assistant will open with an empty queue.'
-            )
-            dlg.run()
-            dlg.destroy()
-            # Continue — AssistantState handles an empty source_dir gracefully.
-
-        state = AssistantState(source_dir)
-        # TODO: HOOK — state.load_manifest() to restore persisted progress
-
-        assistant = AssistantDialog(state)
-        assistant.run()
-
-        return procedure.new_return_values(
-            Gimp.PDBStatusType.SUCCESS,
-            GLib.Error(),
+        # Required for any <Image>/... menu path: GIMP enforces that the
+        # procedure accepts a run-mode argument (GimpRunMode).  Without it,
+        # add_menu_path raises "does not take standard Image plug-in arguments".
+        procedure.add_enum_argument(
+            'run-mode',
+            'Run mode',
+            'The run mode',
+            Gimp.RunMode,
+            Gimp.RunMode.INTERACTIVE,
+            GObject.ParamFlags.READWRITE,
         )
+
+        # Explicitly allow the menu item when no image is open.
+        # ALWAYS = all sensitivity bits set.
+        procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.ALWAYS)
+
+        # Register under Filters → Backcountry Cookbook (image-window menu bar).
+        # The <Image>/Filters hierarchy is accessible even without an open image
+        # via the GIMP application menu bar when sensitivity mask includes NO_IMAGE.
+        procedure.add_menu_path(MENU_PATH)
+
+        return procedure
 
 
 Gimp.main(CookbookAssistant.__gtype__, sys.argv)

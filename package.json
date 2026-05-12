@@ -14,7 +14,10 @@
     "apply:metadata:digital": "node scripts/apply-pdf-metadata.js --profile=digital",
     "apply:bookmarks": "node scripts/apply-pdf-bookmarks.js",
     "export:full": "npm run export:pdf && npm run generate:page-map && npm run apply:metadata && npm run apply:bookmarks",
-    "merge:pdf": "node scripts/merge-pdfs.js"
+    "merge:pdf": "node scripts/merge-pdfs.js",
+    "capture:rendered-sizes": "node scripts/capture-rendered-sizes.js",
+    "merge:rendered-sizes": "node scripts/merge-rendered-sizes.js",
+    "update:image-targets": "npm run capture:rendered-sizes && npm run merge:rendered-sizes"
   },
   "devDependencies": {
     "http-server": "^14.1.1",

@@ -20,20 +20,24 @@ per-image review workflow for the Backcountry Cookbook print project.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Open Image | Auto (queue) |
-| 2 | Crop / Padding / Borders | Manual (menu) |
-| 3 | Levels | Manual (menu) |
-| 4 | Curves | Manual (menu) |
-| 5 | Brightness / Contrast | Manual (menu) |
-| 6 | Hue-Saturation / Colorize | Manual (menu) |
-| 7 | Scale Image | Manual (menu) |
-| 8 | Set 300 PPI Metadata | Manual (menu) |
-| 9 | Sharpen / Unsharp Mask | Manual (menu) |
-| 10 | Export PNG | Manual (menu) |
+| 2 | Crop / Padding / Borders | Fallback dialog (instructions) |
+| 3 | Levels | Fallback dialog (instructions) |
+| 4 | Curves | Fallback dialog (instructions) |
+| 5 | Brightness / Contrast | Fallback dialog (instructions) |
+| 6 | Hue-Saturation / Colorize | Fallback dialog (instructions) |
+| 7 | Scale Image | **Automated (real hook)** |
+| 8 | Set 300 PPI Metadata | **Automated (real hook)** |
+| 9 | Sharpen / Unsharp Mask | **Automated (real hook)** |
+| 10 | Export PNG | **Automated (real hook)** |
 | 11 | Mark Done & Open Next | Button |
 
-Steps marked **Manual (menu)** display the GIMP menu path you should use.
-Each step has a **"Launch GIMP Dialog"** button reserved for future
-automation — these are hooked up in later implementation passes.
+Steps 2–6 show a **▶ Instructions** dialog with the GIMP menu path and
+tips — GIMP 3.2 does not expose Colors-menu filters as callable PDB
+dialogs from a plugin process, so these steps require manual operation.
+
+Steps 7–10 show a **▶ Launch** button that opens a parameter dialog
+and applies the operation directly in GIMP via GI / PDB calls, inside
+an undo group.
 
 ---
 
