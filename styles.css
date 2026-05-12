@@ -766,7 +766,7 @@ header h1 {
   align-items: stretch;
   position: relative;
   background-color: transparent;
-  background-image: url("/assets/icons/callout-warning-frame3.svg");
+  background-image: url("/assets/icons/callout-warning-frame.svg");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   border: none;
@@ -1377,13 +1377,13 @@ header h1 {
   --vc-header-height: 38px;
   --vc-body-gap: 0px;        /* gap between title and first body line */
   --vc-bottom-safe: 14px;    /* padding below body text; keeps text above frame bottom edge */
-  --vc-inset-h: 40px;        /* horizontal inset; clears beveled corner edges */
+  --vc-inset-h: 25px;        /* horizontal inset; clears beveled corner edges */
   position: relative;
   overflow: visible;
-  margin: 8px 80px 0 60px;
+  margin: 8px 100px 0 60px;
   padding: 10px 0 8px;
   background: url(assets/icons/frame.png);
-  background-size: 683px 224px;
+  background-size: 100% 100%;
   background-blend-mode: multiply;
   background-repeat: no-repeat;
   transform: rotate(calc(var(--variation-base-rotation) + var(--variation-random-rotation))) translateX(-18px);
@@ -1392,7 +1392,7 @@ header h1 {
   line-height: 1.1;
   break-inside: avoid;
   page-break-inside: avoid;
-  filter: drop-shadow(2px 4px 3px hsla(35, 40%, 30%, 0.5));
+  box-shadow: 2px 4px 3px hsla(35, 40%, 30%, 0.5);
 }
 .variation-tape {
   display: none;
@@ -1400,13 +1400,48 @@ header h1 {
 .variation-section::after {
   content: none;
 }
+/* .variation-section-title-wrapper — superseded by .variation-title-wrap;
+   veil is now handled via .variation-title-text::before for correct z-order.
+.variation-section-title-wrapper {
+  position: relative;
+  z-index: 300;
+}
+.variation-section-title-wrapper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.55em;
+  right: -0.8em;
+  top: -0.4em;
+  bottom: -0.22em;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 68% 58% at 38% 48%,
+      rgba(238, 225, 185, 0.62) 0%,
+      rgba(238, 225, 185, 0.34) 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 82% 48% at 58% 56%,
+      rgba(220, 201, 150, 0.24) 0%,
+      rgba(220, 201, 150, 0.12) 48%,
+      transparent 84%
+    );
+
+  filter: blur(2.5px);
+}
+*/
 .variation-section-title {
   display: flex;
   align-items: center;
+  position: relative;
+  isolation: isolate;
   height: var(--vc-header-height);
-  margin:2px 0 -2px 75px;
+  margin:6px 0 4px 60px;
   padding: 0 var(--vc-inset-h);
-  background: transparent;
+  border-radius: 15px;
+  width: 270px;
   color: hsl(35, 40%, 15%);
   font-family: DoublePica;
   font-size: 15px;
@@ -1416,254 +1451,127 @@ header h1 {
   letter-spacing: 0.1em;
   text-shadow: 0 1px 1px hsla(35, 40%, 25%, .75),
                 1px 2px 1px hsla(35, 40%, 10%, .5);
-    /* Tune these first */
-  --variation-divider-left: 0px;
-  --variation-divider-width: min(68%, 34rem);
-  --variation-divider-y: calc(100% - 0.08em);
-
-  /* Ink / paper tones */
-  --variation-divider-ink: 42, 35, 22;
-  --variation-divider-warm-ink: 82, 66, 38;
-  --variation-divider-faint: 126, 105, 63;
-
-  position: relative;
-  display: block;
-  width: 100%;
-  padding-bottom: 0.28em;
-  isolation: isolate;
 }
 .variation-section-title::before {
-  content: url(assets/icons/icon-backup.svg);
+  content: url(assets/icons/crossed-fork-icon.svg);
   position: absolute;
-  left: 24px;
-  top: 0px;
+  /* Adjusted from left:26px / top:10px (section-relative) to h3-relative.
+     h3 left-padding-edge is 60px from section; h3 top-padding-edge is 16px from section.
+     left: 26 - 60 = -34px  |  top: 10 - 16 = -6px */
+  left: -34px;
+  top: -6px;
   display: block;
-  z-index: 100;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  transform: scale(1.3) rotate(5deg);
+  opacity: .7;
 }
-
-
 .variation-section-title::after {
-  content: "";
+  content: url(assets/icons/divider.png);
   position: absolute;
-  left: var(--variation-divider-left);
-  top: var(--variation-divider-y);
-  width: var(--variation-divider-width);
-  height: 0.62rem;
-
-  pointer-events: none;
-  opacity: 0.82;
-
-  background-repeat: no-repeat;
-
-  /*
-    Layer order:
-    1–7: organic thickened ink patches
-    8–10: broken primary line
-    11: faint lower ghost line
-    12: tiny speckle/drag texture
-  */
-  background-image:
-    radial-gradient(
-      ellipse 3.8rem 0.22rem at 13% 46%,
-      rgba(var(--variation-divider-ink), 0.62) 0%,
-      rgba(var(--variation-divider-ink), 0.42) 34%,
-      rgba(var(--variation-divider-ink), 0.14) 61%,
-      transparent 78%
-    ),
-
-    radial-gradient(
-      ellipse 2.4rem 0.18rem at 18% 52%,
-      rgba(var(--variation-divider-ink), 0.40) 0%,
-      rgba(var(--variation-divider-ink), 0.18) 48%,
-      transparent 76%
-    ),
-
-    radial-gradient(
-      ellipse 2.1rem 0.16rem at 31% 47%,
-      rgba(var(--variation-divider-warm-ink), 0.28) 0%,
-      rgba(var(--variation-divider-warm-ink), 0.12) 54%,
-      transparent 78%
-    ),
-
-    radial-gradient(
-      ellipse 3.2rem 0.14rem at 47% 50%,
-      rgba(var(--variation-divider-ink), 0.22) 0%,
-      rgba(var(--variation-divider-ink), 0.10) 56%,
-      transparent 82%
-    ),
-
-    radial-gradient(
-      ellipse 2.8rem 0.13rem at 66% 48%,
-      rgba(var(--variation-divider-ink), 0.18) 0%,
-      rgba(var(--variation-divider-ink), 0.08) 55%,
-      transparent 84%
-    ),
-
-    radial-gradient(
-      ellipse 1.8rem 0.12rem at 78% 52%,
-      rgba(var(--variation-divider-warm-ink), 0.20) 0%,
-      rgba(var(--variation-divider-warm-ink), 0.08) 52%,
-      transparent 78%
-    ),
-
-    radial-gradient(
-      ellipse 1.2rem 0.10rem at 91% 49%,
-      rgba(var(--variation-divider-ink), 0.13) 0%,
-      transparent 75%
-    ),
-
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(var(--variation-divider-ink), 0.08) 1.5%,
-      rgba(var(--variation-divider-ink), 0.42) 3.5%,
-      rgba(var(--variation-divider-ink), 0.72) 7.5%,
-      rgba(var(--variation-divider-ink), 0.68) 11.5%,
-      rgba(var(--variation-divider-ink), 0.28) 12.6%,
-      transparent 13.1%,
-      rgba(var(--variation-divider-ink), 0.60) 13.8%,
-      rgba(var(--variation-divider-ink), 0.82) 17.5%,
-      rgba(var(--variation-divider-ink), 0.56) 21%,
-      rgba(var(--variation-divider-ink), 0.16) 22.4%,
-      rgba(var(--variation-divider-ink), 0.62) 23.3%,
-      rgba(var(--variation-divider-ink), 0.68) 31%,
-      rgba(var(--variation-divider-ink), 0.22) 33%,
-      rgba(var(--variation-divider-ink), 0.58) 34.4%,
-      rgba(var(--variation-divider-ink), 0.64) 45%,
-      rgba(var(--variation-divider-ink), 0.24) 46.2%,
-      rgba(var(--variation-divider-ink), 0.56) 47.5%,
-      rgba(var(--variation-divider-ink), 0.60) 58%,
-      rgba(var(--variation-divider-ink), 0.20) 60.5%,
-      rgba(var(--variation-divider-ink), 0.50) 62%,
-      rgba(var(--variation-divider-ink), 0.46) 74%,
-      rgba(var(--variation-divider-ink), 0.18) 77%,
-      rgba(var(--variation-divider-ink), 0.34) 81%,
-      rgba(var(--variation-divider-ink), 0.24) 88%,
-      rgba(var(--variation-divider-ink), 0.10) 94%,
-      transparent 100%
-    ),
-
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(var(--variation-divider-faint), 0.15) 4%,
-      rgba(var(--variation-divider-faint), 0.28) 16%,
-      rgba(var(--variation-divider-faint), 0.10) 28%,
-      rgba(var(--variation-divider-faint), 0.20) 43%,
-      rgba(var(--variation-divider-faint), 0.08) 59%,
-      rgba(var(--variation-divider-faint), 0.14) 72%,
-      transparent 96%
-    ),
-
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(var(--variation-divider-ink), 0.10) 6%,
-      transparent 9%,
-      rgba(var(--variation-divider-ink), 0.16) 14%,
-      transparent 18%,
-      rgba(var(--variation-divider-ink), 0.12) 27%,
-      transparent 31%,
-      rgba(var(--variation-divider-ink), 0.10) 44%,
-      transparent 49%,
-      rgba(var(--variation-divider-ink), 0.08) 67%,
-      transparent 73%,
-      rgba(var(--variation-divider-ink), 0.08) 86%,
-      transparent 100%
-    ),
-
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(var(--variation-divider-ink), 0.13) 8%,
-      rgba(var(--variation-divider-ink), 0.20) 20%,
-      rgba(var(--variation-divider-ink), 0.08) 38%,
-      rgba(var(--variation-divider-ink), 0.14) 61%,
-      rgba(var(--variation-divider-ink), 0.06) 80%,
-      transparent 100%
-    ),
-
-    repeating-linear-gradient(
-      90deg,
-      rgba(var(--variation-divider-ink), 0.12) 0px,
-      rgba(var(--variation-divider-ink), 0.12) 1px,
-      transparent 1px,
-      transparent 5px,
-      rgba(var(--variation-divider-ink), 0.06) 5px,
-      rgba(var(--variation-divider-ink), 0.06) 6px,
-      transparent 6px,
-      transparent 13px
-    );
-
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 2px,
-    100% 1px,
-    100% 1px,
-    100% 1px,
-    100% 3px;
-
-  background-position:
-    center,
-    center,
-    center,
-    center,
-    center,
-    center,
-    center,
-    50% 48%,
-    50% 55%,
-    50% 41%,
-    50% 62%,
-    50% 50%;
-
+  top: 38px;
+  width: 450px;
+  filter: blur(0.3px);
+  border-radius: 69px;
+  transform: scaleY(.5);
   -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    black 3%,
-    black 88%,
-    rgba(0, 0, 0, 0.72) 94%,
-    transparent 100%
-  );
+          to right,
+                    rgba(0, 0, 0, 0.68) 0%,
+          rgba(0, 0, 0, 0.8) 5%,
+          rgba(0, 0, 0, 0.86) 58%,
+          rgba(0, 0, 0, 0.78) 61%,
+          rgba(0, 0, 0, 0.90) 64%,
+          rgba(0, 0, 0, 0.63) 68%,
+          rgba(0, 0, 0, 0.48) 75%,
+          rgba(0, 0, 0, 0.58) 78%,
+          rgba(0, 0, 0, 0.34) 82%,
+          rgba(0, 0, 0, 0.42) 85%,
+          rgba(0, 0, 0, 0.22) 89%,
+          rgba(0, 0, 0, 0.27) 92%,
+          rgba(0, 0, 0, 0.10) 96%,
+          transparent 100%
+              );
   mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    black 3%,
-    black 88%,
-    rgba(0, 0, 0, 0.72) 94%,
-    transparent 100%
-  );
-
-  transform: translateY(0.04em);
+          to right,
+                    rgba(0, 0, 0, 0.7)  0%,
+          rgba(0, 0, 0, 0.76) 8%,
+          rgba(0, 0, 0, 0.96) 58%,
+          rgba(0, 0, 0, 0.78) 61%,
+          rgba(0, 0, 0, 0.90) 64%,
+          rgba(0, 0, 0, 0.63) 68%,
+          rgba(0, 0, 0, 0.76) 71%,
+          rgba(0, 0, 0, 0.48) 75%,
+          rgba(0, 0, 0, 0.58) 78%,
+          rgba(0, 0, 0, 0.34) 82%,
+          rgba(0, 0, 0, 0.42) 85%,
+          rgba(0, 0, 0, 0.22) 89%,
+          rgba(0, 0, 0, 0.27) 92%,
+          rgba(0, 0, 0, 0.10) 96%,
+          transparent 100%
+        );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  z-index: 100;
+  /* Adjusted from left:110px / top:38px (section-relative) to h3-relative.
+     left: 110 - 60 = 50px  |  top: 38 - 16 = 22px */
+  left: 30px;
+  top: 22px;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-/*.variation-section-title::after {
+
+/* ── variation title-wrap / title-text veil ────────────────────────────── */
+.variation-title-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.variation-title-text {
+  position: relative;
+  z-index: 3;
+  display: inline;
+  isolation: isolate;
+  left: 18px;
+}
+
+.variation-title-text::before {
   content: "";
   position: absolute;
-  left: 98px;
-  top: 41px;
-  width: 300px;
-  height: 2px;
-  background: radial-gradient(circle at 20% 50%, hsla(45, 40%, 30%, 0.25), transparent 55%),
-             linear-gradient(to right,
-                              hsla(70, 60%, 15%, 0.5),
-                              hsla(65, 50%, 20%, 0.15)
-                            );
-  filter: blur(0.3px);
-  opacity: 0.95;
-  border-radius: 69px;
-} */
+  transform: scaleY(1.75);
+  z-index: -1;
+  border-radius: 25%;
+  pointer-events: none;
+  /* Span sits at padding-left:25px inside h3. Icon ::before is at left:-34px on h3,
+     so icon is at -(34+25)= -59px from span left edge = ~-3.9rem @15px.
+     Extend to -4.4rem to fully cover icon + a little breathing room. */
+  left:   var(--vt-veil-left,   -0.5rem);
+  right:  var(--vt-veil-right,  -0.5rem);
+  top:    var(--vt-veil-top,    -0.65em);
+  bottom: var(--vt-veil-bottom, -0.45em);
+
+  /* Light warm parchment — matches rgba(238,225,185) used elsewhere in the card system.
+     Must be high-lightness to actually lift over the dark h3 background (#25252550). */
+  background: radial-gradient(
+    ellipse 62% 95% at var(--vt-veil-cx, 22%) 52%,
+    hsla(44, 58%, 82%, 0.8) 0%,
+    hsla(42, 52%, 79%, 0.68)  38%,
+    hsla(40, 46%, 75%, 0.3)  62%,
+    transparent               84%
+  );
+
+  /* 7px blur: smooth enough to kill hard edges, small enough to preserve the gradient. */
+   filter: blur(var(--vt-veil-blur, 7px)); 
+
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+/* ── end variation title veil ───────────────────────────────────────────── */
 .variation-card-body {
   padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
   box-sizing: border-box;
-  transform: translateX(-10px) translateY(4px);
+  transform: translateX(-10px);
 }
 .variation-section-body {
   font-size: 11pt;

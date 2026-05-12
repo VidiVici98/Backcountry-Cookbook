@@ -260,10 +260,16 @@ function renderRecipe(data, template) {
     tapeEl.setAttribute('alt', '');
     tapeEl.setAttribute('aria-hidden', 'true');
     variationSection.appendChild(tapeEl);
+    const varTitleWrapper = document.createElement('div');
+    varTitleWrapper.className = 'variation-title-wrap';
     const varTitle = document.createElement('h3');
     varTitle.className = 'variation-section-title';
-    setInlineFormattedText(varTitle, variation.title || 'Variation');
-    variationSection.appendChild(varTitle);
+    const varTitleText = document.createElement('span');
+    varTitleText.className = 'variation-title-text';
+    setInlineFormattedText(varTitleText, variation.title || 'Variation');
+    varTitle.appendChild(varTitleText);
+    varTitleWrapper.appendChild(varTitle);
+    variationSection.appendChild(varTitleWrapper);
     // Inner safe writing area: all body content goes inside this wrapper
     const bodyWrapper = document.createElement('div');
     bodyWrapper.className = 'variation-card-body';
