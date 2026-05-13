@@ -1073,7 +1073,7 @@ def _read_png_metadata(path):
             w, h = struct.unpack('>II', fh.read(8))
             bit_depth = fh.read(1)
             color_type = fh.read(1)
-            if not bit_depth or not color_type:
+            if len(bit_depth) != 1 or len(color_type) != 1:
                 return w, h, None
             color_type_value = color_type[0]
             has_alpha = color_type_value in (4, 6)
@@ -2187,6 +2187,7 @@ class AssistantDialog:
         )
         self._dialog.set_default_size(self.DIALOG_WIDTH, self.DIALOG_HEIGHT)
         self._dialog.set_resizable(True)
+        self._dialog.connect('destroy', self._on_dialog_destroy)
 
         content = self._dialog.get_content_area()
         content.set_spacing(0)
@@ -2529,6 +2530,15 @@ class AssistantDialog:
         msg = action if not detail else f'{action}: {detail}'
         self._recent_ops.append(msg)
         self._recent_ops = self._recent_ops[-6:]
+
+    def _on_dialog_destroy(self, _widget):
+        _append_workflow_log(
+            self.state.repo_root,
+            'assistant-dialog-destroy',
+            details={'queue_mode': self._queue_mode},
+        )
+        if Gtk.main_level() > 0:
+            Gtk.main_quit()
 
     def _active_image_state(self, image, drawable_info=None):
         info = {
@@ -3192,7 +3202,7 @@ class AssistantDialog:
         self.state.save_manifest()
         self._log_op('export-error', error_msg)
         tb = traceback.format_exc()
-        if tb and tb.strip() and tb.strip() != 'NoneType: None':
+        if tb and ('Traceback' in tb or 'File "' in tb):
             _append_workflow_log(
                 self.state.repo_root,
                 'export-exception',

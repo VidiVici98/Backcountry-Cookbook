@@ -436,6 +436,9 @@ tail -50 reports/image-workflow-assistant.log
 
 Log format: `ISO-timestamp  |  filename  |  action  |  detail`
 
+Diagnostics log format (`image-workflow-assistant.log`): newline-delimited JSON
+objects with `timestamp`, `event`, `details`, and optional `traceback`.
+
 Common actions: `export-start`, `export-done`, `export-error`, `mark-done`,
 `skip`, `mark-revisit`, `rescan`, `repair-manifest`, `backup-manifest`,
 `crash-recovery`.
