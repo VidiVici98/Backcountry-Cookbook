@@ -93,6 +93,7 @@ import tempfile
 import shutil
 import struct
 import math
+import traceback
 
 try:
     with open(_LOG, 'a') as _lf:
@@ -108,6 +109,7 @@ COHESION_SAMPLE_SIZE = 12
 COHESION_BRIGHTNESS_DELTA = 0.15
 COHESION_CONTRAST_DELTA = 0.08
 COHESION_SATURATION_DELTA = 0.11
+WORKFLOW_LOG_FILENAME = 'image-workflow-assistant.log'
 
 
 # ---------------------------------------------------------------------------
@@ -154,8 +156,69 @@ def _find_repo_root():
 #                        plugin process
 # ---------------------------------------------------------------------------
 
-def _show_manual_fallback(parent, step_name, menu_path, detail_text):
+def _step_recommendation_lines(state, step_key):
+    if state is None or state.current_entry is None:
+        return []
+    rec = state.current_entry.get('recommendation_snapshot') or {}
+    lines = []
+    if step_key in ('levels', 'curves'):
+        lines.extend(rec.get('levels_hints', []))
+    elif step_key == 'brightness_contrast':
+        bc = rec.get('brightness_contrast', {})
+        if bc:
+            lines.append(
+                f'Suggested start: Brightness {bc.get("brightness", 0)}, '
+                f'Contrast {bc.get("contrast", 0)}.'
+            )
+    elif step_key == 'hue_saturation':
+        hs = rec.get('hue_saturation', {})
+        if hs:
+            lines.append(
+                f'Suggested start: Saturation adjustment '
+                f'{hs.get("saturation_adjust", 0)}.'
+            )
+        lines.extend(rec.get('hue_hints', []))
+    elif step_key == 'sharpen':
+        shp = rec.get('sharpen', {})
+        if shp:
+            lines.append(
+                f'Suggested start: Radius {shp.get("radius", 0.5)}, '
+                f'Amount {shp.get("amount", 0.5)}, '
+                f'Threshold {shp.get("threshold", 0)}.'
+            )
+        lines.extend(shp.get('warnings', []))
+    lines.extend(rec.get('cohesion_warnings', []))
+    return [line for line in lines if line]
+
+
+def _show_manual_fallback(
+    parent,
+    step_name,
+    menu_path,
+    detail_text,
+    state=None,
+    step_key=None,
+):
     """Modal dialog guiding the operator to perform a step manually in GIMP."""
+    recommendation_lines = _step_recommendation_lines(state, step_key)
+    if recommendation_lines:
+        detail_text += (
+            '\n\nCalculated suggestions for this image:\n'
+            + '\n'.join('  • ' + line for line in recommendation_lines)
+        )
+    if state is not None:
+        _append_workflow_log(
+            state.repo_root,
+            'manual-fallback',
+            details={
+                'step_name': step_name,
+                'step_key': step_key,
+                'menu_path': menu_path,
+                'image_path': (
+                    state.current_entry.get('path') if state.current_entry else None
+                ),
+            },
+        )
     dlg = Gtk.MessageDialog(
         transient_for=parent,
         modal=True,
@@ -167,7 +230,7 @@ def _show_manual_fallback(parent, step_name, menu_path, detail_text):
         f'Open in GIMP:  {menu_path}\n\n'
         f'{detail_text}\n\n'
         'Perform the adjustment in the GIMP image window, then return\n'
-        'here and click  Next Step \u2192  to continue.'
+        'here and click  Next Step →  to continue.'
     )
     dlg.run()
     dlg.destroy()
@@ -180,11 +243,11 @@ def _hook_no_image(parent, step_name):
         modal=True,
         message_type=Gtk.MessageType.WARNING,
         buttons=Gtk.ButtonsType.OK,
-        text=f'{step_name} \u2014 No Image Open',
+        text=f'{step_name} — No Image Open',
     )
     dlg.format_secondary_text(
         'No image is loaded in the assistant queue.\n\n'
-        'Add PNG files to  assets/images-review-source/  and click \u21ba Rescan,\n'
+        'Add PNG files to  assets/images-review-source/  and click ↺ Rescan,\n'
         'or confirm the image has opened in GIMP from Step 1.'
     )
     dlg.run()
@@ -193,78 +256,88 @@ def _hook_no_image(parent, step_name):
 
 # -- Manual fallback hooks (GIMP 3.2: Colors-menu dialogs not openable from plugin) --
 
-def hook_crop(image, drawable, parent=None):
-    """FALLBACK \u2014 Crop / canvas resize: manual GIMP instructions."""
+def hook_crop(image, drawable, parent=None, state=None, image_path=None):
+    """FALLBACK — Crop / canvas resize: manual GIMP instructions."""
     _show_manual_fallback(
         parent=parent,
         step_name='Crop / Padding / Borders',
-        menu_path='Image \u2192 Canvas Size\u2026   or   Image \u2192 Autocrop Image',
+        menu_path='Image → Canvas Size…   or   Image → Autocrop Image',
         detail_text=(
             'Options:\n'
-            '  \u2022 Image \u2192 Canvas Size\u2026       adjust canvas edges / offsets\n'
-            '  \u2022 Image \u2192 Autocrop Image     trim empty/transparent borders\n'
-            '  \u2022 Crop tool (Shift+C)        draw a crop rectangle manually\n\n'
+            '  • Image → Canvas Size…       adjust canvas edges / offsets\n'
+            '  • Image → Autocrop Image     trim empty/transparent borders\n'
+            '  • Crop tool (Shift+C)        draw a crop rectangle manually\n\n'
             'Do NOT flatten the image if it has an alpha transparency channel.'
         ),
+        state=state,
+        step_key='crop',
     )
 
 
-def hook_levels(image, drawable, parent=None):
-    """FALLBACK \u2014 Levels: manual GIMP instructions."""
+def hook_levels(image, drawable, parent=None, state=None, image_path=None):
+    """FALLBACK — Levels: manual GIMP instructions."""
     _show_manual_fallback(
         parent=parent,
         step_name='Levels',
-        menu_path='Colors \u2192 Levels\u2026',
+        menu_path='Colors → Levels…',
         detail_text=(
             'Set black point, white point, and midtone gamma.\n\n'
             'For AI sketch assets:\n'
-            '  \u2022 Pull the Input black point slider right to remove\n'
+            '  • Pull the Input black point slider right to remove\n'
             '    muddy grey midtones and increase ink contrast.\n'
-            '  \u2022 Leave the alpha channel untouched.'
+            '  • Leave the alpha channel untouched.'
         ),
+        state=state,
+        step_key='levels',
     )
 
 
-def hook_curves(image, drawable, parent=None):
-    """FALLBACK \u2014 Curves: manual GIMP instructions."""
+def hook_curves(image, drawable, parent=None, state=None, image_path=None):
+    """FALLBACK — Curves: manual GIMP instructions."""
     _show_manual_fallback(
         parent=parent,
         step_name='Curves',
-        menu_path='Colors \u2192 Curves\u2026',
+        menu_path='Colors → Curves…',
         detail_text=(
             'Fine-tune tonal response beyond what Levels provides.\n\n'
             'Tip: an S-curve adds snap to sketch ink lines without\n'
             'blowing white areas on transparency-backed assets.'
         ),
+        state=state,
+        step_key='curves',
     )
 
 
-def hook_brightness_contrast(image, drawable, parent=None):
-    """FALLBACK \u2014 Brightness/Contrast: manual GIMP instructions."""
+def hook_brightness_contrast(image, drawable, parent=None, state=None, image_path=None):
+    """FALLBACK — Brightness/Contrast: manual GIMP instructions."""
     _show_manual_fallback(
         parent=parent,
         step_name='Brightness / Contrast',
-        menu_path='Colors \u2192 Brightness-Contrast\u2026',
+        menu_path='Colors → Brightness-Contrast…',
         detail_text=(
             'Apply final brightness and contrast tweaks.\n\n'
             'Caution: watch for blown highlights on transparency-backed\n'
             'sketches.  Keep the alpha channel visually clean.'
         ),
+        state=state,
+        step_key='brightness_contrast',
     )
 
 
-def hook_hue_saturation(image, drawable, parent=None):
-    """FALLBACK \u2014 Hue-Saturation / Colorize: manual GIMP instructions."""
+def hook_hue_saturation(image, drawable, parent=None, state=None, image_path=None):
+    """FALLBACK — Hue-Saturation / Colorize: manual GIMP instructions."""
     _show_manual_fallback(
         parent=parent,
         step_name='Hue-Saturation / Colorize',
-        menu_path='Colors \u2192 Hue-Saturation\u2026   or   Colors \u2192 Colorize\u2026',
+        menu_path='Colors → Hue-Saturation…   or   Colors → Colorize…',
         detail_text=(
             'Hue-Saturation: adjust hue, saturation, and lightness globally\n'
             'or per channel.\n\n'
             'Colorize: for sepia-toned monochrome sketches\n'
-            '  Hue \u2248 25  \u00b7  Saturation \u2248 40  \u00b7  Lightness = 0'
+            '  Hue ≈ 25  ·  Saturation ≈ 40  ·  Lightness = 0'
         ),
+        state=state,
+        step_key='hue_saturation',
     )
 
 
@@ -464,10 +537,12 @@ def hook_scale_image(image, drawable, parent=None, state=None, image_path=None):
             action_label = 'applied_recommended'
 
     resize_result = 'error'
+    resize_error = None
     try:
         _do_gimp_scale(image, new_w, new_h)
         resize_result = 'done'
     except Exception as exc:
+        resize_error = exc
         Gimp.message(f'Scale Image failed: {exc}')
 
     if state is not None and image_path is not None:
@@ -481,8 +556,10 @@ def hook_scale_image(image, drawable, parent=None, state=None, image_path=None):
             entry['resize_after_h']     = new_h if resize_result == 'done' else cur_h
             entry['last_resize_at']     = _now_iso()
             state.save_manifest()
+    if resize_error is not None:
+        raise RuntimeError(f'Scale Image failed: {resize_error}')
 
-def hook_set_300_ppi(image, drawable, parent=None):
+def hook_set_300_ppi(image, drawable, parent=None, state=None, image_path=None):
     """REAL \u2014 Set 300 PPI: confirmation dialog \u2192 image.set_resolution().
 
     Metadata-only \u2014 no pixel resampling occurs.  Fully undoable.
@@ -520,6 +597,7 @@ def hook_set_300_ppi(image, drawable, parent=None):
         Gimp.displays_flush()
     except Exception as exc:
         Gimp.message(f'Set resolution failed: {exc}')
+        raise RuntimeError(f'Set 300 PPI metadata failed: {exc}')
 
 
 def hook_unsharp_mask(image, drawable, parent=None, state=None, image_path=None):
@@ -529,8 +607,21 @@ def hook_unsharp_mask(image, drawable, parent=None, state=None, image_path=None)
     Fallback: plug-in-unsharp-mask via PDB (GIMP 2 legacy, still present in 3.x).
     Applied inside an undo group.  No pixels change without confirmation.
     """
-    if image is None or drawable is None:
+    if image is None:
         _hook_no_image(parent, 'Unsharp Mask')
+        return
+    if drawable is None:
+        _show_manual_fallback(
+            parent=parent,
+            step_name='Sharpen / Unsharp Mask',
+            menu_path='Filters → Enhance → Unsharp Mask…',
+            detail_text=(
+                'No active drawable/layer is selected.\n'
+                'Select the target layer manually, then run Unsharp Mask.'
+            ),
+            state=state,
+            step_key='sharpen',
+        )
         return
 
     dlg = Gtk.Dialog(
@@ -622,7 +713,21 @@ def hook_unsharp_mask(image, drawable, parent=None, state=None, image_path=None)
     if resp != Gtk.ResponseType.OK:
         return
 
-    drawable = image.get_active_drawable()
+    drawable, _drawable_info = _resolve_active_drawable(image)
+    if drawable is None:
+        _show_manual_fallback(
+            parent=parent,
+            step_name='Sharpen / Unsharp Mask',
+            menu_path='Filters → Enhance → Unsharp Mask…',
+            detail_text=(
+                'The assistant could not resolve an active drawable in GIMP 3.x.\n'
+                'Open the image layer stack, select the target layer manually,\n'
+                'then run Unsharp Mask from the menu path above.'
+            ),
+            state=state,
+            step_key='sharpen',
+        )
+        return
     err1 = err2 = None
     try:
         image.undo_group_start()
@@ -661,9 +766,13 @@ def hook_unsharp_mask(image, drawable, parent=None, state=None, image_path=None)
             f'DrawableFilter error: {err1}\n'
             f'PDB fallback error: {err2}'
         )
+        raise RuntimeError(
+            'Unsharp Mask failed via DrawableFilter and PDB fallback.\n'
+            f'DrawableFilter error: {err1}\nPDB fallback error: {err2}'
+        )
 
 
-def hook_export_png(image, drawable, parent=None):
+def hook_export_png(image, drawable, parent=None, state=None, image_path=None):
     """Placeholder — export is dispatched to AssistantDialog._on_export_png().
 
     This stub keeps ``hook_is_real=True`` active so the Launch button is
@@ -887,23 +996,95 @@ def _now_iso():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def _read_png_dims(path):
-    """Read PNG image dimensions without loading into GIMP.
+def _append_workflow_log(repo_root, event, details=None, traceback_text=None):
+    """Append a structured diagnostics line to reports/image-workflow-assistant.log."""
+    if not repo_root:
+        return
+    log_dir = os.path.join(repo_root, 'reports')
+    log_path = os.path.join(log_dir, WORKFLOW_LOG_FILENAME)
+    payload = {
+        'timestamp': _now_iso(),
+        'event': event,
+    }
+    if details is not None:
+        payload['details'] = details
+    if traceback_text:
+        payload['traceback'] = traceback_text
+    try:
+        os.makedirs(log_dir, exist_ok=True)
+        with open(log_path, 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(payload, ensure_ascii=False))
+            fh.write('\n')
+    except Exception:
+        pass
 
-    Returns ``(width, height)`` as ints, or ``(None, None)`` on any error.
-    Reads the IHDR chunk at the fixed offset in the PNG binary format.
-    """
+
+def _resolve_active_drawable(image):
+    """Resolve the active drawable using GIMP 3 GI methods with fallbacks."""
+    result = {
+        'method': None,
+        'candidate_count': 0,
+        'errors': [],
+    }
+    if image is None:
+        result['errors'].append('no image')
+        return None, result
+
+    def _as_list(candidate):
+        if candidate is None:
+            return []
+        try:
+            return list(candidate)
+        except Exception:
+            return [candidate]
+
+    strategies = (
+        ('get_selected_drawables', lambda img: img.get_selected_drawables()),
+        ('get_selected_layers', lambda img: img.get_selected_layers()),
+        ('get_active_layer', lambda img: img.get_active_layer()),
+        ('get_layers', lambda img: img.get_layers()),
+    )
+    for method_name, loader in strategies:
+        if not hasattr(image, method_name):
+            continue
+        try:
+            candidates = _as_list(loader(image))
+            candidates = [c for c in candidates if c is not None]
+            result['candidate_count'] = len(candidates)
+            if candidates:
+                result['method'] = method_name
+                return candidates[0], result
+        except Exception as exc:
+            result['errors'].append(f'{method_name}: {exc}')
+
+    result['errors'].append('no drawable/layer candidates found')
+    return None, result
+
+
+def _read_png_metadata(path):
+    """Read PNG width/height/alpha info without loading into GIMP."""
     try:
         with open(path, 'rb') as fh:
             sig = fh.read(8)
             if sig != b'\x89PNG\r\n\x1a\n':
-                return None, None
+                return None, None, None
             fh.read(4)   # IHDR chunk length
             fh.read(4)   # chunk type 'IHDR'
             w, h = struct.unpack('>II', fh.read(8))
-            return w, h
+            bit_depth = fh.read(1)
+            color_type = fh.read(1)
+            if not bit_depth or not color_type:
+                return w, h, None
+            color_type_value = color_type[0]
+            has_alpha = color_type_value in (4, 6)
+            return w, h, has_alpha
     except Exception:
-        return None, None
+        return None, None, None
+
+
+def _read_png_dims(path):
+    w, h, _ = _read_png_metadata(path)
+    return w, h
 
 
 def _clamp(value, lo, hi):
@@ -1051,6 +1232,7 @@ class AssistantState:
         )
         self._manifest_created = _now_iso()
         self._scan()
+        self.enrich_source_metadata(log_event='initial-scan')
 
     # -- Queue management ---------------------------------------------------
 
@@ -1066,6 +1248,8 @@ class AssistantState:
             'notes':         [],
             'source_width':  None,
             'source_height': None,
+            'source_file_size': None,
+            'source_has_alpha': None,
             'output_path':   None,
             'export_status': None,
             'exported_at':   None,
@@ -1125,6 +1309,52 @@ class AssistantState:
                         self._make_entry(os.path.join(root, fname))
                     )
 
+    def enrich_source_metadata(self, log_event='manifest-enrichment'):
+        """Populate source dimensions/filesize for all readable source PNGs."""
+        summary = {
+            'total_entries': len(self._queue),
+            'readable_pngs': 0,
+            'updated_dimensions': 0,
+            'updated_file_sizes': 0,
+            'updated_alpha_flags': 0,
+            'unreadable_pngs': 0,
+        }
+        for entry in self._queue:
+            path = entry.get('path')
+            if not path or not os.path.isfile(path):
+                continue
+            if not path.lower().endswith('.png'):
+                continue
+            summary['readable_pngs'] += 1
+            w, h, has_alpha = _read_png_metadata(path)
+            if w and h:
+                if entry.get('source_width') != w or entry.get('source_height') != h:
+                    summary['updated_dimensions'] += 1
+                entry['source_width'] = w
+                entry['source_height'] = h
+            else:
+                summary['unreadable_pngs'] += 1
+            if has_alpha is not None:
+                if entry.get('source_has_alpha') != has_alpha:
+                    summary['updated_alpha_flags'] += 1
+                entry['source_has_alpha'] = bool(has_alpha)
+            try:
+                size = os.path.getsize(path)
+                if entry.get('source_file_size') != size:
+                    summary['updated_file_sizes'] += 1
+                entry['source_file_size'] = size
+            except Exception:
+                pass
+        _append_workflow_log(
+            self.repo_root,
+            log_event,
+            details={
+                'source_dir': self._rel(self.source_dir),
+                **summary,
+            },
+        )
+        return summary
+
     def rescan(self):
         """Re-scan source dir, preserving existing entry data by path."""
         old_entries = {e['path']: e for e in self._queue}
@@ -1134,7 +1364,8 @@ class AssistantState:
                 saved = old_entries[entry['path']]
                 for key in ('status', 'step_index', 'last_opened',
                             'last_updated', 'notes', 'source_width',
-                            'source_height', 'output_path',
+                            'source_height', 'source_file_size', 'source_has_alpha',
+                            'output_path',
                             'export_status', 'exported_at', 'output_size',
                             'output_width', 'output_height',
                             'cleanup_done', 'cleanup_at',
@@ -1160,6 +1391,7 @@ class AssistantState:
                 missing = dict(saved)
                 missing['status'] = self.STATUS_MISSING
                 self._queue.append(missing)
+        self.enrich_source_metadata(log_event='rescan-enrichment')
 
     @property
     def queue(self):
@@ -1340,9 +1572,11 @@ class AssistantState:
                     'last_opened':   e.get('last_opened'),
                     'last_updated':  e.get('last_updated'),
                     'notes':         e.get('notes', []),
-                    'source_width':  e.get('source_width'),
-                    'source_height': e.get('source_height'),
-                    'output_path':   e.get('output_path'),
+                     'source_width':  e.get('source_width'),
+                     'source_height': e.get('source_height'),
+                     'source_file_size': e.get('source_file_size'),
+                     'source_has_alpha': e.get('source_has_alpha'),
+                     'output_path':   e.get('output_path'),
                     'export_status': e.get('export_status'),
                     'exported_at':   e.get('exported_at'),
                     'output_size':   e.get('output_size'),
@@ -1450,7 +1684,8 @@ class AssistantState:
             if saved:
                 for key in ('status', 'step_index', 'last_opened',
                             'last_updated', 'notes', 'source_width',
-                            'source_height', 'output_path',
+                            'source_height', 'source_file_size', 'source_has_alpha',
+                            'output_path',
                             'export_status', 'exported_at', 'output_size',
                             'output_width', 'output_height',
                             'cleanup_done', 'cleanup_at',
@@ -1481,6 +1716,8 @@ class AssistantState:
                 missing.setdefault('notes', [])
                 missing.setdefault('source_width', None)
                 missing.setdefault('source_height', None)
+                missing.setdefault('source_file_size', None)
+                missing.setdefault('source_has_alpha', None)
                 missing.setdefault('output_path', None)
                 missing.setdefault('export_status', None)
                 missing.setdefault('exported_at', None)
@@ -1572,6 +1809,8 @@ class AssistantState:
                                 )
                         except Exception:
                             pass
+
+        self.enrich_source_metadata(log_event='load-manifest-enrichment')
 
         # Restore position to the previously active image
         saved_image_path = data.get('current_image_path')
@@ -1928,6 +2167,14 @@ class AssistantDialog:
         self._saved_layer_visibility = None
         self._queue_mode = 'pending'
         self._status_strip = None
+        self._error_strip = None
+        self._last_error_button = None
+        self._last_error_summary = None
+        self._last_error_traceback = None
+        self._recent_ops_label = None
+        self._recent_ops = []
+        self._capability_map = {}
+        self._capability_summary_label = None
         self._build_dialog()
 
     def _build_dialog(self):
@@ -1940,7 +2187,6 @@ class AssistantDialog:
         )
         self._dialog.set_default_size(self.DIALOG_WIDTH, self.DIALOG_HEIGHT)
         self._dialog.set_resizable(True)
-        self._dialog.connect('destroy', Gtk.main_quit)
 
         content = self._dialog.get_content_area()
         content.set_spacing(0)
@@ -1987,6 +2233,28 @@ class AssistantDialog:
         self._status_strip.set_margin_end(12)
         self._status_strip.set_margin_bottom(4)
         content.pack_start(self._status_strip, False, False, 0)
+        error_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        error_row.set_margin_start(12)
+        error_row.set_margin_end(12)
+        error_row.set_margin_bottom(4)
+        self._error_strip = Gtk.Label(label='No launch errors in this session.')
+        self._error_strip.set_xalign(0.0)
+        self._error_strip.set_line_wrap(True)
+        self._error_strip.set_use_markup(True)
+        error_row.pack_start(self._error_strip, True, True, 0)
+        self._last_error_button = Gtk.Button(label='Show Last Error')
+        self._last_error_button.set_sensitive(False)
+        self._last_error_button.connect('clicked', self._on_show_last_error)
+        error_row.pack_end(self._last_error_button, False, False, 0)
+        content.pack_start(error_row, False, False, 0)
+        self._capability_summary_label = Gtk.Label(label='Capabilities: probing...')
+        self._capability_summary_label.set_xalign(0.0)
+        self._capability_summary_label.set_use_markup(True)
+        self._capability_summary_label.set_line_wrap(True)
+        self._capability_summary_label.set_margin_start(12)
+        self._capability_summary_label.set_margin_end(12)
+        self._capability_summary_label.set_margin_bottom(4)
+        content.pack_start(self._capability_summary_label, False, False, 0)
         content.pack_start(
             Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 0
         )
@@ -2057,6 +2325,14 @@ class AssistantDialog:
         self._recommendation_label.set_margin_bottom(4)
         self._recommendation_label.set_use_markup(True)
         detail_vbox.pack_start(self._recommendation_label, False, False, 0)
+        self._recent_ops_label = Gtk.Label(label='Recent operations: (none)')
+        self._recent_ops_label.set_xalign(0.0)
+        self._recent_ops_label.set_line_wrap(True)
+        self._recent_ops_label.set_selectable(True)
+        self._recent_ops_label.set_margin_start(10)
+        self._recent_ops_label.set_margin_end(8)
+        self._recent_ops_label.set_margin_bottom(4)
+        detail_vbox.pack_start(self._recent_ops_label, False, False, 0)
 
         # Launch button — active only when step has a wired hook
         self._launch_btn = Gtk.Button(label='▶  Launch GIMP Dialog for This Step')
@@ -2152,8 +2428,171 @@ class AssistantDialog:
         content.pack_start(action_box, False, False, 0)
 
         self._dialog.connect('key-press-event', self._on_key_press)
+        self._capability_map = self._probe_runtime_capabilities()
         self._dialog.show_all()
         self._refresh_ui()
+
+    def _pdb_has_procedure(self, pdb, proc_name):
+        try:
+            if hasattr(pdb, 'procedure_exists'):
+                return bool(pdb.procedure_exists(proc_name))
+        except Exception:
+            pass
+        try:
+            if hasattr(pdb, 'lookup_procedure'):
+                return pdb.lookup_procedure(proc_name) is not None
+        except Exception:
+            pass
+        return None
+
+    def _probe_runtime_capabilities(self):
+        capabilities = {}
+        try:
+            pdb = Gimp.get_pdb()
+        except Exception as exc:
+            pdb = None
+            _append_workflow_log(
+                self.state.repo_root,
+                'capability-probe-failed',
+                details={'error': str(exc)},
+                traceback_text=traceback.format_exc(),
+            )
+        for step in self.state.workflow_steps:
+            if step.launch_hook is None:
+                capabilities[step.key] = {
+                    'state': 'no-hook',
+                    'reason': 'No launch hook for this workflow step.',
+                }
+                continue
+            if not step.hook_is_real:
+                capabilities[step.key] = {
+                    'state': 'fallback-only',
+                    'reason': 'Manual/fallback step by design in GIMP 3.x.',
+                }
+                continue
+            try:
+                if step.key == 'scale':
+                    has_full = self._pdb_has_procedure(pdb, 'gimp-image-scale-full') if pdb else None
+                    has_basic = self._pdb_has_procedure(pdb, 'gimp-image-scale') if pdb else None
+                    callable_state = bool(has_full or has_basic)
+                    reason = 'Scale procedures detected.' if callable_state else 'No scale procedure detected.'
+                elif step.key == 'ppi_metadata':
+                    callable_state = hasattr(Gimp.Image, 'set_resolution')
+                    reason = 'Image.set_resolution available.' if callable_state else 'set_resolution unavailable.'
+                elif step.key == 'sharpen':
+                    has_filter = hasattr(Gimp, 'DrawableFilter') and hasattr(Gimp.DrawableFilter, 'new')
+                    has_legacy = self._pdb_has_procedure(pdb, 'plug-in-unsharp-mask') if pdb else None
+                    callable_state = bool(has_filter or has_legacy)
+                    reason = 'DrawableFilter or legacy unsharp mask available.' if callable_state else 'No sharpen API/procedure detected.'
+                elif step.key == 'export':
+                    callable_state = hasattr(Gimp, 'file_overwrite')
+                    reason = 'Gimp.file_overwrite available.' if callable_state else 'file_overwrite unavailable.'
+                else:
+                    callable_state = True
+                    reason = 'Hook probe defaults to callable.'
+                capabilities[step.key] = {
+                    'state': 'callable' if callable_state else 'unavailable',
+                    'reason': reason,
+                }
+            except Exception as exc:
+                capabilities[step.key] = {
+                    'state': 'probe-failed',
+                    'reason': str(exc),
+                }
+        _append_workflow_log(
+            self.state.repo_root,
+            'capability-probe',
+            details=capabilities,
+        )
+        return capabilities
+
+    def _step_capability(self, step):
+        if not step:
+            return {'state': 'unavailable', 'reason': 'No step selected.'}
+        return self._capability_map.get(
+            step.key,
+            {'state': 'probe-failed', 'reason': 'Capability state not recorded.'},
+        )
+
+    def _capability_badge(self, state):
+        if state == 'callable':
+            return '<span foreground="#2e7d32">✔ callable</span>'
+        if state == 'fallback-only':
+            return '<span foreground="#f9a825">⚠ fallback</span>'
+        if state == 'probe-failed':
+            return '<span foreground="#d32f2f">✖ probe-failed</span>'
+        if state == 'no-hook':
+            return '<span foreground="#888888">• no-hook</span>'
+        return '<span foreground="#d32f2f">✖ unavailable</span>'
+
+    def _record_recent_operation(self, action, detail=''):
+        msg = action if not detail else f'{action}: {detail}'
+        self._recent_ops.append(msg)
+        self._recent_ops = self._recent_ops[-6:]
+
+    def _active_image_state(self, image, drawable_info=None):
+        info = {
+            'has_image': image is not None,
+            'image_path': (
+                self.state.current_entry.get('path') if self.state.current_entry else None
+            ),
+        }
+        if image is not None:
+            try:
+                info['image_width'] = image.get_width()
+                info['image_height'] = image.get_height()
+            except Exception:
+                info['image_width'] = None
+                info['image_height'] = None
+        if drawable_info is not None:
+            info['drawable_lookup'] = drawable_info
+        return info
+
+    def _set_last_error(self, summary, traceback_text=None):
+        self._last_error_summary = summary
+        self._last_error_traceback = traceback_text
+        if self._error_strip is not None:
+            self._error_strip.set_markup(
+                f'<span foreground=\"#f44336\"><b>Last error:</b> '
+                f'{GLib.markup_escape_text(summary)}</span>'
+            )
+        if self._last_error_button is not None:
+            self._last_error_button.set_sensitive(True)
+
+    def _clear_last_error(self):
+        self._last_error_summary = None
+        self._last_error_traceback = None
+        if self._error_strip is not None:
+            self._error_strip.set_markup(
+                '<span foreground=\"#2e7d32\">No launch errors in this session.</span>'
+            )
+        if self._last_error_button is not None:
+            self._last_error_button.set_sensitive(False)
+
+    def _on_show_last_error(self, _btn=None):
+        if not self._last_error_summary:
+            self._show_info('Last Error', 'No errors recorded in this session.')
+            return
+        detail = self._last_error_summary
+        if self._last_error_traceback:
+            detail += '\n\n' + self._last_error_traceback
+        self._show_error(detail)
+
+    def _show_launch_fallback(self, step, reason):
+        menu_hints = {
+            'scale': 'Image → Scale Image…',
+            'ppi_metadata': 'Image → Print Size…',
+            'sharpen': 'Filters → Enhance → Unsharp Mask…',
+            'export': 'File → Export As…',
+        }
+        manual_hint = menu_hints.get(step.key, 'Use the step description above.')
+        self._show_info(
+            f'{step.label} — Launch Unavailable',
+            f'{reason}\n\n'
+            f'Fallback:\n'
+            f'  {manual_hint}\n\n'
+            'The workflow remains active; apply the step manually and continue.'
+        )
 
     # -- UI refresh ---------------------------------------------------------
 
@@ -2192,19 +2631,27 @@ class AssistantDialog:
         for i, row in enumerate(self._step_rows):
             ctx = row.get_style_context()
             step = self.state.workflow_steps[i]
+            cap = self._step_capability(step)
+            cap_token = {
+                'callable': '✔',
+                'fallback-only': '⚠',
+                'probe-failed': '✖',
+                'unavailable': '✖',
+                'no-hook': '•',
+            }.get(cap.get('state'), '?')
             label = row.step_label if hasattr(row, 'step_label') else None
             if label is not None:
                 if i < current_idx:
                     label.set_markup(
-                        f'<span foreground="{STEP_COLOR_COMPLETED}">\u2713 {GLib.markup_escape_text(step.label)}</span>'
+                        f'<span foreground="{STEP_COLOR_COMPLETED}">\u2713 {GLib.markup_escape_text(step.label)} [{cap_token}]</span>'
                     )
                 elif i == current_idx:
                     label.set_markup(
-                        f'<span foreground="{STEP_COLOR_ACTIVE}"><b>\u25b6 {GLib.markup_escape_text(step.label)}</b></span>'
+                        f'<span foreground="{STEP_COLOR_ACTIVE}"><b>\u25b6 {GLib.markup_escape_text(step.label)} [{cap_token}]</b></span>'
                     )
                 else:
                     label.set_markup(
-                        f'<span foreground="{STEP_COLOR_PENDING}">\u2022 {GLib.markup_escape_text(step.label)}</span>'
+                        f'<span foreground="{STEP_COLOR_PENDING}">\u2022 {GLib.markup_escape_text(step.label)} [{cap_token}]</span>'
                     )
             if i == current_idx:
                 ctx.add_class('cookbook-step-active')
@@ -2219,6 +2666,8 @@ class AssistantDialog:
         if step:
             self._detail_label.set_text(step.description)
             has_hook = step.launch_hook is not None
+            capability = self._step_capability(step)
+            cap_state = capability.get('state')
             self._launch_btn.set_sensitive(has_hook)
             rec_text = self._recommendation_text_for_step(step, entry)
             self._recommendation_label.set_markup(
@@ -2226,7 +2675,12 @@ class AssistantDialog:
             )
             self._use_suggestion_btn.set_sensitive(step.key in ('scale', 'sharpen'))
             if has_hook:
-                if step.hook_is_real:
+                if cap_state in ('unavailable', 'probe-failed'):
+                    self._launch_btn.set_label(f'⚠  Unsupported: {step.label}')
+                    self._launch_btn.set_tooltip_text(
+                        f'Capability: {cap_state} — {capability.get("reason", "")}'
+                    )
+                elif step.hook_is_real and cap_state == 'callable':
                     self._launch_btn.set_label(f'▶  Launch: {step.label}')
                     self._launch_btn.set_tooltip_text(
                         'Opens a dialog to perform this operation directly in GIMP.'
@@ -2248,6 +2702,20 @@ class AssistantDialog:
             self._detail_label.set_text('')
             self._recommendation_label.set_markup('')
             self._use_suggestion_btn.set_sensitive(False)
+
+        if self._capability_summary_label is not None:
+            counts = {'callable': 0, 'fallback-only': 0, 'probe-failed': 0, 'unavailable': 0, 'no-hook': 0}
+            for cap in self._capability_map.values():
+                state = cap.get('state')
+                if state in counts:
+                    counts[state] += 1
+            self._capability_summary_label.set_markup(
+                'Capabilities: '
+                f'<span foreground="#2e7d32">callable {counts["callable"]}</span>  ·  '
+                f'<span foreground="#f9a825">fallback {counts["fallback-only"]}</span>  ·  '
+                f'<span foreground="#d32f2f">unavailable/probe-failed {counts["unavailable"] + counts["probe-failed"]}</span>  ·  '
+                f'<span foreground="#888888">no-hook {counts["no-hook"]}</span>'
+            )
 
         # Status info strip
         if self._status_strip is not None:
@@ -2284,6 +2752,13 @@ class AssistantDialog:
             self._toggle_compare_btn.set_label(
                 '⇄  Show Current' if self._showing_original else '⇄  Show Original'
             )
+        if self._recent_ops_label is not None:
+            if self._recent_ops:
+                self._recent_ops_label.set_text(
+                    'Recent operations:\n' + '\n'.join(f'• {x}' for x in self._recent_ops)
+                )
+            else:
+                self._recent_ops_label.set_text('Recent operations: (none)')
 
     # -- Event handlers -----------------------------------------------------
 
@@ -2351,37 +2826,90 @@ class AssistantDialog:
         """Dispatch the GIMP operation hook for the current step."""
         self._ensure_current_view()
         step = self.state.current_step
-        if step and step.launch_hook:
-            if step.key == 'export':
-                self._on_export_png()
-                return
-            image = self._current_gimp_image
-            drawable = image.get_active_drawable() if image else None
-            if step.key in ('scale', 'sharpen'):
-                image_path = (
-                    self.state.current_entry.get('path')
-                    if self.state.current_entry else None
-                )
-                step.launch_hook(
-                    image, drawable, parent=self._dialog,
-                    state=self.state, image_path=image_path,
-                )
-                self.state.save_manifest()
-            else:
-                step.launch_hook(image, drawable, parent=self._dialog)
+        if not step or not step.launch_hook:
+            return
+        if step.key == 'export':
+            self._on_export_png()
+            return
+
+        image = self._current_gimp_image
+        drawable, drawable_info = _resolve_active_drawable(image)
+        image_path = (
+            self.state.current_entry.get('path')
+            if self.state.current_entry else None
+        )
+        launch_details = {
+            'step_key': step.key,
+            'step_label': step.label,
+            'hook_name': getattr(step.launch_hook, '__name__', '<unknown>'),
+            **self._active_image_state(image, drawable_info=drawable_info),
+        }
+        _append_workflow_log(
+            self.state.repo_root,
+            'launch-attempt',
+            details=launch_details,
+        )
+        self._record_recent_operation('launch', step.label)
+        capability = self._step_capability(step)
+        cap_state = capability.get('state')
+        if cap_state in ('unavailable', 'probe-failed'):
+            reason = capability.get('reason', 'Unsupported in current runtime.')
+            self._log_op('launch-unsupported', f'{step.key}: {reason}')
+            _append_workflow_log(
+                self.state.repo_root,
+                'launch-unsupported',
+                details={**launch_details, 'capability': capability},
+            )
+            self._show_launch_fallback(step, reason)
+            self._refresh_ui()
+            return
+
+        try:
+            step.launch_hook(
+                image,
+                drawable,
+                parent=self._dialog,
+                state=self.state,
+                image_path=image_path,
+            )
+            self.state.save_manifest()
+            _append_workflow_log(
+                self.state.repo_root,
+                'launch-success',
+                details=launch_details,
+            )
+            if self._last_error_summary:
+                self._clear_last_error()
+        except Exception as exc:
+            tb = traceback.format_exc()
+            summary = f'{step.label} launch failed: {exc}'
+            self._set_last_error(summary, tb)
+            _append_workflow_log(
+                self.state.repo_root,
+                'launch-exception',
+                details=launch_details,
+                traceback_text=tb,
+            )
+            self._log_op('launch-error', f'{step.key}: {exc}')
+            self._show_launch_fallback(step, str(exc))
+        finally:
+            self._refresh_ui()
 
     def _on_rescan(self, _btn):
         self.state.rescan()
+        summary = self.state.enrich_source_metadata(log_event='rescan-manual-enrichment')
         self.state.save_manifest()
         self._log_op('rescan',
                      f'{self.state.total_count} total, '
                      f'{self.state.pending_count} pending, '
-                     f'{self.state.done_count} done')
+                     f'{self.state.done_count} done, '
+                     f'{summary.get("readable_pngs", 0)} enriched')
         self._refresh_ui()
         self._show_info(
             'Rescan Complete',
             f'Found {self.state.total_count} PNG images in the source folder.\n'
-            f'{self.state.pending_count} pending  ·  {self.state.done_count} done'
+            f'{self.state.pending_count} pending  ·  {self.state.done_count} done\n\n'
+            f'Metadata refreshed for {summary.get("readable_pngs", 0)} readable PNG files.'
         )
 
     def _activate_current_step_action(self):
@@ -2500,7 +3028,9 @@ class AssistantDialog:
         if existing is not None:
             return existing
         try:
-            active = image.get_active_drawable()
+            active, _drawable_info = _resolve_active_drawable(image)
+            if active is None:
+                return None
             snap = Gimp.Layer.new_from_drawable(active, image)
             snap.set_name(self._snapshot_layer_name)
             snap.set_visible(False)
@@ -2605,18 +3135,34 @@ class AssistantDialog:
                     try:
                         entry['source_width']  = image.get_width()
                         entry['source_height'] = image.get_height()
+                        entry['source_file_size'] = os.path.getsize(path)
+                        _w, _h, _alpha = _read_png_metadata(path)
+                        if _alpha is not None:
+                            entry['source_has_alpha'] = bool(_alpha)
                     except Exception:
                         pass
                     self.state.compute_recommendations_for_entry(entry)
                 self.state.save_manifest()
                 self._ensure_snapshot_layer(image)
+                _append_workflow_log(
+                    self.state.repo_root,
+                    'open-image-success',
+                    details=self._active_image_state(image),
+                )
                 return image
         except Exception as exc:
+            tb = traceback.format_exc()
             if entry and entry['path'] == path:
                 entry['status'] = AssistantState.STATUS_ERROR
                 entry['notes'].append('open failed: ' + str(exc))
                 entry['last_updated'] = _now_iso()
                 self.state.save_manifest()
+            _append_workflow_log(
+                self.state.repo_root,
+                'open-image-failed',
+                details={'path': path, 'error': str(exc)},
+                traceback_text=tb,
+            )
             self._show_error(f'Failed to open image:\n{path}\n\n{exc}')
         return None
 
@@ -2645,6 +3191,20 @@ class AssistantDialog:
         entry['notes'].append('export error: ' + error_msg)
         self.state.save_manifest()
         self._log_op('export-error', error_msg)
+        tb = traceback.format_exc()
+        if tb and tb.strip() and tb.strip() != 'NoneType: None':
+            _append_workflow_log(
+                self.state.repo_root,
+                'export-exception',
+                details={'error': error_msg},
+                traceback_text=tb,
+            )
+        else:
+            _append_workflow_log(
+                self.state.repo_root,
+                'export-error',
+                details={'error': error_msg},
+            )
         self._refresh_ui()
         self._show_error(
             'Export failed — image remains active.\n\n' + error_msg
@@ -2769,7 +3329,23 @@ class AssistantDialog:
 
         # Export via GIMP
         try:
-            drawable = image.get_active_drawable()
+            drawable, drawable_info = _resolve_active_drawable(image)
+            if drawable is None:
+                self._export_failed(
+                    entry,
+                    'Could not resolve active drawable for export '
+                    f'({drawable_info}). Select a layer and retry.'
+                )
+                return
+            _append_workflow_log(
+                self.state.repo_root,
+                'export-drawable-selected',
+                details={
+                    'output_path': out_path,
+                    'drawable_lookup': drawable_info,
+                    **self._active_image_state(image, drawable_info=drawable_info),
+                },
+            )
             Gimp.file_overwrite(
                 Gimp.RunMode.NONINTERACTIVE,
                 image,
@@ -2882,6 +3458,12 @@ class AssistantDialog:
         dlg.destroy()
 
     def _show_error(self, message):
+        self._set_last_error(message)
+        _append_workflow_log(
+            self.state.repo_root,
+            'ui-error',
+            details={'message': message},
+        )
         dlg = Gtk.MessageDialog(
             transient_for=self._dialog,
             modal=True,
@@ -2908,11 +3490,22 @@ class AssistantDialog:
             _now_iso() + '  |  ' + name + '  |  '
             + action + '  |  ' + detail + '\n'
         )
+        self._record_recent_operation(action, detail)
         try:
             with open(log_path, 'a', encoding='utf-8') as fh:
                 fh.write(line)
         except Exception:
             pass
+        _append_workflow_log(
+            self.state.repo_root,
+            'operation',
+            details={
+                'action': action,
+                'detail': detail,
+                'image_name': name,
+                'image_path': entry.get('path') if entry else None,
+            },
+        )
 
     # -- Keyboard shortcuts --------------------------------------------------
 
@@ -3011,22 +3604,42 @@ class AssistantDialog:
         menu.append(item_backup)
 
         menu.show_all()
-        menu.popup_at_widget(
-            btn, Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST, None
-        )
+        try:
+            menu.popup_at_widget(
+                btn, Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST, None
+            )
+        except Exception as exc:
+            self._log_op('tools-popup-error', str(exc))
+            self._show_info(
+                'Tools Menu Unavailable',
+                'Could not open the popup menu in this display/session backend.\n\n'
+                'Use direct buttons: ↺ Rescan, Show Last Error, and Export/Done '
+                'actions in the main assistant while this session is active.'
+            )
 
     def _on_repair_manifest(self, _item=None):
         """Rescan source folder and normalize all manifest entries."""
         self.state.rescan()
+        summary = self.state.enrich_source_metadata(log_event='repair-manifest-enrichment')
         self.state.save_manifest()
-        self._log_op('repair-manifest')
+        self._log_op(
+            'repair-manifest',
+            'readable={0} dims={1} filesize={2} alpha={3} unreadable={4}'.format(
+                summary.get('readable_pngs', 0),
+                summary.get('updated_dimensions', 0),
+                summary.get('updated_file_sizes', 0),
+                summary.get('updated_alpha_flags', 0),
+                summary.get('unreadable_pngs', 0),
+            )
+        )
         self._refresh_ui()
         self._show_info(
             'Manifest Repaired',
             f'Rescanned source folder and normalised all entries.\n\n'
             f'{self.state.total_count} images total\n'
             f'{self.state.pending_count} pending  \u00b7  '
-            f'{self.state.done_count} done'
+            f'{self.state.done_count} done\n\n'
+            f'Source metadata refreshed for {summary.get("readable_pngs", 0)} PNGs.'
         )
 
     def _on_show_summary(self, _item=None):
