@@ -113,10 +113,11 @@ WORKFLOW_LOG_FILENAME = 'image-workflow-assistant.log'
 STEP_CAPABILITY_TOKENS = {
     'callable': '✔',
     'fallback-only': '⚠',
-    'probe-failed': '✖',
+    'probe-failed': '⛔',
     'unavailable': '✖',
     'no-hook': '•',
 }
+MAX_RECENT_OPERATIONS = 6
 
 
 # ---------------------------------------------------------------------------
@@ -1082,6 +1083,7 @@ def _read_png_metadata(path):
             color_type = fh.read(1)
             if len(bit_depth) != 1 or len(color_type) != 1:
                 return w, h, None
+            # PNG color types: 0=gray, 2=rgb, 3=indexed, 4=gray+alpha, 6=rgba.
             color_type_value = color_type[0]
             if color_type_value not in (0, 2, 3, 4, 6):
                 return w, h, None
@@ -2539,7 +2541,7 @@ class AssistantDialog:
     def _record_recent_operation(self, action, detail=''):
         msg = action if not detail else f'{action}: {detail}'
         self._recent_ops.append(msg)
-        self._recent_ops = self._recent_ops[-6:]
+        self._recent_ops = self._recent_ops[-MAX_RECENT_OPERATIONS:]
 
     def _on_dialog_destroy(self, _widget):
         if self._dialog_destroyed:
@@ -3223,7 +3225,8 @@ class AssistantDialog:
         self.state.save_manifest()
         self._log_op('export-error', error_msg)
         tb = traceback.format_exc()
-        if tb and ('Traceback' in tb or 'File "' in tb):
+        has_active_exception = sys.exc_info()[0] is not None
+        if has_active_exception and tb and tb.strip():
             _append_workflow_log(
                 self.state.repo_root,
                 'export-exception',

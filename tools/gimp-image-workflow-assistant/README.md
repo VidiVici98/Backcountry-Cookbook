@@ -191,7 +191,7 @@ nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 ├────────────────────────────────────────────────────────────────┤
 │ src: 1024×768  ·  target: 2344×1758 (rec +5%)  ·  export: …   │  ← status strip
 │                                               ⚠ UNDERSIZED     │
-│ Last error: none                     [Show Last Error]         │  ← diagnostics
+│ Last error: None                     [Show Last Error]         │  ← diagnostics
 ├──────────────────┬─────────────────────────────────────────────┤
 │ 1. Open Image    │ Step description text                       │
 │ 2. Crop …        │                                             │
@@ -434,7 +434,7 @@ tail -50 reports/assistant-operations.log
 tail -50 reports/image-workflow-assistant.log
 ```
 
-Log format: `ISO-timestamp  |  filename  |  action  |  detail`
+`assistant-operations.log` format: `ISO-timestamp  |  filename  |  action  |  detail`
 
 Diagnostics log format (`image-workflow-assistant.log`): newline-delimited JSON
 objects with `timestamp`, `event`, `details`, and optional `traceback`.
