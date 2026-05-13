@@ -110,6 +110,13 @@ COHESION_BRIGHTNESS_DELTA = 0.15
 COHESION_CONTRAST_DELTA = 0.08
 COHESION_SATURATION_DELTA = 0.11
 WORKFLOW_LOG_FILENAME = 'image-workflow-assistant.log'
+STEP_CAPABILITY_TOKENS = {
+    'callable': '✔',
+    'fallback-only': '⚠',
+    'probe-failed': '✖',
+    'unavailable': '✖',
+    'no-hook': '•',
+}
 
 
 # ---------------------------------------------------------------------------
@@ -1076,6 +1083,8 @@ def _read_png_metadata(path):
             if len(bit_depth) != 1 or len(color_type) != 1:
                 return w, h, None
             color_type_value = color_type[0]
+            if color_type_value not in (0, 2, 3, 4, 6):
+                return w, h, None
             has_alpha = color_type_value in (4, 6)
             return w, h, has_alpha
     except Exception:
@@ -2175,6 +2184,7 @@ class AssistantDialog:
         self._recent_ops = []
         self._capability_map = {}
         self._capability_summary_label = None
+        self._dialog_destroyed = False
         self._build_dialog()
 
     def _build_dialog(self):
@@ -2532,6 +2542,9 @@ class AssistantDialog:
         self._recent_ops = self._recent_ops[-6:]
 
     def _on_dialog_destroy(self, _widget):
+        if self._dialog_destroyed:
+            return
+        self._dialog_destroyed = True
         _append_workflow_log(
             self.state.repo_root,
             'assistant-dialog-destroy',
@@ -2642,13 +2655,7 @@ class AssistantDialog:
             ctx = row.get_style_context()
             step = self.state.workflow_steps[i]
             cap = self._step_capability(step)
-            cap_token = {
-                'callable': '✔',
-                'fallback-only': '⚠',
-                'probe-failed': '✖',
-                'unavailable': '✖',
-                'no-hook': '•',
-            }.get(cap.get('state'), '?')
+            cap_token = STEP_CAPABILITY_TOKENS.get(cap.get('state'), '?')
             label = row.step_label if hasattr(row, 'step_label') else None
             if label is not None:
                 if i < current_idx:
@@ -3040,13 +3047,27 @@ class AssistantDialog:
         try:
             active, _drawable_info = _resolve_active_drawable(image)
             if active is None:
+                _append_workflow_log(
+                    self.state.repo_root,
+                    'snapshot-layer-skip',
+                    details={
+                        'reason': 'no active drawable resolved',
+                        'drawable_lookup': _drawable_info,
+                    },
+                )
                 return None
             snap = Gimp.Layer.new_from_drawable(active, image)
             snap.set_name(self._snapshot_layer_name)
             snap.set_visible(False)
             image.insert_layer(snap, None, 0)
             return snap
-        except Exception:
+        except Exception as exc:
+            _append_workflow_log(
+                self.state.repo_root,
+                'snapshot-layer-failed',
+                details={'error': str(exc)},
+                traceback_text=traceback.format_exc(),
+            )
             return None
 
     def _reset_compare_state(self):

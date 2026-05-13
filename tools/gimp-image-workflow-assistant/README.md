@@ -439,6 +439,11 @@ Log format: `ISO-timestamp  |  filename  |  action  |  detail`
 Diagnostics log format (`image-workflow-assistant.log`): newline-delimited JSON
 objects with `timestamp`, `event`, `details`, and optional `traceback`.
 
+Example:
+```json
+{"timestamp":"2026-05-13T00:00:00Z","event":"launch-exception","details":{"step_key":"sharpen","image_path":"..."},"traceback":"Traceback ..."}
+```
+
 Common actions: `export-start`, `export-done`, `export-error`, `mark-done`,
 `skip`, `mark-revisit`, `rescan`, `repair-manifest`, `backup-manifest`,
 `crash-recovery`.
