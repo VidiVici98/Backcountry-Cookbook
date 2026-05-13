@@ -191,6 +191,7 @@ nested dialogs (Scale, Unsharp Mask, etc.) which have their own focus scope.
 ├────────────────────────────────────────────────────────────────┤
 │ src: 1024×768  ·  target: 2344×1758 (rec +5%)  ·  export: …   │  ← status strip
 │                                               ⚠ UNDERSIZED     │
+│ Last error: None                     [Show Last Error]         │  ← diagnostics
 ├──────────────────┬─────────────────────────────────────────────┤
 │ 1. Open Image    │ Step description text                       │
 │ 2. Crop …        │                                             │
@@ -225,6 +226,14 @@ The status strip is populated once rendered-size data is available
 (after `npm run update:image-targets`).  It is blank if the data has
 not been generated yet.
 
+**Diagnostics strip:** Shows the latest launch/export error in-session.  
+Use **Show Last Error** to view the full stored failure text/trace context.
+
+**Capability summary strip:** Runtime probe state for launch hooks:
+- **green (`callable`)** — hook can execute directly
+- **yellow (`fallback`)** — manual/fallback-only by design
+- **red (`unavailable/probe-failed`)** — unsupported or failed probe; launch shows explicit fallback/error
+
 **Step sidebar:**  
 - **✓ green** = completed steps  
 - **► blue** = current active step  
@@ -241,6 +250,7 @@ PNGs written).
 - **⚑ Mark Revisit** — flag for later, advance to next pending
 - **⬆ Export PNG** — run full export pipeline
 - **✓ Mark Done** — mark complete, advance to next pending (warns if not exported)
+- **Recent operations preview** (right panel) shows latest launch/export/rescan actions
 
 ---
 
@@ -370,7 +380,8 @@ Then close and reopen the assistant.
 | `assets/images/` | **Protected** | Original source images. The assistant refuses to export into this folder. Never touch. |
 | `reports/image-review-manifest.json` | **Read-only while GIMP is open** | The assistant performs atomic writes here. Editing manually while GIMP is running will be overwritten on the next save. |
 | `reports/rendered-image-sizes.json` | **Regenerate only** | Run `npm run capture:rendered-sizes` to update. Never edit by hand. |
-| `reports/assistant-operations.log` | **Read-only** | Append-only audit log. Safe to read at any time. Do not delete during an active session. |
+| `reports/assistant-operations.log` | **Read-only** | Append-only operator action log. Safe to read at any time. Do not delete during an active session. |
+| `reports/image-workflow-assistant.log` | **Read-only** | Structured diagnostics log (launch attempts, drawable lookup, exceptions, manifest enrichment). Primary file for API/hook troubleshooting. |
 
 ---
 
@@ -416,13 +427,22 @@ for i in d['images']:
 "
 ```
 
-### Review operation log
+### Review operation logs
 
 ```bash
 tail -50 reports/assistant-operations.log
+tail -50 reports/image-workflow-assistant.log
 ```
 
-Log format: `ISO-timestamp  |  filename  |  action  |  detail`
+`assistant-operations.log` format: `ISO-timestamp  |  filename  |  action  |  detail`
+
+Diagnostics log format (`image-workflow-assistant.log`): newline-delimited JSON
+objects with `timestamp`, `event`, `details`, and optional `traceback`.
+
+Example:
+```json
+{"timestamp":"2026-05-13T00:00:00Z","event":"launch-exception","details":{"step_key":"sharpen","image_path":"..."},"traceback":"Traceback ..."}
+```
 
 Common actions: `export-start`, `export-done`, `export-error`, `mark-done`,
 `skip`, `mark-revisit`, `rescan`, `repair-manifest`, `backup-manifest`,
@@ -600,6 +620,53 @@ Run the size capture pipeline:
 npm run update:image-targets
 ```
 The data is read fresh each time the Scale dialog opens; no GIMP restart needed.
+
+### Launch button appears dead / no dialog opens
+
+1. Click **Show Last Error** in the diagnostics strip.
+2. Check `reports/image-workflow-assistant.log` for:
+   - `launch-attempt`
+   - `launch-exception`
+   - `manual-fallback`
+3. If the hook is unavailable, follow the fallback dialog/menu path and continue
+   the workflow (the queue state is preserved).
+
+### GIMP 3.x API compatibility notes
+
+- The assistant resolves drawables using GIMP 3 GI methods (`get_selected_drawables`,
+  `get_selected_layers`, `get_active_layer`, `get_layers`) instead of deprecated
+  GIMP 2-style active drawable access.
+- If drawable resolution fails, the assistant now shows a visible fallback dialog
+  instead of failing silently.
+
+### Manifest dimensions remain null / only one image updates
+
+Run **↺ Rescan** or **Tools ▼ → Repair / Rebuild Manifest**.  
+Both paths now enrich all readable PNGs in `assets/images-review-source/` with:
+- `source_width`
+- `source_height`
+- `source_file_size`
+- `source_has_alpha` (PNG color-type based)
+
+Existing status/progress fields (done/revisit/skipped/error) are preserved.
+
+### Flatpak permissions and path access
+
+If logs or manifest writes fail, verify Flatpak can access your repo path:
+
+```bash
+flatpak override --user --filesystem=/home/jon/Backcountry-Cookbook org.gimp.GIMP
+flatpak override --user --env=COOKBOOK_REPO=/home/jon/Backcountry-Cookbook org.gimp.GIMP
+```
+
+Then restart GIMP.
+
+### Wayland popup quirks (Flatpak)
+
+On some Wayland sessions, transient popup/menu export warnings can appear.
+If the Tools popup fails, use the main assistant actions and **Show Last Error**,
+then restart GIMP. The assistant now avoids hard main-loop quit hooks and keeps
+workflow state recoverable via the manifest.
 
 ### Export fails with "GIMP export failed"
 
