@@ -561,13 +561,13 @@ class MainWindow(QMainWindow):
         analysis = analyze_image(source)
         target_raw = entry.get("target") or {}
 
-        class TargetObj:
+        class TargetDimensions:
             required_width = target_raw.get("required_width")
             required_height = target_raw.get("required_height")
 
         bundle = build_recommendations(
             analysis=analysis,
-            target=TargetObj(),
+            target=TargetDimensions(),
             recent_analyses=self.state.recent_done_analyses(),
         )
         self.state.set_analysis(analysis, bundle.lines, bundle.cohesion_warnings)
@@ -681,7 +681,7 @@ class MainWindow(QMainWindow):
         self.paths.presets_path.write_text(json.dumps(self.presets, indent=2) + "\n", encoding="utf-8")
 
     def _save_preset(self) -> None:
-        name, _selected_filter = QFileDialog.getSaveFileName(
+        name, _unused_filter = QFileDialog.getSaveFileName(
             self,
             "Save preset as JSON filename",
             str(self.paths.reports_dir / "preset.json"),
