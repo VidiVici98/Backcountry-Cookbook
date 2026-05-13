@@ -73,10 +73,10 @@ def ensure_magick_available() -> None:
 
 
 def _level_arg(black: float, white: float, midpoint: float) -> str:
-    black = max(0.0, min(255.0, black))
+    black = max(0.0, min(254.0, black))
     white = max(0.0, min(255.0, white))
     if white <= black:
-        white = min(255.0, black + 1.0)
+        white = black + 1.0
     black_pct = (black / 255.0) * 100.0
     white_pct = (white / 255.0) * 100.0
     midpoint = max(0.1, min(9.99, midpoint))

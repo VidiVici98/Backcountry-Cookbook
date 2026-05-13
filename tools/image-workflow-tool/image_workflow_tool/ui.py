@@ -681,13 +681,13 @@ class MainWindow(QMainWindow):
         self.paths.presets_path.write_text(json.dumps(self.presets, indent=2) + "\n", encoding="utf-8")
 
     def _save_preset(self) -> None:
-        name, selected_filter = QFileDialog.getSaveFileName(
+        name, _selected_filter = QFileDialog.getSaveFileName(
             self,
             "Save preset as JSON filename",
             str(self.paths.reports_dir / "preset.json"),
             "JSON Files (*.json)",
         )
-        if not selected_filter or not name:
+        if not name:
             return
         preset_name = Path(name).stem
         self.presets[preset_name] = self._collect_settings().to_dict()
