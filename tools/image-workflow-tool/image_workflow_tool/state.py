@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -343,10 +344,8 @@ class WorkflowState:
     def append_operation(self, action: str, detail: str) -> None:
         self.paths.reports_dir.mkdir(parents=True, exist_ok=True)
         line = f"{now_iso()} | {self.current_filename()} | {action} | {detail}\n"
-        self.paths.ops_log_path.write_text(
-            (self.paths.ops_log_path.read_text(encoding="utf-8") if self.paths.ops_log_path.is_file() else "") + line,
-            encoding="utf-8",
-        )
+        with self.paths.ops_log_path.open("a", encoding="utf-8") as handle:
+            handle.write(line)
 
     def append_json_log(self, event: str, details: dict[str, Any] | None = None, traceback: str | None = None) -> None:
         payload: dict[str, Any] = {
@@ -385,10 +384,11 @@ class WorkflowState:
             suffix=".tmp",
         )
         try:
-            with open(fd, "w", encoding="utf-8") as handle:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
                 json.dump(data, handle, indent=2)
                 handle.write("\n")
                 handle.flush()
+                os.fsync(handle.fileno())
             Path(tmp_path).replace(self.paths.manifest_path)
         except Exception:
             Path(tmp_path).unlink(missing_ok=True)

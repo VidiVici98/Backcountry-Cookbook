@@ -5,7 +5,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .config import TargetRules
+from .config import (
+    IMAGE_MASTER_FOLDER,
+    IMAGE_OPTIMIZED_FOLDER,
+    IMAGE_REVIEW_SOURCE_FOLDER,
+    TargetRules,
+)
 
 
 @dataclass(slots=True)
@@ -54,14 +59,14 @@ class TargetResolver:
                 continue
             norm = self._norm(item)
             fragments.add(norm)
-            for folder in ("images-review-source", "images-optimized", "images"):
+            for folder in (IMAGE_REVIEW_SOURCE_FOLDER, IMAGE_OPTIMIZED_FOLDER, IMAGE_MASTER_FOLDER):
                 marker = f"assets/{folder}/"
                 idx = norm.find(marker)
                 if idx >= 0:
                     tail = norm[idx + len(marker) :]
-                    fragments.add(f"assets/images/{tail}")
-                    fragments.add(f"assets/images-review-source/{tail}")
-                    fragments.add(f"assets/images-optimized/{tail}")
+                    fragments.add(f"assets/{IMAGE_MASTER_FOLDER}/{tail}")
+                    fragments.add(f"assets/{IMAGE_REVIEW_SOURCE_FOLDER}/{tail}")
+                    fragments.add(f"assets/{IMAGE_OPTIMIZED_FOLDER}/{tail}")
         return list(fragments)
 
     def resolve(self, rel_path: str, abs_path: str) -> ResizeTarget:

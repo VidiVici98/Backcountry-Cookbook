@@ -74,7 +74,13 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.state = state
         self.paths = paths
-        self.preview_path = Path(tempfile.mkstemp(prefix="image-workflow-preview-", suffix=".png", dir="/tmp")[1])
+        self.preview_path = Path(
+            tempfile.mkstemp(
+                prefix="image-workflow-preview-",
+                suffix=".png",
+                dir=tempfile.gettempdir(),
+            )[1]
+        )
         self.presets = self._load_presets()
 
         self.setWindowTitle("Backcountry Cookbook - Precision Image Workflow Tool")
@@ -409,7 +415,8 @@ class MainWindow(QMainWindow):
         self._persist_current_settings()
         self.state.rescan()
         self._populate_queue()
-        self._load_entry(min(self.state.index, self.state.total - 1)) if self.state.total else None
+        if self.state.total:
+            self._load_entry(min(self.state.index, self.state.total - 1))
 
     def _jump_to(self) -> None:
         idx = self.jump_spin.value() - 1

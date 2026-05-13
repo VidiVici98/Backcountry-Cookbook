@@ -6,6 +6,8 @@ from pathlib import Path
 
 from PIL import Image
 
+MAGICK_TIMEOUT_SECONDS = 120
+
 
 class ImageMagickError(RuntimeError):
     pass
@@ -59,7 +61,13 @@ class AdjustmentSettings:
 
 
 def ensure_magick_available() -> None:
-    result = subprocess.run(["magick", "-version"], capture_output=True, text=True)
+    result = subprocess.run(
+        ["magick", "-version"],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
     if result.returncode != 0:
         raise ImageMagickError("ImageMagick not available: install `magick` CLI first.")
 
@@ -160,7 +168,18 @@ def run_magick(
         command.extend(["-thumbnail", "1800x1800>"])
     command.append(f"png32:{output_path}")
 
-    result = subprocess.run(command, capture_output=True, text=True)
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=MAGICK_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ImageMagickError(
+            f"ImageMagick timed out after {MAGICK_TIMEOUT_SECONDS}s for {input_path.name}"
+        ) from exc
     if result.returncode != 0:
         stderr = (result.stderr or "").strip()
         raise ImageMagickError(f"ImageMagick failed: {stderr or 'unknown error'}")

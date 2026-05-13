@@ -3,6 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+IMAGE_REVIEW_SOURCE_FOLDER = "images-review-source"
+IMAGE_OPTIMIZED_FOLDER = "images-optimized"
+IMAGE_MASTER_FOLDER = "images"
+
 
 def find_repo_root(start: Path | None = None) -> Path:
     candidate = (start or Path(__file__).resolve()).resolve()
@@ -43,8 +47,8 @@ def default_paths(repo_root: Path) -> ToolPaths:
     reports_dir = repo_root / "reports"
     return ToolPaths(
         repo_root=repo_root,
-        source_dir=repo_root / "assets" / "images-review-source",
-        output_dir=repo_root / "assets" / "images-optimized",
+        source_dir=repo_root / "assets" / IMAGE_REVIEW_SOURCE_FOLDER,
+        output_dir=repo_root / "assets" / IMAGE_OPTIMIZED_FOLDER,
         reports_dir=reports_dir,
         manifest_path=reports_dir / "image-workflow-tool-manifest.json",
         ops_log_path=reports_dir / "image-workflow-tool-operations.log",
