@@ -39,7 +39,88 @@ function normalizeArray(val) {
 function sanitizeText(val) {
   return safeString(val);
 }
+function applyDividerVariation(el, seedText) {
+  if (!el) return;
 
+  const seed = _hwHashString(seedText || el.textContent || 'divider');
+  const rng = _hwSeededRng(seed);
+
+  const masterWidth = 3622;
+  const visibleWidth = 450;
+  const maxOffset = masterWidth - visibleWidth;
+
+  const cropX = -Math.round(rng() * maxOffset);
+
+  el.style.setProperty('--divider-bg-x', `${cropX}px`);
+  el.style.setProperty('--divider-bg-y', 'center');
+}
+function clampNumber(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function getTextMeasureNode(el) {
+  return el.querySelector('.variation-title-text, .heading-divider-text') || el;
+}
+
+function measureRenderedTextWidth(el) {
+  const node = getTextMeasureNode(el);
+  const range = document.createRange();
+  range.selectNodeContents(node);
+  const rect = range.getBoundingClientRect();
+  range.detach?.();
+  return rect.width || 0;
+}
+
+function getDividerAvailableWidth(el) {
+  const parent = el.parentElement;
+  const parentRect = parent?.getBoundingClientRect();
+  const elRect = el.getBoundingClientRect();
+
+  const style = parent ? getComputedStyle(parent) : null;
+  const paddingLeft = style ? parseFloat(style.paddingLeft) || 0 : 0;
+  const paddingRight = style ? parseFloat(style.paddingRight) || 0 : 0;
+
+  const parentInnerWidth = parentRect
+    ? parentRect.width - paddingLeft - paddingRight
+    : elRect.width;
+
+  return Math.max(0, parentInnerWidth);
+}
+
+function applyHeadingDivider(el, index = 0) {
+  if (!el) return;
+
+  const isVariationTitle = el.classList.contains('variation-section-title');
+
+  const masterWidth = 3622;
+  const fallbackWidth = isVariationTitle ? 450 : 180;
+  const minWidth = isVariationTitle ? 450 : 90;
+  const maxWidth = isVariationTitle ? 450 : getDividerAvailableWidth(el);
+  const overhang = isVariationTitle ? 0 : 48;
+
+  const textWidth = measureRenderedTextWidth(el);
+  const dividerWidth = isVariationTitle
+    ? 450
+    : Math.round(clampNumber(textWidth + overhang, minWidth, maxWidth));
+
+  const seedText = [
+    el.textContent?.trim(),
+    el.closest('[data-recipe-slug]')?.dataset.recipeSlug,
+    index
+  ].filter(Boolean).join('|');
+
+  const seed = _hwHashString(seedText || `divider-${index}`);
+  const rng = _hwSeededRng(seed);
+
+  const maxCrop = Math.max(0, masterWidth - dividerWidth);
+  const cropX = -Math.round(rng() * maxCrop);
+
+  el.style.setProperty('--divider-width', `${dividerWidth || fallbackWidth}px`);
+  el.style.setProperty('--heading-text-width', `${Math.round(textWidth)}px`);
+  el.style.setProperty('--heading-veil-width', `${Math.round(dividerWidth)}px`);
+  el.style.setProperty('--divider-bg-x', `${cropX}px`);
+  el.style.setProperty('--divider-bg-y', 'center');
+}
 function appendInlineFormattedText(parent, value) {
   const text = safeString(value);
   const pattern = /(\*\*\*.+?\*\*\*|\*\*.+?\*\*|\*.+?\*)/g;
@@ -266,9 +347,10 @@ function renderRecipe(data, template) {
     varTitle.className = 'variation-section-title';
     const varTitleText = document.createElement('span');
     varTitleText.className = 'variation-title-text';
-    setInlineFormattedText(varTitleText, variation.title || 'Variation');
-    varTitle.appendChild(varTitleText);
-    varTitleWrapper.appendChild(varTitle);
+setInlineFormattedText(varTitleText, variation.title || 'Variation');
+varTitle.appendChild(varTitleText);
+applyHeadingDivider(varTitle, 0);
+varTitleWrapper.appendChild(varTitle);
     variationSection.appendChild(varTitleWrapper);
     // Inner safe writing area: all body content goes inside this wrapper
     const bodyWrapper = document.createElement('div');
@@ -492,7 +574,10 @@ function renderSection(block) {
   if (block.heading) {
     const heading = document.createElement('h2');
     heading.className = 'section-heading';
-    setInlineFormattedText(heading, block.heading);
+    const headingText = document.createElement('span');
+headingText.className = 'heading-divider-text';
+setInlineFormattedText(headingText, block.heading);
+heading.appendChild(headingText);
     container.appendChild(heading);
   }
   if (block.content) {
@@ -922,15 +1007,29 @@ function renderContent(data) {
     if (data.title) {
       const h1 = document.createElement('h1');
       h1.className = 'page-title';
-      h1.textContent = safeString(data.title);
+      const h1Text = document.createElement('span');
+h1Text.className = 'heading-divider-text';
+h1Text.textContent = safeString(data.title);
+h1.appendChild(h1Text);
       currentPageWrapper.appendChild(h1);
+applyHeadingDivider(h1, 0);
     }
+    function applyHeadingDividersWithin(root, baseIndex = 0) {
+  if (!root) return;
+
+  root
+    .querySelectorAll('.section-heading, .page-title, .variation-section-title')
+    .forEach((el, index) => {
+      applyHeadingDivider(el, baseIndex + index);
+    });
+}
     // Add all blocks with pagination
     data.blocks.forEach((block) => {
       const blockEl = renderBlock(block);
       if (!blockEl) return;
       // Add to current page
       currentPageWrapper.appendChild(blockEl);
+      applyHeadingDividersWithin(blockEl);
       // Check wrapper height against the footer-safe limit
       const wrapperHeight = currentPageWrapper.scrollHeight;
       if (wrapperHeight > WRAPPER_MAX_HEIGHT) {
@@ -944,6 +1043,7 @@ function renderContent(data) {
           );
           startNewPage();
           currentPageWrapper.appendChild(blockEl);
+          applyHeadingDividersWithin(blockEl);
           // Warn if the block alone already exceeds the safe limit
           if (currentPageWrapper.scrollHeight > WRAPPER_MAX_HEIGHT) {
             console.warn(
@@ -956,6 +1056,7 @@ function renderContent(data) {
         } else {
           // Block is too big for a page on its own — keep it and warn
           currentPageWrapper.appendChild(blockEl);
+          applyHeadingDividersWithin(blockEl);
           console.warn(
             `[pagination] Oversized atomic block: "${block.type}" in "${safeString(data.title)}" ` +
             `is the only block on page ${pageCount} but measures ` +
@@ -969,7 +1070,10 @@ function renderContent(data) {
     // Fallback for old string-based content
     if (data?.title) {
       const h1 = document.createElement('h1');
-      h1.textContent = safeString(data.title);
+      const h1Text = document.createElement('span');
+h1Text.className = 'heading-divider-text';
+h1Text.textContent = safeString(data.title);
+h1.appendChild(h1Text);
       currentPageWrapper.appendChild(h1);
     }
     if (typeof data?.content === 'string') {
