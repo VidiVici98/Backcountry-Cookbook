@@ -83,6 +83,11 @@ def _level_arg(black: float, white: float, midpoint: float) -> str:
     return f"{black_pct:.4f}%,{white_pct:.4f}%,{midpoint:.4f}"
 
 
+def _hue_rotation_to_modulate_hue(hue_degrees: float) -> float:
+    """Convert a -180..180 hue rotation (degrees) into ImageMagick modulate hue percent."""
+    return 100.0 + (hue_degrees / 360.0) * 100.0
+
+
 def build_magick_args(settings: AdjustmentSettings) -> list[str]:
     args: list[str] = []
 
@@ -120,7 +125,7 @@ def build_magick_args(settings: AdjustmentSettings) -> list[str]:
 
     if abs(settings.saturation) > 0.001 or abs(settings.hue) > 0.001:
         sat = max(0.0, 100.0 + settings.saturation)
-        hue = max(0.0, 100.0 + (settings.hue / 360.0) * 100.0)
+        hue = max(0.0, _hue_rotation_to_modulate_hue(settings.hue))
         args.extend(["-modulate", f"100,{sat:.3f},{hue:.3f}"])
 
     if settings.colorize_enabled and settings.colorize_strength > 0.0:

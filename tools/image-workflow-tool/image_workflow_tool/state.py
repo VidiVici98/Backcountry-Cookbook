@@ -378,13 +378,17 @@ class WorkflowState:
             "images": self._queue,
         }
 
-        fd, tmp_path = tempfile.mkstemp(
+        temp_file = tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
             dir=str(self.paths.reports_dir),
             prefix="image-workflow-tool-manifest-",
             suffix=".tmp",
+            delete=False,
         )
+        tmp_path = temp_file.name
         try:
-            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            with temp_file as handle:
                 json.dump(data, handle, indent=2)
                 handle.write("\n")
                 handle.flush()

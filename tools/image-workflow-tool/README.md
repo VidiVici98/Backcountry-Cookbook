@@ -85,7 +85,7 @@ Recommendation output stays compact and actionable.
 Install tool dependencies in a Python virtual environment:
 
 ```bash
-cd /home/runner/work/Backcountry-Cookbook/Backcountry-Cookbook/tools/image-workflow-tool
+cd <repo-root>/tools/image-workflow-tool
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
