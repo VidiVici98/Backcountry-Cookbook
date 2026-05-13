@@ -62,7 +62,7 @@ class AdjustmentSettings:
 
 def ensure_magick_available() -> None:
     result = subprocess.run(
-        ["magick", "-version"],
+        ["convert", "-version"],
         capture_output=True,
         text=True,
         check=False,
@@ -89,8 +89,21 @@ def _hue_rotation_to_modulate_hue(hue_degrees: float) -> float:
 
 
 def build_magick_args(settings: AdjustmentSettings) -> list[str]:
+    """Build ordered ImageMagick argument list.
+
+    Operation order matters for output quality:
+      1. Geometric prep  — trim & crop on original geometry before any color work
+      2. Auto-correct    — normalize / contrast-stretch expands tonal range first
+      3. Levels & gamma  — set black/white points and midtone curve before fine-tuning
+      4. Brightness/contrast — fine-tune overall tone after range is established
+      5. Color           — saturation/hue/colorize after luminance is finalised
+      6. Resize          — downsample after all corrections (Lanczos on corrected pixels)
+      7. Sharpen         — unsharp mask targets the final output resolution, not source
+      8. Padding/metadata — border and PPI tag on the finished output
+    """
     args: list[str] = []
 
+    # 1. Geometric prep — operate on original geometry first
     if settings.trim:
         args.extend(["-trim", "+repage"])
 
@@ -101,15 +114,14 @@ def build_magick_args(settings: AdjustmentSettings) -> list[str]:
             "+repage",
         ])
 
+    # 2. Auto-correct — expand tonal range before manual level adjustments
     if settings.normalize:
         args.append("-normalize")
 
     if settings.contrast_stretch:
         args.extend(["-contrast-stretch", "0.5%x0.5%"])
 
-    if abs(settings.brightness) > 0.001 or abs(settings.contrast) > 0.001:
-        args.extend(["-brightness-contrast", f"{settings.brightness:.3f}x{settings.contrast:.3f}"])
-
+    # 3. Levels & gamma — establish tonal range BEFORE brightness/contrast
     if (
         abs(settings.levels_black) > 0.001
         or abs(settings.levels_white - 255.0) > 0.001
@@ -123,6 +135,11 @@ def build_magick_args(settings: AdjustmentSettings) -> list[str]:
     if abs(settings.gamma - 1.0) > 0.0001:
         args.extend(["-gamma", f"{settings.gamma:.5f}"])
 
+    # 4. Brightness/contrast — fine-tune after tonal range is set
+    if abs(settings.brightness) > 0.001 or abs(settings.contrast) > 0.001:
+        args.extend(["-brightness-contrast", f"{settings.brightness:.3f}x{settings.contrast:.3f}"])
+
+    # 5. Color — saturation/hue/colorize after luminance is finalised
     if abs(settings.saturation) > 0.001 or abs(settings.hue) > 0.001:
         sat = max(0.0, 100.0 + settings.saturation)
         hue = max(0.0, _hue_rotation_to_modulate_hue(settings.hue))
@@ -131,6 +148,7 @@ def build_magick_args(settings: AdjustmentSettings) -> list[str]:
     if settings.colorize_enabled and settings.colorize_strength > 0.0:
         args.extend(["-fill", settings.colorize_color, "-colorize", f"{settings.colorize_strength:.3f}%"])
 
+    # 6. Resize — downsample after all corrections for maximum quality
     if settings.resize_mode == "percent" and abs(settings.resize_percent - 100.0) > 0.001:
         args.extend(["-filter", "Lanczos", "-resize", f"{settings.resize_percent:.3f}%"])
     elif settings.resize_mode == "pixels" and settings.resize_width > 0 and settings.resize_height > 0:
@@ -139,6 +157,7 @@ def build_magick_args(settings: AdjustmentSettings) -> list[str]:
             resize_value += "!"
         args.extend(["-filter", "Lanczos", "-resize", resize_value])
 
+    # 7. Sharpen — after resize so unsharp mask targets final output resolution
     if settings.sharpen_amount > 0.0:
         args.extend(
             [
@@ -152,6 +171,7 @@ def build_magick_args(settings: AdjustmentSettings) -> list[str]:
             ]
         )
 
+    # 8. Padding & metadata — final output decoration
     if settings.padding > 0:
         args.extend(["-bordercolor", "none", "-border", str(settings.padding)])
 
@@ -166,11 +186,22 @@ def run_magick(
     output_path: Path,
     settings: AdjustmentSettings,
     preview: bool = False,
+    preview_size: int = 1800,
 ) -> None:
     transform_args = build_magick_args(settings)
-    command = ["magick", str(input_path), *transform_args]
+    # Constrain ImageMagick RAM use — critical on memory-limited machines.
+    # These limits cause IM to fail with an error rather than triggering OOM.
+    mem_limit = "300MB" if preview else "500MB"
+    map_limit = "600MB" if preview else "1000MB"
+    command = [
+        "convert",
+        "-limit", "memory", mem_limit,
+        "-limit", "map", map_limit,
+        str(input_path),
+        *transform_args,
+    ]
     if preview:
-        command.extend(["-thumbnail", "1800x1800>"])
+        command.extend(["-thumbnail", f"{preview_size}x{preview_size}>"])
     command.append(f"png32:{output_path}")
 
     try:

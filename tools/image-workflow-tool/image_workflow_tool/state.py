@@ -82,6 +82,7 @@ class WorkflowState:
             "analysis": None,
             "recommendations": [],
             "cohesion_warnings": [],
+            "suggested_settings": {},
             "applied_adjustments": AdjustmentSettings().to_dict(),
             "target": asdict(target),
         }
@@ -184,6 +185,7 @@ class WorkflowState:
                     "analysis",
                     "recommendations",
                     "cohesion_warnings",
+                    "suggested_settings",
                     "applied_adjustments",
                 ):
                     entry[key] = old.get(key)
@@ -217,7 +219,13 @@ class WorkflowState:
         self.last_settings = data
         entry["last_updated"] = now_iso()
 
-    def set_analysis(self, analysis: ImageAnalysis, recommendations: list[str], cohesion_warnings: list[str]) -> None:
+    def set_analysis(
+        self,
+        analysis: ImageAnalysis,
+        recommendations: list[str],
+        cohesion_warnings: list[str],
+        suggested_settings: dict | None = None,
+    ) -> None:
         entry = self.current
         if not entry:
             return
@@ -231,10 +239,14 @@ class WorkflowState:
             "saturation": analysis.saturation,
             "alpha_coverage": analysis.alpha_coverage,
             "edge_detail": analysis.edge_detail,
+            "luma_p05": analysis.luma_p05,
+            "luma_p95": analysis.luma_p95,
+            "luma_p50": analysis.luma_p50,
             "analyzed_at": now_iso(),
         }
         entry["recommendations"] = list(recommendations)
         entry["cohesion_warnings"] = list(cohesion_warnings)
+        entry["suggested_settings"] = dict(suggested_settings or {})
         entry["last_updated"] = now_iso()
 
     def recent_done_analyses(self, sample_size: int = 12) -> list[ImageAnalysis]:
@@ -255,6 +267,9 @@ class WorkflowState:
                         saturation=float(analysis.get("saturation")),
                         alpha_coverage=float(analysis.get("alpha_coverage")),
                         edge_detail=float(analysis.get("edge_detail")),
+                        luma_p05=float(analysis.get("luma_p05", 0.0)),
+                        luma_p95=float(analysis.get("luma_p95", 1.0)),
+                        luma_p50=float(analysis.get("luma_p50", 0.5)),
                     )
                 )
             except Exception:
@@ -430,6 +445,7 @@ class WorkflowState:
                     "analysis",
                     "recommendations",
                     "cohesion_warnings",
+                    "suggested_settings",
                     "applied_adjustments",
                     "target",
                 ):
