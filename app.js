@@ -29,6 +29,42 @@ function safeString(v) {
   if (typeof v === 'object') return '';
   return String(v);
 }
+function applyTopoEdgeVariation(pageEl, index = 0) {
+  if (!pageEl) return;
+
+  const seedText = [
+    pageEl.id,
+    pageEl.dataset.pageId,
+    pageEl.querySelector('.page-title, .hero .title, .field-guide-title')?.textContent?.trim(),
+    index
+  ].filter(Boolean).join('|');
+
+  const rng = _hwSeededRng(_hwHashString(seedText || `topo-page-${index}`));
+
+  const bgX = Math.round(rng() * 100);
+  const bgY = Math.round(rng() * 100);
+  const size = Math.round(1650 + rng() * 450);
+  const opacity = (0.4 + rng() * 0.025).toFixed(3);
+
+  pageEl.classList.add('has-topo-edge');
+  pageEl.style.setProperty('--topo-bg-x', `${bgX}%`);
+  pageEl.style.setProperty('--topo-bg-y', `${bgY}%`);
+  pageEl.style.setProperty('--topo-bg-size', `${size}px auto`);
+  pageEl.style.setProperty('--topo-opacity', opacity);
+}
+function applyTopoEdges(root = document) {
+  root.querySelectorAll('.page').forEach((pageEl, index) => {
+    if (
+      pageEl.classList.contains('cover-template') ||
+      pageEl.classList.contains('chapter-divider-page') ||
+      pageEl.classList.contains('toc-page')
+    ) {
+      return;
+    }
+
+    applyTopoEdgeVariation(pageEl, index);
+  });
+}
 function normalizeArray(val) {
   if (!val) return [];
   if (typeof val === 'string') return [val];
@@ -1160,7 +1196,7 @@ async function loadBlockPositionVariationConfig() {
 }
 
 function applyCardPositionVariation() {
-  const pageInsetPx = _positionParseNumber(BLOCK_POSITION_VARIATION_CONFIG.pageInsetPx) ?? BLOCK_POSITION_VARIATION_DEFAULTS.pageInsetPx;
+const pageInsetPx = _positionParseNumber(BLOCK_POSITION_VARIATION_CONFIG.pageInsetPx) ?? BLOCK_POSITION_VARIATION_DEFAULTS.pageInsetPx;
   const entries = [
     {
       selector: '.block-callout',
@@ -1974,6 +2010,7 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
   });
   // Step 7: Apply deterministic paper-slip variation to callouts and variation cards
   applyCardPositionVariation();
+  applyTopoEdges(document);
   // Step 8: Apply deterministic handwritten visual variation to all quote elements
   applyHandwrittenVariation();
   setRenderStatus('ready');

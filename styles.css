@@ -113,20 +113,79 @@ header h1 {
   page-break-after: always;
   page-break-inside: avoid;
 }
+.page.has-topo-edge {
+  position: relative;
+  overflow: hidden;
+}
+.page.has-topo-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url(assets/textures/topo-mcafee-source.png);
+  background-repeat: no-repeat;
+  background-size: var(--topo-bg-size, 1800px auto);
+  background-position:
+    var(--topo-bg-x, 50%)
+    var(--topo-bg-y, 50%);
+  opacity: var(--topo-opacity, 0.3);
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    radial-gradient(ellipse 85% 18% at 50% 106%,
+      black 0%,
+      rgba(0,0,0,.85) 28%,
+      rgba(0,0,0,.45) 52%,
+      rgba(0,0,0,.12) 76%,
+      transparent 100%),
+    linear-gradient(to right,
+      rgba(0,0,0,.28) 0%,
+      transparent 7%,
+      transparent 93%,
+      rgba(0,0,0,.28) 100%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,.12) 0%,
+      transparent 9%,
+      transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 120% 14% at 90% 103%,
+      white 0%,
+      rgba(0,0,0,.85) 28%,
+      rgba(0,0,0,.45) 52%,
+      rgba(0,0,0,.25) 76%,
+      transparent 100%),
+    linear-gradient(to right,
+      rgba(0,0,0,.65) 0%,
+      transparent 10%,
+      transparent 90%,
+      rgba(0,0,0,.65) 100%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,.6) 0%,
+      transparent 7%,
+      transparent 100%);
+  -webkit-mask-composite: source-over, source-over;
+  mask-composite: add;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.page.has-topo-edge > * {
+  position: absolute;
+  z-index: 1;
+}
 .page-group {
   display: contents;
 }
 .page-number {
   position: absolute;
-  bottom: 30px;
-  right: 40px;
-  z-index: 100;
+  bottom: 30px !important;
+  right: 40px !important;
+  z-index: 100 !important;
   padding: 6px 12px;
   font-size: 1.1em;
   font-family: Georgia, serif;
   font-weight: bold;
   font-style: italic;
-  color: hsla(35, 40%, 10%, 0.7);
+  color: hsla(35, 40%, 10%, 0.75);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -134,13 +193,15 @@ header h1 {
 .page-footer-section {
   padding-right: 12px;
   font-size: .75em;
-  color: hsla(35, 40%, 10%, 0.5);
-  text-shadow: 0px 1px 1px hsl(35, 40%, 30%, .5);
+  color: hsla(35, 40%, 10%, 0.6);
+  text-shadow: 0px 1px 1px hsl(35, 40%, 30%, .35);
   font-family: Fredericka;
+  z-index: 200;
     }
 .page-footer-number {
-  border-left: 2px dashed hsla(35, 40%, 10%, 0.35);
+  border-left: 2px dashed hsla(35, 40%, 10%, 0.4);
   padding-left: 12px;
+  z-index: 200;
 }
 .page.recipe {
   position: relative;
@@ -1527,6 +1588,31 @@ header h1 {
     hsla(40, 46%, 75%, 0.3)  62%,
     transparent 84%);
   filter: blur(var(--vt-veil-blur, 7px)); 
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.page-number::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(270%) translateX(-5%) translateY(-5%);
+  left:   var(--vt-veil-left,   -0.5rem);
+  right:  var(--vt-veil-right,  -0.5rem);
+  top:    var(--vt-veil-top,    -0.65em);
+  bottom: var(--vt-veil-bottom, -0.45em);
+  background: radial-gradient(
+    ellipse 110% 180% at 70% 200%,
+    hsla(34, 25%, 50%, 0.6) 0%,
+    hsla(30, 30%, 40%, 0.4)  62%,
+    transparent 85%),
+    radial-gradient(
+    ellipse 60% 40% at 60% 60%,
+    hsla(34, 20%, 50%, 0.25) 0%,
+    hsla(30, 10%, 40%, 0.05)  75%,
+    transparent 85%);
+  filter: blur(.25px); 
+  backdrop-filter: blur(.25px);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
