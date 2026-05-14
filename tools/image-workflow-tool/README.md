@@ -18,7 +18,7 @@ This tool is **new** and does **not** replace the existing GIMP assistant. The G
 
 - Review source queue: `assets/images-review-source/`
 - Optimized output: `assets/images-optimized/`
-- Tool reports/manifests/logs: `reports/`
+- Tool docs/manifests/logs: `docs/`
 
 The tool preserves original filenames and relative subpaths.
 
@@ -61,7 +61,7 @@ Recommendation output stays compact and actionable.
 
 ### Render target aware sizing
 
-- Reads `reports/rendered-image-sizes.json` when available
+- Reads `docs/rendered-image-sizes.json` when available
 - Matches current source image against rendered target metadata
 - Displays required/recommended sizes
 - Warns when source is undersized for target
@@ -120,7 +120,7 @@ python3 tools/image-workflow-tool/run.py
 
 ### Manifest
 
-`reports/image-workflow-tool-manifest.json`
+`docs/image-workflow-tool-manifest.json`
 
 Stores:
 
@@ -135,7 +135,7 @@ Manifest writes are atomic (temp file + replace) to avoid partial-write corrupti
 
 ### Operation log
 
-`reports/image-workflow-tool-operations.log`
+`docs/image-workflow-tool-operations.log`
 
 Line-oriented workflow log:
 
@@ -143,7 +143,7 @@ Line-oriented workflow log:
 
 ### Structured diagnostics log
 
-`reports/image-workflow-tool.log`
+`docs/image-workflow-tool.log`
 
 JSON-lines records with:
 
@@ -161,7 +161,7 @@ On startup, entries left in `exporting` status are checked:
 
 ## Presets + value reuse
 
-- Presets are stored in `reports/image-workflow-tool-presets.json`
+- Presets are stored in `docs/image-workflow-tool-presets.json`
 - "Reuse Last Exported" applies previously persisted settings for cohesion across related recipe images
 
 ## Notes

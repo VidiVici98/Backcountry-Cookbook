@@ -62,7 +62,7 @@ Files with explicit top-level `"id"`:
 | `data/content/water/water-illness.json` | `waterborne-illness-risks` |
 | `data/content/water/water-treatment.json` | `water-treatment-methods` |
 
-> **Known issue:** `make-ahead-philosophy.json` has `"id": "solar-cooking"`, which conflicts with `solar.json`. This appears to be a copy-paste error. The duplicate is logged as a warning and does not affect page-level DOM ids. See [reports/id-audit.md](../reports/id-audit.md).
+> **Known issue:** `make-ahead-philosophy.json` has `"id": "solar-cooking"`, which conflicts with `solar.json`. This appears to be a copy-paste error. The duplicate is logged as a warning and does not affect page-level DOM ids. See [docs/id-audit.md](../docs/id-audit.md).
 
 ---
 
@@ -80,7 +80,7 @@ This happens for manifest entries that reference the same file twice. The second
 
 ## Full page ID table
 
-See [reports/id-audit.md](../reports/id-audit.md) for the complete list of all generated page ids.
+See [images/id-audit.md](../images/id-audit.md) for the complete list of all generated page ids.
 
 ---
 

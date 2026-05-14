@@ -59,6 +59,7 @@
         "applyMetadata": true,
         "verifyAfterWrite": true,
         "preserveOriginalExport": true,
-        "applyBookmarks": true
+        "applyBookmarks": true,
+        "includeRecipeBookmarks": false
     }
 }

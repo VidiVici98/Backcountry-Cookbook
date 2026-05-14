@@ -6,8 +6,8 @@
  * with the manifest (data/index.json) to produce a structured page map.
  *
  * Outputs:
- *   reports/pdf-page-map.json   Machine-readable page map (used by apply-pdf-bookmarks.js)
- *   reports/pdf-page-map.md     Human-readable table for review
+ *   docs/pdf-page-map.json   Machine-readable page map (used by apply-pdf-bookmarks.js)
+ *   docs/pdf-page-map.md     Human-readable table for review
  *
  * Usage:
  *   node scripts/generate-page-map.js [--url=http://localhost:5500]
@@ -28,10 +28,11 @@ const path = require("path");
 // ---------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------
-const EXPORT_CONFIG_FILE   = path.join(__dirname, "export-pdf.config.json");
+const EXPORT_CONFIG_FILE   = path.join(__dirname, "..", "config", "export-pdf.config.json");
+const METADATA_CONFIG_FILE = path.join(process.cwd(), "config", "pdf-metadata.json");
 const MANIFEST_FILE        = path.join(process.cwd(), "data", "index.json");
-const PAGE_MAP_JSON        = path.join(process.cwd(), "reports", "pdf-page-map.json");
-const PAGE_MAP_MD          = path.join(process.cwd(), "reports", "pdf-page-map.md");
+const PAGE_MAP_JSON        = path.join(process.cwd(), "docs", "pdf-page-map.json");
+const PAGE_MAP_MD          = path.join(process.cwd(), "docs", "pdf-page-map.md");
 
 function loadJSON(filePath, label) {
   if (!fs.existsSync(filePath)) throw new Error(`${label} not found: ${filePath}`);
@@ -80,7 +81,7 @@ function buildEntryPageId(entry) {
 // Determine whether an entry should appear in PDF sidebar bookmarks
 // and at what depth (1 = top level, 2 = under a chapter)
 // ---------------------------------------------------------------------------
-function bookmarkInfo(entry) {
+function bookmarkInfo(entry, includeRecipes) {
   switch (entry.type) {
     case "chapter-cover":   return { inBookmarks: true,  depth: 1 };
     case "toc":             return { inBookmarks: true,  depth: 1 };
@@ -88,7 +89,7 @@ function bookmarkInfo(entry) {
     case "cover":           return { inBookmarks: false, depth: 2 }; // chapter image cover — skipped; chapter-divider is the nav target
     case "content":         return { inBookmarks: true,  depth: 2 };
     case "index":           return { inBookmarks: true,  depth: 1 }; // index pages — top-level bookmarks
-    case "recipe":          return { inBookmarks: true,  depth: 2 };
+    case "recipe":          return { inBookmarks: includeRecipes === true, depth: 2 }; // off by default; enable via build.includeRecipeBookmarks
     case "reference":       return { inBookmarks: true,  depth: 1 };
     case "continuation":    return { inBookmarks: false, depth: 2 }; // field-guide continuations excluded
     default:                return { inBookmarks: false, depth: 1 };
@@ -141,6 +142,12 @@ async function waitForStablePageCount(page) {
   }
 
   console.log(`Generating page map from: ${bookUrl}`);
+
+  // --- Load bookmark policy ---
+  let metaConfig = {};
+  try { metaConfig = JSON.parse(fs.readFileSync(METADATA_CONFIG_FILE, "utf8")); } catch { /* ok */ }
+  const includeRecipes = (metaConfig.build || {}).includeRecipeBookmarks === true;
+  console.log(`Recipe bookmarks: ${includeRecipes ? "enabled" : "disabled"} (build.includeRecipeBookmarks = ${includeRecipes})`);
 
   // --- Load manifest ---
   const manifest = loadJSON(MANIFEST_FILE, "manifest (data/index.json)");
@@ -229,7 +236,7 @@ async function waitForStablePageCount(page) {
       currentChapter = null; // front matter, no chapter yet
     }
 
-    const bm = manifestEntry ? bookmarkInfo(manifestEntry) : { inBookmarks: false, depth: 1 };
+    const bm = manifestEntry ? bookmarkInfo(manifestEntry, includeRecipes) : { inBookmarks: false, depth: 1 };
 
     // Only the first page of each manifest entry should appear in bookmarks
     const inBookmarks = bm.inBookmarks && isFirstPage;
@@ -248,8 +255,8 @@ async function waitForStablePageCount(page) {
     };
   });
 
-  // --- Write reports/ ---
-  fs.mkdirSync(path.join(process.cwd(), "reports"), { recursive: true });
+  // --- Write docs/ ---
+  fs.mkdirSync(path.join(process.cwd(), "docs"), { recursive: true });
 
   const now = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
 

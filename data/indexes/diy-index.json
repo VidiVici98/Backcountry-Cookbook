@@ -3,7 +3,7 @@
   "title": "DIY & Field Projects",
   "generated": true,
   "generatedAt": "2026-05-02",
-  "pageMapSource": "reports/pdf-page-map.json",
+  "pageMapSource": "docs/pdf-page-map.json",
   "blocks": [
     {
       "type": "intro",
@@ -37,7 +37,7 @@
     {
       "type": "callout",
       "variant": "note",
-      "text": "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See reports/index-candidates.md for details and how to tag them for future index versions."
+      "text": "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See images/index-candidates.md for details and how to tag them for future index versions."
     }
   ]
 }

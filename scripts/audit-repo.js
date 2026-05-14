@@ -824,7 +824,7 @@ function auditRendererMismatch() {
 }
 
 // ── REPORT GENERATION ─────────────────────────────────────────────────────────
-function generateReports() {
+function generateDocs() {
   const now  = new Date().toISOString();
   const cats  = ['css','js','html','json','asset','renderer'];
   const confs = ['High confidence','Medium confidence','Low confidence'];
@@ -941,14 +941,14 @@ function generateReports() {
   console.log('  [4/6] JSON \u2026');         auditJSON();
   console.log('  [5/6] Assets \u2026');       auditAssets();
   console.log('  [6/6] Renderer/mismatch \u2026'); auditRendererMismatch();
-  console.log('\n  Generating reports \u2026');
-  generateReports();
+  console.log('\n  Generating docs \u2026');
+  generatedocs
   const autoFix = findings.filter(f => f.autoFixed).length;
   console.log('\n\u2705  Audit complete.');
   console.log(`    Findings   : ${findings.length}`);
   console.log(`    Auto-fixed : ${autoFix}`);
   console.log(`    Changed    : ${filesChanged.length > 0 ? filesChanged.join(', ') : 'none'}`);
-  console.log('\n    Reports:');
+  console.log('\n    Docs');
   console.log('      docs/audit-report.md');
   console.log('      docs/audit-report.json\n');
 })().catch(err => { console.error('Fatal:', err); process.exit(1); });

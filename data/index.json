@@ -528,5 +528,10 @@
     "type": "content",
     "file": "data/content/appendix/measurement-conversions.json",
     "title": "Measurement Conversion Tables"
+  },
+    {
+    "type": "chapter-cover",
+    "file": "data/covers/cookbook-back.json",
+    "title": ""
   }
 ]

@@ -3,7 +3,7 @@
  *
  * Renders the cookbook in Chromium (Playwright), measures the actual rendered
  * dimensions of every <img> element and CSS background-image in every .page,
- * then writes the results to reports/rendered-image-sizes.json.
+ * then writes the results to docs/rendered-image-sizes.json.
  *
  * Target-size maths (print-first, 300 PPI):
  *   96 CSS px = 1 inch
@@ -18,7 +18,7 @@
  *   npx http-server -p 5500
  *
  * Outputs:
- *   reports/rendered-image-sizes.json
+ *   docs/rendered-image-sizes.json
  */
 
 "use strict";
@@ -31,7 +31,7 @@ const path = require("path");
 // Config
 // ---------------------------------------------------------------------------
 const EXPORT_CONFIG_FILE   = path.join(__dirname, "..", "config", "export-pdf.config.json");
-const OUTPUT_FILE          = path.join(process.cwd(), "reports", "rendered-image-sizes.json");
+const OUTPUT_FILE          = path.join(process.cwd(), "docs", "rendered-image-sizes.json");
 
 const PRINT_DPI            = 300;
 const SCREEN_DPI           = 96;
@@ -328,9 +328,9 @@ function calcTargets(cssW, cssH) {
     images,
   };
 
-  // Ensure reports/ dir exists
-  const reportsDir = path.dirname(OUTPUT_FILE);
-  if (!fs.existsSync(reportsDir)) fs.mkdirSync(reportsDir, { recursive: true });
+  // Ensure docs/ dir exists
+  const docsDir = path.dirname(OUTPUT_FILE);
+  if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2) + "\n", "utf8");
   console.log(`\nWrote ${images.length} image records to: ${OUTPUT_FILE}`);

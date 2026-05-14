@@ -3,7 +3,7 @@
   "title": "Recipe Index",
   "generated": true,
   "generatedAt": "2026-05-02",
-  "pageMapSource": "reports/pdf-page-map.json",
+  "pageMapSource": "docs/pdf-page-map.json",
   "blocks": [
     {
       "type": "table",

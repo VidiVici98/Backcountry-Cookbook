@@ -60,7 +60,7 @@ However, several issues **must be resolved before final publication**:
 ### H-1 — Recipe Index severely incomplete and hardcoded
 - **Severity:** HIGH  
 - **File:** `data/indexes/recipe-index.json`  
-- **What:** The Recipe Index table lists only 20 of 47 recipes in the book. 27 recipes are entirely absent, including: Dutch Baby Pancakes, Dutch Oven Lasagna, Foil Philly Cheese, Garlic Parmesan Ramen, Hearty Potato Chowder, Instant Custard, Jerky Noodles, Loaded Trail Grits, Maple Beef Jerky, Meatloaf, Mochi, One-Pot Thanksgiving, Pina Colada Energy Balls, Pizza Wraps, Protein Bars, Ramen Carbonara, Ramen Pad Thai, Red Lentil Sloppy Joes, Simple Apple Crisp, Simple Shepherd's Pie, Steamed Bread Pudding, Stuffed French Toast, Trail Flatbread, Trail Fudge, Trail Oatmeal, Trail Pancakes, and Unstuffed Peppers. Additionally, all page numbers are hardcoded (from `reports/pdf-page-map.json`) and will become stale if any content is added, removed, or reordered.  
+- **What:** The Recipe Index table lists only 20 of 47 recipes in the book. 27 recipes are entirely absent, including: Dutch Baby Pancakes, Dutch Oven Lasagna, Foil Philly Cheese, Garlic Parmesan Ramen, Hearty Potato Chowder, Instant Custard, Jerky Noodles, Loaded Trail Grits, Maple Beef Jerky, Meatloaf, Mochi, One-Pot Thanksgiving, Pina Colada Energy Balls, Pizza Wraps, Protein Bars, Ramen Carbonara, Ramen Pad Thai, Red Lentil Sloppy Joes, Simple Apple Crisp, Simple Shepherd's Pie, Steamed Bread Pudding, Stuffed French Toast, Trail Flatbread, Trail Fudge, Trail Oatmeal, Trail Pancakes, and Unstuffed Peppers. Additionally, all page numbers are hardcoded (from `docs/pdf-page-map.json`) and will become stale if any content is added, removed, or reordered.  
 - **Why it matters:** The Recipe Index is a reader-facing navigation tool. A 57% incomplete index undermines the book's utility as a reference. Stale page numbers direct readers to the wrong pages.  
 - **Suggested action:** Regenerate the Recipe Index from the actual manifest, either by updating the JSON manually or by automating it from a fresh PDF export. At minimum, add all 27 missing recipes before publication.
 
@@ -167,7 +167,7 @@ However, several issues **must be resolved before final publication**:
 ### M-6 — DIY Index references an internal report file in a callout
 - **Severity:** MEDIUM  
 - **File:** `data/indexes/diy-index.json`  
-- **What:** A `callout` block with `variant: note` reads: *"Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See reports/index-candidates.md for details and how to tag them for future index versions."* The reference to `reports/index-candidates.md` is an internal development artifact, not reader-facing content.  
+- **What:** A `callout` block with `variant: note` reads: *"Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See docs/index-candidates.md for details and how to tag them for future index versions."* The reference to `docs/index-candidates.md` is an internal development artifact, not reader-facing content.  
 - **Why it matters:** Published books should not contain references to internal work files or development notes. This callout will appear verbatim on the printed DIY Projects Index page.  
 - **Suggested action:** Remove or rewrite this callout. Replace with a reader-facing note about where to find additional projects within the book.
 
@@ -176,7 +176,7 @@ However, several issues **must be resolved before final publication**:
 ### M-7 — Recipe Index page numbers hardcoded and likely stale
 - **Severity:** MEDIUM  
 - **File:** `data/indexes/recipe-index.json`  
-- **What:** All page numbers in the Recipe Index are hardcoded strings sourced from `reports/pdf-page-map.json`. Any content addition, removal, or reordering will cause these numbers to drift silently. Even the correct 20 entries listed may point to wrong pages after further editing.  
+- **What:** All page numbers in the Recipe Index are hardcoded strings sourced from `docs/pdf-page-map.json`. Any content addition, removal, or reordering will cause these numbers to drift silently. Even the correct 20 entries listed may point to wrong pages after further editing.  
 - **Why it matters:** Wrong page numbers in a printed index are a significant quality defect.  
 - **Suggested action:** Treat the Recipe Index as a generated artifact. After all content is finalized, regenerate it from a fresh export, or add a warning comment that these numbers are a snapshot.
 
@@ -616,9 +616,9 @@ However, several issues **must be resolved before final publication**:
 
 ---
 
-### AO-2 — `reports/` directory is referenced from book content
+### AO-2 — `docs/` directory is referenced from book content
 - **Severity:** INFO  
-- The `diy-index.json` callout references `reports/index-candidates.md` and the `recipe-index.json` references `reports/pdf-page-map.json`. These suggest a `reports/` directory with development artifacts. Neither file path was audited here. If these files exist in the repo, they are not part of the rendered book but are referenced from it.
+- The `diy-index.json` callout references `docs/index-candidates.md` and the `recipe-index.json` references `docs/pdf-page-map.json`. These suggest a `docs/` directory with development artifacts. Neither file path was audited here. If these files exist in the repo, they are not part of the rendered book but are referenced from it.
 
 ---
 
@@ -668,7 +668,7 @@ These are actions that could be performed safely and incrementally:
 
 12. **[MEDIUM — content]** Fix the `chicken-pot-pie.json` recipe to include a thickener/gravy element.
 
-13. **[MEDIUM — DIY Index]** Remove the internal `reports/index-candidates.md` reference from the DIY Index callout.
+13. **[MEDIUM — DIY Index]** Remove the internal `docs/index-candidates.md` reference from the DIY Index callout.
 
 14. **[MEDIUM — assets]** Compress all PNG images. Prioritize: `weathered-page.png` (15 MB), `dried-soup.png` (12 MB), chapter cover images (3 MB each). Target ≤500 KB per recipe image, ≤2 MB for background textures.
 

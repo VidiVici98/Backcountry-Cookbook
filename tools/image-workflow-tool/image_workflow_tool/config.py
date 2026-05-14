@@ -26,7 +26,7 @@ class ToolPaths:
     repo_root: Path
     source_dir: Path
     output_dir: Path
-    reports_dir: Path
+    docs_dir: Path
     manifest_path: Path
     ops_log_path: Path
     json_log_path: Path
@@ -44,15 +44,15 @@ class TargetRules:
 
 
 def default_paths(repo_root: Path) -> ToolPaths:
-    reports_dir = repo_root / "reports"
+    docs_dir = repo_root / "docs"
     return ToolPaths(
         repo_root=repo_root,
         source_dir=repo_root / "assets" / IMAGE_REVIEW_SOURCE_FOLDER,
         output_dir=repo_root / "assets" / IMAGE_OPTIMIZED_FOLDER,
-        reports_dir=reports_dir,
-        manifest_path=reports_dir / "image-workflow-tool-manifest.json",
-        ops_log_path=reports_dir / "image-workflow-tool-operations.log",
-        json_log_path=reports_dir / "image-workflow-tool.log",
-        rendered_sizes_path=reports_dir / "rendered-image-sizes.json",
-        presets_path=reports_dir / "image-workflow-tool-presets.json",
+        docs_dir=docs_dir,
+        manifest_path=docs_dir / "image-workflow-tool-manifest.json",
+        ops_log_path=docs_dir / "image-workflow-tool-operations.log",
+        json_log_path=docs_dir / "image-workflow-tool.log",
+        rendered_sizes_path=docs_dir / "rendered-image-sizes.json",
+        presets_path=docs_dir / "image-workflow-tool-presets.json",
     )

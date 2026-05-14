@@ -1793,7 +1793,7 @@ class MainWindow(QMainWindow):
         return {k: v for k, v in data.items() if isinstance(v, dict)}
 
     def _save_presets(self) -> None:
-        self.paths.reports_dir.mkdir(parents=True, exist_ok=True)
+        self.paths.docs_dir.mkdir(parents=True, exist_ok=True)
         self.paths.presets_path.write_text(
             json.dumps(self.presets, indent=2) + "\n", encoding="utf-8"
         )
@@ -1802,7 +1802,7 @@ class MainWindow(QMainWindow):
         name, _unused = QFileDialog.getSaveFileName(
             self,
             "Save preset -- enter a name (filename without .json)",
-            str(self.paths.reports_dir / "my-preset.json"),
+            str(self.paths.docs_dir / "my-preset.json"),
             "JSON Files (*.json)",
         )
         if not name:

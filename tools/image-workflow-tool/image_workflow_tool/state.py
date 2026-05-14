@@ -357,7 +357,7 @@ class WorkflowState:
                 entry["recovery_note"] = "Interrupted export had invalid output"
 
     def append_operation(self, action: str, detail: str) -> None:
-        self.paths.reports_dir.mkdir(parents=True, exist_ok=True)
+        self.paths.docs_dir.mkdir(parents=True, exist_ok=True)
         line = f"{now_iso()} | {self.current_filename()} | {action} | {detail}\n"
         with self.paths.ops_log_path.open("a", encoding="utf-8") as handle:
             handle.write(line)
@@ -370,7 +370,7 @@ class WorkflowState:
         }
         if traceback:
             payload["traceback"] = traceback
-        self.paths.reports_dir.mkdir(parents=True, exist_ok=True)
+        self.paths.docs_dir.mkdir(parents=True, exist_ok=True)
         with self.paths.json_log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
 
@@ -381,7 +381,7 @@ class WorkflowState:
         return Path(entry["path"]).name
 
     def save_manifest(self) -> None:
-        self.paths.reports_dir.mkdir(parents=True, exist_ok=True)
+        self.paths.docs_dir.mkdir(parents=True, exist_ok=True)
         data = {
             "schema_version": self.MANIFEST_VERSION,
             "generated": self._created_at,
@@ -394,7 +394,7 @@ class WorkflowState:
         }
 
         fd, tmp_path = tempfile.mkstemp(
-            dir=str(self.paths.reports_dir),
+            dir=str(self.paths.docs_dir),
             prefix="image-workflow-tool-manifest-",
             suffix=".tmp",
         )

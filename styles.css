@@ -123,7 +123,7 @@ header h1 {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url(assets/textures/topo-mcafee-source.png);
+  background-image: url(assets/images/topo-mcafee-source.png);
   background-repeat: no-repeat;
   background-size: var(--topo-bg-size, 1800px auto);
   background-position:
@@ -271,7 +271,7 @@ header h1 {
 }
 .hero img {
   width: 50%;
-  height: 300px;
+  height: var(--recipe-hero-height, 300px);
   object-fit: cover;
   left: 50%;
   transform: translateX(50%);
@@ -373,8 +373,8 @@ header h1 {
   box-shadow: 1px 2px 3px #333;
 }
 .meta {
-  margin-top: 25px;
-  margin-bottom: -20px;
+  margin-top: var(--recipe-meta-margin-top, 25px);
+  margin-bottom: var(--recipe-meta-margin-bottom, -20px);
   text-align: center;
   font-size: 12px;
   color: #111;
@@ -408,11 +408,13 @@ header h1 {
   font-size: 14pt;
 }
 .content {
-  margin-top: 20px;
+  margin-top: var(--recipe-content-margin-top, 20px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   padding: var(--space-lg);
+  padding-top: var(--recipe-content-padding-v, var(--space-lg));
+  padding-bottom: var(--recipe-content-padding-v, var(--space-lg));
   margin-left: 30px;
   margin-right: 30px;
 }
@@ -448,8 +450,8 @@ header h1 {
   font-size: 13pt;
 }
 .left ul li {
-  line-height: 1.35;
-  margin-bottom: var(--space-xs);
+  line-height: var(--recipe-ingredient-line-height, 1.35);
+  margin-bottom: var(--recipe-ingredient-gap, var(--space-xs));
   margin-left: 0px;
   padding-left: 10px;
   list-style: none;
@@ -487,9 +489,9 @@ header h1 {
 .right ol li {
   counter-increment: recipe-steps;
   overflow: hidden;
-  line-height: 1.35;
+  line-height: var(--recipe-step-line-height, 1.35);
   color: #1a1208;
-  padding: 4px 2px 4px 0;
+  padding: var(--recipe-step-padding-v, 4px) 2px var(--recipe-step-padding-v, 4px) 0;
   border-bottom: 2px dashed hsla(35, 40%, 40%, 0.8);
 }
 .right ol li::before {
@@ -707,8 +709,11 @@ header h1 {
   padding: 0;
   box-shadow: none;
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
-  filter: drop-shadow(3px 3px 5px rgba(0,0,0,.55));
-  break-inside: avoid;
+  filter: drop-shadow(
+    var(--callout-shadow-x, 3px)
+    var(--callout-shadow-y, 3px)
+    var(--callout-shadow-blur, 5px)
+    rgba(0, 0, 0, var(--callout-shadow-opacity, .55)));
   page-break-inside: avoid;
 }
 .callout-tip-wrapper::before {
@@ -800,6 +805,17 @@ header h1 {
    CAUTION label centered with CSS triple-line ornaments
    Print-safe: Chromium PDF export
    ============================================================ */
+.callout-tip-wrapper,
+.callout-warning-wrapper {
+  --callout-shadow-x: 3px;
+  --callout-shadow-y: 3px;
+  --callout-shadow-blur: 5px;
+  --callout-shadow-opacity: .55;
+  --callout-wear-opacity: .04;
+  --callout-wear-x: 52%;
+  --callout-wear-y: 48%;
+  --callout-wear-angle: 112deg;
+}
 .callout-warning-wrapper {
   --callout-random-rotation: 0deg;
   --callout-base-rotation: -1.5deg;
@@ -815,7 +831,11 @@ header h1 {
   box-shadow: none;
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
-  filter: drop-shadow(4px 4px 6px rgba(0,0,0,.65));
+  filter: drop-shadow(
+    var(--callout-shadow-x, 4px)
+    var(--callout-shadow-y, 4px)
+    var(--callout-shadow-blur, 6px)
+    rgba(0, 0, 0, var(--callout-shadow-opacity, .65)));
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -891,9 +911,40 @@ header h1 {
   color: hsl(28, 10%, 20%);
   line-height: 1.25;
   word-wrap: break-word;
-}           */
+}
 .callout-warning .callout-text::before {
   content: none;
+}
+.callout-tip::after,
+.callout-warning::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 88% 72% at var(--callout-wear-x, 52%) var(--callout-wear-y, 48%),
+      transparent 0%,
+      transparent 46%,
+      hsla(35, 28%, 18%, calc(var(--callout-wear-opacity, .04) * .45)) 68%,
+      hsla(35, 24%, 14%, var(--callout-wear-opacity, .04)) 88%,
+      transparent 100%),
+    linear-gradient(
+      var(--callout-wear-angle, 112deg),
+      transparent 0%,
+      hsla(35, 28%, 16%, calc(var(--callout-wear-opacity, .04) * .65)) 48%,
+      transparent 78%);
+  mix-blend-mode: multiply;
+  opacity: 1;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.callout-tip .callout-body,
+.callout-warning .callout-body {
+  position: relative;
+  z-index: 2;
 }
 .callout-copyright  {
   background-color: transparent;
@@ -909,7 +960,6 @@ header h1 {
 .callout-copyright::before {
   content: '';
   border-bottom: 3px groove hsla(35, 40%, 30%, 0.5);
-
 } 
 .callout-copyright .callout-title {
   display: block;
@@ -934,9 +984,51 @@ header h1 {
   color: hsl(35, 40%, 15%);
   font-family: Georgia, 'Times New Roman', serif;
 }
+/* PNG masked edge-wear fragments — disabled (did not render correctly)
+.callout-wear-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+  width: var(--wear-width, 120px);
+  height: var(--wear-height, 18px);
+  background: var(--wear-color, hsla(35, 22%, 10%, 1));
+  -webkit-mask-image: var(--wear-mask);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-mode: luminance;
+  mask-image: var(--wear-mask);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-mode: luminance;
+  opacity: var(--wear-opacity, 0.07);
+  transform:
+    translate(var(--wear-x, 0px), var(--wear-y, 0px))
+    rotate(var(--wear-rot, 0deg))
+    scaleX(var(--wear-scale-x, 1))
+    scaleY(var(--wear-scale-y, 1));
+  transform-origin: center;
+  mix-blend-mode: multiply;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.callout-tip,
+.callout-warning {
+  overflow: hidden;
+}
+.callout-wear-layer.edge {
+  width: var(--wear-width, 110px);
+  height: var(--wear-height, 18px);
+}
+.callout-wear-layer.corner {
+  width: var(--wear-width, 42px);
+  height: var(--wear-height, 42px);
+}
+*/
 .block-quote,
 .quote {
-  margin: 0 90px 10px 90px;
+  margin: 0 90px var(--recipe-quote-margin-bottom, 10px) 90px;
   padding-left: 1rem;
   padding-right: 1rem;
   font-size: 36px;
@@ -1440,12 +1532,14 @@ header h1 {
   --vc-body-gap: 0px;        /* gap between title and first body line */
   --vc-bottom-safe: 14px;    /* padding below body text; keeps text above frame bottom edge */
   --vc-inset-h: 25px;        /* horizontal inset; clears beveled corner edges */
-  position: relative;
+  position: absolute;
   overflow: visible;
+  bottom: 70px;
   margin: 8px 100px 0 60px;
   padding: 10px 0 8px;
   background: url(assets/icons/frame.png);
   background-size: 100% 100%;
+  min-width: 550px;
   background-blend-mode: multiply;
   background-repeat: no-repeat;
   transform: rotate(calc(var(--variation-base-rotation) + var(--variation-random-rotation))) translateX(-18px);
@@ -1688,7 +1782,7 @@ header h1 {
   text-align: right;
   font-size: 11pt;
   color: #555;
-  padding: 20px 40px 10px;
+  padding: var(--recipe-fgl-padding-top, 20px) 40px 10px;
   font-style: italic;
   margin-right: 70px;
 }
@@ -1989,6 +2083,104 @@ header h1 {
   z-index: 2;
   line-height: 1.5;
 }
+/* ============================================================
+   10b. RECIPE DENSITY ADAPTATION SYSTEM
+   Constraint-aware adaptive typesetting for recipe pages.
+   These classes are applied programmatically by applyRecipeDensityAdaptation()
+   in app.js only when measured overflow pressure exceeds zero.
+
+   TIER ORDER (deterministic escalation):
+     compact-1 → decorative margin trimming only         (~15px savings)
+     compact-2 → section spacing micro-reduction         (~35px savings)
+     compact-3 → rhythm tightening: spacing + line-height (~65px savings)
+     compact-4 → last resort: hero reduction + tightest rhythm (~95px savings)
+
+   HARD INVARIANTS — never violated at any tier:
+     - Font-size is never changed
+     - Line-height never drops below 1.29 (readability floor)
+     - Ingredient gap never drops below 2px (no visible crowding)
+     - Step padding-v never drops below 3px (border-bottom clearance)
+     - Variation card position (bottom:70px) never altered
+     - No two flow elements may visually overlap
+   ============================================================ */
+
+/* ── Baseline custom property defaults (recipe pages only) ────────────── */
+.page.recipe {
+  --recipe-hero-height: 300px;
+  --recipe-meta-margin-top: 25px;
+  --recipe-meta-margin-bottom: -20px;
+  --recipe-content-margin-top: 20px;
+  --recipe-content-padding-v: var(--space-lg);
+  --recipe-ingredient-line-height: 1.35;
+  --recipe-ingredient-gap: var(--space-xs);
+  --recipe-step-line-height: 1.35;
+  --recipe-step-padding-v: 4px;
+  --recipe-quote-margin-bottom: 10px;
+  --recipe-fgl-padding-top: 20px;
+}
+
+/* ── Tier 1: Decorative margins only — imperceptible (~15px savings) ───── */
+/* Trims outer decorative space: meta top gap, quote bottom gap,            */
+/* field-guide-link top padding. Nothing in the reading flow is touched.    */
+.page.recipe.recipe-compact-1 {
+  --recipe-meta-margin-top: 21px;
+  --recipe-quote-margin-bottom: 6px;
+  --recipe-fgl-padding-top: 13px;
+}
+
+/* ── Tier 2: Section spacing micro-reduction (~35px cumulative) ─────────── */
+/* Narrows the gaps between structural zones. Still invisible without        */
+/* direct side-by-side comparison.                                           */
+.page.recipe.recipe-compact-2 {
+  --recipe-meta-margin-top: 17px;
+  --recipe-meta-margin-bottom: -22px;
+  --recipe-content-margin-top: 16px;
+  --recipe-content-padding-v: 14px;
+  --recipe-quote-margin-bottom: 4px;
+  --recipe-fgl-padding-top: 9px;
+}
+
+/* ── Tier 3: Rhythm tightening — line + gap micro-shifts (~65px) ─────────── */
+/* Applies the smallest perceptible line-height and gap reductions.           */
+/* Line-height reduced by 0.04 (1.35 → 1.31): ~0.75px per text line,        */
+/* invisible in isolation; cumulative across many items achieves real savings. */
+.page.recipe.recipe-compact-3 {
+  --recipe-meta-margin-top: 13px;
+  --recipe-meta-margin-bottom: -24px;
+  --recipe-content-margin-top: 11px;
+  --recipe-content-padding-v: 10px;
+  --recipe-ingredient-line-height: 1.31;
+  --recipe-ingredient-gap: 2px;
+  --recipe-step-line-height: 1.31;
+  --recipe-step-padding-v: 3px;
+  --recipe-quote-margin-bottom: 3px;
+  --recipe-fgl-padding-top: 6px;
+}
+.page.recipe.recipe-compact-3 .variation-section {
+  --vc-bottom-safe: 11px;
+}
+
+/* ── Tier 4: Last resort — hero trim + tightest safe rhythm (~95px) ──────── */
+/* Hero height reduced by 18px (300 → 282px): subtle crop, never noticed     */
+/* in print. Line-height at absolute readability floor of 1.29.               */
+/* Ingredient gap at 2px minimum — never zero, no crowding risk.              */
+.page.recipe.recipe-compact-4 {
+  --recipe-hero-height: 282px;
+  --recipe-meta-margin-top: 10px;
+  --recipe-meta-margin-bottom: -26px;
+  --recipe-content-margin-top: 8px;
+  --recipe-content-padding-v: 8px;
+  --recipe-ingredient-line-height: 1.29;
+  --recipe-ingredient-gap: 2px;
+  --recipe-step-line-height: 1.29;
+  --recipe-step-padding-v: 3px;
+  --recipe-quote-margin-bottom: 2px;
+  --recipe-fgl-padding-top: 3px;
+}
+.page.recipe.recipe-compact-4 .variation-section {
+  --vc-bottom-safe: 8px;
+}
+
 /* ============================================================
    11. PRINT / PDF OVERRIDES
    ============================================================ */

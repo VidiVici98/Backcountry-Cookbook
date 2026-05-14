@@ -4,7 +4,7 @@
  * Post-export step: reads config/pdf-metadata.json, applies PDF metadata
  * (title, author, subject, keywords, creator, producer) to the exported PDF
  * using pdf-lib, optionally preserves the original, verifies the written
- * fields, and writes a build summary report to reports/pdf-build-summary.md.
+ * fields, and writes a build summary report to docs/pdf-build-summary.md.
  *
  * Usage:
  *   node scripts/apply-pdf-metadata.js [options]
@@ -28,7 +28,7 @@ const path = require("path");
 // Config paths
 // ---------------------------------------------------------------------------
 const METADATA_CONFIG_FILE = path.join(process.cwd(), "config", "pdf-metadata.json");
-const EXPORT_CONFIG_FILE = path.join(__dirname, "export-pdf.config.json");
+const EXPORT_CONFIG_FILE = path.join(__dirname, "..", "config", "export-pdf.config.json");
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -209,9 +209,9 @@ function writeLargeFile(filePath, bytes) {
   }
 
   // --- Build summary report ---
-  const reportsDir = path.join(process.cwd(), "reports");
-  fs.mkdirSync(reportsDir, { recursive: true });
-  const reportPath = path.join(reportsDir, "pdf-build-summary.md");
+  const docsDir = path.join(process.cwd(), "docs");
+  fs.mkdirSync(docsDir, { recursive: true });
+  const reportPath = path.join(docsDir, "pdf-build-summary.md");
 
   const now        = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
   const profileNote = profile ? `\`${profile}\`` : "_none (base metadata)_";
@@ -256,7 +256,7 @@ Chromium \`page.pdf()\` preserves \`<a href="#id">\` anchor links as PDF GoTo ac
 pdf-lib merge (the current default when Ghostscript is absent) also preserves these links.
 
 If Ghostscript was used for optimization (\`optimize: true\` and \`gs\` is installed), links will be stripped.
-Check \`scripts/export-pdf.config.json\` and the export log for which merge path was used.
+Check \`config/export-pdf.config.json\` and the export log for which merge path was used.
 
 See \`docs/pdf-navigation.md\` for the full internal-link and anchor analysis.
 

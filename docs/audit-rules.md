@@ -6,7 +6,7 @@ Rules and configuration for the automated repository audit (`scripts/audit-repo.
 
 ## 1. Purpose
 
-The audit script scans active production source files for quality issues: dead code, placeholder content, missing assets, CSS/JS mismatches, and structural violations. It produces two output reports per run and optionally applies high-confidence automated fixes to CSS, JavaScript (review markers only), and HTML (review markers only). JSON and assets are never modified.
+The audit script scans active production source files for quality issues: dead code, placeholder content, missing assets, CSS/JS mismatches, and structural violations. It produces two output docs per run and optionally applies high-confidence automated fixes to CSS, JavaScript (review markers only), and HTML (review markers only). JSON and assets are never modified.
 
 ---
 
@@ -571,7 +571,7 @@ Insert `<!-- AUDIT: … -->` marker before the item. See Section 10.2 for templa
 
 ## 16. Report-Only Rules
 
-The following categories are **always report-only** regardless of confidence. The script documents them in the reports but takes no automated action.
+The following categories are **always report-only** regardless of confidence. The script documents them in the docs but takes no automated action.
 
 | Category | Reason |
 |----------|--------|

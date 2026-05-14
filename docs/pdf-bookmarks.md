@@ -27,8 +27,8 @@ Bookmarks require two things:
 `scripts/generate-page-map.js` launches Chromium via Playwright, renders the book, and queries the DOM for all `.page` elements in order. It cross-references each DOM page with the manifest (`data/index.json`) using the same `buildEntryPageId()` slug logic as `app.js`.
 
 Output:
-- `reports/pdf-page-map.json` — machine-readable; consumed by `apply-pdf-bookmarks.js`
-- `reports/pdf-page-map.md` — human-readable table for review
+- `docs/pdf-page-map.json` — machine-readable; consumed by `apply-pdf-bookmarks.js`
+- `docs/pdf-page-map.md` — human-readable table for review
 
 Page numbers in the map reflect rendered DOM order, which matches PDF page order when no pages are skipped. If `maxPages` was used during export, the numbers for included pages are still accurate.
 
@@ -50,12 +50,45 @@ The generated outline follows the book's manifest structure:
 | 1 | `toc` | "Table of Contents" (first TOC page only) |
 | 1 | `chapter-divider` | Chapter name (e.g., "Foundations") |
 | 2 | `content` | Article pages under their chapter |
-| 2 | `recipe` | Recipe pages under their chapter |
+| 2 | `recipe` | Recipe pages — **excluded by default**, enable via config |
+| 1 | `index` | Index pages (top-level) |
 | 1 | `reference` | "Reference Guide" |
 
 Chapter image cover pages (`cover` type) are **not** included as separate entries — the chapter-divider page serves as the navigation anchor for each chapter.
 
 Field Guide continuation pages (`continuation` type) are excluded from bookmarks.
+
+---
+
+## Configuration options
+
+Bookmark policy is controlled by `config/pdf-metadata.json` under the `build` key.
+
+### `build.applyBookmarks`
+
+Default: `true`. Set to `false` to skip bookmark injection entirely.
+
+```json
+"build": {
+  "applyBookmarks": true
+}
+```
+
+### `build.includeRecipeBookmarks`
+
+Default: `false`. Set to `true` to include individual recipe pages as level-2 bookmark entries under their chapter.
+
+```json
+"build": {
+  "includeRecipeBookmarks": false
+}
+```
+
+When `false` (default), the sidebar shows only front matter, TOC, chapter dividers, content article pages, and index/reference entries. Recipe pages are navigable via the TOC and via chapter-level bookmarks but do not appear as individual sidebar entries.
+
+When `true`, every recipe page is added as a level-2 entry under its chapter — the sidebar will be significantly longer for books with many recipes.
+
+This flag is read by `generate-page-map.js` and stored in `docs/pdf-page-map.json`. Changing the flag requires re-running `npm run generate:page-map` before `npm run apply:bookmarks` to take effect.
 
 ---
 
@@ -202,6 +235,25 @@ No additional config keys are required. pdfcpu binary discovery uses PDFCPU_CAND
 ### pdfcpu must be installed separately
 
 pdfcpu is not a Node.js package and cannot be installed via `npm install`. A binary must be placed on PATH or at `scripts/pdfcpu`. The script exits with code 2 (not 1) when pdfcpu is not found, so the rest of the pipeline can continue gracefully.
+
+### Partial exports produce a warning and adjusted page numbers
+
+If `startPage` or `endPage` is set in `config/export-pdf.config.json`, `apply-pdf-bookmarks.js` will print a warning and automatically:
+
+1. Filter out bookmark entries that fall outside the exported page range.
+2. Offset remaining page numbers so that the first exported page maps to page 1 in the PDF.
+
+The warning looks like:
+
+```
+WARNING: Partial export detected in config/export-pdf.config.json
+  startPage=61, endPage=120
+  Bookmark page numbers will be adjusted to match the exported page range.
+  Bookmarks targeting pages outside the exported range will be omitted.
+  For a full-book PDF, set startPage=1 and endPage=null.
+```
+
+For a production full-book export, set `"startPage": 1` and `"endPage": null` in `config/export-pdf.config.json`.
 
 ### Page map must be regenerated after content changes
 

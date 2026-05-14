@@ -6,10 +6,10 @@
  *   - DIY / Field Projects Index
  *   - Reference & Quick Lookup Index
  *
- * Uses reports/pdf-page-map.json (if present) for accurate page numbers.
+ * Uses docs/pdf-page-map.json (if present) for accurate page numbers.
  * Falls back to "—" for any entries not yet in the page map.
  *
- * Also produces reports/index-candidates.md — a classification report
+ * Also produces docs/index-candidates.md — a classification report
  * showing what was detected, what needs author review, and what was
  * not automatically classified.
  *
@@ -23,7 +23,7 @@
  *   data/indexes/recipe-index.json      Recipe Index content page
  *   data/indexes/diy-index.json         DIY / Field Projects index page
  *   data/indexes/reference-index.json   Reference & Quick Lookup index page
- *   reports/index-candidates.md         Classification report for author review
+ *   docs/index-candidates.md         Classification report for author review
  */
 
 "use strict";
@@ -36,10 +36,10 @@ const path = require("path");
 // ---------------------------------------------------------------------------
 const ROOT              = process.cwd();
 const MANIFEST_FILE     = path.join(ROOT, "data", "index.json");
-const PAGE_MAP_FILE     = path.join(ROOT, "reports", "pdf-page-map.json");
-const REPORTS_DIR       = path.join(ROOT, "reports");
+const PAGE_MAP_FILE     = path.join(ROOT, "docs", "pdf-page-map.json");
+const docs_DIR       = path.join(ROOT, "docs");
 const INDEXES_DIR       = path.join(ROOT, "data", "indexes");
-const CANDIDATES_MD     = path.join(REPORTS_DIR, "index-candidates.md");
+const CANDIDATES_MD     = path.join(docsR, "index-candidates.md");
 
 // ---------------------------------------------------------------------------
 // JSON helpers
@@ -242,7 +242,7 @@ function buildRecipeIndexPage(recipes, generatedAt) {
     title:           "Recipe Index",
     generated:       true,
     generatedAt,
-    pageMapSource:   "reports/pdf-page-map.json",
+    pageMapSource:   "docs/pdf-page-map.json",
     blocks: [
       {
         type: "intro",
@@ -269,7 +269,7 @@ function buildDIYIndexPage(diyEntries, generatedAt) {
     title:         "DIY & Field Projects",
     generated:     true,
     generatedAt,
-    pageMapSource: "reports/pdf-page-map.json",
+    pageMapSource: "docs/pdf-page-map.json",
     blocks: [
       {
         type: "intro",
@@ -283,7 +283,7 @@ function buildDIYIndexPage(diyEntries, generatedAt) {
       {
         type:    "callout",
         variant: "note",
-        text:    "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See reports/index-candidates.md for details and how to tag them for future index versions.",
+        text:    "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See docs/index-candidates.md for details and how to tag them for future index versions.",
       },
     ],
   };
@@ -433,7 +433,7 @@ function main() {
     console.log(`Page map loaded: ${pageMap.totalPages} pages`);
   } else {
     console.warn(
-      "No page map found at reports/pdf-page-map.json.\n" +
+      "No page map found at docs/pdf-page-map.json.\n" +
       "Page numbers will be '—'. Run `npm run generate:page-map` for accurate page numbers."
     );
   }
@@ -510,7 +510,7 @@ function main() {
 
   // Write outputs
   fs.mkdirSync(INDEXES_DIR, { recursive: true });
-  fs.mkdirSync(REPORTS_DIR, { recursive: true });
+  fs.mkdirSync(docs_DIR, { recursive: true });
 
   fs.writeFileSync(
     path.join(INDEXES_DIR, "recipe-index.json"),
@@ -537,7 +537,7 @@ function main() {
   console.log(`  data/indexes/recipe-index.json    (${recipes.length} entries)`);
   console.log(`  data/indexes/diy-index.json       (${diy.length} entries)`);
   console.log(`  data/indexes/reference-index.json (${reference.length} entries)`);
-  console.log(`  reports/index-candidates.md       (${embedded.length} files with embedded candidates, ${unclassified.length} unclassified)`);
+  console.log(`  docs/index-candidates.md       (${embedded.length} files with embedded candidates, ${unclassified.length} unclassified)`);
 
   if (!pageMapLookup) {
     console.log(

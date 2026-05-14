@@ -382,7 +382,7 @@ def hook_scale_image(image, drawable, parent=None, state=None, image_path=None):
 
     If *state* and *image_path* are provided (injected by _on_launch_step),
     the dialog shows current/required/recommended print dimensions from
-    reports/rendered-image-sizes.json and offers an 'Apply Recommended Resize'
+    docs/rendered-image-sizes.json and offers an 'Apply Recommended Resize'
     one-click button.
 
     No pixels change without explicit operator confirmation.
@@ -1005,10 +1005,10 @@ def _now_iso():
 
 
 def _append_workflow_log(repo_root, event, details=None, traceback_text=None):
-    """Append a structured diagnostics line to reports/image-workflow-assistant.log."""
+    """Append a structured diagnostics line to docs/image-workflow-assistant.log."""
     if not repo_root:
         return
-    log_dir = os.path.join(repo_root, 'reports')
+    log_dir = os.path.join(repo_root, 'docs
     log_path = os.path.join(log_dir, WORKFLOW_LOG_FILENAME)
     payload = {
         'timestamp': _now_iso(),
@@ -1238,7 +1238,7 @@ class AssistantState:
         self._queue_index = 0   # current position in queue
         self._step_index = 0    # current workflow step index
         self._manifest_path = (
-            os.path.join(repo_root, 'reports', 'image-review-manifest.json')
+            os.path.join(repo_root, 'docs-review-manifest.json')
             if repo_root else None
         )
         self._manifest_created = _now_iso()
@@ -1839,11 +1839,11 @@ class AssistantState:
     # ------------------------------------------------------------------ #
 
     def _load_rendered_sizes(self):
-        """Read reports/rendered-image-sizes.json; returns image list or [] on error."""
+        """Read docs/rendered-image-sizes.json; returns image list or [] on error."""
         if not self.repo_root:
             return []
         sizes_path = os.path.join(
-            self.repo_root, 'reports', 'rendered-image-sizes.json'
+            self.repo_root, 'docs', 'rendered-image-sizes.json'
         )
         if not os.path.isfile(sizes_path):
             return []
@@ -1864,7 +1864,7 @@ class AssistantState:
     def get_target_size(self, image_path):
         """Return rendered-size record for *image_path*, or None if not found.
 
-        Looks up reports/rendered-image-sizes.json by path fragment or basename.
+        Looks up docs/rendered-image-sizes.json by path fragment or basename.
         Handles images-review-source / images-optimized / images path variants.
         Returns a copy of the record dict.
         """
@@ -2039,12 +2039,12 @@ class AssistantState:
                 warnings.append('Saturation is much higher than recent recipe illustrations.')
         return warnings
 
-    def generate_cleanup_reports(self):
-        """Write lightweight queue/review cleanup reports under reports/."""
+    def generate_cleanup_docs(self):
+        """Write lightweight queue/review cleanup docs under docs
         if not self.repo_root:
             return None
-        reports_dir = os.path.join(self.repo_root, 'reports')
-        os.makedirs(reports_dir, exist_ok=True)
+        docs.repo_root, 'docs')docsdocsdocsdocs
+        os.makedirs(docs_dir, exist_ok=True)
 
         rendered = self._load_rendered_sizes()
         rendered_srcs = {
@@ -2099,8 +2099,8 @@ class AssistantState:
             'duplicate_paths': duplicate_paths,
         }
 
-        json_path = os.path.join(reports_dir, 'assistant-cleanup-report.json')
-        md_path = os.path.join(reports_dir, 'assistant-cleanup-report.md')
+        json_path = os.path.join(docs_dir, 'assistant-cleanup-report.json')
+        md_path = os.path.join(docs_dir, 'assistant-cleanup-report.md')
         with open(json_path, 'w', encoding='utf-8') as fh:
             json.dump(report, fh, indent=2)
             fh.write('\n')
@@ -3512,11 +3512,11 @@ class AssistantDialog:
     # -- Operation log -------------------------------------------------------
 
     def _log_op(self, action, detail=''):
-        """Append a timestamped line to reports/assistant-operations.log."""
+        """Append a timestamped line to docssistant-operations.log."""
         if not self.state.repo_root:
             return
         log_path = os.path.join(
-            self.state.repo_root, 'reports', 'assistant-operations.log'
+            self.state.repo_root, 'docstant-operations.log'
         )
         entry = self.state.current_image_entry()
         name = os.path.basename(entry['path']) if entry else '-'
@@ -3755,7 +3755,7 @@ class AssistantDialog:
             self._show_error(f'Backup failed:\n{exc}')
 
     def _on_generate_cleanup_report(self, _item=None):
-        result = self.state.generate_cleanup_reports()
+        result = self.state.generate_cleanup_docs()
         if not result:
             self._show_error('Could not generate cleanup report (repository path missing).')
             return

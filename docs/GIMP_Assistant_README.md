@@ -108,7 +108,7 @@ The menu item is always active — no image needs to be open first.
 
 The assistant will:
 1. Scan `assets/images-review-source/` recursively for PNG files
-2. Load saved progress from `reports/image-review-manifest.json`
+2. Load saved progress from `docs/image-review-manifest.json`
 3. Perform crash recovery on any interrupted exports (see §9)
 4. Open the first pending image in GIMP automatically
 
@@ -263,8 +263,8 @@ Click **Tools ▼** in the header to open the tools menu:
 | **↺ Repair / Rebuild Manifest** | Re-scans source folder, merges with saved status, normalises all fields. Use if the manifest appears out of sync with disk. |
 | **📊 Show Summary Counts** | Modal dialog with per-status image counts (pending, done, revisit, skipped, error, missing). |
 | **⚠ Show Errors / Revisit Items** | Lists all ERROR, REVISIT, and MISSING images with their last two log notes. |
-| **🧹 Generate Cleanup Report** | Writes `reports/assistant-cleanup-report.json` and `.md` with pending/revisit/error/unused/never-rendered/duplicate-path summaries. |
-| **💾 Backup Manifest Now** | Copies `reports/image-review-manifest.json` to `.bak.YYYYMMDDHHMMSS`. Safe to run at any time. |
+| **🧹 Generate Cleanup Report** | Writes `imagesassistant-cleanup-report.json` and `.md` with pending/revisit/error/unused/never-rendered/duplicate-path summaries. |
+| **💾 Backup Manifest Now** | Copies `docs/image-review-manifest.json` to `.bak.YYYYMMDDHHMMSS`. Safe to run at any time. |
 
 **Recommended practice:**
 - Backup the manifest at the start and end of each session
@@ -337,7 +337,7 @@ When the assistant loads, it scans the manifest for images stuck in
   `export_status` set to `export_error`.  A note and `recovered_at`
   timestamp are written.
 
-Both cases are logged to `reports/assistant-operations.log`.
+Both cases are logged to `docs/assistant-operations.log`.
 
 ### Manual recovery
 
@@ -350,9 +350,9 @@ If automatic recovery does not cover your situation:
 3. Alternatively, edit the manifest:
    ```bash
    # Back up first
-   cp reports/image-review-manifest.json reports/image-review-manifest.json.manual-backup
+   cp docs/image-review-manifest.json docs/image-review-manifest.json.manual-backup
    # Edit
-   $EDITOR reports/image-review-manifest.json
+   $EDITOR docs/image-review-manifest.json
    ```
    Then use Tools ▼ → Repair / Rebuild Manifest to reload the state.
 
@@ -364,8 +364,8 @@ All in-progress state is lost but no image files are deleted.
 
 To restore from a backup:
 ```bash
-cp reports/image-review-manifest.json.bak.YYYYMMDDHHMMSS \
-   reports/image-review-manifest.json
+cp docs/image-review-manifest.json.bak.YYYYMMDDHHMMSS \
+   docsage-review-manifest.json
 ```
 Then close and reopen the assistant.
 
@@ -378,23 +378,23 @@ Then close and reopen the assistant.
 | `assets/images-review-source/` | **Add files only** | Assistant reads from here. Do NOT delete or rename files while the assistant is open — use Rescan (F5) after any change. |
 | `assets/images-optimized/` | **Read-only for humans** | Written by the export pipeline only. Never overwrite manually. |
 | `assets/images/` | **Protected** | Original source images. The assistant refuses to export into this folder. Never touch. |
-| `reports/image-review-manifest.json` | **Read-only while GIMP is open** | The assistant performs atomic writes here. Editing manually while GIMP is running will be overwritten on the next save. |
-| `reports/rendered-image-sizes.json` | **Regenerate only** | Run `npm run capture:rendered-sizes` to update. Never edit by hand. |
-| `reports/assistant-operations.log` | **Read-only** | Append-only operator action log. Safe to read at any time. Do not delete during an active session. |
-| `reports/image-workflow-assistant.log` | **Read-only** | Structured diagnostics log (launch attempts, drawable lookup, exceptions, manifest enrichment). Primary file for API/hook troubleshooting. |
+| `docsfest.json` | **Read-only while GIMP is open** | The assistant performs atomic writes here. Editing manually while GIMP is running will be overwritten on the next save. |
+| `docsn capture:rendered-sizes` to update. Never edit by hand. |
+| `docsly operator action log. Safe to read at any time. Do not delete during an active session. |
+| `docs/image-workflow-assistant.log` | **Read-only** | Structured diagnostics log (launch attempts, drawable lookup, exceptions, manifest enrichment). Primary file for API/hook troubleshooting. |
 
 ---
 
 ## 11. Manifest Inspection
 
-The manifest lives at `reports/image-review-manifest.json`.
+The manifest lives at `docsw-manifest.json`.
 
 ### Quick status summary
 
 ```bash
 python3 -c "
 import json, collections
-d = json.load(open('reports/image-review-manifest.json'))
+d = json.load(open('docs
 c = collections.Counter(i['status'] for i in d['images'])
 for s, n in sorted(c.items()): print(f'  {s}: {n}')
 print(f'  TOTAL: {len(d[\"images\"])}')
@@ -406,8 +406,8 @@ print(f'  TOTAL: {len(d[\"images\"])}')
 ```bash
 python3 -c "
 import json
-d = json.load(open('reports/image-review-manifest.json'))
-for i in d['images']:
+d = json.load(open('docs
+for i in d['docs']:
     if i['status'] in ('error', 'revisit', 'missing'):
         print(i['status'].upper(), i['path'])
         for n in i.get('notes', [])[-2:]:
@@ -420,8 +420,8 @@ for i in d['images']:
 ```bash
 python3 -c "
 import json
-d = json.load(open('reports/image-review-manifest.json'))
-for i in d['images']:
+d = json.load(open('docs
+for i in d['docs']:
     if i.get('export_status') != 'exported':
         print(i['status'], i['path'])
 "
@@ -430,8 +430,8 @@ for i in d['images']:
 ### Review operation logs
 
 ```bash
-tail -50 reports/assistant-operations.log
-tail -50 reports/image-workflow-assistant.log
+tail -50 docs/assistant-operations.log
+tail -50 docs/image-workflow-assistant.log
 ```
 
 `assistant-operations.log` format: `ISO-timestamp  |  filename  |  action  |  detail`
@@ -453,7 +453,7 @@ Common actions: `export-start`, `export-done`, `export-error`, `mark-done`,
 ## 12. Updating Print-Target Sizes
 
 The Scale step (step 7) shows required and recommended print dimensions for
-each image.  These come from `reports/rendered-image-sizes.json`, which is
+each image.  These come from `docs/rendered-image-sizes.json`, which is
 generated by measuring the live book layout in a headless browser.
 
 To update after changing image slots, recipes, or page layout:
@@ -465,7 +465,7 @@ npm run update:image-targets
 This runs two scripts in sequence:
 1. `capture:rendered-sizes` — Playwright headless render, measures every
    `<img>` and CSS `background-image` in the book, writes
-   `reports/rendered-image-sizes.json`
+   `docs/rendered-image-sizes.json`
 2. `merge:rendered-sizes` — merges size data into `image-review-manifest.json`,
    computing `resize_status` for each image
 
@@ -497,7 +497,7 @@ Before handing off the processed image set to the book-build pipeline:
    ```bash
    python3 -c "
    import json
-   d = json.load(open('reports/image-review-manifest.json'))
+   d = json.load(open('docs/image-review-manifest.json'))
    for i in d['images']:
        if i.get('export_status') == 'exported' and not i.get('cleanup_done'):
            print('cleanup pending:', i['path'])
@@ -505,10 +505,10 @@ Before handing off the processed image set to the book-build pipeline:
    ```
 4. Back up the final manifest:
    - In the assistant: Tools ▼ → Backup Manifest Now
-   - Or: `cp reports/image-review-manifest.json reports/image-review-manifest.json.final`
+   - Or: `cp docs/image-review-manifest.json docs/image-review-manifest.json.final`
 5. Confirm no unexpected export errors in the operation log:
    ```bash
-   grep 'export-error' reports/assistant-operations.log
+   grep 'export-error' docs/assistant-operations.log
    ```
 6. Confirm the book renders correctly:
    ```bash
@@ -535,7 +535,7 @@ Run this checklist before declaring the image batch complete.
   ```bash
   python3 -c "
   import json
-  d = json.load(open('reports/image-review-manifest.json'))
+  d = json.load(open('docs/image-review-manifest.json'))
   for i in d['images']:
       if i.get('export_status') != 'exported':
           print('NOT EXPORTED:', i['path'])
@@ -545,8 +545,8 @@ Run this checklist before declaring the image batch complete.
   ```bash
   python3 -c "
   import json, os
-  d = json.load(open('reports/image-review-manifest.json'))
-  for i in d['images']:
+  d = json.load(open('docs/image-review-manifest.json'))
+  for i in d['docs']:
       op = i.get('output_path')
       if op and (not os.path.isfile(op) or os.path.getsize(op) == 0):
           print('MISSING/EMPTY OUTPUT:', op)
@@ -560,8 +560,8 @@ Run this checklist before declaring the image batch complete.
   ```bash
   python3 -c "
   import json
-  d = json.load(open('reports/image-review-manifest.json'))
-  for i in d['images']:
+  d = json.load(open('docs/image-review-manifest.json'))
+  for i in d['docs']:
       if i.get('resize_status') == 'UNDERSIZED_FOR_300PPI':
           print('UNDERSIZED:', i['path'])
   "
@@ -569,9 +569,9 @@ Run this checklist before declaring the image batch complete.
 
 ### D. Operation log review
 
-- [ ] No `export-error` lines for images that should be done:
+- [ ] No `export-error` lines for docs that should be done:
   ```bash
-  grep 'export-error' reports/assistant-operations.log
+  grep 'export-error' docs/assistant-operations.log
   ```
 - [ ] Any `crash-recovery` lines reviewed and resolved
 
@@ -624,7 +624,7 @@ The data is read fresh each time the Scale dialog opens; no GIMP restart needed.
 ### Launch button appears dead / no dialog opens
 
 1. Click **Show Last Error** in the diagnostics strip.
-2. Check `reports/image-workflow-assistant.log` for:
+2. Check `docs/image-workflow-assistant.log` for:
    - `launch-attempt`
    - `launch-exception`
    - `manual-fallback`
@@ -725,7 +725,7 @@ This workflow is optimized for low-resource and crash-prone environments:
 - Analysis uses small downscaled sampling; no heavy background loops.
 - Manifest writes remain atomic.
 - Crash recovery keeps `EXPORTING` interruptions recoverable.
-- Cleanup reports are lightweight files under `reports/`.
+- Cleanup docs are lightweight files under `docs/`.
 
 Recommended operator habits:
 

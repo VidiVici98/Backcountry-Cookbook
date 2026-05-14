@@ -2,8 +2,8 @@
 /**
  * merge-rendered-sizes.js
  *
- * Merges data from reports/rendered-image-sizes.json into
- * reports/image-review-manifest.json.
+ * Merges data from docsndered-image-sizes.json into
+ * docs/image-review-manifest.json.
  *
  * For each image in the manifest, finds the matching rendered-size record
  * (matched by normalised path fragment), then computes / stores:
@@ -48,10 +48,10 @@ const path = require("path");
 // Paths
 // ---------------------------------------------------------------------------
 const MANIFEST_FILE = process.env.MANIFEST_PATH
-  || path.join(process.cwd(), "reports", "image-review-manifest.json");
+  || path.join(process.cwd(), "docs", "image-review-manifest.json");
 
 const SIZES_FILE = process.env.SIZES_PATH
-  || path.join(process.cwd(), "reports", "rendered-image-sizes.json");
+  || path.join(process.cwd(), "docs", "rendered-image-sizes.json");
 
 // ---------------------------------------------------------------------------
 // Status constants

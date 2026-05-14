@@ -118,7 +118,7 @@ Low-priority improvements for a future web/PWA reading context.
 | `app.js` | Meta aria-labels; callout sr-only labels; table th scope; page footer aria-hidden; checkbox aria-hidden; continuation section headings; decorative element aria-hidden (vignette, corners, separators) |
 | `styles.css` | Added `.sr-only` utility class |
 | `docs/pdf-accessibility-readiness.md` | Created — full field mapping, change log, verification checklist |
-| `reports/accessibility-render-audit.md` | Created — this file |
+| `images/accessibility-render-audit.md` | Created — this file |
 
 ---
 
