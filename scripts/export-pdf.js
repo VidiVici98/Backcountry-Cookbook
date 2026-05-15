@@ -48,7 +48,7 @@ function parseCliOptions(argv) {
 
     if (arg.startsWith("--bake-dpi")) {
       const [flag, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readValue(i, flag === "--bake-dpi" ? undefined : inline);
+      const { value, nextIndex } = readValue(i, arg.includes("=") ? inline : (flag === "--bake-dpi" ? undefined : inline));
       i = nextIndex;
       if (value !== undefined) options.bakeDpi = Number(value);
       continue;
@@ -56,7 +56,7 @@ function parseCliOptions(argv) {
 
     if (arg.startsWith("--bake-format")) {
       const [flag, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readValue(i, flag === "--bake-format" ? undefined : inline);
+      const { value, nextIndex } = readValue(i, arg.includes("=") ? inline : (flag === "--bake-format" ? undefined : inline));
       i = nextIndex;
       if (value !== undefined) options.bakeFormat = String(value);
       continue;
@@ -64,7 +64,7 @@ function parseCliOptions(argv) {
 
     if (arg.startsWith("--bake-dir")) {
       const [flag, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readValue(i, flag === "--bake-dir" ? undefined : inline);
+      const { value, nextIndex } = readValue(i, arg.includes("=") ? inline : (flag === "--bake-dir" ? undefined : inline));
       i = nextIndex;
       if (value !== undefined) options.bakeDir = String(value);
     }
@@ -263,6 +263,20 @@ async function loadRenderablePage(page, url) {
   await page.emulateMedia({ media: "print" });
   await waitForPageAssets(page);
   return await waitForStablePageCount(page);
+}
+
+async function getVisiblePageSize(page) {
+  return await page.evaluate(() => {
+    const firstVisiblePage = Array.from(document.querySelectorAll("section.page")).find(
+      (p) => getComputedStyle(p).display !== "none"
+    );
+    if (!firstVisiblePage) return null;
+    const rect = firstVisiblePage.getBoundingClientRect();
+    return {
+      width: rect.width,
+      height: rect.height,
+    };
+  });
 }
 
 async function markVisiblePages(page) {
@@ -592,12 +606,17 @@ const exportPages = MAX_PAGES
 console.log(`Rendered pages (visible): ${totalPages}`);
 console.log(`Exporting pages ${computedStart}–${exportPages} in chunks of ${CHUNK_SIZE}...`);
 if (BAKED_ART) {
-  const targetWidth = Math.round(816 * BAKE_SCALE);
-  const targetHeight = Math.round(1056 * BAKE_SCALE);
+  const firstPageSize = await getVisiblePageSize(page);
+  if (!firstPageSize || !firstPageSize.width || !firstPageSize.height) {
+    throw new Error("Could not determine rendered page size for baked-art mode.");
+  }
+  const targetWidth = Math.round(firstPageSize.width * BAKE_SCALE);
+  const targetHeight = Math.round(firstPageSize.height * BAKE_SCALE);
   fs.mkdirSync(BAKE_DIR, { recursive: true });
   console.log(
     `Baked-art mode enabled (dpi=${BAKE_DPI}, scale=${BAKE_SCALE.toFixed(4)}, ` +
-    `format=${BAKE_FORMAT}, target≈${targetWidth}x${targetHeight}, dir=${BAKE_DIR})`
+    `format=${BAKE_FORMAT}, css=${Math.round(firstPageSize.width)}x${Math.round(firstPageSize.height)}, ` +
+    `target≈${targetWidth}x${targetHeight}, dir=${BAKE_DIR})`
   );
 }
 
