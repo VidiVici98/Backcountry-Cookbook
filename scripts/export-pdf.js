@@ -19,6 +19,62 @@ function loadConfig() {
 
 const fileConfig = loadConfig();
 
+function parseCliOptions(argv) {
+  const options = {
+    bakedArt: undefined,
+    bakeDpi: undefined,
+    bakeFormat: undefined,
+    bakeDir: undefined,
+  };
+
+  const readValue = (i, inlineValue) => {
+    if (inlineValue !== undefined) return { value: inlineValue, nextIndex: i };
+    if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
+      return { value: argv[i + 1], nextIndex: i + 1 };
+    }
+    return { value: undefined, nextIndex: i };
+  };
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--baked-art") {
+      options.bakedArt = true;
+      continue;
+    }
+    if (arg === "--no-baked-art") {
+      options.bakedArt = false;
+      continue;
+    }
+
+    if (arg.startsWith("--bake-dpi")) {
+      const [flag, inline] = arg.split("=", 2);
+      const { value, nextIndex } = readValue(i, flag === "--bake-dpi" ? undefined : inline);
+      i = nextIndex;
+      if (value !== undefined) options.bakeDpi = Number(value);
+      continue;
+    }
+
+    if (arg.startsWith("--bake-format")) {
+      const [flag, inline] = arg.split("=", 2);
+      const { value, nextIndex } = readValue(i, flag === "--bake-format" ? undefined : inline);
+      i = nextIndex;
+      if (value !== undefined) options.bakeFormat = String(value);
+      continue;
+    }
+
+    if (arg.startsWith("--bake-dir")) {
+      const [flag, inline] = arg.split("=", 2);
+      const { value, nextIndex } = readValue(i, flag === "--bake-dir" ? undefined : inline);
+      i = nextIndex;
+      if (value !== undefined) options.bakeDir = String(value);
+    }
+  }
+
+  return options;
+}
+
+const cliOptions = parseCliOptions(process.argv.slice(2));
+
 function cfg(envKey, configKey, defaultValue, transform) {
   const envVal = process.env[envKey];
   if (envVal !== undefined) return transform ? transform(envVal) : envVal;
@@ -47,6 +103,26 @@ const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", MAX_PAGES ? `book-
 const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
 const START_OWN_SERVER = cfg("PDF_START_OWN_SERVER", "startOwnServer", false, (v) => v !== "false" && v !== "0");
 const EXPORT_SERVER_PORT = cfg("PDF_EXPORT_SERVER_PORT", "exportServerPort", 5501, Number);
+const BAKED_ART = cliOptions.bakedArt ?? cfg("BAKED_ART", "bakedArt", false, (v) => v !== "false" && v !== "0");
+const BAKE_DPI = cliOptions.bakeDpi ?? cfg("BAKE_DPI", "bakeDpi", 300, Number);
+const BAKE_FORMAT_RAW = (cliOptions.bakeFormat ?? cfg("BAKE_FORMAT", "bakeFormat", "png", String)).toLowerCase();
+const BAKE_FORMAT = BAKE_FORMAT_RAW === "jpg" ? "jpeg" : BAKE_FORMAT_RAW;
+const rawBakeDir = cliOptions.bakeDir ?? cfg("BAKE_DIR", "bakeDir", path.join(OUTPUT_DIR, "baked-art"), String);
+const BAKE_DIR = path.isAbsolute(rawBakeDir)
+  ? rawBakeDir
+  : path.join(process.cwd(), rawBakeDir);
+const BAKE_SCALE = BAKE_DPI / 96;
+
+if (BAKED_ART) {
+  if (!Number.isFinite(BAKE_DPI) || BAKE_DPI <= 0) {
+    throw new Error(`Invalid bake DPI: ${BAKE_DPI}. Use --bake-dpi=<positive number> or BAKE_DPI.`);
+  }
+  if (!["png", "jpeg"].includes(BAKE_FORMAT)) {
+    throw new Error(
+      `Unsupported bake format: ${BAKE_FORMAT_RAW}. Supported values: png, jpeg (or jpg).`
+    );
+  }
+}
 
 function gsImageArgs(quality) {
   return [
@@ -179,6 +255,191 @@ async function waitForStablePageCount(page) {
   );
 }
 
+async function loadRenderablePage(page, url) {
+  await page.goto(url, {
+    waitUntil: "domcontentloaded",
+    timeout: 180000,
+  });
+  await page.emulateMedia({ media: "print" });
+  await waitForPageAssets(page);
+  return await waitForStablePageCount(page);
+}
+
+async function markVisiblePages(page) {
+  return await page.evaluate(() => {
+    const visiblePages = Array.from(document.querySelectorAll("section.page")).filter(
+      (p) => getComputedStyle(p).display !== "none"
+    );
+    visiblePages.forEach((p, i) => {
+      p.setAttribute("data-export-visible-index", String(i + 1));
+    });
+    return visiblePages.length;
+  });
+}
+
+async function applyPassATextInkSuppression(page, start, end) {
+  return await page.evaluate(({ start, end }) => {
+    const props = [
+      ["-webkit-text-fill-color", "transparent"],
+      ["text-shadow", "none"],
+      ["text-decoration-color", "transparent"],
+      ["-webkit-text-stroke-color", "transparent"],
+    ];
+
+    const pages = Array.from(document.querySelectorAll("section.page[data-export-visible-index]"))
+      .filter((el) => {
+        const idx = Number(el.getAttribute("data-export-visible-index"));
+        return idx >= start && idx <= end;
+      });
+
+    const touched = new Set();
+    pages.forEach((pageEl) => {
+      const walker = document.createTreeWalker(pageEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          return node.nodeValue && node.nodeValue.trim()
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        },
+      });
+      while (walker.nextNode()) {
+        const parent = walker.currentNode.parentElement;
+        if (parent) touched.add(parent);
+      }
+    });
+
+    touched.forEach((el) => {
+      if (el.hasAttribute("data-export-pass-a-text-ink")) return;
+      props.forEach(([name, value]) => {
+        el.style.setProperty(name, value, "important");
+      });
+      el.setAttribute("data-export-pass-a-text-ink", "1");
+    });
+
+    return touched.size;
+  }, { start, end });
+}
+
+async function clearPassATextInkSuppression(page) {
+  await page.evaluate(() => {
+    const props = [
+      "-webkit-text-fill-color",
+      "text-shadow",
+      "text-decoration-color",
+      "-webkit-text-stroke-color",
+    ];
+    document.querySelectorAll("[data-export-pass-a-text-ink='1']").forEach((el) => {
+      props.forEach((name) => {
+        el.style.removeProperty(name);
+      });
+      el.removeAttribute("data-export-pass-a-text-ink");
+    });
+  });
+}
+
+function bakedPlatePath(pageNumber, bakeFormat, bakeDir) {
+  const ext = bakeFormat === "jpeg" ? "jpg" : "png";
+  return path.join(bakeDir, `page-${String(pageNumber).padStart(4, "0")}.${ext}`);
+}
+
+async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
+  await markVisiblePages(page);
+  await applyPassATextInkSuppression(page, start, end);
+  try {
+    for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
+      const selector = `section.page[data-export-visible-index="${pageNumber}"]`;
+      const target = page.locator(selector).first();
+      const count = await target.count();
+      if (count === 0) {
+        throw new Error(`Could not find visible page ${pageNumber} for baked-art capture.`);
+      }
+      const outputFile = bakedPlatePath(pageNumber, bakeFormat, bakeDir);
+      await target.screenshot({
+        path: outputFile,
+        type: bakeFormat,
+        omitBackground: false,
+      });
+    }
+  } finally {
+    await clearPassATextInkSuppression(page);
+  }
+}
+
+function bakedPlateMimeType(bakeFormat) {
+  return bakeFormat === "jpeg" ? "image/jpeg" : "image/png";
+}
+
+async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
+  await markVisiblePages(page);
+  const mime = bakedPlateMimeType(bakeFormat);
+  const plateDataUris = {};
+  for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
+    const plateFile = bakedPlatePath(pageNumber, bakeFormat, bakeDir);
+    if (!fs.existsSync(plateFile)) {
+      throw new Error(`Missing baked art plate for page ${pageNumber}: ${plateFile}`);
+    }
+    const base64 = fs.readFileSync(plateFile).toString("base64");
+    plateDataUris[String(pageNumber)] = `data:${mime};base64,${base64}`;
+  }
+
+  await page.evaluate(({ start, end, plateDataUris }) => {
+    const STYLE_ID = "export-baked-art-pass-b-style";
+    const styleText = `
+      section.page[data-baked-art-pass-b="1"] {
+        --baked-plate-image: none;
+        background-color: #ffffff !important;
+        background-image: var(--baked-plate-image) !important;
+        background-size: 100% 100% !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        filter: none !important;
+        box-shadow: none !important;
+      }
+      section.page[data-baked-art-pass-b="1"] :where(*) {
+        background-image: none !important;
+        background-color: transparent !important;
+        border-image: none !important;
+        box-shadow: none !important;
+        filter: none !important;
+      }
+      section.page[data-baked-art-pass-b="1"] :is(img, svg, canvas, picture, video, iframe, object, embed) {
+        visibility: hidden !important;
+      }
+      section.page[data-baked-art-pass-b="1"]::before,
+      section.page[data-baked-art-pass-b="1"]::after,
+      section.page[data-baked-art-pass-b="1"] *::before,
+      section.page[data-baked-art-pass-b="1"] *::after {
+        content: none !important;
+        background: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        filter: none !important;
+      }
+    `;
+
+    let styleEl = document.getElementById(STYLE_ID);
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = STYLE_ID;
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = styleText;
+
+    const visiblePages = Array.from(document.querySelectorAll("section.page[data-export-visible-index]"));
+    visiblePages.forEach((pageEl) => {
+      const idx = Number(pageEl.getAttribute("data-export-visible-index"));
+      if (idx >= start && idx <= end) {
+        const plateData = plateDataUris[String(idx)];
+        if (!plateData) return;
+        pageEl.setAttribute("data-baked-art-pass-b", "1");
+        pageEl.style.setProperty("--baked-plate-image", `url("${plateData}")`);
+      } else {
+        pageEl.removeAttribute("data-baked-art-pass-b");
+        pageEl.style.removeProperty("--baked-plate-image");
+      }
+    });
+  }, { start, end, plateDataUris });
+}
+
 async function mergePdfParts(partFiles, outputFile) {
   const mergedPdf = await PDFDocument.create();
 
@@ -285,6 +546,7 @@ function getChunkCount(startPage, endPage, chunkSize) {
   }
 
   let browser = null;
+  let context = null;
   const partFiles = [];
   let actualLastPage = 0;
 
@@ -301,9 +563,11 @@ function getChunkCount(startPage, endPage, chunkSize) {
       "--no-sandbox",
     ],
   });
-  const page = await browser.newPage({
+  context = await browser.newContext({
     viewport: { width: 1200, height: 1600 },
+    deviceScaleFactor: BAKED_ART ? BAKE_SCALE : 1,
   });
+  const page = await context.newPage();
 
   page.on("console", (msg) => {
     console.log(`[browser:${msg.type()}] ${msg.text()}`);
@@ -313,18 +577,10 @@ function getChunkCount(startPage, endPage, chunkSize) {
     console.error("[page error]", err);
   });
 
-  await page.goto(effectiveUrl, {
-    waitUntil: "domcontentloaded",
-    timeout: 180000,
-  });
-
-  await page.emulateMedia({ media: "print" });
-  await waitForPageAssets(page);
-
-  const totalPages = await waitForStablePageCount(page);
-  if (!totalPages) {
-    throw new Error("No printable pages were rendered.");
-  }
+  const totalPages = await loadRenderablePage(page, effectiveUrl);
+   if (!totalPages) {
+     throw new Error("No printable pages were rendered.");
+   }
 
 const computedEnd = END_PAGE ? Math.min(END_PAGE, totalPages) : totalPages;
 const computedStart = Math.max(1, START_PAGE);
@@ -335,6 +591,15 @@ const exportPages = MAX_PAGES
 
 console.log(`Rendered pages (visible): ${totalPages}`);
 console.log(`Exporting pages ${computedStart}–${exportPages} in chunks of ${CHUNK_SIZE}...`);
+if (BAKED_ART) {
+  const targetWidth = Math.round(816 * BAKE_SCALE);
+  const targetHeight = Math.round(1056 * BAKE_SCALE);
+  fs.mkdirSync(BAKE_DIR, { recursive: true });
+  console.log(
+    `Baked-art mode enabled (dpi=${BAKE_DPI}, scale=${BAKE_SCALE.toFixed(4)}, ` +
+    `format=${BAKE_FORMAT}, target≈${targetWidth}x${targetHeight}, dir=${BAKE_DIR})`
+  );
+}
 
 actualLastPage = exportPages;
 removeFileIfExists(OUTPUT_FILE);
@@ -355,6 +620,29 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
 
     let exported = false;
     let singlePageFailed = false;
+
+    if (BAKED_ART) {
+      console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates...`);
+      const passAPages = await loadRenderablePage(page, effectiveUrl);
+      if (passAPages < start) {
+        console.warn(`Chunk start ${start} is beyond rendered page count ${passAPages}. Stopping export.`);
+        actualLastPage = start - 1;
+        break;
+      }
+      end = Math.min(end, passAPages);
+      await bakeArtPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
+
+      console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates and suppressing art layers...`);
+      const passBPages = await loadRenderablePage(page, effectiveUrl);
+      if (passBPages < start) {
+        console.warn(`Chunk start ${start} is beyond rendered page count ${passBPages}. Stopping export.`);
+        actualLastPage = start - 1;
+        break;
+      }
+      end = Math.min(end, passBPages);
+      await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
+    }
+
     while (!exported && !singlePageFailed && end >= start) {
       console.log(`Exporting pages ${start}-${end}...`);
       try {
@@ -434,6 +722,7 @@ console.log(
   }
 
 } finally {
+    if (context) await context.close().catch(() => {});
     if (browser) await browser.close().catch(() => {});
     if (ownServerProcess) {
       ownServerProcess.kill();
