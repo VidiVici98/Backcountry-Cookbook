@@ -1,7 +1,7 @@
 {
   "inputFiles": [
-    "exports/book-pages-001-060.pdf",
-    "exports/book-pages-061-120.pdf"
+   "/mnt/chromeos/removable/SD_Card/Documents/merged/book-partial-1-50-test.pdf",
+   "/mnt/chromeos/removable/SD_Card/Documents/merged/book-partial-51-100-test.pdf"
   ],
-  "outputFile": "exports/book-final.pdf"
+  "outputFile": "/mnt/chromeos/removable/SD_Card/Documents/merged/cookbook-1-100-test.pdf"
 }

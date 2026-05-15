@@ -30,15 +30,12 @@ function safeString(v) {
   return String(v);
 }
 // ---------------------------------------------------------------
-// CALLOUT EDGE-WEAR DEBUG FLAG
-// Set true to render wear fragments as bright red at high opacity
-// so placement and masking can be verified visually.
-// Must be false before any PDF export or production use.
+// CALLOUT EDGE-WEAR — disabled (PNG mask approach did not render correctly)
+// const CALLOUT_WEAR_DEBUG = false;
 // ---------------------------------------------------------------
-const CALLOUT_WEAR_DEBUG = false;
 
 // ---------------------------------------------------------------
-// RECIPE DENSITY ADAPTATION SYSTEM
+// RECIPE DENSITY ADAPTATION SYSTEM — disabled
 // Constraint-aware adaptive typesetting engine for recipe pages.
 // Progressively applies compact CSS classes (recipe-compact-1 through
 // recipe-compact-4) when measured overflow pressure requires it.
@@ -57,32 +54,16 @@ const CALLOUT_WEAR_DEBUG = false;
 // Set RECIPE_DENSITY_DEBUG = true to enable console diagnostics and
 // visible tier badges. Must be false before PDF export.
 // ---------------------------------------------------------------
-const RECIPE_DENSITY_DEBUG = false;
+// const RECIPE_DENSITY_DEBUG = false;
 
-/**
- * Measure the signed overflow pressure for a recipe page.
- *
- * Returns a positive value when flow content exceeds the safe zone,
- * negative when there is remaining headroom.
- *
- * The safe ceiling is the lesser of:
- *   (a) footer-safe boundary: PAGE_HEIGHT − FOOTER_ZONE − GAP_BUFFER
- *   (b) variation card top − GAP_BUFFER  (only when a card is present)
- *
- * Measurement uses getBoundingClientRect() which forces a layout
- * reflow, ensuring post-class-change values are always current.
- */
+/*
 function measureRecipePressure(pageEl) {
   const PAGE_HEIGHT = 1056;
-  const FOOTER_ZONE = 70;        // footer occupies bottom 70px
-  const FOOTER_SAFE = PAGE_HEIGHT - FOOTER_ZONE; // 986px
-  const VARIATION_BOTTOM = 70;   // CSS: position:absolute; bottom:70px
-  const GAP_BUFFER = 8;          // minimum clearance between zones
-
+  const FOOTER_ZONE = 70;
+  const FOOTER_SAFE = PAGE_HEIGHT - FOOTER_ZONE;
+  const VARIATION_BOTTOM = 70;
+  const GAP_BUFFER = 8;
   const pageTop = pageEl.getBoundingClientRect().top;
-
-  // Accumulate the bottom edge of every statically-positioned flow element.
-  // The .variation-section is position:absolute and is excluded.
   let maxFlowBottom = 0;
   pageEl.querySelectorAll('.hero, .meta, .content, .quote, .field-guide-link').forEach(el => {
     if (getComputedStyle(el).position === 'absolute') return;
@@ -90,24 +71,18 @@ function measureRecipePressure(pageEl) {
     const bottom = rect.bottom - pageTop;
     if (bottom > maxFlowBottom) maxFlowBottom = bottom;
   });
-
-  // Determine safe ceiling: constrained by footer and variation card
   const variationCard = pageEl.querySelector('.variation-section');
   let flowCeiling = FOOTER_SAFE - GAP_BUFFER;
   if (variationCard) {
-    // Card sits at position:absolute; bottom:VARIATION_BOTTOM within 1056px page.
-    // Its top edge = PAGE_HEIGHT − VARIATION_BOTTOM − cardHeight.
     const cardHeight = variationCard.getBoundingClientRect().height;
     const cardTop = PAGE_HEIGHT - VARIATION_BOTTOM - cardHeight;
     flowCeiling = Math.min(flowCeiling, cardTop - GAP_BUFFER);
   }
-
   return maxFlowBottom - flowCeiling;
 }
+*/
 
-/**
- * Return a display-friendly title for a recipe page (for diagnostics).
- */
+/*
 function getRecipeTitle(pageEl) {
   return (
     pageEl.querySelector('.title')?.textContent?.trim() ||
@@ -115,188 +90,30 @@ function getRecipeTitle(pageEl) {
     'unknown recipe'
   );
 }
+*/
 
-/**
- * Apply the minimum compact tier needed to prevent recipe page overflow.
- *
- * Escalation order (deterministic, bounded):
- *   compact-1 → decorative margins only                (~15 px savings)
- *   compact-2 → section spacing micro-reduction        (~35 px savings)
- *   compact-3 → rhythm tightening: spacing+line-height (~65 px savings)
- *   compact-4 → last resort: hero trim + tightest safe (~95 px savings)
- *
- * Each tier is measured after application (forced layout reflow via
- * getBoundingClientRect). Escalation stops as soon as pressure ≤ 0.
- * If compact-4 still overflows a console.warn is emitted for manual review.
- *
- * Hard invariants enforced by CSS tier definitions:
- *   - Font-size never changes
- *   - Line-height floor: 1.29 (readability minimum)
- *   - Ingredient gap minimum: 2px (no crowding)
- *   - Step padding-v minimum: 3px (border-bottom clearance)
- *   - Variation card position preserved at all tiers
- *   - No flow elements may visually overlap
- */
+/*
 function applyRecipeDensityAdaptation(pageEl) {
-  const TIERS = [
-    'recipe-compact-1',
-    'recipe-compact-2',
-    'recipe-compact-3',
-    'recipe-compact-4',
-  ];
-
-  // Measure baseline pressure with no compact class applied
+  const TIERS = ['recipe-compact-1','recipe-compact-2','recipe-compact-3','recipe-compact-4'];
   const initialPressure = measureRecipePressure(pageEl);
-  const recipeTitle = RECIPE_DENSITY_DEBUG ? getRecipeTitle(pageEl) : null;
-
-  if (RECIPE_DENSITY_DEBUG) {
-    console.group(`[density] "${recipeTitle}"`);
-    console.log(`  initial pressure : ${initialPressure.toFixed(1)}px`);
-    console.log(`  headroom         : ${(-initialPressure).toFixed(1)}px`);
-  }
-
-  if (initialPressure <= 0) {
-    // Page fits — no adaptation needed
-    if (RECIPE_DENSITY_DEBUG) {
-      console.log(`  tier applied     : normal (no adaptation needed)`);
-      console.groupEnd();
-    }
-    return;
-  }
-
-  // Progressively escalate through tiers until pressure is resolved
+  if (initialPressure <= 0) return;
   let finalTier = null;
   let finalPressure = initialPressure;
-
   for (let i = 0; i < TIERS.length; i++) {
     const tierClass = TIERS[i];
-
-    // Clear any previously applied tier, then apply this one
     TIERS.forEach(t => pageEl.classList.remove(t));
     pageEl.classList.add(tierClass);
-
-    // getBoundingClientRect() forces a style recalc + layout reflow,
-    // ensuring the measurement reflects the newly applied compact class
     finalPressure = measureRecipePressure(pageEl);
     finalTier = tierClass;
-
-    if (RECIPE_DENSITY_DEBUG) {
-      console.log(`  ${tierClass.padEnd(22)}: pressure ${finalPressure.toFixed(1)}px`);
+    if (finalPressure <= 0) break;
     }
-
-    if (finalPressure <= 0) break; // Content now fits — stop escalating
-  }
-
   if (finalPressure > 0) {
-    // All four tiers applied and page still overflows — needs manual attention
-    console.warn(
-      `[density] "${getRecipeTitle(pageEl)}" overflows after ${finalTier}. ` +
-      `Residual: ${finalPressure.toFixed(1)}px. Manual layout adjustment needed.`
-    );
-  }
-
-  if (RECIPE_DENSITY_DEBUG) {
-    console.log(`  tier applied     : ${finalTier}`);
-    console.log(`  has variation    : ${!!pageEl.querySelector('.variation-section')}`);
-    console.groupEnd();
-
-    // Visible debug badge: tier name in top-left corner of the recipe page
-    const badge = document.createElement('div');
-    badge.style.cssText = [
-      'position:absolute', 'top:4px', 'left:4px', 'z-index:9999',
-      'background:rgba(160,20,20,0.88)', 'color:#fff',
-      'font:bold 9px/1.4 monospace', 'padding:2px 6px',
-      'border-radius:3px', 'pointer-events:none'
-    ].join(';');
-    badge.textContent = finalTier ? finalTier.replace('recipe-', '') : 'normal';
-    badge.setAttribute('aria-hidden', 'true');
-    pageEl.appendChild(badge);
+    console.warn(`[density] "${getRecipeTitle(pageEl)}" overflows after ${finalTier}. Residual: ${finalPressure.toFixed(1)}px.`);
   }
 }
+*/
 
-function applyCalloutEdgeWear() {
-  const edgeAssets = [
-    '/assets/images/edge-wear1.png',
-    '/assets/images/edge-wear2.png',
-    '/assets/images/edge-wear3.png',
-    '/assets/images/edge-wear4.png',
-    '/assets/images/edge-wear5.png'
-  ];
-  const cornerAssets = [
-    '/assets/images/corner-wear1.png',
-    '/assets/images/corner-wear2.png'
-  ];
-  document.querySelectorAll('.callout-tip, .callout-warning').forEach((el, index) => {
-    if (el.dataset.edgeWearApplied === 'true') return;
-    el.dataset.edgeWearApplied = 'true';
-    const variant = el.classList.contains('callout-warning') ? 'warning' : 'tip';
-    const seedText = [variant, el.textContent?.trim(), index].filter(Boolean).join('|');
-    const rng = _hwSeededRng(_hwHashString(seedText) >>> 0);
-    const edgeCount = 1 + Math.floor(rng() * 3);
-    const rect = el.getBoundingClientRect();
-    const width = Math.max(rect.width || 500, 300);
-    const height = Math.max(rect.height || 90, 70);
-    for (let i = 0; i < edgeCount; i++) {
-      const wear = document.createElement('span');
-      wear.className = 'callout-wear-layer edge';
-      wear.setAttribute('aria-hidden', 'true');
-      const asset = edgeAssets[Math.floor(rng() * edgeAssets.length)];
-      const side = rng() > 0.5 ? 'top' : 'bottom';
-      const wearWidth = 70 + rng() * 150;
-      const wearHeight = 8 + rng() * 14;
-      const x = rng() * Math.max(1, width - wearWidth);
-      // Top-edge: fragment sits mostly off the top, only the bottom portion is visible
-      // through overflow:hidden.  Bottom-edge: anchored near the lower boundary.
-      const y = side === 'top'
-        ? -wearHeight * (0.25 + rng() * 0.45)
-        : height - wearHeight * (0.70 + rng() * 0.30);
-      const rot = (rng() - 0.5) * 5;
-      const scaleX = rng() > 0.5 ? -1 : 20;
-      const scaleY = 0.65 + rng() * 12;
-      const opacity = CALLOUT_WEAR_DEBUG ? 0.95 : (0.4 + rng() * 0.8);
-      wear.style.setProperty('--wear-mask', `url("${asset}")`);
-      wear.style.setProperty('--wear-width', `${wearWidth.toFixed(1)}px`);
-      wear.style.setProperty('--wear-height', `${wearHeight.toFixed(1)}px`);
-      wear.style.setProperty('--wear-x', `${x.toFixed(1)}px`);
-      wear.style.setProperty('--wear-y', `${y.toFixed(1)}px`);
-      wear.style.setProperty('--wear-rot', `${rot.toFixed(2)}deg`);
-      wear.style.setProperty('--wear-scale-x', scaleX);
-      wear.style.setProperty('--wear-scale-y', scaleY.toFixed(3));
-      wear.style.setProperty('--wear-opacity', opacity.toFixed(3));
-      if (CALLOUT_WEAR_DEBUG) {
-        wear.style.setProperty('--wear-color', 'hsl(0, 100%, 40%)');
-      }
-      el.appendChild(wear);
-    }
-    if (rng() > 0.45) {
-      const wear = document.createElement('span');
-      wear.className = 'callout-wear-layer corner';
-      wear.setAttribute('aria-hidden', 'true');
-      const asset = cornerAssets[Math.floor(rng() * cornerAssets.length)];
-      const corner = Math.floor(rng() * 4);
-      const size = 24 + rng() * 34;
-      const x = corner === 0 || corner === 2
-        ? -size * 0.25
-        : width - size * 0.75;
-      const y = corner === 0 || corner === 1
-        ? -size * 0.25
-        : height - size * 0.75;
-      const rot = corner * 90 + (rng() - 0.5) * 18;
-      const opacity = CALLOUT_WEAR_DEBUG ? 0.85 : (0.04 + rng() * 0.08);
-      wear.style.setProperty('--wear-mask', `url("${asset}")`);
-      wear.style.setProperty('--wear-width', `${size.toFixed(1)}px`);
-      wear.style.setProperty('--wear-height', `${size.toFixed(1)}px`);
-      wear.style.setProperty('--wear-x', `${x.toFixed(1)}px`);
-      wear.style.setProperty('--wear-y', `${y.toFixed(1)}px`);
-      wear.style.setProperty('--wear-rot', `${rot.toFixed(2)}deg`);
-      wear.style.setProperty('--wear-opacity', opacity.toFixed(3));
-      if (CALLOUT_WEAR_DEBUG) {
-        wear.style.setProperty('--wear-color', 'hsl(0, 100%, 40%)');
-      }
-      el.appendChild(wear);
-    }
-  });
-}
+/* applyCalloutEdgeWear — disabled (PNG mask approach did not render correctly) */
 function applyCalloutWearVariation() {
   document.querySelectorAll('.callout-tip-wrapper, .callout-warning-wrapper').forEach((wrapper, index) => {
     const inner = wrapper.querySelector('.callout-tip, .callout-warning');
@@ -1086,6 +903,9 @@ function renderTable(block) {
 function renderGrid(block) {
   const container = document.createElement('div');
   container.className = 'block block-grid';
+  if (block.id) {
+    container.id = block.id;
+  }
   const columns = block.columns || 2;
   container.style.setProperty('--grid-columns', columns);
   if (Array.isArray(block.items)) {
@@ -2279,20 +2099,15 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     const headerH = Math.max(Math.round(bodyH * 0.3004), 38);
     card.style.setProperty('--vc-header-height', headerH + 'px');
   });
-  // Step 6b: Recipe density adaptation — measure each recipe page and apply
-  // the minimum compact tier needed to prevent overflow or footer collision.
-  // Runs after variation card calibration (step 6) so card heights are stable,
-  // and before decoration passes (steps 7–8) which do not affect layout flow.
-  book.querySelectorAll('section.page.recipe').forEach(pageEl => {
-    applyRecipeDensityAdaptation(pageEl);
-  });
   // Step 7: Apply deterministic paper-slip variation to callouts and variation cards
   applyCardPositionVariation();
   applyCalloutWearVariation();
-  applyCalloutEdgeWear();
+  // applyCalloutEdgeWear(); — disabled (PNG mask approach did not render correctly)
   applyTopoEdges(document);
   // Step 8: Apply deterministic handwritten visual variation to all quote elements
   applyHandwrittenVariation();
+  // Step 9: Apply divider PNG variation to TOC lists, recipe meta spans, and recipe steps
+  applyInlineDividers();
   setRenderStatus('ready');
 }
 // Build dynamic table of contents with proper pagination
@@ -2455,6 +2270,39 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
     page.style.height = '1056px';
     page.style.position = 'relative';
     return page;
+  });
+}
+// Apply deterministic divider variation to inline separator elements:
+// .toc-list (footer), .meta span (recipe stats), .right ol li (recipe steps).
+// Must be called after all pages are inserted into the DOM so that
+// getBoundingClientRect() returns accurate widths.
+function applyInlineDividers() {
+  const masterWidth = 3622;
+  function applyItemDivider(el, index, seedExtra) {
+    const rect = el.getBoundingClientRect();
+    const width = Math.round(Math.max(rect.width || 200, 60));
+    const seedText = [
+      el.textContent?.trim().slice(0, 40),
+      el.closest('[id]')?.id || '',
+      seedExtra,
+      index
+    ].filter(Boolean).join('|');
+    const seed = _hwHashString(seedText || `item-divider-${index}`);
+    const rng = _hwSeededRng(seed);
+    const maxCrop = Math.max(0, masterWidth - width);
+    const cropX = -Math.round(rng() * maxCrop);
+    el.style.setProperty('--divider-width', `${width}px`);
+    el.style.setProperty('--divider-bg-x', `${cropX}px`);
+    el.style.setProperty('--divider-bg-y', 'center');
+  }
+  document.querySelectorAll('.toc-list').forEach((el, i) => {
+    applyItemDivider(el, i, 'toc-list');
+  });
+  document.querySelectorAll('.meta span').forEach((el, i) => {
+    applyItemDivider(el, i, 'meta-span');
+  });
+  document.querySelectorAll('.right ol li:not(:last-child)').forEach((el, i) => {
+    applyItemDivider(el, i, 'step');
   });
 }
 // -----------------------------

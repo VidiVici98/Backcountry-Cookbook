@@ -1,28 +1,28 @@
-Cormorant Garamond Variable Font
-================================
+EB Garamond Variable Font
+=========================
 
-This download contains Cormorant Garamond as both variable fonts and static fonts.
+This download contains EB Garamond as both variable fonts and static fonts.
 
-Cormorant Garamond is a variable font with this axis:
+EB Garamond is a variable font with this axis:
   wght
 
 This means all the styles are contained in these files:
-  CormorantGaramond-VariableFont_wght.ttf
-  CormorantGaramond-Italic-VariableFont_wght.ttf
+  EB_Garamond/EBGaramond-VariableFont_wght.ttf
+  EB_Garamond/EBGaramond-Italic-VariableFont_wght.ttf
 
 If your app fully supports variable fonts, you can now pick intermediate styles
 that aren’t available as static fonts. Not all apps support variable fonts, and
-in those cases you can use the static font files for Cormorant Garamond:
-  static/CormorantGaramond-Light.ttf
-  static/CormorantGaramond-Regular.ttf
-  static/CormorantGaramond-Medium.ttf
-  static/CormorantGaramond-SemiBold.ttf
-  static/CormorantGaramond-Bold.ttf
-  static/CormorantGaramond-LightItalic.ttf
-  static/CormorantGaramond-Italic.ttf
-  static/CormorantGaramond-MediumItalic.ttf
-  static/CormorantGaramond-SemiBoldItalic.ttf
-  static/CormorantGaramond-BoldItalic.ttf
+in those cases you can use the static font files for EB Garamond:
+  EB_Garamond/static/EBGaramond-Regular.ttf
+  EB_Garamond/static/EBGaramond-Medium.ttf
+  EB_Garamond/static/EBGaramond-SemiBold.ttf
+  EB_Garamond/static/EBGaramond-Bold.ttf
+  EB_Garamond/static/EBGaramond-ExtraBold.ttf
+  EB_Garamond/static/EBGaramond-Italic.ttf
+  EB_Garamond/static/EBGaramond-MediumItalic.ttf
+  EB_Garamond/static/EBGaramond-SemiBoldItalic.ttf
+  EB_Garamond/static/EBGaramond-BoldItalic.ttf
+  EB_Garamond/static/EBGaramond-ExtraBoldItalic.ttf
 
 Get started
 -----------

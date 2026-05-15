@@ -29,7 +29,10 @@ function cfg(envKey, configKey, defaultValue, transform) {
 }
 
 const PDF_URL = cfg("PDF_URL", "url", "http://localhost:5500");
-const OUTPUT_DIR = path.join(process.cwd(), cfg("PDF_OUTPUT_DIR", "outputDir", "exports"));
+const rawOutputDir = cfg("PDF_OUTPUT_DIR", "outputDir", "exports");
+const OUTPUT_DIR = path.isAbsolute(rawOutputDir)
+  ? rawOutputDir
+  : path.join(process.cwd(), rawOutputDir);
 const CHUNK_SIZE = cfg("PDF_CHUNK_SIZE", "chunkSize", 5, Number);
 const MAX_STABILIZE_CHECKS = cfg("PDF_MAX_STABILIZE_CHECKS", "maxStabilizeChecks", 120, Number);
 const STABILIZE_INTERVAL_MS = cfg("PDF_STABILIZE_INTERVAL_MS", "stabilizeIntervalMs", 2000, Number);

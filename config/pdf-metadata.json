@@ -1,12 +1,12 @@
 {
 "book": {
         "title": "Ultimate Guide To Backcountry Cooking",
-        "subtitle": "Trail-tested recipes, camp cooking methods, and field food systems",
+        "subtitle": "Trail-Ready Recipes & Campfire Favorites",
         "author": "Bryan G. Hickman",
-        "publisher": "",
+        "publisher": "Bryan G. Hickman",
         "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
-        "edition": "First Edition",
-        "version": "1.0.0",
+        "edition": "In-Progress Demo Edition",
+        "version": "0.9.1",
         "language": "en-US"
         },
 "pdf": {
@@ -25,8 +25,8 @@
                 "field cooking",
                 "meal planning"
             ],
-        "creator": "",
-        "producer": "",
+        "creator": "Custom HTML/CSS/JSON/JavaScript Rendering Engine",
+        "producer": "Playwright / Chromium PDF Export Pipeline; Merged and Processed with pdfcpu",
         "displayTitle": true
         },
 "profiles": {
@@ -55,7 +55,7 @@
                 }
             },
 "build": {
-        "metadataDate": "2026-05-01",
+        "metadataDate": "2026-05-14T03:00:00Z",
         "applyMetadata": true,
         "verifyAfterWrite": true,
         "preserveOriginalExport": true,
