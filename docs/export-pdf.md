@@ -23,12 +23,12 @@ node scripts/export-pdf.js
 Options are resolved in the following priority order (highest to lowest):
 
 1. **Environment variables** — override everything
-2. **`scripts/export-pdf.config.json`** — project-level defaults
+2. **`config/export-pdf.config.json`** — project-level defaults
 3. **Built-in defaults** — fallback values
 
 ### Config file
 
-Edit `scripts/export-pdf.config.json` to set project-level defaults:
+Edit `config/export-pdf.config.json` to set project-level defaults:
 
 ```json
 {
@@ -42,7 +42,11 @@ Edit `scripts/export-pdf.config.json` to set project-level defaults:
   "requiredStableChecks": 4,
   "deleteChunks": true,
   "optimize": true,
-  "optimizeQuality": 85
+  "optimizeQuality": 85,
+  "bakedArt": false,
+  "bakeDpi": 300,
+  "bakeFormat": "png",
+  "bakeDir": "exports/baked-art"
 }
 ```
 
@@ -63,6 +67,10 @@ Edit `scripts/export-pdf.config.json` to set project-level defaults:
 | `deleteChunks`         | `PDF_DELETE_CHUNKS`             | `true`           | Delete intermediate chunk PDFs after merging. Set to `false` to keep them for debugging         |
 | `optimize`             | `PDF_OPTIMIZE`                  | `true`           | Run Ghostscript PDF optimization after merging. Requires Ghostscript to be installed            |
 | `optimizeQuality`      | `PDF_OPTIMIZE_QUALITY`          | `85`             | JPEG compression quality (1–100) used during optimization. Lower values produce smaller files   |
+| `bakedArt`             | `BAKED_ART`                     | `false`          | Enable two-pass baked-art mode (opaque baked plate + live text in final PDF)                    |
+| `bakeDpi`              | `BAKE_DPI`                      | `300`            | Raster bake DPI used to capture each page art plate                                              |
+| `bakeFormat`           | `BAKE_FORMAT`                   | `png`            | Plate format (`png`, `jpeg`/`jpg`)                                                               |
+| `bakeDir`              | `BAKE_DIR`                      | `exports/baked-art` | Directory for per-page baked art plates                                                      |
 
 ---
 
@@ -108,6 +116,18 @@ PDF_DELETE_CHUNKS=false npm run export:pdf
 
 ```bash
 PDF_CHUNK_SIZE=10 npm run export:pdf
+```
+
+### Export with baked-art mode enabled (env)
+
+```bash
+BAKED_ART=1 BAKE_DPI=300 BAKE_FORMAT=png npm run export:pdf
+```
+
+### Export with baked-art mode enabled (CLI flags)
+
+```bash
+node scripts/export-pdf.js --baked-art --bake-dpi=300 --bake-format=png --bake-dir=exports/baked-art
 ```
 
 ---
