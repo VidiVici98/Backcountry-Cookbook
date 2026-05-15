@@ -27,7 +27,7 @@ function parseCliOptions(argv) {
     bakeDir: undefined,
   };
 
-  const readValue = (i, inlineValue) => {
+  const readCliArgValue = (i, inlineValue) => {
     if (inlineValue !== undefined) return { value: inlineValue, nextIndex: i };
     if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
       return { value: argv[i + 1], nextIndex: i + 1 };
@@ -47,24 +47,24 @@ function parseCliOptions(argv) {
     }
 
     if (arg.startsWith("--bake-dpi")) {
-      const [flag, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readValue(i, arg.includes("=") ? inline : (flag === "--bake-dpi" ? undefined : inline));
+      const [, inline] = arg.split("=", 2);
+      const { value, nextIndex } = readCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeDpi = Number(value);
       continue;
     }
 
     if (arg.startsWith("--bake-format")) {
-      const [flag, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readValue(i, arg.includes("=") ? inline : (flag === "--bake-format" ? undefined : inline));
+      const [, inline] = arg.split("=", 2);
+      const { value, nextIndex } = readCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeFormat = String(value);
       continue;
     }
 
     if (arg.startsWith("--bake-dir")) {
-      const [flag, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readValue(i, arg.includes("=") ? inline : (flag === "--bake-dir" ? undefined : inline));
+      const [, inline] = arg.split("=", 2);
+      const { value, nextIndex } = readCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeDir = String(value);
     }
@@ -291,7 +291,7 @@ async function markVisiblePages(page) {
   });
 }
 
-async function applyPassATextInkSuppression(page, start, end) {
+async function suppressTextInkForPassA(page, start, end) {
   return await page.evaluate(({ start, end }) => {
     const props = [
       ["-webkit-text-fill-color", "transparent"],
@@ -333,7 +333,7 @@ async function applyPassATextInkSuppression(page, start, end) {
   }, { start, end });
 }
 
-async function clearPassATextInkSuppression(page) {
+async function restoreTextInkAfterPassA(page) {
   await page.evaluate(() => {
     const props = [
       "-webkit-text-fill-color",
@@ -350,23 +350,26 @@ async function clearPassATextInkSuppression(page) {
   });
 }
 
-function bakedPlatePath(pageNumber, bakeFormat, bakeDir) {
+function getBakedPlatePath(pageNumber, bakeFormat, bakeDir) {
   const ext = bakeFormat === "jpeg" ? "jpg" : "png";
   return path.join(bakeDir, `page-${String(pageNumber).padStart(4, "0")}.${ext}`);
 }
 
 async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
   await markVisiblePages(page);
-  await applyPassATextInkSuppression(page, start, end);
+  await suppressTextInkForPassA(page, start, end);
   try {
     for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
       const selector = `section.page[data-export-visible-index="${pageNumber}"]`;
       const target = page.locator(selector).first();
       const count = await target.count();
       if (count === 0) {
-        throw new Error(`Could not find visible page ${pageNumber} for baked-art capture.`);
+        throw new Error(
+          `Could not find visible page ${pageNumber} for baked-art capture. ` +
+          "The page may not have rendered yet or may be outside the current visible page range."
+        );
       }
-      const outputFile = bakedPlatePath(pageNumber, bakeFormat, bakeDir);
+      const outputFile = getBakedPlatePath(pageNumber, bakeFormat, bakeDir);
       await target.screenshot({
         path: outputFile,
         type: bakeFormat,
@@ -374,7 +377,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
       });
     }
   } finally {
-    await clearPassATextInkSuppression(page);
+    await restoreTextInkAfterPassA(page);
   }
 }
 
@@ -387,9 +390,12 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
   const mime = bakedPlateMimeType(bakeFormat);
   const plateDataUris = {};
   for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
-    const plateFile = bakedPlatePath(pageNumber, bakeFormat, bakeDir);
+    const plateFile = getBakedPlatePath(pageNumber, bakeFormat, bakeDir);
     if (!fs.existsSync(plateFile)) {
-      throw new Error(`Missing baked art plate for page ${pageNumber}: ${plateFile}`);
+      throw new Error(
+        `Missing baked art plate for page ${pageNumber}: ${plateFile}. ` +
+        "Ensure Pass A completed successfully and BAKE_DIR points to the correct directory."
+      );
     }
     const base64 = fs.readFileSync(plateFile).toString("base64");
     plateDataUris[String(pageNumber)] = `data:${mime};base64,${base64}`;
@@ -592,9 +598,9 @@ function getChunkCount(startPage, endPage, chunkSize) {
   });
 
   const totalPages = await loadRenderablePage(page, effectiveUrl);
-   if (!totalPages) {
-     throw new Error("No printable pages were rendered.");
-   }
+  if (!totalPages) {
+    throw new Error("No printable pages were rendered.");
+  }
 
 const computedEnd = END_PAGE ? Math.min(END_PAGE, totalPages) : totalPages;
 const computedStart = Math.max(1, START_PAGE);
