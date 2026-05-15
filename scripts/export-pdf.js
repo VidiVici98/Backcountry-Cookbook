@@ -27,7 +27,7 @@ function parseCliOptions(argv) {
     bakeDir: undefined,
   };
 
-  const readCliArgValue = (i, inlineValue) => {
+  const extractCliArgValue = (i, inlineValue) => {
     if (inlineValue !== undefined) return { value: inlineValue, nextIndex: i };
     if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
       return { value: argv[i + 1], nextIndex: i + 1 };
@@ -48,7 +48,7 @@ function parseCliOptions(argv) {
 
     if (arg.startsWith("--bake-dpi")) {
       const [, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readCliArgValue(i, arg.includes("=") ? inline : undefined);
+      const { value, nextIndex } = extractCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeDpi = Number(value);
       continue;
@@ -56,7 +56,7 @@ function parseCliOptions(argv) {
 
     if (arg.startsWith("--bake-format")) {
       const [, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readCliArgValue(i, arg.includes("=") ? inline : undefined);
+      const { value, nextIndex } = extractCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeFormat = String(value);
       continue;
@@ -64,7 +64,7 @@ function parseCliOptions(argv) {
 
     if (arg.startsWith("--bake-dir")) {
       const [, inline] = arg.split("=", 2);
-      const { value, nextIndex } = readCliArgValue(i, arg.includes("=") ? inline : undefined);
+      const { value, nextIndex } = extractCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeDir = String(value);
     }
@@ -112,6 +112,9 @@ const BAKE_DIR = path.isAbsolute(rawBakeDir)
   ? rawBakeDir
   : path.join(process.cwd(), rawBakeDir);
 const BAKE_SCALE = BAKE_DPI / 96;
+const EXPORT_VIEWPORT_WIDTH = 1200;
+const EXPORT_VIEWPORT_HEIGHT = 1600;
+const BAKED_ART_STYLE_ID = "export-baked-art-style";
 
 if (BAKED_ART) {
   if (!Number.isFinite(BAKE_DPI) || BAKE_DPI <= 0) {
@@ -291,7 +294,7 @@ async function markVisiblePages(page) {
   });
 }
 
-async function suppressTextInkForPassA(page, start, end) {
+async function suppressTextInk(page, start, end) {
   return await page.evaluate(({ start, end }) => {
     const props = [
       ["-webkit-text-fill-color", "transparent"],
@@ -322,18 +325,18 @@ async function suppressTextInkForPassA(page, start, end) {
     });
 
     touched.forEach((el) => {
-      if (el.hasAttribute("data-export-pass-a-text-ink")) return;
+      if (el.hasAttribute("data-text-ink-suppressed")) return;
       props.forEach(([name, value]) => {
         el.style.setProperty(name, value, "important");
       });
-      el.setAttribute("data-export-pass-a-text-ink", "1");
+      el.setAttribute("data-text-ink-suppressed", "1");
     });
 
     return touched.size;
   }, { start, end });
 }
 
-async function restoreTextInkAfterPassA(page) {
+async function restoreTextInk(page) {
   await page.evaluate(() => {
     const props = [
       "-webkit-text-fill-color",
@@ -341,23 +344,23 @@ async function restoreTextInkAfterPassA(page) {
       "text-decoration-color",
       "-webkit-text-stroke-color",
     ];
-    document.querySelectorAll("[data-export-pass-a-text-ink='1']").forEach((el) => {
+    document.querySelectorAll("[data-text-ink-suppressed='1']").forEach((el) => {
       props.forEach((name) => {
         el.style.removeProperty(name);
       });
-      el.removeAttribute("data-export-pass-a-text-ink");
+      el.removeAttribute("data-text-ink-suppressed");
     });
   });
 }
 
-function getBakedPlatePath(pageNumber, bakeFormat, bakeDir) {
+function buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir) {
   const ext = bakeFormat === "jpeg" ? "jpg" : "png";
   return path.join(bakeDir, `page-${String(pageNumber).padStart(4, "0")}.${ext}`);
 }
 
 async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
   await markVisiblePages(page);
-  await suppressTextInkForPassA(page, start, end);
+  await suppressTextInk(page, start, end);
   try {
     for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
       const selector = `section.page[data-export-visible-index="${pageNumber}"]`;
@@ -369,7 +372,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
           "The page may not have rendered yet or may be outside the current visible page range."
         );
       }
-      const outputFile = getBakedPlatePath(pageNumber, bakeFormat, bakeDir);
+      const outputFile = buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir);
       await target.screenshot({
         path: outputFile,
         type: bakeFormat,
@@ -377,7 +380,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
       });
     }
   } finally {
-    await restoreTextInkAfterPassA(page);
+    await restoreTextInk(page);
   }
 }
 
@@ -390,7 +393,7 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
   const mime = bakedPlateMimeType(bakeFormat);
   const plateDataUris = {};
   for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
-    const plateFile = getBakedPlatePath(pageNumber, bakeFormat, bakeDir);
+    const plateFile = buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir);
     if (!fs.existsSync(plateFile)) {
       throw new Error(
         `Missing baked art plate for page ${pageNumber}: ${plateFile}. ` +
@@ -401,10 +404,9 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
     plateDataUris[String(pageNumber)] = `data:${mime};base64,${base64}`;
   }
 
-  await page.evaluate(({ start, end, plateDataUris }) => {
-    const STYLE_ID = "export-baked-art-pass-b-style";
+  await page.evaluate(({ start, end, plateDataUris, styleId }) => {
     const styleText = `
-      section.page[data-baked-art-pass-b="1"] {
+      section.page[data-baked-art-applied="1"] {
         --baked-plate-image: none;
         background-color: #ffffff !important;
         background-image: var(--baked-plate-image) !important;
@@ -414,20 +416,20 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
         filter: none !important;
         box-shadow: none !important;
       }
-      section.page[data-baked-art-pass-b="1"] :where(*) {
+      section.page[data-baked-art-applied="1"] :where(*) {
         background-image: none !important;
         background-color: transparent !important;
         border-image: none !important;
         box-shadow: none !important;
         filter: none !important;
       }
-      section.page[data-baked-art-pass-b="1"] :is(img, svg, canvas, picture, video, iframe, object, embed) {
+      section.page[data-baked-art-applied="1"] :is(img, svg, canvas, picture, video, iframe, object, embed) {
         visibility: hidden !important;
       }
-      section.page[data-baked-art-pass-b="1"]::before,
-      section.page[data-baked-art-pass-b="1"]::after,
-      section.page[data-baked-art-pass-b="1"] *::before,
-      section.page[data-baked-art-pass-b="1"] *::after {
+      section.page[data-baked-art-applied="1"]::before,
+      section.page[data-baked-art-applied="1"]::after,
+      section.page[data-baked-art-applied="1"] *::before,
+      section.page[data-baked-art-applied="1"] *::after {
         content: none !important;
         background: none !important;
         box-shadow: none !important;
@@ -436,10 +438,10 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
       }
     `;
 
-    let styleEl = document.getElementById(STYLE_ID);
+    let styleEl = document.getElementById(styleId);
     if (!styleEl) {
       styleEl = document.createElement("style");
-      styleEl.id = STYLE_ID;
+      styleEl.id = styleId;
       document.head.appendChild(styleEl);
     }
     styleEl.textContent = styleText;
@@ -450,14 +452,14 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
       if (idx >= start && idx <= end) {
         const plateData = plateDataUris[String(idx)];
         if (!plateData) return;
-        pageEl.setAttribute("data-baked-art-pass-b", "1");
+        pageEl.setAttribute("data-baked-art-applied", "1");
         pageEl.style.setProperty("--baked-plate-image", `url("${plateData}")`);
       } else {
-        pageEl.removeAttribute("data-baked-art-pass-b");
+        pageEl.removeAttribute("data-baked-art-applied");
         pageEl.style.removeProperty("--baked-plate-image");
       }
     });
-  }, { start, end, plateDataUris });
+  }, { start, end, plateDataUris, styleId: BAKED_ART_STYLE_ID });
 }
 
 async function mergePdfParts(partFiles, outputFile) {
@@ -584,7 +586,7 @@ function getChunkCount(startPage, endPage, chunkSize) {
     ],
   });
   context = await browser.newContext({
-    viewport: { width: 1200, height: 1600 },
+    viewport: { width: EXPORT_VIEWPORT_WIDTH, height: EXPORT_VIEWPORT_HEIGHT },
     deviceScaleFactor: BAKED_ART ? BAKE_SCALE : 1,
   });
   const page = await context.newPage();
