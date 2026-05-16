@@ -4,152 +4,167 @@
   "section": "Foundations",
   "id": "copyright",
   "blocks": [
-    {
+              {
       "type": "section",
       "heading": "",
       "content": "This book is for educational and informational purposes only. Outdoor cooking, food storage, fire use, water treatment, food preservation, and wilderness travel involve risk. Always follow local laws, fire restrictions, land-management rules, food-safety guidance, and your own best judgment. The author and publisher make no guarantee that any recipe, method, or technique will be suitable for every person, trip, climate, stove, ingredient brand, or backcountry condition.",
-      "marginTop": "30px",
-      "marginBottom": "10px",
-      "align": "center",
+      "marginTop": "4px",
+      "marginBottom": "15px",
+      "marginLeft": "45px",
+      "marginRight": "45px",
       "id": "copyright--section-1"
-    },
-    {
-      "type": "callout",
-      "variant": "copyright",
-      "title": "Copyright © 2026 Bryan G. Hickman All rights reserved.",
-      "id": "copyright--callout-1",
-      "text": "No part of this book may be reproduced, distributed, sold, or transmitted in any form without prior written permission, except for brief quotations used in reviews or commentary.",
-      "marginTop": "10px",
-      "marginRight": "120px",
-      "marginLeft": "80px"
-    },
-    {
-      "type": "callout",
-      "variant": "warning",
-      "text": "Readers are responsible for verifying ingredients, checking labels, **preventing cross-contamination**, and **cooking foods to safe temperatures**.",
-      "id": "copyright--callout-warning-1",
-      "marginTop": "10px",
-      "marginLeft": "120px",
-      "marginRight": "0"
-    },
-    {
-      "type": "grid",
-      "columns": 3,
-      "id": "copyright-footer-grid-3",
-      "marginTop": "60px",
-      "marginLeft": "-30px",
-      "items": [
-        {
-          "type": "subsection",
-          "title": "",
-          "id": "edition-history-subsection",
-          "content": [
-            {
-              "type": "paragraph",
-              "id": "edition-version-paragraph",
-              "text": "First Edition",
-              "align": "center",
-              "marginBottom": "0"
-            },
-            {
-              "type": "paragraph",
-              "id": "edition-date-paragraph",
-              "text": "June 2026",
-              "align": "center",
-              "marginTop": "0"
-            }
-          ]
-        },
-        {
-          "type": "subsection",
-          "title": "",
-          "id": "publishing-information-subsection",
-          "marginBottom": "0",
-          "content": [
-            {
-              "type": "paragraph",
-              "id": "publishing-information-paragraph",
-              "text": "Independently Published & Printed in the United States of America.",
-              "align": "center"
-            }
-          ]
-        },
-        {
-          "type": "subsection",
-          "title": "",
-          "id": "isbn-subsection",
-          "content": [
-            {
-              "type": "paragraph",
-              "id": "isbn-paragraph",
-              "text": "ISBN",
-              "align": "center",
-              "marginBottom": "0"
-            },
-            {
-              "type": "paragraph",
-              "id": "isbn-number-paragraph",
-              "text": "978-1-234567-89-7",
-              "align": "center",
-              "marginTop": "0"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "id": "copyright-footer-grid-2",
-      "marginTop": "0",
-      "items": [
-        {
-          "type": "subsection",
-          "title": "",
-          "id": "website-subsection",
-          "content": [
-            {
-              "type": "image",
-              "id": "amazon-icon",
-              "src": "assets/images/amazon-icon.svg",
-              "alt": "Icon of Amazon's Smiling Arrow and Amazon Wordmark",
-              "height": "60px",
-              "width": "60px",
-              "marginBottom": "0"
-            },
-            {
-              "type": "paragraph",
-              "id": "amazon-paragraph",
-              "text": "<!--Amazon Author Page URL-->",
-              "align": "center",
-              "marginTop": "0"
-            }
-          ]
-        },
-        {
-          "type": "subsection",
-          "title": "",
-          "id": "copyright-github-subsection",
-          "content": [
-            {
-              "type": "image",
-              "id": "github-icon",
-              "src": "assets/images/github-icon.svg",
-              "alt": "Icon of the GitHub logo",
-              "height": "50px",
-              "width": "50px",
-              "marginBottom": "0"
-            },
-            {
-              "type": "paragraph",
-              "id": "contact-paragraph",
-              "text": "github.com/vidivici98/backcountry-cookbook",
-              "align": "center",
-              "marginTop": "0"
-            }
-           ]
-        }
-      ]
-    }
-  ]
+              },
+              {
+                "type": "callout",
+                "variant": "copyright",
+                "title": "Copyright © 2026 Bryan G. Hickman All rights reserved.",
+                "id": "copyright--callout-1",
+                "text": "No part of this book may be reproduced, distributed, sold, or transmitted in any form without prior written permission, except for brief quotations used in reviews or commentary.",
+                "marginTop": "4px",
+                "marginBottom": "4px",
+                "marginRight": "45px",
+                "marginLeft": "90px"
+              },
+              {
+                "type": "grid",
+                "olumns": 1,
+                "id": "copyright-footer-wrapper",
+                "marginBottom": "4px",
+                "marginTop": "4px",
+                "marginRight": "45px",
+                "marginLeft": "90px",
+                "items": [
+                            {
+                              "type": "grid",
+                              "columns": 3,
+                              "id": "copyright-footer-grid-3",
+                              "marginBottom": "4px",
+                              "marginTop": "4px",              
+                              "marginLeft": "4px",
+                              "marginRight": "4px",
+                              "items": [
+                                          {
+                                            "type": "subsection",
+                                            "title": "",
+                                            "id": "edition-history-subsection",
+                                            "marginBottom": "4px",
+                                            "marginTop": "4px",              
+                                            "marginLeft": "4px",
+                                            "marginRight": "4px",
+                                            "content": [
+                                                          {
+                                                            "type": "paragraph",
+                                                            "id": "edition-version-paragraph",
+                                                            "text": "First Edition",
+                                                            "align": "center",
+                                                            "marginBottom": "0"
+                                                          },
+                                                          {
+                                                            "type": "paragraph",
+                                                            "id": "edition-date-paragraph",
+                                                            "text": "June 2026",
+                                                            "align": "center",
+                                                            "marginTop": "0"
+                                                          }
+                                                        ]
+                                          },
+                                          {
+                                                        "type": "subsection",
+                                                        "title": "",
+                                                        "id": "publishing-information-subsection",
+                                                        "marginBottom": "0",
+                                                        "content": [
+                                                                      {
+                                                                        "type": "paragraph",
+                                                                        "id": "publishing-information-paragraph",
+                                                                        "text": "Independently Published & Printed in the United States of America.",
+                                                                        "align": "center"
+                                                                      }
+                                                                    ]
+                                          },
+                                          {
+                                            "type": "subsection",
+                                            "title": "",
+                                            "id": "isbn-subsection",
+                                            "content": [
+                                                          {
+                                                                    "type": "paragraph",
+                                                                    "id": "isbn-paragraph",
+                                                                    "text": "ISBN",
+                                                                    "align": "center",
+                                                                    "marginBottom": "0"
+                                                          },
+                                                          {
+                                                            "type": "paragraph",
+                                                            "id": "isbn-number-paragraph",
+                                                            "text": "978-1-234567-89-7",
+                                                            "align": "center",
+                                                            "marginTop": "0"
+                                                          }
+                                                        ]
+                                              }
+                                    ]
+                                  },
+                                  {
+                                    "type": "grid",
+                                    "columns": 2,
+                                    "id": "copyright-footer-grid-2",
+                                    "marginBottom": "4px",
+                                    "marginTop": "4px",
+                                    "items": [
+                                               {
+                                                  "type": "subsection",
+                                                  "title": "",
+                                                  "id": "website-subsection",
+                                                  "content": [
+                                                                {
+                                                                  "type": "image",
+                                                                  "id": "amazon-icon",
+                                                                  "src": "assets/images/amazon-icon.svg",
+                                                                  "alt": "Icon of Amazon's Smiling Arrow and Amazon Wordmark",
+                                                                  "height": "60px",
+                                                                  "width": "60px",
+                                                                  "marginBottom": "0"
+                                                                },
+                                                                {
+                                                                  "type": "paragraph",
+                                                                  "id": "amazon-paragraph",
+                                                                  "text": "<!--Amazon Author Page URL-->",
+                                                                  "align": "center",
+                                                                  "marginTop": "0"
+                                                                }
+                                                            ]
+                                                },
+                                                {
+                                                  "type": "subsection",
+                                                  "title": "",
+                                                  "id": "copyright-github-subsection",
+                                                  "marginTop": "4px",
+                                                  "marginBottom": "4px",
+                                                  "content": [
+                                                                {
+                                                                  "type": "image",
+                                                                  "id": "github-icon",
+                                                                  "src": "assets/images/github-icon.svg",
+                                                                  "alt": "Icon of the GitHub logo",
+                                                                  "height": "50px",
+                                                                  "width": "50px",
+                                                                  "marginBottom": "4px",
+                                                                  "marginTop": "4px"
+                                                                },
+                                                                { 
+                                                                  "type": "paragraph",
+                                                                  "id": "contact-paragraph",
+                                                                  "text": "github.com/VidiVici98/Backcountry-Cookbook",
+                                                                  "align": "center",
+                                                                  "marginTop": "4px",
+                                                                  "marginBottom": "4px"
+                                                                }
+                                                      ]
+                                                }  
+                              ]
+                            }
+                          ]
+              }
+            ]
 }

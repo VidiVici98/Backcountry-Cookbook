@@ -540,11 +540,75 @@ function formatDuration(ms) {
 
   return minutes ? `${minutes}m ${seconds}s` : `${seconds}s`;
 }
+const SPINNER_FRAMES = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
+let spinnerIndex = 0;
+function renderProgressLine({
+  completedChunks,
+  totalChunks,
+  chunkStart,
+  chunkEnd,
+  actualLastPage,
+  startedAt,
+  averageChunkTimeMs,
+}) {
+  const elapsedMs = Date.now() - startedAt;
+
+  const chunksRemaining = totalChunks - completedChunks;
+  const estimatedRemainingMs = averageChunkTimeMs * chunksRemaining;
+const elapsedSeconds = elapsedMs / 1000;
+const exportedPages =
+  ((completedChunks - 1) * CHUNK_SIZE) +
+  (chunkEnd - chunkStart + 1);
+const spinner =
+  SPINNER_FRAMES[spinnerIndex++ % SPINNER_FRAMES.length];
+const pagesPerMinute =
+  elapsedSeconds > 0
+    ? (exportedPages / elapsedSeconds) * 60
+    : 0;
+  const progress = totalChunks
+    ? completedChunks / totalChunks
+    : 0;
+  const barWidth = 24;
+  const filled = Math.round(progress * barWidth);
+
+  const bar =
+    "█".repeat(filled) +
+    "░".repeat(barWidth - filled);
+  const percent = (progress * 100).toFixed(1);
+const slowdownFactor =
+  chunkTimeMs / averageChunkTimeMs;
+  const thermalWarning =
+  slowdownFactor > 1.6
+    ? " THROTTLING?"
+    : "";
+  process.stdout.write(
+    "\r" +
+    `[${spinner} ${percent}% ` +
+    `Chunk ${completedChunks}/${totalChunks} ` +
+    `Pages ${chunkStart}-${chunkEnd}/${actualLastPage} ` +
+    `Elapsed: ${formatDuration(elapsedMs)} ` +
+    `ETA: ${formatDuration(estimatedRemainingMs)}   ` +
+    ' @ ' +
+    `${pagesPerMinute.toFixed(1)} p/min ` +
+    thermalWarning
+  );
+}
 
 function getChunkCount(startPage, endPage, chunkSize) {
   return Math.ceil((endPage - startPage + 1) / chunkSize);
 }
+process.on("SIGINT", async () => {
+  console.log("\nInterrupt received. Cleaning up...");
 
+  try {
+    if (context) await context.close().catch(() => {});
+    if (browser) await browser.close().catch(() => {});
+  } catch {}
+
+  process.exit(1);
+});
+let browser = null;
+let context = null;
 (async () => {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
@@ -566,9 +630,6 @@ function getChunkCount(startPage, endPage, chunkSize) {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     console.log(`Started own HTTP server on port ${EXPORT_SERVER_PORT}`);
   }
-
-  let browser = null;
-  let context = null;
   const partFiles = [];
   let actualLastPage = 0;
 
@@ -636,7 +697,7 @@ let expectedMergedPages = 0;
 const totalChunks = getChunkCount(computedStart, actualLastPage, CHUNK_SIZE);
 let completedChunks = 0;
 let totalChunkTimeMs = 0;
-
+const exportStartedAt = Date.now();
 for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
   const chunkStartedAt = Date.now();
   let end = Math.min(start + CHUNK_SIZE - 1, actualLastPage);
@@ -671,7 +732,9 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     }
 
     while (!exported && !singlePageFailed && end >= start) {
-      console.log(`Exporting pages ${start}-${end}...`);
+      process.stdout.write(
+  `\nStarting chunk ${start}-${end}...\n`
+);
       try {
         await page.pdf({
           path: partFile,
@@ -740,14 +803,20 @@ const averageChunkTimeMs = totalChunkTimeMs / completedChunks;
 const chunksRemaining = totalChunks - completedChunks;
 const estimatedRemainingMs = averageChunkTimeMs * chunksRemaining;
 
-console.log(
-  `Chunk ${completedChunks}/${totalChunks} finished in ${formatDuration(chunkTimeMs)}. ` +
-  `Average: ${formatDuration(averageChunkTimeMs)}. ` +
-  `Estimated remaining: ${formatDuration(estimatedRemainingMs)}.`
+renderProgressLine({
+  completedChunks,
+  totalChunks,
+  chunkStart: start,
+  chunkEnd: end,
+  actualLastPage,
+  startedAt: exportStartedAt,
+  averageChunkTimeMs,
+
+}
 );
 }
   }
-
+process.stdout.write("\n");
 } finally {
     if (context) await context.close().catch(() => {});
     if (browser) await browser.close().catch(() => {});
@@ -756,7 +825,6 @@ console.log(
       ownServerProcess = null;
     }
   }
-
   if (partFiles.length === 0) {
     throw new Error("No pages were exported.");
   }
@@ -765,6 +833,9 @@ if (!fs.existsSync(OUTPUT_FILE)) {
 }
 
 const finalSize = fs.statSync(OUTPUT_FILE).size;
+console.log(
+  `Export completed in ${formatDuration(Date.now() - exportStartedAt)}`
+);
 console.log(`Final PDF: ${(finalSize / 1024 / 1024).toFixed(2)} MB`);
 
   console.log(`Done: ${OUTPUT_FILE}`);
