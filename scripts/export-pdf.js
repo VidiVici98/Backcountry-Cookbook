@@ -24,6 +24,7 @@ function parseCliOptions(argv) {
     bakedArt: undefined,
     bakeDpi: undefined,
     bakeFormat: undefined,
+    bakeQuality: undefined,
     bakeDir: undefined,
   };
 
@@ -59,6 +60,14 @@ function parseCliOptions(argv) {
       const { value, nextIndex } = extractCliArgValue(i, arg.includes("=") ? inline : undefined);
       i = nextIndex;
       if (value !== undefined) options.bakeFormat = String(value);
+      continue;
+    }
+
+    if (arg.startsWith("--bake-quality")) {
+      const [, inline] = arg.split("=", 2);
+      const { value, nextIndex } = extractCliArgValue(i, arg.includes("=") ? inline : undefined);
+      i = nextIndex;
+      if (value !== undefined) options.bakeQuality = Number(value);
       continue;
     }
 
@@ -107,6 +116,9 @@ const BAKED_ART = cliOptions.bakedArt ?? cfg("BAKED_ART", "bakedArt", false, (v)
 const BAKE_DPI = cliOptions.bakeDpi ?? cfg("BAKE_DPI", "bakeDpi", 300, Number);
 const BAKE_FORMAT_RAW = (cliOptions.bakeFormat ?? cfg("BAKE_FORMAT", "bakeFormat", "png", String)).toLowerCase();
 const BAKE_FORMAT = BAKE_FORMAT_RAW === "jpg" ? "jpeg" : BAKE_FORMAT_RAW;
+// Default quality 94: high-fidelity, print-appropriate JPEG with minimal visible degradation.
+// Configurable via --bake-quality=<1-100> or config bakeQuality. Only used in JPEG mode.
+const BAKE_QUALITY = cliOptions.bakeQuality ?? cfg("BAKE_QUALITY", "bakeQuality", 94, Number);
 const rawBakeDir = cliOptions.bakeDir ?? cfg("BAKE_DIR", "bakeDir", path.join(OUTPUT_DIR, "baked-art"), String);
 const BAKE_DIR = path.isAbsolute(rawBakeDir)
   ? rawBakeDir
@@ -124,6 +136,14 @@ if (BAKED_ART) {
     throw new Error(
       `Unsupported bake format: ${BAKE_FORMAT_RAW}. Supported values: png, jpeg (or jpg).`
     );
+  }
+  if (BAKE_FORMAT === "jpeg") {
+    if (!Number.isFinite(BAKE_QUALITY) || BAKE_QUALITY < 1 || BAKE_QUALITY > 100) {
+      throw new Error(
+        `Invalid bake quality: ${BAKE_QUALITY}. Must be an integer 1–100. ` +
+        "Use --bake-quality=<1-100> or set bakeQuality in config."
+      );
+    }
   }
 }
 
@@ -358,7 +378,7 @@ function buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir) {
   return path.join(bakeDir, `page-${String(pageNumber).padStart(4, "0")}.${ext}`);
 }
 
-async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
+async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bakeQuality) {
   await markVisiblePages(page);
   await suppressTextInk(page, start, end);
   try {
@@ -373,11 +393,30 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
         );
       }
       const outputFile = buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir);
-      await target.screenshot({
+
+      // omitBackground: false forces Playwright to composite the capture onto an
+      // opaque white background before encoding. This is critical for JPEG mode:
+      // JPEG has no alpha channel, so any transparency must be resolved before
+      // encoding. With omitBackground=false the output is guaranteed opaque RGB —
+      // no alpha channel, no smask needed when the image is embedded in the PDF.
+      const screenshotOptions = {
         path: outputFile,
         type: bakeFormat,
         omitBackground: false,
-      });
+      };
+      if (bakeFormat === "jpeg") {
+        // Playwright passes this directly to the JPEG encoder (0–100).
+        // Higher values preserve more detail and reduce DCT compression artifacts,
+        // which matters for artwork/photography in a print-intended document.
+        screenshotOptions.quality = bakeQuality;
+      }
+
+      await target.screenshot(screenshotOptions);
+
+      const compositeNote = bakeFormat === "jpeg"
+        ? `opaque RGB JPEG quality=${bakeQuality}`
+        : "opaque RGB PNG (lossless)";
+      console.log(`  Plate captured: ${outputFile} [${compositeNote}]`);
     }
   } finally {
     await restoreTextInk(page);
@@ -388,6 +427,25 @@ function bakedPlateMimeType(bakeFormat) {
   return bakeFormat === "jpeg" ? "image/jpeg" : "image/png";
 }
 
+// TODO (Chromium JPEG limitation — known): When baked JPEG plates are inserted
+// as CSS background-image data URIs and Chromium's PDF generator runs (page.pdf()),
+// Chromium may re-encode/re-embed the image as a generic deflate/lossless stream
+// in the final PDF rather than preserving the original JPEG/DCT encoding. This
+// means the file-size benefit of JPEG plate encoding may not be fully reflected
+// in the final PDF even though the baked plate files themselves are true JPEGs.
+//
+// To verify encoding in the output PDF:
+//   pdfimages -list <output.pdf>
+// Expected result if DCT is preserved: "jpeg" or "jpx" in the enc column.
+// If it shows "image" (lossless/deflate), Chromium re-encoded the image stream.
+//
+// A post-processing path to preserve JPEG/DCT encoding in the final PDF would
+// require replacing image streams in the PDF binary after Chromium generates it,
+// using a tool such as pdfcpu, pikepdf, or a custom PDF stream replacement script
+// that locates each full-page image object and substitutes the original JPEG bytes
+// with a /DCTDecode filter. This is outside the scope of the current baked-art
+// pass but is the recommended next step if file sizes after JPEG baking remain
+// similar in magnitude to PNG baking.
 async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
   await markVisiblePages(page);
   const mime = bakedPlateMimeType(bakeFormat);
@@ -575,6 +633,7 @@ const pagesPerMinute =
     "█".repeat(filled) +
     "░".repeat(barWidth - filled);
   const percent = (progress * 100).toFixed(1);
+  const chunkTimeMs = (Date.now() - startedAt) - averageChunkTimeMs * (completedChunks - 1);
 const slowdownFactor =
   chunkTimeMs / averageChunkTimeMs;
   const thermalWarning =
@@ -682,11 +741,15 @@ if (BAKED_ART) {
   const targetWidth = Math.round(firstPageSize.width * BAKE_SCALE);
   const targetHeight = Math.round(firstPageSize.height * BAKE_SCALE);
   fs.mkdirSync(BAKE_DIR, { recursive: true });
-  console.log(
-    `Baked-art mode enabled (dpi=${BAKE_DPI}, scale=${BAKE_SCALE.toFixed(4)}, ` +
-    `format=${BAKE_FORMAT}, css=${Math.round(firstPageSize.width)}x${Math.round(firstPageSize.height)}, ` +
-    `target≈${targetWidth}x${targetHeight}, dir=${BAKE_DIR})`
-  );
+  const qualityNote = BAKE_FORMAT === "jpeg" ? `, quality=${BAKE_QUALITY}` : "";
+  console.log(`Baked-art mode enabled:`);
+  console.log(`  Format:              ${BAKE_FORMAT}${qualityNote}`);
+  console.log(`  DPI:                 ${BAKE_DPI}`);
+  console.log(`  Capture scale:       ${BAKE_SCALE.toFixed(4)}`);
+  console.log(`  CSS page size:       ${Math.round(firstPageSize.width)}×${Math.round(firstPageSize.height)}px`);
+  console.log(`  Expected plate size: ${targetWidth}×${targetHeight}px`);
+  console.log(`  Bake dir:            ${BAKE_DIR}`);
+  console.log(`  Plates:              opaque RGB (alpha composited before encode — no smask)`);
 }
 
 actualLastPage = exportPages;
@@ -710,7 +773,8 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     let singlePageFailed = false;
 
     if (BAKED_ART) {
-      console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates...`);
+      const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
+      console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
       const passAPages = await loadRenderablePage(page, effectiveUrl);
       if (passAPages < start) {
         console.warn(`Chunk start ${start} is beyond rendered page count ${passAPages}. Stopping export.`);
@@ -718,9 +782,9 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         break;
       }
       end = Math.min(end, passAPages);
-      await bakeArtPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
+      await bakeArtPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR, BAKE_QUALITY);
 
-      console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates and suppressing art layers...`);
+      console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
       const passBPages = await loadRenderablePage(page, effectiveUrl);
       if (passBPages < start) {
         console.warn(`Chunk start ${start} is beyond rendered page count ${passBPages}. Stopping export.`);
@@ -729,6 +793,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
       }
       end = Math.min(end, passBPages);
       await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
+      console.log(`  Pass B ready: baked plates applied, original visual layers suppressed, text nodes live.`);
     }
 
     while (!exported && !singlePageFailed && end >= start) {
@@ -802,19 +867,7 @@ totalChunkTimeMs += chunkTimeMs;
 const averageChunkTimeMs = totalChunkTimeMs / completedChunks;
 const chunksRemaining = totalChunks - completedChunks;
 const estimatedRemainingMs = averageChunkTimeMs * chunksRemaining;
-
-renderProgressLine({
-  completedChunks,
-  totalChunks,
-  chunkStart: start,
-  chunkEnd: end,
-  actualLastPage,
-  startedAt: exportStartedAt,
-  averageChunkTimeMs,
-
-}
-);
-}
+;}
   }
 process.stdout.write("\n");
 } finally {
@@ -833,6 +886,7 @@ if (!fs.existsSync(OUTPUT_FILE)) {
 }
 
 const finalSize = fs.statSync(OUTPUT_FILE).size;
+const exportStartedAt = Date.now();
 console.log(
   `Export completed in ${formatDuration(Date.now() - exportStartedAt)}`
 );

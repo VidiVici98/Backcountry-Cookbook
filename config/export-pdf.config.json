@@ -4,7 +4,7 @@
   "outputFile": "book-partial-1-5-test3.pdf",
   "chunkSize": 5,
   "startPage": 1,
-  "endPage": 10,
+  "endPage": 5,
   "maxPages": null,
   "maxStabilizeChecks": 120,
   "stabilizeIntervalMs": 2000,
@@ -15,8 +15,9 @@
   "startOwnServer": true,
   "exportServerPort": 5501,
   "singlePass": false,
-  "bakedArt": false,
+  "bakedArt": true,
   "bakeDpi": 300,
   "bakeFormat": "png",
+  "bakeQuality": 100,
   "bakeDir": "exports/baked-art"
 }

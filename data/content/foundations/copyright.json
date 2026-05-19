@@ -4,44 +4,72 @@
   "section": "Foundations",
   "id": "copyright",
   "blocks": [
-              {
+    {
+      "type": "grid",
+      "columns": 2,
+      "id": "copyright-hero-grid",
+      "items": [
+        {
+          "type": "subsection",
+          "title": "",
+          "id": "copyright-symbol-column",
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/images/copyright.png",
+              "id": "copyright-hero-symbol",
+              "alt": "Distressed Copyright Symbol"
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "title": "",
+          "id": "copyright-meta-column",
+          "content": [
+            {
+              "type": "paragraph",
+              "id": "copyright-meta-label",
+              "text": "COPYRIGHT"
+            },
+            {
+              "type": "paragraph",
+              "id": "copyright-meta-year",
+              "text": "2026"
+            },
+            {
+              "type": "paragraph",
+              "id": "copyright-meta-name",
+              "text": "BRYAN G. HICKMAN"
+            },
+            {
+              "type": "paragraph",
+              "id": "copyright-meta-rights",
+              "text": "ALL RIGHTS RESERVED"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "section",
       "heading": "",
-      "content": "This book is for educational and informational purposes only. Outdoor cooking, food storage, fire use, water treatment, food preservation, and wilderness travel involve risk. Always follow local laws, fire restrictions, land-management rules, food-safety guidance, and your own best judgment. The author and publisher make no guarantee that any recipe, method, or technique will be suitable for every person, trip, climate, stove, ingredient brand, or backcountry condition.",
-      "marginTop": "4px",
-      "marginBottom": "15px",
-      "marginLeft": "45px",
-      "marginRight": "45px",
+      "content": "This book is for educational and informational purposes only. Outdoor cooking, food storage, fire use, water treatment, food preservation, and wilderness travel involve risk. Always follow local laws, fire restrictions, land-management rules, food-safety guidance, and your own best judgment.",
       "id": "copyright--section-1"
-              },
-              {
-                "type": "callout",
-                "variant": "copyright",
-                "title": "Copyright © 2026 Bryan G. Hickman All rights reserved.",
-                "id": "copyright--callout-1",
-                "text": "No part of this book may be reproduced, distributed, sold, or transmitted in any form without prior written permission, except for brief quotations used in reviews or commentary.",
-                "marginTop": "4px",
-                "marginBottom": "4px",
-                "marginRight": "45px",
-                "marginLeft": "90px"
-              },
+    },
               {
                 "type": "grid",
-                "olumns": 1,
+                "columns": 1,
                 "id": "copyright-footer-wrapper",
                 "marginBottom": "4px",
                 "marginTop": "4px",
-                "marginRight": "45px",
-                "marginLeft": "90px",
+                "marginRight": "4px",
+                "marginLeft": "4px",
                 "items": [
                             {
                               "type": "grid",
                               "columns": 3,
                               "id": "copyright-footer-grid-3",
-                              "marginBottom": "4px",
-                              "marginTop": "4px",              
-                              "marginLeft": "4px",
-                              "marginRight": "4px",
                               "items": [
                                           {
                                             "type": "subsection",
@@ -49,8 +77,8 @@
                                             "id": "edition-history-subsection",
                                             "marginBottom": "4px",
                                             "marginTop": "4px",              
-                                            "marginLeft": "4px",
-                                            "marginRight": "4px",
+                                            "marginLeft": "8px",
+                                            "marginRight": "-8px",
                                             "content": [
                                                           {
                                                             "type": "paragraph",
@@ -73,6 +101,7 @@
                                                         "title": "",
                                                         "id": "publishing-information-subsection",
                                                         "marginBottom": "0",
+                                                        "marginTop": "-4px",
                                                         "content": [
                                                                       {
                                                                         "type": "paragraph",
@@ -86,6 +115,10 @@
                                             "type": "subsection",
                                             "title": "",
                                             "id": "isbn-subsection",
+                                            "marginBottom": "4px",
+                                            "marginTop": "4px",              
+                                            "marginLeft": "-8px",
+                                            "marginRight":"8px",
                                             "content": [
                                                           {
                                                                     "type": "paragraph",
@@ -102,8 +135,8 @@
                                                             "marginTop": "0"
                                                           }
                                                         ]
-                                              }
-                                    ]
+                                          }
+                                      ]
                                   },
                                   {
                                     "type": "grid",
@@ -124,7 +157,7 @@
                                                                   "alt": "Icon of Amazon's Smiling Arrow and Amazon Wordmark",
                                                                   "height": "60px",
                                                                   "width": "60px",
-                                                                  "marginBottom": "0"
+                                                                  "marginBottom": "4px"
                                                                 },
                                                                 {
                                                                   "type": "paragraph",
@@ -155,7 +188,7 @@
                                                                 { 
                                                                   "type": "paragraph",
                                                                   "id": "contact-paragraph",
-                                                                  "text": "github.com/VidiVici98/Backcountry-Cookbook",
+                                                                  "text": "GitHub.com/VidiVici98/Backcountry-Cookbook",
                                                                   "align": "center",
                                                                   "marginTop": "4px",
                                                                   "marginBottom": "4px"

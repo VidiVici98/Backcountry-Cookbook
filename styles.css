@@ -45,6 +45,12 @@
   size-adjust: 110%;
   font-weight: 450;
 }
+@font-face {
+  font-family: 'Estonia';
+  src: url(/assets/fonts/Estonia/Estonia-Regular.ttf) format("truetype");
+  size-adjust: 110%;
+  font-weight: 450;
+}
 body {
   font-family: 'EB_Garamond';
   font-size: var(--step-0);
@@ -1338,6 +1344,12 @@ header h1 {
   margin-left: 30px;
   font-family: 'DoublePica';
 }
+/* Defensive fallback: hide any empty TOC section group that slipped through.
+   The primary fix is in buildTOC() (app.js) — this is a last-resort guard only. */
+.toc-section-label:empty,
+.toc-list:empty {
+  display: none;
+}
 .ref-header {
   margin-bottom: 32px;
   padding-bottom: 16px;
@@ -1497,23 +1509,202 @@ header h1 {
   transform: scale(1.3) rotate(5deg);
   opacity: .6;
 }
+/* ── Copyright Hero: Two-Column Layout ─────────────────────────────────── */
+#copyright-hero-grid {
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 36px;
+  margin-top: 140px;
+  margin-left: 48px;
+  margin-right: 64px;
+  margin-bottom: 40px;
+}
+#copyright-symbol-column {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+#copyright-hero-symbol {
+  opacity: 0.2;
+filter:
+  sepia(.18)
+  saturate(1.1)
+  contrast(1.02)
+  brightness(.8)
+  blur(5px);
+  transform: rotate(-0.35deg);
+}
+#copyright-meta-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 28px;
+  gap: 0;
+  text-align: left;
+  justify-items: start;
+}
+#copyright-meta-label {
+  font-size: 17px;
+  font-family: 'Fredericka', serif;
+  color: hsl(35, 28%, 32%);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: -16px;
+  margin-top: 0;
+  opacity: 0.92;
+}
+#copyright-meta-year {
+  font-size: 92px;
+  font-family: 'Estonia';
+  line-height: 1;
+  margin: 0 0 0 30px;
+  position: relative;
+  display: inline-block;  
+  letter-spacing: -0.01em;
+  background:
+    linear-gradient(135deg,
+      hsl(38, 40%, 26%) 0%,
+      hsl(34, 50%, 40%) 42%,
+      hsl(29, 38%, 30%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: hsl(35, 40%, 12%);
+  opacity: 0.7;
+  filter: blur(0.18px);
+  text-shadow:
+  0 0 0.4px hsla(28, 40%, 12%, 0.55),
+  0 0 1.4px hsla(32, 26%, 18%, 0.12);
+}
+/* Internal fill texture — micro-speckle, same mechanism as the symbol ::before.
+   Large tile = one continuous crop of stamp-mask, different position from symbol. */
+#copyright-meta-year::before {
+  content: '2026';
+  position: absolute;
+  inset: 0;
+  font-family: 'Estonia';
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  background-image: url('assets/images/stamp-mask.jpg');
+  background-size: 3000px 3000px;
+  background-position: 35% 55%;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.25;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Macro wear / ring-edge variation — tiled at a moderate scale, different
+   crop from ::before so the two layers don't align. Lower opacity than
+   symbol to keep the year cleaner and more readable. */
+#copyright-meta-year::after {
+  content: '2026';
+  position: absolute;
+  inset: 0;
+  font-family: 'Estonia';
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  background-image: url('assets/images/stamp-mask.jpg');
+  background-size: 180px 140px;
+  background-position: 45% 30%;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.3;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(0.18px);
+}
+#copyright-meta-name {
+  font-size: 20px;
+  font-family: 'Fredericka', serif;
+  color: hsl(35, 40%, 14%);
+  text-shadow: 0 1px 1px hsla(28, 10%, 20%, 0.75);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 4px;
+  margin-top: 0;
+  opacity: 0.7;
+}
+#copyright-meta-rights {
+  font-size: 17px;
+  font-family: 'Fredericka', serif;
+  color: hsl(35, 28%, 32%);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  opacity: 0.8;
+  margin-bottom: 0;
+  margin-top: 0;
+}
 #copyright-footer-wrapper {
   position: absolute;
-  top: 750px;
-  right: 15px;
+  top: 800px;
+  right: 0px;
   left: 15px;
 }
-#copyright--section-1 {
-  width: 600px;
+#copyright--section-1 p {
+  max-width: 500px;
+  margin-left: 90px;
+  margin-right: 90px;
   text-align: left;
   font-style: italic;
+  color: hsl(35, 28%, 28%);
+  font-size:  1.1rem !important; 
+  margin-bottom: 0px;
+  margin-top: 90px;
 }
 #content--copyright .page-title {
-  margin: 90px 45px 8px 45px;
-
+  display: none;
 }
-#edition-version-paragraph {
-  font-size: 30px;
+#edition-version-paragraph,
+#isbn-paragraph {
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #1a1208cc;
+  text-shadow: 0px 1px 1px #1a120870;
+}
+#publishing-information-paragraph {
+  font-size: 18px;
+  line-height: 1.1;
+  font-style: italic;
+  color: hsla(35, 40%, 15%, 0.75);
+  text-shadow: 0px 1px 1px #11111170;
+}
+#edition-date-paragraph {
+  font-weight:  500;
+}
+#amazon-paragraph,
+#contact-paragraph {
+  font-style: italic;
+  opacity: .8;
+}
+#amazon-paragraph,
+#contact-paragraph,
+#edition-date-paragraph,
+#isbn-number-paragraph {
+  font-size: 16px;
+  line-height: 1.15;  
+  color: hsla(35, 40%, 15%, 0.92);
+  text-shadow: 0px 1px 1px #1a120870;
 }
 #copyright-footer-grid-3,
 #copyright-footer-grid-2 {
@@ -1523,7 +1714,7 @@ header h1 {
 #edition-history-subsection,
 #publishing-information-subsection {
   position: relative;
-  --divider-width: 100px;
+  --divider-width: 70px;
 }
 #edition-history-subsection {
   margin-right: -50px;
@@ -1534,6 +1725,7 @@ header h1 {
 #copyright-footer-grid-3::before,
 #publishing-information-subsection::after,
 #edition-history-subsection::after,
+#copyright-meta-column::after,
 .page-title::after {
   content: "";
   position: absolute;
@@ -1590,7 +1782,7 @@ header h1 {
   -webkit-print-color-adjust: exact;
 }
 #copyright-footer-grid-3::after {
-  top: 90px;
+  top: 70px;
   left: 90px;
 }
 #copyright-footer-grid-3::before {
@@ -1606,6 +1798,34 @@ header h1 {
   transform: rotate(90deg);
   height: 2px;
   left: 230px;
+}
+#copyright-meta-column::after {
+  width: 200px;
+  height: 6px;
+  transform: rotate(90deg);
+  left: -118px;
+  top: calc(50% - 1.5px);
+  /* Symmetric fade: softened to avoid competing with the metadata stack */
+  -webkit-mask-image: linear-gradient(
+          to right,
+          transparent                0%,
+          rgba(0, 0, 0, 0.26)       12%,
+          rgba(0, 0, 0, 0.46)       28%,
+          rgba(0, 0, 0, 0.62)       44%,
+          rgba(0, 0, 0, 0.62)       56%,
+          rgba(0, 0, 0, 0.46)       72%,
+          rgba(0, 0, 0, 0.26)       88%,
+          transparent               100%);
+  mask-image: linear-gradient(
+          to right,
+          transparent                0%,
+          rgba(0, 0, 0, 0.26)       12%,
+          rgba(0, 0, 0, 0.46)       28%,
+          rgba(0, 0, 0, 0.62)       44%,
+          rgba(0, 0, 0, 0.62)       56%,
+          rgba(0, 0, 0, 0.46)       72%,
+          rgba(0, 0, 0, 0.26)       88%,
+          transparent               100%);
 }
 .page-title::after {
   top: 40px;

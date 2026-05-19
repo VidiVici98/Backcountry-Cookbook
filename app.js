@@ -603,6 +603,9 @@ setInlineFormattedText(el, block.text);  return el;
 function renderParagraph(block) {
   const el = document.createElement('p');
   el.className = 'block block-paragraph';
+    if (block.id) {
+    el.id = block.id;
+  }
   setInlineFormattedText(el, block.text);
   return el;
 }
@@ -2103,6 +2106,11 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
   // Add all chapters with pagination
   for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
     const chapter = chapters[chIdx];
+    // Skip chapters with no visible label and no items (e.g. Back Cover).
+    // Front Cover is already excluded by starting the loop at i=1 above;
+    // Back Cover has an empty title and zero items, so suppress it here to
+    // prevent an empty toc-section-label / toc-list from being emitted.
+    if (!chapter.title && chapter.items.length === 0) continue;
     // Create chapter section
     const sectionDiv = document.createElement('div');
     sectionDiv.style.breakInside = 'avoid';
