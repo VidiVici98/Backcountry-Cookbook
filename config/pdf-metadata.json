@@ -5,7 +5,7 @@
         "author": "Bryan G. Hickman",
         "publisher": "Bryan G. Hickman",
         "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
-        "edition": "In-Progress Demo Edition",
+        "edition": "Pre-Release Demo Edition",
         "version": "0.9.1",
         "language": "en-US"
         },
@@ -23,9 +23,17 @@
                 "camp food",
                 "outdoor cooking",
                 "field cooking",
-                "meal planning"
+                "meal planning",
+                "thru-hiking",
+                "section hiking",
+                "bushcraft food",
+                "ultralight backpacking",
+                "campfire cooking",
+                "trail meals",
+                "home dehydration",
+                "complete guide"
             ],
-        "creator": "Custom HTML/CSS/JSON/JavaScript Rendering Engine",
+        "creator": "Custom Typesetting & Rendering Engine",
         "producer": "Playwright / Chromium PDF Export Pipeline; Merged and Processed with pdfcpu",
         "displayTitle": true
         },
