@@ -112,6 +112,9 @@ const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", MAX_PAGES ? `book-
 const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
 const START_OWN_SERVER = cfg("PDF_START_OWN_SERVER", "startOwnServer", false, (v) => v !== "false" && v !== "0");
 const EXPORT_SERVER_PORT = cfg("PDF_EXPORT_SERVER_PORT", "exportServerPort", 5501, Number);
+const AUTO_INSTALL_DEPS = cfg("PDF_AUTO_INSTALL_DEPS", "autoInstallDeps", true, (v) => v !== "false" && v !== "0");
+const VERBOSE_TERMINAL = cfg("PDF_VERBOSE_TERMINAL", "verboseTerminal", false, (v) => v !== "false" && v !== "0");
+const PROGRESS_UPDATE_MS = Math.max(250, cfg("PDF_PROGRESS_UPDATE_MS", "progressUpdateMs", 1000, Number));
 const BAKED_ART = cliOptions.bakedArt ?? cfg("BAKED_ART", "bakedArt", false, (v) => v !== "false" && v !== "0");
 const BAKE_DPI = cliOptions.bakeDpi ?? cfg("BAKE_DPI", "bakeDpi", 300, Number);
 const BAKE_FORMAT_RAW = (cliOptions.bakeFormat ?? cfg("BAKE_FORMAT", "bakeFormat", "png", String)).toLowerCase();
@@ -231,6 +234,30 @@ function optimizePdfInPlace(inputFile, quality) {
   console.log(
     `Optimized: ${(originalSize / 1024 / 1024).toFixed(2)} MB → ${(optimizedSize / 1024 / 1024).toFixed(2)} MB (${saved}% reduction)`
   );
+  return true;
+}
+
+function shouldAutoInstallPlaywright(err) {
+  const msg = err && err.message ? err.message : "";
+  return msg.includes("Executable doesn't exist") || msg.includes("Please run the following command to download new browsers");
+}
+
+function installPlaywrightChromium() {
+  if (!AUTO_INSTALL_DEPS) return false;
+
+  console.warn("[deps] Playwright Chromium is missing. Attempting auto-install (npx playwright install chromium)...");
+  const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";
+  const result = spawnSync(npxBin, ["playwright", "install", "chromium"], {
+    cwd: process.cwd(),
+    stdio: "inherit",
+  });
+
+  if (result.error || result.status !== 0) {
+    const detail = result.error ? result.error.message : `exit code ${result.status}`;
+    console.warn(`[deps] Playwright browser install failed (${detail}).`);
+    return false;
+  }
+
   return true;
 }
 
@@ -484,7 +511,9 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
       const compositeNote = bakeFormat === "jpeg"
         ? `opaque RGB JPEG quality=${bakeQuality}`
         : "opaque RGB PNG (lossless)";
-      console.log(`  Plate captured: ${outputFile} [${compositeNote}]`);
+      if (VERBOSE_TERMINAL) {
+        console.log(`  Plate captured: ${outputFile} [${compositeNote}]`);
+      }
     }
   } finally {
     // Catch errors here so the real exception from the try block (e.g. a browser
@@ -850,6 +879,14 @@ function formatDuration(ms) {
 }
 const SPINNER_FRAMES = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
 let spinnerIndex = 0;
+let currentStep = "initializing export";
+function setCurrentStep(step, announce = true) {
+  currentStep = step;
+  if (announce) {
+    console.log(`[step] ${step}`);
+  }
+}
+
 function renderProgressLine({
   completedChunks,
   totalChunks,
@@ -858,19 +895,21 @@ function renderProgressLine({
   actualLastPage,
   startedAt,
   averageChunkTimeMs,
+  inFlight = false,
+  stepLabel = "",
 }) {
   const elapsedMs = Date.now() - startedAt;
-
-  const chunksRemaining = totalChunks - completedChunks;
-  const estimatedRemainingMs = averageChunkTimeMs * chunksRemaining;
-const elapsedSeconds = elapsedMs / 1000;
-const exportedPages =
-  ((completedChunks - 1) * CHUNK_SIZE) +
-  (chunkEnd - chunkStart + 1);
-const spinner =
-  SPINNER_FRAMES[spinnerIndex++ % SPINNER_FRAMES.length];
-const pagesPerMinute =
-  elapsedSeconds > 0
+  const safeAverageChunkMs = Number.isFinite(averageChunkTimeMs) && averageChunkTimeMs > 0
+    ? averageChunkTimeMs
+    : elapsedMs / Math.max(1, completedChunks || 1);
+  const chunksRemaining = Math.max(totalChunks - completedChunks, 0);
+  const estimatedRemainingMs = safeAverageChunkMs * chunksRemaining;
+  const elapsedSeconds = elapsedMs / 1000;
+  const exportedPages = completedChunks > 0
+    ? ((completedChunks - 1) * CHUNK_SIZE) + (chunkEnd - chunkStart + 1)
+    : 0;
+  const spinner = SPINNER_FRAMES[spinnerIndex++ % SPINNER_FRAMES.length];
+  const pagesPerMinute = elapsedSeconds > 0
     ? (exportedPages / elapsedSeconds) * 60
     : 0;
   const progress = totalChunks
@@ -883,22 +922,19 @@ const pagesPerMinute =
     "█".repeat(filled) +
     "░".repeat(barWidth - filled);
   const percent = (progress * 100).toFixed(1);
-  const chunkTimeMs = (Date.now() - startedAt) - averageChunkTimeMs * (completedChunks - 1);
-const slowdownFactor =
-  chunkTimeMs / averageChunkTimeMs;
-  const thermalWarning =
-  slowdownFactor > 1.6
-    ? " THROTTLING?"
-    : "";
+  const chunkTimeMs = elapsedMs - safeAverageChunkMs * Math.max(0, completedChunks - 1);
+  const slowdownFactor = safeAverageChunkMs > 0 ? chunkTimeMs / safeAverageChunkMs : 0;
+  const thermalWarning = inFlight && slowdownFactor > 1.6 ? " THROTTLING?" : "";
   process.stdout.write(
     "\r" +
     `[${spinner} ${percent}% ` +
-    `Chunk ${completedChunks}/${totalChunks} ` +
+    `Chunk ${Math.min(completedChunks + (inFlight ? 1 : 0), totalChunks)}/${totalChunks}${inFlight ? "*" : ""} ` +
     `Pages ${chunkStart}-${chunkEnd}/${actualLastPage} ` +
     `Elapsed: ${formatDuration(elapsedMs)} ` +
     `ETA: ${formatDuration(estimatedRemainingMs)}   ` +
     ' @ ' +
     `${pagesPerMinute.toFixed(1)} p/min ` +
+    `${stepLabel ? `| ${stepLabel} ` : ""}` +
     thermalWarning
   );
 }
@@ -908,6 +944,7 @@ function getChunkCount(startPage, endPage, chunkSize) {
 }
 process.on("SIGINT", async () => {
   console.log("\nInterrupt received. Cleaning up...");
+  console.error(`[debug] Last step before interrupt: ${currentStep}`);
 
   try {
     if (bakeContext) await bakeContext.close().catch(() => {});
@@ -922,6 +959,7 @@ let context = null;
 let bakeContext = null; // separate high-DPR context for Pass A screenshots
 (async () => {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  setCurrentStep("preparing export environment");
 
   // Start a private HTTP server to avoid VS Code Live Server interference.
   // Live Server reloads the page whenever files change in the project directory
@@ -930,6 +968,7 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
   let ownServerProcess = null;
   let effectiveUrl = PDF_URL;
   if (START_OWN_SERVER) {
+    setCurrentStep("starting local export server");
     const httpServerBin = path.join(process.cwd(), "node_modules", ".bin", "http-server");
     ownServerProcess = spawn(httpServerBin, [".", "-p", String(EXPORT_SERVER_PORT), "--silent", "-c-1"], {
       cwd: process.cwd(),
@@ -943,11 +982,13 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
   }
   const partFiles = [];
   let actualLastPage = 0;
+  const exportStartedAt = Date.now();
 
   try {
+  setCurrentStep("launching browser");
   console.log(`Opening: ${effectiveUrl}`);
 
-  browser = await chromium.launch({
+  const launchOptions = {
     headless: true,
     args: [
       // In Linux containers (e.g. Crostini), /dev/shm is limited to ~64 MB.
@@ -956,7 +997,16 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
       "--disable-dev-shm-usage",
       "--no-sandbox",
     ],
-  });
+  };
+  try {
+    browser = await chromium.launch(launchOptions);
+  } catch (err) {
+    if (shouldAutoInstallPlaywright(err) && installPlaywrightChromium()) {
+      browser = await chromium.launch(launchOptions);
+    } else {
+      throw err;
+    }
+  }
   // Main context always at 1x — PDF generation does not benefit from a high
   // device scale factor, and loading all pages at 3.125x exhausts RAM.
   // Pass A screenshots use a separate bakeContext at BAKE_SCALE (see below).
@@ -967,13 +1017,17 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
   const page = await context.newPage();
 
   page.on("console", (msg) => {
-    console.log(`[browser:${msg.type()}] ${msg.text()}`);
+    const msgType = msg.type();
+    if (VERBOSE_TERMINAL || msgType === "warning" || msgType === "error" || msgType === "assert") {
+      console.log(`[browser:${msgType}] ${msg.text()}`);
+    }
   });
 
   page.on("pageerror", (err) => {
     console.error("[page error]", err);
   });
 
+  setCurrentStep("loading renderable pages");
   const totalPages = await loadRenderablePage(page, effectiveUrl);
   if (!totalPages) {
     throw new Error("No printable pages were rendered.");
@@ -989,6 +1043,7 @@ const exportPages = MAX_PAGES
 console.log(`Rendered pages (visible): ${totalPages}`);
 console.log(`Exporting pages ${computedStart}–${exportPages} in chunks of ${CHUNK_SIZE}...`);
 if (BAKED_ART) {
+  setCurrentStep("configuring baked-art capture context");
   const firstPageSize = await getVisiblePageSize(page);
   if (!firstPageSize || !firstPageSize.width || !firstPageSize.height) {
     throw new Error("Could not determine rendered page size for baked-art mode.");
@@ -1009,8 +1064,9 @@ if (BAKED_ART) {
 
 let bakePage = null;
 let totalBakePages = 0;
+let bakedArtActive = BAKED_ART;
 
-if (BAKED_ART) {
+if (bakedArtActive) {
   // Create a dedicated browser context for Pass A screenshot capture.
   // Key: viewport is set to match exactly one book page. Chromium uses lazy
   // tile rasterization — only content near the viewport is rasterized at full
@@ -1031,7 +1087,12 @@ if (BAKED_ART) {
     deviceScaleFactor: BAKE_CAPTURE_SCALE,
   });
   bakePage = await bakeContext.newPage();
-  bakePage.on("console", (msg) => { console.log(`[bake:${msg.type()}] ${msg.text()}`); });
+  bakePage.on("console", (msg) => {
+    const msgType = msg.type();
+    if (VERBOSE_TERMINAL || msgType === "warning" || msgType === "error" || msgType === "assert") {
+      console.log(`[bake:${msgType}] ${msg.text()}`);
+    }
+  });
   bakePage.on("pageerror", (err) => { console.error("[bake page error]", err); });
   console.log(`  Bake viewport:       ${bakeViewW}\u00d7${bakeViewH} CSS px (page-matched \u2014 bounds DPR raster surface to one page at a time)`);
   console.log(`Loading baked-art capture page (one load shared across all chunks)...`);
@@ -1047,10 +1108,25 @@ let expectedMergedPages = 0;
 const totalChunks = getChunkCount(computedStart, actualLastPage, CHUNK_SIZE);
 let completedChunks = 0;
 let totalChunkTimeMs = 0;
-const exportStartedAt = Date.now();
 for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
   const chunkStartedAt = Date.now();
   let end = Math.min(start + CHUNK_SIZE - 1, actualLastPage);
+    setCurrentStep(`processing chunk ${completedChunks + 1}/${totalChunks} (pages ${start}-${end})`);
+    const liveProgressTick = () => {
+      renderProgressLine({
+        completedChunks,
+        totalChunks,
+        chunkStart: start,
+        chunkEnd: end,
+        actualLastPage,
+        startedAt: exportStartedAt,
+        averageChunkTimeMs: completedChunks > 0 ? totalChunkTimeMs / completedChunks : 0,
+        inFlight: true,
+        stepLabel: currentStep,
+      });
+    };
+    liveProgressTick();
+    const progressTimer = setInterval(liveProgressTick, PROGRESS_UPDATE_MS);
     const partFile = path.join(
       OUTPUT_DIR,
       `book.part-${String(start).padStart(3, "0")}-${String(end).padStart(3, "0")}.pdf`
@@ -1058,66 +1134,87 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
 
     let exported = false;
     let singlePageFailed = false;
+    try {
 
-    if (BAKED_ART) {
-      const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
-      console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
-      // bakePage was loaded once before the chunk loop in a separate page-matched
-      // viewport context at BAKE_SCALE. No per-chunk reload needed — suppressing
-      // and restoring text ink leaves the page in its original state between chunks.
-      console.log(`  [baked-art] Pass A page count: ${totalBakePages}`);
-      if (totalBakePages < start) {
-        console.warn(`Chunk start ${start} is beyond rendered page count ${totalBakePages}. Stopping export.`);
-        actualLastPage = start - 1;
-        break;
-      }
-      end = Math.min(end, totalBakePages);
-      await bakeArtPlatesForChunk(bakePage, start, end, BAKE_FORMAT, BAKE_DIR, BAKE_QUALITY);
-
-      console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
-      const passBPages = await loadRenderablePage(page, effectiveUrl);
-      console.log(`  [baked-art] Pass B page count: ${passBPages}`);
-      if (totalBakePages !== passBPages) {
-        console.warn(
-          `  [baked-art] WARNING: Pass A page count (${totalBakePages}) differs from Pass B (${passBPages}). ` +
-          "Layout geometry may not be identical between passes — art/text alignment may drift."
-        );
-      }
-      if (passBPages < start) {
-        console.warn(`Chunk start ${start} is beyond rendered page count ${passBPages}. Stopping export.`);
-        actualLastPage = start - 1;
-        break;
-      }
-      end = Math.min(end, passBPages);
-
-      // Measure key layout anchor positions before art suppression so we can
-      // detect any geometry shift caused by the suppression CSS.
-      await markVisiblePages(page);
-      const anchorsBefore = await measureAnchorOffsets(page, start, end);
-
-      await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
-      console.log(`  Pass B ready: baked plates applied, original visual layers suppressed, text nodes live.`);
-
-      // Re-measure anchors after suppression and warn on any layout shift.
-      const anchorsAfter = await measureAnchorOffsets(page, start, end);
-      const anchorDrifts = compareAnchorOffsets(anchorsBefore, anchorsAfter);
-      if (anchorDrifts.length > 0) {
-        console.warn(
-          `  [baked-art] ALIGNMENT DRIFT DETECTED: ${anchorDrifts.length} element(s) shifted >1px after art suppression:`
-        );
-        anchorDrifts.slice(0, 10).forEach((d) => {
-          const ts = d.topDrift >= 0 ? "+" : "";
-          const ls = d.leftDrift >= 0 ? "+" : "";
-          console.warn(`    Page ${d.page} ${d.label}: top ${ts}${d.topDrift}px  left ${ls}${d.leftDrift}px`);
-        });
-        if (anchorDrifts.length > 10) {
-          console.warn(`    ... and ${anchorDrifts.length - 10} more.`);
+    if (bakedArtActive) {
+      try {
+        const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
+        console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
+        // bakePage was loaded once before the chunk loop in a separate page-matched
+        // viewport context at BAKE_SCALE. No per-chunk reload needed — suppressing
+        // and restoring text ink leaves the page in its original state between chunks.
+        console.log(`  [baked-art] Pass A page count: ${totalBakePages}`);
+        if (totalBakePages < start) {
+          console.warn(`Chunk start ${start} is beyond rendered page count ${totalBakePages}. Stopping export.`);
+          actualLastPage = start - 1;
+          break;
         }
-      } else {
-        console.log(`  [baked-art] Anchor check: no layout drift detected (all elements within 1px).`);
-      }
+        end = Math.min(end, totalBakePages);
+        await bakeArtPlatesForChunk(bakePage, start, end, BAKE_FORMAT, BAKE_DIR, BAKE_QUALITY);
 
-      await verifyBakedPlatesBeforePdf(page, start, end, BAKE_DEBUG);
+        console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
+        const passBPages = await loadRenderablePage(page, effectiveUrl);
+        console.log(`  [baked-art] Pass B page count: ${passBPages}`);
+        if (totalBakePages !== passBPages) {
+          console.warn(
+            `  [baked-art] WARNING: Pass A page count (${totalBakePages}) differs from Pass B (${passBPages}). ` +
+            "Layout geometry may not be identical between passes — art/text alignment may drift."
+          );
+        }
+        if (passBPages < start) {
+          console.warn(`Chunk start ${start} is beyond rendered page count ${passBPages}. Stopping export.`);
+          actualLastPage = start - 1;
+          break;
+        }
+        end = Math.min(end, passBPages);
+
+        // Measure key layout anchor positions before art suppression so we can
+        // detect any geometry shift caused by the suppression CSS.
+        await markVisiblePages(page);
+        const anchorsBefore = await measureAnchorOffsets(page, start, end);
+
+        await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
+        console.log(`  Pass B ready: baked plates applied, original visual layers suppressed, text nodes live.`);
+
+        // Re-measure anchors after suppression and warn on any layout shift.
+        const anchorsAfter = await measureAnchorOffsets(page, start, end);
+        const anchorDrifts = compareAnchorOffsets(anchorsBefore, anchorsAfter);
+        if (anchorDrifts.length > 0) {
+          console.warn(
+            `  [baked-art] ALIGNMENT DRIFT DETECTED: ${anchorDrifts.length} element(s) shifted >1px after art suppression:`
+          );
+          anchorDrifts.slice(0, 10).forEach((d) => {
+            const ts = d.topDrift >= 0 ? "+" : "";
+            const ls = d.leftDrift >= 0 ? "+" : "";
+            console.warn(`    Page ${d.page} ${d.label}: top ${ts}${d.topDrift}px  left ${ls}${d.leftDrift}px`);
+          });
+          if (anchorDrifts.length > 10) {
+            console.warn(`    ... and ${anchorDrifts.length - 10} more.`);
+          }
+        } else {
+          console.log(`  [baked-art] Anchor check: no layout drift detected (all elements within 1px).`);
+        }
+
+        await verifyBakedPlatesBeforePdf(page, start, end, BAKE_DEBUG);
+      } catch (bakeErr) {
+        const message = bakeErr && bakeErr.message ? bakeErr.message : String(bakeErr);
+        console.warn(`[baked-art] ${message}`);
+        console.warn("[baked-art] Falling back to non-baked export mode for remaining chunks.");
+        bakedArtActive = false;
+        setCurrentStep(`fallback export without baked-art for pages ${start}-${end}`);
+        if (bakeContext) {
+          await bakeContext.close().catch(() => {});
+          bakeContext = null;
+        }
+        bakePage = null;
+        totalBakePages = 0;
+        const fallbackPageCount = await loadRenderablePage(page, effectiveUrl);
+        if (fallbackPageCount < start) {
+          actualLastPage = start - 1;
+          break;
+        }
+        end = Math.min(end, fallbackPageCount);
+      }
     }
 
     while (!exported && !singlePageFailed && end >= start) {
@@ -1191,8 +1288,13 @@ if (exported) {
     actualLastPage,
     startedAt: exportStartedAt,
     averageChunkTimeMs,
+    inFlight: false,
+    stepLabel: currentStep,
   });
 }
+    } finally {
+      clearInterval(progressTimer);
+    }
   }
 process.stdout.write("\n");
 } finally {
@@ -1220,6 +1322,7 @@ console.log(`Final PDF: ${(finalSize / 1024 / 1024).toFixed(2)} MB`);
   console.log(`Done: ${OUTPUT_FILE}`);
 })().catch((err) => {
   console.error("PDF export failed:");
+  console.error(`[debug] Last step: ${currentStep}`);
   console.error(err);
   process.exit(1);
 });

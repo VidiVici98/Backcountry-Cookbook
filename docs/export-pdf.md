@@ -62,7 +62,8 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
   "optimizeQuality": 85,
   "bakedArt": false,
   "bakeDpi": 300,
-  "bakeFormat": "png",
+  "bakeFormat": "jpeg",
+  "bakeQuality": 94,
   "bakeDir": "exports/baked-art"
 }
 ```
@@ -87,6 +88,7 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
 | `bakedArt`             | `BAKED_ART`                     | `false`          | Enable two-pass baked-art mode (opaque baked plate + live text in final PDF)                    |
 | `bakeDpi`              | `BAKE_DPI`                      | `300`            | Raster bake DPI used to capture each page art plate                                              |
 | `bakeFormat`           | `BAKE_FORMAT`                   | `png`            | Plate format (`png`, `jpeg`/`jpg`)                                                               |
+| `bakeQuality`          | `BAKE_QUALITY`                  | `94`             | JPEG baked-art quality (1–100). Only used when `bakeFormat` is `jpeg`                           |
 | `bakeDir`              | `BAKE_DIR`                      | `exports/baked-art` | Directory for per-page baked art plates                                                      |
 
 ---
@@ -162,13 +164,13 @@ PDF_CHUNK_SIZE=10 npm run export:pdf
 ### Export with baked-art mode enabled (env)
 
 ```bash
-BAKED_ART=1 BAKE_DPI=300 BAKE_FORMAT=png npm run export:pdf
+BAKED_ART=1 BAKE_DPI=300 BAKE_FORMAT=jpeg BAKE_QUALITY=94 npm run export:pdf
 ```
 
 ### Export with baked-art mode enabled (CLI flags)
 
 ```bash
-node scripts/export-pdf.js --baked-art --bake-dpi=300 --bake-format=png --bake-dir=exports/baked-art
+node scripts/export-pdf.js --baked-art --bake-dpi=300 --bake-format=jpeg --bake-quality=94 --bake-dir=exports/baked-art
 ```
 
 ---
