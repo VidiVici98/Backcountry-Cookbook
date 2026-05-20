@@ -1064,9 +1064,9 @@ if (BAKED_ART) {
 
 let bakePage = null;
 let totalBakePages = 0;
-let bakedArtActive = BAKED_ART;
+let bakedArtEnabled = BAKED_ART;
 
-if (bakedArtActive) {
+if (bakedArtEnabled) {
   // Create a dedicated browser context for Pass A screenshot capture.
   // Key: viewport is set to match exactly one book page. Chromium uses lazy
   // tile rasterization — only content near the viewport is rasterized at full
@@ -1136,7 +1136,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     let singlePageFailed = false;
     try {
 
-    if (bakedArtActive) {
+    if (bakedArtEnabled) {
       try {
         const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
         console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
@@ -1200,7 +1200,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         const message = bakeErr && bakeErr.message ? bakeErr.message : String(bakeErr);
         console.warn(`[baked-art] ${message}`);
         console.warn("[baked-art] Falling back to non-baked export mode for remaining chunks.");
-        bakedArtActive = false;
+        bakedArtEnabled = false;
         setCurrentStep(`fallback export without baked-art for pages ${start}-${end}`);
         if (bakeContext) {
           await bakeContext.close().catch(() => {});

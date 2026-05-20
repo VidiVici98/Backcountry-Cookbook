@@ -180,6 +180,17 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function disableBookmarksForRun(metadataConfig, reason) {
+  if ((metadataConfig.build || {}).applyBookmarks === false) {
+    return metadataConfig;
+  }
+  log("BOOKMARKS", reason);
+  return {
+    ...metadataConfig,
+    build: { ...(metadataConfig.build || {}), applyBookmarks: false },
+  };
+}
+
 function computeSHA256File(filePath) {
   const bytes = fs.readFileSync(filePath);
   return crypto.createHash("sha256").update(bytes).digest("hex");
@@ -307,7 +318,7 @@ async function runValidationChecks({
   const pdfcpuAvailable = !bookmarkBuildEnabled || ensurePdfcpuAvailable();
   if (bookmarkBuildEnabled && !pdfcpuAvailable) {
     log("DEPS", "pdfcpu install unavailable. Continuing with bookmark stage disabled.");
-    metadataConfig.build = { ...(metadataConfig.build || {}), applyBookmarks: false };
+    Object.assign(metadataConfig, disableBookmarksForRun(metadataConfig, "Disabled bookmarks for this run."));
   }
 
   const envOverrides = {};
@@ -315,10 +326,13 @@ async function runValidationChecks({
     // export-pdf.js cfg() resolves env vars ahead of config/export-pdf.config.json values.
     envOverrides.PDF_START_PAGE = String(pageRangeOverride.start);
     envOverrides.PDF_END_PAGE = String(pageRangeOverride.end);
-    if ((metadataConfig.build || {}).applyBookmarks !== false) {
-      log("BOOKMARKS", "Partial page export override detected; disabling bookmark stage for this run.");
-      metadataConfig.build = { ...(metadataConfig.build || {}), applyBookmarks: false };
-    }
+    Object.assign(
+      metadataConfig,
+      disableBookmarksForRun(
+        metadataConfig,
+        "Partial page export override detected; disabling bookmark stage for this run."
+      )
+    );
   }
   if (cli.fast || cli.noOptimize) {
     envOverrides.PDF_OPTIMIZE = "false";
@@ -375,7 +389,7 @@ async function runValidationChecks({
           runNpmScript("apply:bookmarks", [`--pdfcpu=${pdfcpuBin}`], null, "BOOKMARKS");
         } else {
           log("BOOKMARKS", "Skipped (pdfcpu unavailable after dependency attempts).");
-          metadataConfig.build = { ...(metadataConfig.build || {}), applyBookmarks: false };
+          Object.assign(metadataConfig, disableBookmarksForRun(metadataConfig, "Disabled bookmarks for this run."));
         }
       } else {
         log("BOOKMARKS", "Skipped (build.applyBookmarks=false).");
