@@ -18,7 +18,7 @@ The underlying sequential steps are:
 
 1. **`npm run export:pdf`** — Chromium renders the book and exports pages to PDF chunks, which are merged into a single file (`exports/book.pdf`).
 2. **`npm run generate:page-map`** — Playwright queries the rendered DOM to map each page ID to its PDF page number. Required for bookmarks.
-3. **`npm run generate:indexes`** — Regenerates JSON index pages and index candidate report.
+3. **`npm run generate:indexes`** — Regenerates JSON index pages and index candidate report (consumes `docs/pdf-page-map.json` for page numbers).
 4. **`npm run apply:metadata`** — pdf-lib reads the merged PDF, writes metadata fields from `config/pdf-metadata.json`, and saves the file in-place.
 5. **`npm run apply:bookmarks`** — pdfcpu writes the sidebar bookmark/outline tree into the PDF.
 6. **`npm run release:embed`** — embeds invisible attribution text on every page.

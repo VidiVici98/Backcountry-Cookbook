@@ -2,7 +2,7 @@
   "type": "content",
   "title": "DIY & Field Projects",
   "generated": true,
-  "generatedAt": "2026-05-20",
+  "generatedAt": "2026-05-02",
   "pageMapSource": "docs/pdf-page-map.json",
   "blocks": [
     {
@@ -18,36 +18,26 @@
       ],
       "rows": [
         [
-          "Home Dehydration",
-          "Make-Ahead Meals",
-          "69"
+          "DIY Insulated Pot Cozy",
+          "Foundations",
+          "49"
+        ],
+        [
+          "DIY Windscreen",
+          "Foundations",
+          "51"
         ],
         [
           "DIY Alcohol Stove",
           "Backpacking Stoves",
-          "141"
-        ],
-        [
-          "Smoking & Drying",
-          "Advanced & Alternative Cooking Methods",
-          "231"
-        ],
-        [
-          "Field Dehydration",
-          "Advanced & Alternative Cooking Methods",
-          "236"
-        ],
-        [
-          "Sprouts & Microgreens",
-          "Advanced & Alternative Cooking Methods",
-          "238"
+          "132"
         ]
       ]
     },
     {
       "type": "callout",
       "variant": "note",
-      "text": "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See docs/index-candidates.md for details and how to tag them for future index versions."
+      "text": "Additional embedded projects (pot cozy, foil windscreen, DIY dehydrators) are located within their parent chapters. See images/index-candidates.md for details and how to tag them for future index versions."
     }
   ]
 }

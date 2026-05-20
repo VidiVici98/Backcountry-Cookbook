@@ -197,7 +197,7 @@ async function runValidationChecks({
     check(author.trim().length > 0, "PDF author metadata present");
 
     check(!!manifest.attributionEmbeddedAt, "Attribution embedding recorded in manifest");
-    check(!!manifest.gitCommitHash || manifest.gitCommitHash === null, "Manifest includes git commit field");
+    check(Object.prototype.hasOwnProperty.call(manifest, "gitCommitHash"), "Manifest includes git commit field");
     check(!!manifest.rendererVersion, "Manifest includes renderer version");
     check(!!manifest.exportSettings, "Manifest includes export settings snapshot");
     check(!!manifest.pageRange, "Manifest includes page range snapshot");
