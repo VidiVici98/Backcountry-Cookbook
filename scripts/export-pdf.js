@@ -124,6 +124,7 @@ const BAKE_DIR = path.isAbsolute(rawBakeDir)
   ? rawBakeDir
   : path.join(process.cwd(), rawBakeDir);
 const BAKE_SCALE = BAKE_DPI / 96;
+const BAKE_CAPTURE_SCALE = Math.min(BAKE_SCALE, 2.5);
 const EXPORT_VIEWPORT_WIDTH = 1200;
 const EXPORT_VIEWPORT_HEIGHT = 1600;
 const BAKED_ART_STYLE_ID = "export-baked-art-style";
@@ -395,6 +396,14 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
           "The page may not have rendered yet or may be outside the current visible page range."
         );
       }
+
+      const clipRect = await target.boundingBox();
+      if (!clipRect || clipRect.width <= 0 || clipRect.height <= 0) {
+        throw new Error(
+          `Could not determine capture bounds for page ${pageNumber}. ` +
+          "Target page may be detached or not visible."
+        );
+      }
       const outputFile = buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir);
 
       // omitBackground: false forces Playwright to composite the capture onto an
@@ -406,6 +415,12 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         path: outputFile,
         type: bakeFormat,
         omitBackground: true,
+        clip: {
+          x: Math.max(0, clipRect.x),
+          y: Math.max(0, clipRect.y),
+          width: Math.max(1, Math.floor(clipRect.width)),
+          height: Math.max(1, Math.floor(clipRect.height)),
+        },
       };
       if (bakeFormat === "jpeg") {
         // Playwright passes this directly to the JPEG encoder (0–100).
@@ -414,7 +429,57 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         screenshotOptions.quality = bakeQuality;
       }
 
-      await target.screenshot(screenshotOptions);
+      let captured = false;
+      let lastErr = null;
+      for (let attempt = 1; attempt <= 2 && !captured; attempt += 1) {
+        try {
+          await page.screenshot(screenshotOptions);
+          captured = true;
+        } catch (err) {
+          lastErr = err;
+          const msg = err && err.message ? err.message : String(err);
+          console.warn(
+            `[baked-art] Page ${pageNumber} capture attempt ${attempt} failed: ${msg}`
+          );
+          if (attempt < 2) {
+            await page.waitForTimeout(350);
+          }
+        }
+      }
+
+      if (!captured) {
+        try {
+          await page.reload({ waitUntil: "domcontentloaded", timeout: 180000 });
+          await page.emulateMedia({ media: "print" });
+          await waitForPageAssets(page);
+          await waitForStablePageCount(page);
+          await markVisiblePages(page);
+          await suppressTextInk(page, start, end);
+
+          const refreshed = page.locator(selector).first();
+          const refreshedRect = await refreshed.boundingBox();
+          if (!refreshedRect || refreshedRect.width <= 0 || refreshedRect.height <= 0) {
+            throw new Error(`Could not recover capture bounds for page ${pageNumber} after reload.`);
+          }
+
+          screenshotOptions.clip = {
+            x: Math.max(0, refreshedRect.x),
+            y: Math.max(0, refreshedRect.y),
+            width: Math.max(1, Math.floor(refreshedRect.width)),
+            height: Math.max(1, Math.floor(refreshedRect.height)),
+          };
+          await page.screenshot(screenshotOptions);
+          captured = true;
+          console.warn(`[baked-art] Recovered page ${pageNumber} capture after bake page reload.`);
+        } catch (recoveryErr) {
+          const original = lastErr && lastErr.message ? lastErr.message : String(lastErr || "unknown error");
+          const recovery = recoveryErr && recoveryErr.message ? recoveryErr.message : String(recoveryErr);
+          throw new Error(
+            `[baked-art] Failed to capture page ${pageNumber}. ` +
+            `Original error: ${original}. Recovery error: ${recovery}`
+          );
+        }
+      }
 
       const compositeNote = bakeFormat === "jpeg"
         ? `opaque RGB JPEG quality=${bakeQuality}`
@@ -928,16 +993,16 @@ if (BAKED_ART) {
   if (!firstPageSize || !firstPageSize.width || !firstPageSize.height) {
     throw new Error("Could not determine rendered page size for baked-art mode.");
   }
-  const targetWidth = Math.round(firstPageSize.width * BAKE_SCALE);
-  const targetHeight = Math.round(firstPageSize.height * BAKE_SCALE);
+  const effectiveTargetWidth = Math.round(firstPageSize.width * BAKE_CAPTURE_SCALE);
+  const effectiveTargetHeight = Math.round(firstPageSize.height * BAKE_CAPTURE_SCALE);
   fs.mkdirSync(BAKE_DIR, { recursive: true });
   const qualityNote = BAKE_FORMAT === "jpeg" ? `, quality=${BAKE_QUALITY}` : "";
   console.log(`Baked-art mode enabled:`);
   console.log(`  Format:              ${BAKE_FORMAT}${qualityNote}`);
   console.log(`  DPI:                 ${BAKE_DPI}`);
-  console.log(`  Capture scale:       ${BAKE_SCALE.toFixed(4)}`);
+  console.log(`  Capture scale:       ${BAKE_CAPTURE_SCALE.toFixed(4)}${BAKE_CAPTURE_SCALE !== BAKE_SCALE ? ` (capped from ${BAKE_SCALE.toFixed(4)} for stability)` : ""}`);
   console.log(`  CSS page size:       ${Math.round(firstPageSize.width)}×${Math.round(firstPageSize.height)}px`);
-  console.log(`  Expected plate size: ${targetWidth}×${targetHeight}px`);
+  console.log(`  Expected plate size: ${effectiveTargetWidth}×${effectiveTargetHeight}px`);
   console.log(`  Bake dir:            ${BAKE_DIR}`);
   console.log(`  Plates:              opaque RGB (alpha composited before encode — no smask)`);
 }
@@ -963,7 +1028,7 @@ if (BAKED_ART) {
   const bakeViewH = Math.round(bakePageSize.height);
   bakeContext = await browser.newContext({
     viewport: { width: bakeViewW, height: bakeViewH },
-    deviceScaleFactor: BAKE_SCALE,
+    deviceScaleFactor: BAKE_CAPTURE_SCALE,
   });
   bakePage = await bakeContext.newPage();
   bakePage.on("console", (msg) => { console.log(`[bake:${msg.type()}] ${msg.text()}`); });
