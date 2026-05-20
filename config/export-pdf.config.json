@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:5500",
   "outputDir": "exports",
-  "outputFile": "book-partial-1-5-test3.pdf",
+  "outputFile": "book.pdf",
   "chunkSize": 5,
   "startPage": 1,
   "endPage": 5,

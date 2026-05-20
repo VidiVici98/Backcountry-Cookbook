@@ -1514,10 +1514,10 @@ header h1 {
   grid-template-columns: 200px 1fr;
   align-items: center;
   gap: 36px;
-  margin-top: 140px;
+  margin-top: 60px;
   margin-left: 48px;
   margin-right: 64px;
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
 #copyright-symbol-column {
   display: flex;
@@ -1656,20 +1656,21 @@ filter:
 }
 #copyright-footer-wrapper {
   position: absolute;
-  top: 800px;
+  top: 830px;
   right: 0px;
   left: 15px;
 }
 #copyright--section-1 p {
-  max-width: 500px;
-  margin-left: 90px;
+  max-width: 450px;
+  margin-left: 45px;
   margin-right: 90px;
   text-align: left;
   font-style: italic;
   color: hsl(35, 28%, 28%);
-  font-size:  1.1rem !important; 
-  margin-bottom: 0px;
-  margin-top: 90px;
+  font-size:  .85rem; 
+  margin-bottom: 8px;
+  margin-top: 15px;
+  line-height: 1.5;
 }
 #content--copyright .page-title {
   display: none;

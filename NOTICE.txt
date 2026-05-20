@@ -1,0 +1,21 @@
+Backcountry Cookbook Project
+Copyright © 2026 Bryan G. Hickman
+
+This repository contains original written content, layouts, graphics, rendering systems, and related publishing assets developed for the Backcountry Cookbook project.
+
+Certain components, libraries, fonts, and tools included in or used by this project are subject to separate third-party licenses and ownership.
+
+This project may utilize technologies including, but not limited to:
+
+Node.js
+Playwright
+Chromium
+Ghostscript
+pdf-lib
+pdfcpu
+
+Additional fonts, textures, images, icons, and other assets may remain the property of their respective copyright holders and are used under applicable licenses or permissions.
+
+All trademarks, product names, and external project names remain the property of their respective owners.
+
+Unauthorized redistribution or commercial reuse of this repository or its contents is prohibited except where explicitly permitted.

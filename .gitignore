@@ -41,6 +41,11 @@ __pycache__/
 # Print output — ignore intermediate chunk files, retain final book PDF
 exports/book.part-*.pdf
 
+# Release artifacts — PDFs are not committed; manifests and checksums are preserved
+releases/**/pdf/
+releases/**/*.pdf
+releases/**/*.orig.pdf
+
 # Do NOT ignore (preserve data integrity)
 !data/
 !data/**/*.json

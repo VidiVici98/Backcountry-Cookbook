@@ -127,6 +127,9 @@ const BAKE_SCALE = BAKE_DPI / 96;
 const EXPORT_VIEWPORT_WIDTH = 1200;
 const EXPORT_VIEWPORT_HEIGHT = 1600;
 const BAKED_ART_STYLE_ID = "export-baked-art-style";
+// Enable with bakeDebug:true in config or BAKE_DEBUG=1 env var to outline baked plates and
+// add page-index labels during Pass B. Visible in the final PDF — for debugging only.
+const BAKE_DEBUG = cfg("BAKE_DEBUG", "bakeDebug", false, (v) => v !== "false" && v !== "0");
 
 if (BAKED_ART) {
   if (!Number.isFinite(BAKE_DPI) || BAKE_DPI <= 0) {
@@ -402,7 +405,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
       const screenshotOptions = {
         path: outputFile,
         type: bakeFormat,
-        omitBackground: false,
+        omitBackground: true,
       };
       if (bakeFormat === "jpeg") {
         // Playwright passes this directly to the JPEG encoder (0–100).
@@ -446,6 +449,64 @@ function bakedPlateMimeType(bakeFormat) {
 // with a /DCTDecode filter. This is outside the scope of the current baked-art
 // pass but is the recommended next step if file sizes after JPEG baking remain
 // similar in magnitude to PNG baking.
+
+// Measure the top/left offsets of key layout anchors (titles, headings, blocks)
+// relative to their containing page element. Used to detect layout drift between
+// Pass A geometry and Pass B geometry after art suppression.
+async function measureAnchorOffsets(page, start, end) {
+  return await page.evaluate(({ start, end }) => {
+    const results = [];
+    const visiblePages = Array.from(
+      document.querySelectorAll("section.page[data-export-visible-index]")
+    ).filter((el) => {
+      const idx = Number(el.getAttribute("data-export-visible-index"));
+      return idx >= start && idx <= end;
+    });
+
+    for (const pageEl of visiblePages) {
+      const pageIdx = Number(pageEl.getAttribute("data-export-visible-index"));
+      const pageRect = pageEl.getBoundingClientRect();
+      const selectors = [
+        { sel: "h1, [class*='title'], [class*='heading']", label: "title" },
+        { sel: "h2, h3", label: "heading" },
+        { sel: ".block", label: "block" },
+      ];
+      for (const { sel, label } of selectors) {
+        const els = Array.from(pageEl.querySelectorAll(sel)).slice(0, 5);
+        for (let i = 0; i < els.length; i += 1) {
+          const rect = els[i].getBoundingClientRect();
+          results.push({
+            page: pageIdx,
+            label: `${label}[${i}]`,
+            top: Math.round((rect.top - pageRect.top) * 100) / 100,
+            left: Math.round((rect.left - pageRect.left) * 100) / 100,
+          });
+        }
+      }
+    }
+    return results;
+  }, { start, end });
+}
+
+// Compare two sets of anchor offsets and return entries that drifted beyond
+// the given pixel threshold. A non-empty result means Pass B suppression
+// changed element geometry — art and live text will be misaligned in the PDF.
+function compareAnchorOffsets(before, after, threshold = 1.0) {
+  const afterMap = new Map(after.map((a) => [`${a.page}::${a.label}`, a]));
+  return before
+    .map((b) => {
+      const a = afterMap.get(`${b.page}::${b.label}`);
+      if (!a) return null;
+      const topDrift = +(a.top - b.top).toFixed(2);
+      const leftDrift = +(a.left - b.left).toFixed(2);
+      if (Math.abs(topDrift) > threshold || Math.abs(leftDrift) > threshold) {
+        return { page: b.page, label: b.label, topDrift, leftDrift };
+      }
+      return null;
+    })
+    .filter(Boolean);
+}
+
 async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
   await markVisiblePages(page);
   const mime = bakedPlateMimeType(bakeFormat);
@@ -460,8 +521,19 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
     }
     const base64 = fs.readFileSync(plateFile).toString("base64");
     plateDataUris[String(pageNumber)] = `data:${mime};base64,${base64}`;
+    const dataUriBytes = plateDataUris[String(pageNumber)].length;
+    console.log(
+      `  [baked-art] Plate loaded: page ${pageNumber} → ${plateFile}` +
+      ` (data URI: ${(dataUriBytes / 1024 / 1024).toFixed(2)} MB)`
+    );
   }
 
+  // NOTE: background-image is set directly on the element's inline style (not only via the CSS
+  // custom property). Chromium's PDF print engine does not reliably resolve CSS custom properties
+  // (set via inline style) when computing background-image for page.pdf(). Without the direct
+  // inline-style assignment, var(--baked-plate-image) falls back to "none" in the PDF renderer,
+  // leaving opaque-white pages. Both the CSS var and the direct inline-style are set so that
+  // browser preview (which resolves custom properties correctly) and PDF output both work.
   await page.evaluate(({ start, end, plateDataUris, styleId }) => {
     const styleText = `
       section.page[data-baked-art-applied="1"] {
@@ -473,6 +545,8 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
         background-repeat: no-repeat !important;
         filter: none !important;
         box-shadow: none !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
       }
       section.page[data-baked-art-applied="1"] :where(*) {
         background-image: none !important;
@@ -488,11 +562,18 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
       section.page[data-baked-art-applied="1"]::after,
       section.page[data-baked-art-applied="1"] *::before,
       section.page[data-baked-art-applied="1"] *::after {
-        content: none !important;
-        background: none !important;
+        /* content: none intentionally omitted — it destroys the pseudo-element layout
+           box entirely, collapsing dividers, decorative frames, and spacers out of
+           the document flow and shifting all downstream content. */
+        /* border: 0 intentionally omitted — changes pseudo-element box dimensions. */
+        opacity: 0 !important;            /* visually hidden; layout box and flow contribution preserved */
+        background: transparent !important;
+        background-image: none !important;
         box-shadow: none !important;
-        border: 0 !important;
         filter: none !important;
+        color: transparent !important;
+        border-color: transparent !important; /* hide border lines without changing border-width */
+        outline: none !important;
       }
     `;
 
@@ -511,13 +592,113 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
         const plateData = plateDataUris[String(idx)];
         if (!plateData) return;
         pageEl.setAttribute("data-baked-art-applied", "1");
+        // Set CSS custom property for browser preview (resolves correctly in interactive mode).
         pageEl.style.setProperty("--baked-plate-image", `url("${plateData}")`);
+        // Set background-image directly on inline style so Chromium's PDF printing engine
+        // renders the plate — the PDF engine does not reliably resolve CSS custom properties
+        // from inline styles when computing background-image during page.pdf().
+        pageEl.style.setProperty("background-image", `url("${plateData}")`, "important");
+        pageEl.style.setProperty("background-size", "100% 100%", "important");
+        pageEl.style.setProperty("background-position", "center", "important");
+        pageEl.style.setProperty("background-repeat", "no-repeat", "important");
+        pageEl.style.setProperty("print-color-adjust", "exact");
+        pageEl.style.setProperty("-webkit-print-color-adjust", "exact");
+        console.log(`[baked-art] Page ${idx}: background-image applied (data URI length=${plateData.length})`);
       } else {
         pageEl.removeAttribute("data-baked-art-applied");
         pageEl.style.removeProperty("--baked-plate-image");
+        pageEl.style.removeProperty("background-image");
       }
     });
   }, { start, end, plateDataUris, styleId: BAKED_ART_STYLE_ID });
+}
+
+// Verify that all expected baked plate elements are present and have a non-empty
+// background-image in the DOM before page.pdf() is called. Throws if any plate is
+// missing or invisible — catches silent CSS failures before they produce a blank PDF.
+async function verifyBakedPlatesBeforePdf(page, start, end, bakeDebug) {
+  const issues = await page.evaluate(({ start, end, bakeDebug }) => {
+    const problems = [];
+    const markedPages = Array.from(
+      document.querySelectorAll("section.page[data-export-visible-index][data-baked-art-applied='1']")
+    );
+
+    for (let idx = start; idx <= end; idx += 1) {
+      const pageEl = markedPages.find(
+        (el) => Number(el.getAttribute("data-export-visible-index")) === idx
+      );
+      if (!pageEl) {
+        problems.push(`Page ${idx}: element not found with data-baked-art-applied="1"`);
+        continue;
+      }
+
+      const computed = getComputedStyle(pageEl);
+      const inlineBgImage = pageEl.style.backgroundImage || "(not set)";
+      const computedBgImage = computed.backgroundImage || "(empty)";
+      const display = computed.display;
+      const visibility = computed.visibility;
+      const opacity = computed.opacity;
+      const zIndex = computed.zIndex;
+      const position = computed.position;
+
+      console.log(
+        `[baked-art verify] Page ${idx}:` +
+        ` inline-bg=${inlineBgImage.slice(0, 60)}...` +
+        ` computed-bg=${computedBgImage.slice(0, 60)}...` +
+        ` display=${display} visibility=${visibility}` +
+        ` opacity=${opacity} z-index=${zIndex} position=${position}`
+      );
+
+      if (computedBgImage === "none" || computedBgImage === "" || computedBgImage === "(empty)") {
+        problems.push(
+          `Page ${idx}: computed background-image is "${computedBgImage}" — ` +
+          "baked plate will not appear in PDF. CSS custom property may not have resolved."
+        );
+      }
+      if (display === "none") {
+        problems.push(`Page ${idx}: display is "none" — page is hidden.`);
+      }
+      if (visibility === "hidden") {
+        problems.push(`Page ${idx}: visibility is "hidden" — page is not visible.`);
+      }
+      if (parseFloat(opacity) === 0) {
+        problems.push(`Page ${idx}: opacity is 0 — page is invisible.`);
+      }
+
+      if (bakeDebug) {
+        pageEl.style.setProperty("outline", "4px solid red", "important");
+        pageEl.style.setProperty("outline-offset", "-4px", "important");
+        const label = document.createElement("div");
+        label.style.cssText = [
+          "position:absolute",
+          "top:4px",
+          "left:4px",
+          "background:rgba(255,0,0,0.85)",
+          "color:white",
+          "font-size:13px",
+          "font-family:monospace",
+          "padding:2px 8px",
+          "z-index:99999",
+          "pointer-events:none",
+        ].join(";");
+        label.textContent = `BAKED PLATE ${idx}`;
+        pageEl.appendChild(label);
+      }
+    }
+
+    return problems;
+  }, { start, end, bakeDebug });
+
+  if (issues.length > 0) {
+    for (const issue of issues) {
+      console.error(`[baked-art] PRE-PDF ASSERTION FAILED: ${issue}`);
+    }
+    throw new Error(
+      `Pre-PDF assertion: ${issues.length} baked plate(s) missing or hidden. ` +
+      "See above for per-page diagnostics. " +
+      "Set bakeDebug:true in config to outline plates in the output."
+    );
+  }
 }
 
 async function mergePdfParts(partFiles, outputFile) {
@@ -776,6 +957,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
       const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
       console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
       const passAPages = await loadRenderablePage(page, effectiveUrl);
+      console.log(`  [baked-art] Pass A page count: ${passAPages}`);
       if (passAPages < start) {
         console.warn(`Chunk start ${start} is beyond rendered page count ${passAPages}. Stopping export.`);
         actualLastPage = start - 1;
@@ -786,14 +968,48 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
 
       console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
       const passBPages = await loadRenderablePage(page, effectiveUrl);
+      console.log(`  [baked-art] Pass B page count: ${passBPages}`);
+      if (passAPages !== passBPages) {
+        console.warn(
+          `  [baked-art] WARNING: Pass A page count (${passAPages}) differs from Pass B (${passBPages}). ` +
+          "Layout geometry may not be identical between passes — art/text alignment may drift."
+        );
+      }
       if (passBPages < start) {
         console.warn(`Chunk start ${start} is beyond rendered page count ${passBPages}. Stopping export.`);
         actualLastPage = start - 1;
         break;
       }
       end = Math.min(end, passBPages);
+
+      // Measure key layout anchor positions before art suppression so we can
+      // detect any geometry shift caused by the suppression CSS.
+      await markVisiblePages(page);
+      const anchorsBefore = await measureAnchorOffsets(page, start, end);
+
       await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
       console.log(`  Pass B ready: baked plates applied, original visual layers suppressed, text nodes live.`);
+
+      // Re-measure anchors after suppression and warn on any layout shift.
+      const anchorsAfter = await measureAnchorOffsets(page, start, end);
+      const anchorDrifts = compareAnchorOffsets(anchorsBefore, anchorsAfter);
+      if (anchorDrifts.length > 0) {
+        console.warn(
+          `  [baked-art] ALIGNMENT DRIFT DETECTED: ${anchorDrifts.length} element(s) shifted >1px after art suppression:`
+        );
+        anchorDrifts.slice(0, 10).forEach((d) => {
+          const ts = d.topDrift >= 0 ? "+" : "";
+          const ls = d.leftDrift >= 0 ? "+" : "";
+          console.warn(`    Page ${d.page} ${d.label}: top ${ts}${d.topDrift}px  left ${ls}${d.leftDrift}px`);
+        });
+        if (anchorDrifts.length > 10) {
+          console.warn(`    ... and ${anchorDrifts.length - 10} more.`);
+        }
+      } else {
+        console.log(`  [baked-art] Anchor check: no layout drift detected (all elements within 1px).`);
+      }
+
+      await verifyBakedPlatesBeforePdf(page, start, end, BAKE_DEBUG);
     }
 
     while (!exported && !singlePageFailed && end >= start) {

@@ -1,0 +1,115 @@
+{
+  "_note": "Release identity and provenance configuration for the Backcountry Cookbook publishing pipeline.",
+
+  "manifestSchemaVersion": "1.0",
+  "attributionStrategyVersion": "1.0",
+
+  "projectCode": "UGBC",
+  "currentVersion": "0.9.1-test",
+  "releaseChannel": "pre-release",
+  "buildCounter": 1,
+
+  "attribution": {
+    "ownerName": "Bryan G. Hickman",
+    "ownershipStatement": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
+    "projectName": "Ultimate Guide To Backcountry Cooking"
+  },
+
+  "enabledAttributionLayers": {
+    "pdfMetadata": true,
+    "invisibleText": true,
+    "manifest": true,
+    "checksums": true
+  },
+
+  "exportProfiles": {
+    "print": {
+      "label": "Print Edition",
+      "outputSubdir": "print",
+      "filenameTag": "print"
+    },
+    "digital": {
+      "label": "Digital PDF Edition",
+      "outputSubdir": "digital",
+      "filenameTag": "digital"
+    },
+    "sample": {
+      "label": "Sample Edition",
+      "outputSubdir": "sample",
+      "filenameTag": "sample"
+    },
+    "web-preview": {
+      "label": "Web Preview Edition",
+      "outputSubdir": "web-preview",
+      "filenameTag": "web-preview"
+    },
+    "archival": {
+      "label": "Archival Edition",
+      "outputSubdir": "archival",
+      "filenameTag": "archival"
+    }
+  },
+
+  "visibilityPolicy": {
+    "default": "invisible-only",
+    "print": "invisible-only",
+    "digital": "invisible-only",
+    "sample": "invisible-only",
+    "web-preview": "invisible-only",
+    "archival": "invisible-only"
+  },
+
+  "provenanceSeedStrategy": "deterministic",
+
+  "releasesDir": "releases",
+
+  "hooks": {
+    "_note": "Lifecycle hooks for future pipeline integration. Set to a script path or null to disable.",
+    "preManifest": null,
+    "postManifest": null,
+    "preAttribution": null,
+    "postAttribution": null
+  },
+
+  "_futureProvenance": {
+    "_note": "Placeholder config for future visual provenance systems. None are active yet.",
+    "contourLinePerturbation": false,
+    "topoElevationEncoding": false,
+    "decorativeSpacingSignature": false,
+    "deterministicVisualMarkers": false
+  },
+
+  "_futureFeatures": {
+    "_note": "Reserved configuration blocks for planned features. All are disabled. Enabling a field here has NO effect until a corresponding implementation script exists and is wired into the pipeline.",
+    "_warning": "Do not enable these without implementing the corresponding scripts. These are documentation placeholders only.",
+
+    "topoEditionMarkers": {
+      "enabled": false,
+      "_status": "future — not implemented",
+      "_description": "Encode edition-specific markers into topographic line artwork via subtle contour perturbations. Would require a custom SVG/image post-processing pass operating on source artwork before export. Does not affect text or layout."
+    },
+
+    "customerFingerprinting": {
+      "enabled": false,
+      "instanceIdStrategy": null,
+      "_status": "future — not implemented",
+      "_description": "Embed per-customer or per-order instance identifiers into each distributed PDF. Would require order management integration, a per-build identity generation step, and a fulfillment-time automation hook. Each distributed copy would carry a unique, traceable identifier."
+    },
+
+    "storefrontOrderIdEmbedding": {
+      "enabled": false,
+      "orderIdField": null,
+      "supportedStorefronts": [],
+      "_status": "future — not implemented",
+      "_description": "Embed storefront order IDs (e.g. Gumroad transaction ID, Shopify order number) into the invisible attribution layer and manifest at fulfillment time. Would require a webhook or API integration with the storefront at delivery time."
+    },
+
+    "signedManifests": {
+      "enabled": false,
+      "signingKeyPath": null,
+      "algorithm": null,
+      "_status": "future — not implemented",
+      "_description": "Cryptographically sign release manifests using a private key, allowing third-party verification of manifest authenticity without trusting the manifest file alone. Would use asymmetric signing (e.g. Ed25519). Public key would be distributed alongside manifests."
+    }
+  }
+}

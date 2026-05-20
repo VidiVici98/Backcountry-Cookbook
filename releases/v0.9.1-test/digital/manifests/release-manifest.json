@@ -1,0 +1,43 @@
+{
+  "manifestSchemaVersion": "1.0",
+  "attributionStrategyVersion": "1.0",
+  "releaseId": "UGBC-2026-0.9.1-test-digital-b0001",
+  "semanticVersion": "0.9.1-test",
+  "buildNumber": "0001",
+  "exportProfile": "digital",
+  "releaseChannel": "pre-release",
+  "exportTimestamp": "2026-05-19T23:03:56.444Z",
+  "sourceChecksum": {
+    "sha256": "6b394c82cc28dcb74f686383e0d4e324c3a81ecb6cceedb6345bab08e028a93d"
+  },
+  "outputChecksum": {
+    "sha256": "e2a4f7ab55bc28e33cb50fa54a787d368e7bf6131b959e714e593e6bb36d926b"
+  },
+  "outputFile": "book.pdf",
+  "outputFileSizeBytes": 4012347,
+  "pageCount": 5,
+  "attributionLayersConfigured": {
+    "pdfMetadata": true,
+    "invisibleText": true,
+    "manifest": true,
+    "checksums": true
+  },
+  "attributionEmbeddedAt": null,
+  "metadataSnapshot": {
+    "projectCode": "UGBC",
+    "version": "0.9.1-test",
+    "profile": "digital",
+    "channel": "pre-release",
+    "ownerName": "Bryan G. Hickman",
+    "projectName": "Ultimate Guide To Backcountry Cooking",
+    "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved."
+  },
+  "pipelineToolVersions": {
+    "node": "v20.19.5",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.59.1"
+  },
+  "provenanceSeed": "731b00ff695f3412",
+  "validationStatus": "valid-with-warnings",
+  "lastValidated": "2026-05-19T23:04:02.346Z"
+}
