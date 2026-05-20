@@ -4,6 +4,12 @@
 
 This document covers the complete release identity and provenance system: every file it touches, every npm script it provides, the correct workflow order, and what each step proves or does not prove. It is the operator reference for anyone running or maintaining the release pipeline.
 
+For canonical publishing runs, use:
+
+```bash
+npm run export
+```
+
 ---
 
 ## What This System Is
@@ -139,6 +145,10 @@ Generates the provenance record for a released PDF artifact.
 - Page count, file size
 - Attribution layers configured
 - Pipeline tool versions
+- Git commit hash (when available)
+- Renderer version
+- Page range + export settings snapshot
+- Resolved metadata values snapshot
 - Provenance seed
 - `validationStatus: "pending"` (updated by `release:validate`)
 

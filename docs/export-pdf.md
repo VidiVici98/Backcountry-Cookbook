@@ -7,6 +7,23 @@ Generates a print-ready PDF of the full book by launching a headless Chromium br
 ## Usage
 
 ```bash
+npm run export
+```
+
+Canonical full publishing pipeline (safe defaults):
+
+- export PDF render/chunk/merge/optimize
+- page map generation
+- index generation
+- metadata embedding
+- bookmark injection
+- attribution embedding
+- release manifest + checksum generation
+- release validation + metadata verification
+
+For raw PDF-only export (without post-processing), use:
+
+```bash
 npm run export:pdf
 ```
 
@@ -79,7 +96,31 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
 ### Export the full book (default settings)
 
 ```bash
-npm run export:pdf
+npm run export
+```
+
+### Profile-specific release export
+
+```bash
+npm run export -- --profile=print
+```
+
+### Override exported pages for a proof run
+
+```bash
+npm run export -- --pages=1-20
+```
+
+### Fast proof run (skips optimize + baked-art)
+
+```bash
+npm run export -- --fast
+```
+
+### Validation pass only (no export/build stages)
+
+```bash
+npm run export -- --validate-only --profile=digital
 ```
 
 ### Export with a custom server URL
