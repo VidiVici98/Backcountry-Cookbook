@@ -26,7 +26,8 @@
     "merge:pdf": "node scripts/merge-pdfs.js",
     "capture:rendered-sizes": "node scripts/capture-rendered-sizes.js",
     "merge:rendered-sizes": "node scripts/merge-rendered-sizes.js",
-    "update:image-targets": "npm run capture:rendered-sizes && npm run merge:rendered-sizes"
+    "update:image-targets": "npm run capture:rendered-sizes && npm run merge:rendered-sizes",
+    "metadata": "python3 scripts/analyze_keywords.py"
   },
   "devDependencies": {
     "http-server": "^14.1.1",

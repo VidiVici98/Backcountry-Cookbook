@@ -302,6 +302,16 @@ The `data/index.json` file defines book assembly:
 ]
 ```
 
+## Keyword Metadata Workflow (KDP/SEO)
+
+A lightweight YAKE-based keyword workflow is available for metadata planning:
+
+- Install Python dependency: `pip install -r requirements.txt`
+- Run extraction: `npm run metadata`
+- Outputs: `publishing/metadata-report.md` and `publishing/keywords.json`
+
+See `docs/metadata-keyword-workflow.md` for setup and usage details.
+
 ## Known Gaps & Future Improvements
 
 ### Content Gaps
