@@ -261,7 +261,7 @@ async function readPageCount(pdfPath) {
 
     attributionLayersConfigured: identity.enabledLayers,
     attributionEmbeddedAt:       null,
-    metadataValues: metadataSnapshot,
+    effectiveMetadata: metadataSnapshot,
 
     metadataSnapshot: {
       projectCode:   identity.projectCode,

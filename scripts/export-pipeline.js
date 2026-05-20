@@ -211,7 +211,7 @@ async function runValidationChecks({
       const listResult = spawnSync(pdfcpu, ["bookmarks", "list", pdfPath], { stdio: "pipe" });
       const out = (listResult.stdout || "").toString("utf8");
       const err = (listResult.stderr || "").toString("utf8");
-      const ok = listResult.status === 0 && !/no bookmarks?/i.test(`${out}\n${err}`);
+      const ok = listResult.status === 0 && !/\bno bookmarks?\b/i.test(`${out}\n${err}`);
       check(ok, "Bookmarks present in final PDF");
     }
   }
@@ -256,7 +256,7 @@ async function runValidationChecks({
 
   const envOverrides = {};
   if (pageRangeOverride) {
-    // export-pdf.js resolves these env vars ahead of config/export-pdf.config.json.
+    // export-pdf.js cfg() resolves env vars ahead of config/export-pdf.config.json values.
     envOverrides.PDF_START_PAGE = String(pageRangeOverride.start);
     envOverrides.PDF_END_PAGE = String(pageRangeOverride.end);
   }
