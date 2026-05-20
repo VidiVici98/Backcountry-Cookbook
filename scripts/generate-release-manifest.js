@@ -26,6 +26,7 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 const { PDFDocument } = require("pdf-lib");
 
 const {
@@ -38,6 +39,7 @@ const {
 } = require("./release-identity");
 
 const EXPORT_CONFIG_FILE = path.join(__dirname, "..", "config", "export-pdf.config.json");
+const METADATA_CONFIG_FILE = path.join(__dirname, "..", "config", "pdf-metadata.json");
 
 // ---------------------------------------------------------------------------
 // Utilities
@@ -73,6 +75,34 @@ function loadExportConfig() {
   }
 }
 
+function loadMetadataConfig() {
+  try {
+    return JSON.parse(fs.readFileSync(METADATA_CONFIG_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+function getRendererVersion() {
+  const pkgPath = path.join(__dirname, "..", "package.json");
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+    return pkg.version || "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+function getGitCommitHash() {
+  const result = spawnSync("git", ["rev-parse", "HEAD"], {
+    cwd: process.cwd(),
+    stdio: "pipe",
+  });
+  if (result.error || result.status !== 0) return null;
+  const hash = (result.stdout || "").toString("utf8").trim();
+  return hash || null;
+}
+
 /**
  * Read tool version strings from package.json devDependencies.
  * Returns a plain object suitable for inclusion in the manifest.
@@ -90,6 +120,26 @@ function getToolVersions() {
   } catch {
     return { node: process.version };
   }
+}
+
+function resolveMetadataSnapshot(metaConfig, profile) {
+  const book = metaConfig.book || {};
+  const base = metaConfig.pdf || {};
+  const profileData = ((metaConfig.profiles || {})[profile]) || {};
+  const keywords = (profileData.keywords && profileData.keywords.length > 0)
+    ? profileData.keywords
+    : (base.keywords || []);
+
+  return {
+    title: profileData.title || base.title || book.title || "",
+    author: base.author || book.author || "",
+    subject: profileData.subject || base.subject || "",
+    keywords,
+    creator: base.creator || "",
+    producer: base.producer || "",
+    language: book.language || "",
+    displayTitle: base.displayTitle !== false,
+  };
 }
 
 /**
@@ -127,6 +177,8 @@ async function readPageCount(pdfPath) {
 
   const identity    = resolveReleaseIdentity(profile);
   const config      = loadReleaseConfig();
+  const exportConfig = loadExportConfig();
+  const metadataConfig = loadMetadataConfig();
   const releasesDir = path.resolve(process.cwd(), config.releasesDir || "releases");
 
   // --- Resolve input PDF path ---
@@ -134,7 +186,6 @@ async function readPageCount(pdfPath) {
   if (inputArg) {
     inputFile = path.resolve(inputArg.split("=")[1]);
   } else {
-    const exportConfig  = loadExportConfig();
     const exportDir     = path.join(process.cwd(), exportConfig.outputDir || "exports");
     const exportFile    = exportConfig.outputFile || "book.pdf";
     inputFile = path.join(exportDir, exportFile);
@@ -152,6 +203,8 @@ async function readPageCount(pdfPath) {
   const pdfStats   = fs.statSync(inputFile);
   const pageCount  = await readPageCount(inputFile);
   const timestamp  = new Date().toISOString();
+  const metadataSnapshot = resolveMetadataSnapshot(metadataConfig, profile);
+  const gitCommitHash = getGitCommitHash();
 
   // --- Resolve output directories ---
   let manifestDir;
@@ -185,9 +238,29 @@ async function readPageCount(pdfPath) {
     outputFile:           path.basename(inputFile),
     outputFileSizeBytes:  pdfStats.size,
     pageCount:            pageCount,
+    gitCommitHash,
+    rendererVersion: getRendererVersion(),
+
+    pageRange: {
+      startPage: typeof exportConfig.startPage === "number" ? exportConfig.startPage : 1,
+      endPage: typeof exportConfig.endPage === "number" ? exportConfig.endPage : null,
+      maxPages: typeof exportConfig.maxPages === "number" ? exportConfig.maxPages : null,
+    },
+    exportSettings: {
+      url: exportConfig.url || "http://localhost:5500",
+      chunkSize: exportConfig.chunkSize ?? 5,
+      optimize: exportConfig.optimize !== false,
+      optimizeQuality: exportConfig.optimizeQuality ?? null,
+      bakedArt: exportConfig.bakedArt === true,
+      bakeDpi: exportConfig.bakeDpi ?? null,
+      bakeFormat: exportConfig.bakeFormat || null,
+      outputDir: exportConfig.outputDir || "exports",
+      outputFile: exportConfig.outputFile || "book.pdf",
+    },
 
     attributionLayersConfigured: identity.enabledLayers,
     attributionEmbeddedAt:       null,
+    metadataValues: metadataSnapshot,
 
     metadataSnapshot: {
       projectCode:   identity.projectCode,

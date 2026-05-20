@@ -37,9 +37,9 @@ const path = require("path");
 const ROOT              = process.cwd();
 const MANIFEST_FILE     = path.join(ROOT, "data", "index.json");
 const PAGE_MAP_FILE     = path.join(ROOT, "docs", "pdf-page-map.json");
-const docs_DIR       = path.join(ROOT, "docs");
+const DOCS_DIR          = path.join(ROOT, "docs");
 const INDEXES_DIR       = path.join(ROOT, "data", "indexes");
-const CANDIDATES_MD     = path.join(docsR, "index-candidates.md");
+const CANDIDATES_MD     = path.join(DOCS_DIR, "index-candidates.md");
 
 // ---------------------------------------------------------------------------
 // JSON helpers
@@ -288,6 +288,33 @@ function buildDIYIndexPage(diyEntries, generatedAt) {
     ],
   };
 }
+
+function buildReferenceIndexPage(referenceEntries, generatedAt) {
+  const rows = referenceEntries.map((e) => [
+    e.title,
+    e.chapter || "—",
+    e.pageNumber != null ? String(e.pageNumber) : "—",
+  ]);
+
+  return {
+    type:          "content",
+    title:         "Reference & Quick Lookup",
+    generated:     true,
+    generatedAt,
+    pageMapSource: "docs/pdf-page-map.json",
+    blocks: [
+      {
+        type: "intro",
+        text: "Quick-access references, comparison charts, and field lookup pages.",
+      },
+      {
+        type:    "table",
+        headers: ["Reference", "Chapter", "Page"],
+        rows,
+      },
+    ],
+  };
+}
 // ---------------------------------------------------------------------------
 // Build index-candidates.md
 // ---------------------------------------------------------------------------
@@ -510,7 +537,7 @@ function main() {
 
   // Write outputs
   fs.mkdirSync(INDEXES_DIR, { recursive: true });
-  fs.mkdirSync(docs_DIR, { recursive: true });
+  fs.mkdirSync(DOCS_DIR, { recursive: true });
 
   fs.writeFileSync(
     path.join(INDEXES_DIR, "recipe-index.json"),

@@ -6,18 +6,32 @@ Reference for the full PDF export and metadata pipeline.
 
 ## Overview
 
-The cookbook PDF is produced in sequential steps:
+The canonical cookbook publishing command is:
+
+```bash
+npm run export
+```
+
+It runs the full deterministic pipeline with safe defaults.
+
+The underlying sequential steps are:
 
 1. **`npm run export:pdf`** — Chromium renders the book and exports pages to PDF chunks, which are merged into a single file (`exports/book.pdf`).
 2. **`npm run generate:page-map`** — Playwright queries the rendered DOM to map each page ID to its PDF page number. Required for bookmarks.
-3. **`npm run apply:metadata`** — pdf-lib reads the merged PDF, writes metadata fields from `config/pdf-metadata.json`, and saves the file in-place.
-4. **`npm run apply:bookmarks`** — pdfcpu writes the sidebar bookmark/outline tree into the PDF.
+3. **`npm run generate:indexes`** — Regenerates JSON index pages and index candidate report.
+4. **`npm run apply:metadata`** — pdf-lib reads the merged PDF, writes metadata fields from `config/pdf-metadata.json`, and saves the file in-place.
+5. **`npm run apply:bookmarks`** — pdfcpu writes the sidebar bookmark/outline tree into the PDF.
+6. **`npm run release:embed`** — embeds invisible attribution text on every page.
+7. **`npm run release:manifest`** — writes release manifest + checksum.
+8. **`npm run release:validate`** and **`npm run release:verify`** — validates release integrity and metadata presence.
 
-All steps can be run together with:
+The legacy combined export-only command remains available:
 
 ```
 npm run export:full
 ```
+
+For full publishing/release safety defaults, use `npm run export`.
 
 ---
 
