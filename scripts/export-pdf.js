@@ -422,7 +422,11 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
       console.log(`  Plate captured: ${outputFile} [${compositeNote}]`);
     }
   } finally {
-    await restoreTextInk(page);
+    // Catch errors here so the real exception from the try block (e.g. a browser
+    // OOM crash during screenshot) is not overwritten by a secondary failure.
+    await restoreTextInk(page).catch((restoreErr) => {
+      console.warn(`[baked-art] Warning: restoreTextInk failed in cleanup (browser may have crashed): ${restoreErr.message}`);
+    });
   }
 }
 
@@ -841,6 +845,7 @@ process.on("SIGINT", async () => {
   console.log("\nInterrupt received. Cleaning up...");
 
   try {
+    if (bakeContext) await bakeContext.close().catch(() => {});
     if (context) await context.close().catch(() => {});
     if (browser) await browser.close().catch(() => {});
   } catch {}
@@ -849,6 +854,7 @@ process.on("SIGINT", async () => {
 });
 let browser = null;
 let context = null;
+let bakeContext = null; // separate high-DPR context for Pass A screenshots
 (async () => {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
@@ -886,9 +892,12 @@ let context = null;
       "--no-sandbox",
     ],
   });
+  // Main context always at 1x — PDF generation does not benefit from a high
+  // device scale factor, and loading all pages at 3.125x exhausts RAM.
+  // Pass A screenshots use a separate bakeContext at BAKE_SCALE (see below).
   context = await browser.newContext({
     viewport: { width: EXPORT_VIEWPORT_WIDTH, height: EXPORT_VIEWPORT_HEIGHT },
-    deviceScaleFactor: BAKED_ART ? BAKE_SCALE : 1,
+    deviceScaleFactor: 1,
   });
   const page = await context.newPage();
 
@@ -933,6 +942,38 @@ if (BAKED_ART) {
   console.log(`  Plates:              opaque RGB (alpha composited before encode — no smask)`);
 }
 
+let bakePage = null;
+let totalBakePages = 0;
+
+if (BAKED_ART) {
+  // Create a dedicated browser context for Pass A screenshot capture.
+  // Key: viewport is set to match exactly one book page. Chromium uses lazy
+  // tile rasterization — only content near the viewport is rasterized at full
+  // DPI. A page-matched viewport means ~33 MB of high-DPR surface per
+  // screenshot rather than loading all 246 pages at 3.125x simultaneously
+  // (~8 GB). This prevents OOM crashes on memory-constrained systems.
+  //
+  // The bakePage is loaded ONCE and reused across all chunks. Per-chunk
+  // reloads for Pass A are no longer needed.
+  const bakePageSize = await getVisiblePageSize(page);
+  if (!bakePageSize || !bakePageSize.width || !bakePageSize.height) {
+    throw new Error("[baked-art] Could not determine page size for bake context viewport.");
+  }
+  const bakeViewW = Math.round(bakePageSize.width);
+  const bakeViewH = Math.round(bakePageSize.height);
+  bakeContext = await browser.newContext({
+    viewport: { width: bakeViewW, height: bakeViewH },
+    deviceScaleFactor: BAKE_SCALE,
+  });
+  bakePage = await bakeContext.newPage();
+  bakePage.on("console", (msg) => { console.log(`[bake:${msg.type()}] ${msg.text()}`); });
+  bakePage.on("pageerror", (err) => { console.error("[bake page error]", err); });
+  console.log(`  Bake viewport:       ${bakeViewW}\u00d7${bakeViewH} CSS px (page-matched \u2014 bounds DPR raster surface to one page at a time)`);
+  console.log(`Loading baked-art capture page (one load shared across all chunks)...`);
+  totalBakePages = await loadRenderablePage(bakePage, effectiveUrl);
+  console.log(`  [baked-art] Bake page loaded: ${totalBakePages} pages`);
+}
+
 actualLastPage = exportPages;
 removeFileIfExists(OUTPUT_FILE);
 removeFileIfExists(OUTPUT_FILE.replace(/\.pdf$/i, ".merging.pdf"));
@@ -956,22 +997,24 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     if (BAKED_ART) {
       const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
       console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
-      const passAPages = await loadRenderablePage(page, effectiveUrl);
-      console.log(`  [baked-art] Pass A page count: ${passAPages}`);
-      if (passAPages < start) {
-        console.warn(`Chunk start ${start} is beyond rendered page count ${passAPages}. Stopping export.`);
+      // bakePage was loaded once before the chunk loop in a separate page-matched
+      // viewport context at BAKE_SCALE. No per-chunk reload needed — suppressing
+      // and restoring text ink leaves the page in its original state between chunks.
+      console.log(`  [baked-art] Pass A page count: ${totalBakePages}`);
+      if (totalBakePages < start) {
+        console.warn(`Chunk start ${start} is beyond rendered page count ${totalBakePages}. Stopping export.`);
         actualLastPage = start - 1;
         break;
       }
-      end = Math.min(end, passAPages);
-      await bakeArtPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR, BAKE_QUALITY);
+      end = Math.min(end, totalBakePages);
+      await bakeArtPlatesForChunk(bakePage, start, end, BAKE_FORMAT, BAKE_DIR, BAKE_QUALITY);
 
       console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
       const passBPages = await loadRenderablePage(page, effectiveUrl);
       console.log(`  [baked-art] Pass B page count: ${passBPages}`);
-      if (passAPages !== passBPages) {
+      if (totalBakePages !== passBPages) {
         console.warn(
-          `  [baked-art] WARNING: Pass A page count (${passAPages}) differs from Pass B (${passBPages}). ` +
+          `  [baked-art] WARNING: Pass A page count (${totalBakePages}) differs from Pass B (${passBPages}). ` +
           "Layout geometry may not be identical between passes — art/text alignment may drift."
         );
       }
@@ -1013,9 +1056,6 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     }
 
     while (!exported && !singlePageFailed && end >= start) {
-      process.stdout.write(
-  `\nStarting chunk ${start}-${end}...\n`
-);
       try {
         await page.pdf({
           path: partFile,
@@ -1052,11 +1092,9 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     }
 if (exported) {
   if (OPTIMIZE) {
-    console.log(`Optimizing chunk ${start}-${end} at ${OPTIMIZE_QUALITY}% quality...`);
     optimizePdfInPlace(partFile, OPTIMIZE_QUALITY);
   }
 
-  console.log(`Merging chunk ${start}-${end} into running PDF...`);
   await appendPdfToMerged(partFile, OUTPUT_FILE);
 
   expectedMergedPages += end - start + 1;
@@ -1073,20 +1111,27 @@ if (exported) {
   if (DELETE_CHUNKS) {
     removeFileIfExists(partFile);
     emptyLinuxTrash();
-    console.log(`Cleaned chunk ${start}-${end}. Merged pages so far: ${actualMergedPages}`);
   }
   completedChunks += 1;
 
-const chunkTimeMs = Date.now() - chunkStartedAt;
-totalChunkTimeMs += chunkTimeMs;
+  const chunkTimeMs = Date.now() - chunkStartedAt;
+  totalChunkTimeMs += chunkTimeMs;
+  const averageChunkTimeMs = totalChunkTimeMs / completedChunks;
 
-const averageChunkTimeMs = totalChunkTimeMs / completedChunks;
-const chunksRemaining = totalChunks - completedChunks;
-const estimatedRemainingMs = averageChunkTimeMs * chunksRemaining;
-;}
+  renderProgressLine({
+    completedChunks,
+    totalChunks,
+    chunkStart: start,
+    chunkEnd: end,
+    actualLastPage,
+    startedAt: exportStartedAt,
+    averageChunkTimeMs,
+  });
+}
   }
 process.stdout.write("\n");
 } finally {
+    if (bakeContext) await bakeContext.close().catch(() => {});
     if (context) await context.close().catch(() => {});
     if (browser) await browser.close().catch(() => {});
     if (ownServerProcess) {
@@ -1102,7 +1147,6 @@ if (!fs.existsSync(OUTPUT_FILE)) {
 }
 
 const finalSize = fs.statSync(OUTPUT_FILE).size;
-const exportStartedAt = Date.now();
 console.log(
   `Export completed in ${formatDuration(Date.now() - exportStartedAt)}`
 );

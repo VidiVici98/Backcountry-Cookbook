@@ -9,58 +9,60 @@ All third-party components remain the property of their respective copyright hol
 # Fonts
 
 ## EB Garamond
-
 * Copyright: The EB Garamond Project Authors
 * Source: https://github.com/georgd/EB-Garamond
 * License: SIL Open Font License 1.1
 
 Used for:
-
-* body text
-* long-form readable content
-* typography styling
+    * body text
+    * long-form readable content
+    * typography styling
 
 ---
 
 ## Fredericka the Great
-
 * Copyright: Google Fonts / Original Font Authors
 * Source: https://fonts.google.com/
 * License: SIL Open Font License 1.1
 
 Used for:
-
-* chapter titles
-* page titles
-* decorative headings
+    * chapter titles
+    * page titles
+    * decorative headings
 
 ---
 
 ## Double Pica
-
 * Copyright: Original Font Authors
 * Source: Google Fonts or licensed distribution source
 * License: Refer to original distribution license
 
 Used for:
-
-* headings
-* page numbering
-* intermediate typography accents
+    * headings
+    * page numbering
+    * intermediate typography accents
 
 ---
 
 ## Square Peg
-
 * Copyright: Google Fonts / Original Font Authors
 * Source: https://fonts.google.com/
 * License: SIL Open Font License 1.1
 
 Used for:
+    * handwritten accents
+    * stylistic callouts
+    * decorative typography
 
-* handwritten accents
-* stylistic callouts
-* decorative typography
+---
+
+## Estonia
+* Copyright: Google Fonts / Original Font Authors
+* Source: https://fonts.google.com/
+* License: SIL Open Font License 1.1
+
+Used for:
+    * Copyright Year Numerals
 
 ---
 
