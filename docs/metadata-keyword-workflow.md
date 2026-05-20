@@ -37,8 +37,6 @@ python3 scripts/analyze_keywords.py
 - `data/content`
 - `data/recipes`
 - `data/covers`
-- `data/indexes`
-- `data/index.json`
 
 ## Optional Configuration
 
