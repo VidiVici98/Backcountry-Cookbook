@@ -238,6 +238,7 @@ async function readPageCount(pdfPath) {
     outputFile:           path.basename(inputFile),
     outputFileSizeBytes:  pdfStats.size,
     pageCount:            pageCount,
+    // Null when git is unavailable or not a repository checkout.
     gitCommitHash,
     rendererVersion: getRendererVersion(),
 

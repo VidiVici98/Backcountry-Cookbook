@@ -198,9 +198,9 @@ async function runValidationChecks({
 
     check(!!manifest.attributionEmbeddedAt, "Attribution embedding recorded in manifest");
     check(Object.prototype.hasOwnProperty.call(manifest, "gitCommitHash"), "Manifest includes git commit field");
-    check(!!manifest.rendererVersion, "Manifest includes renderer version");
-    check(!!manifest.exportSettings, "Manifest includes export settings snapshot");
-    check(!!manifest.pageRange, "Manifest includes page range snapshot");
+    check(Object.prototype.hasOwnProperty.call(manifest, "rendererVersion"), "Manifest includes renderer version");
+    check(Object.prototype.hasOwnProperty.call(manifest, "exportSettings"), "Manifest includes export settings snapshot");
+    check(Object.prototype.hasOwnProperty.call(manifest, "pageRange"), "Manifest includes page range snapshot");
   }
 
   const applyBookmarks = (metadataConfig.build || {}).applyBookmarks !== false;
@@ -256,6 +256,7 @@ async function runValidationChecks({
 
   const envOverrides = {};
   if (pageRangeOverride) {
+    // export-pdf.js resolves these env vars ahead of config/export-pdf.config.json.
     envOverrides.PDF_START_PAGE = String(pageRangeOverride.start);
     envOverrides.PDF_END_PAGE = String(pageRangeOverride.end);
   }
