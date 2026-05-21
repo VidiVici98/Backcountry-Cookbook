@@ -7,7 +7,7 @@
   Profile:              digital
   Channel:              pre-release
   Build:                0001
-  Generated:            2026-05-19T23:03:56.444Z
+  Generated:            2026-05-21T14:24:03.314Z
   Manifest schema:      1.0
 
 ──────────────────────────────────────────────────────────────
@@ -15,10 +15,10 @@
 ──────────────────────────────────────────────────────────────
 
   Output file:          book.pdf
-  File size:            3.83 MB
+  File size:            3.64 MB
   Page count:           5
-  SHA-256:              e2a4f7ab55bc28e33cb50fa54a787d368e7bf6131b959e714e593e6bb36d926b
-  Source SHA-256:       6b394c82cc28dcb74f686383e0d4e324c3a81ecb6cceedb6345bab08e028a93d
+  SHA-256:              fe6988399dcd218718a005e24bf7354a329c1825011b0fdeb1a1871e367a9052
+  Source SHA-256:       1f675ffa2bf466f2c54538b09d1167e2971ee5febbf4f76c8a40cd38f07a9e91
 
 ──────────────────────────────────────────────────────────────
   ATTRIBUTION
@@ -40,6 +40,6 @@
 ──────────────────────────────────────────────────────────────
 
   Status:               valid-with-warnings
-  Last checked:         2026-05-19T23:04:02.346Z
+  Last checked:         2026-05-21T14:24:04.146Z
 
 ══════════════════════════════════════════════════════════════

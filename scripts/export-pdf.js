@@ -431,12 +431,25 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
           "Target page may be detached or not visible."
         );
       }
+
+      // Clamp to the element's own CSS layout dimensions. boundingBox() can
+      // return a rect inflated by overflow content that escapes the page
+      // boundary (e.g. transformed children that are visually clipped but
+      // still contribute to the paint surface). Using offsetWidth/offsetHeight
+      // gives the strict CSS box, matching the intended 816×1056 plate size.
+      const cssSize = await target.evaluate((el) => ({
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      }));
+      const clampedWidth  = Math.min(clipRect.width,  cssSize.width);
+      const clampedHeight = Math.min(clipRect.height, cssSize.height);
+
       const outputFile = buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir);
 
-      // omitBackground: false forces Playwright to composite the capture onto an
+      // omitBackground: true forces Playwright to composite the capture onto an
       // opaque white background before encoding. This is critical for JPEG mode:
       // JPEG has no alpha channel, so any transparency must be resolved before
-      // encoding. With omitBackground=false the output is guaranteed opaque RGB —
+      // encoding. With omitBackground=true the output is guaranteed opaque RGB —
       // no alpha channel, no smask needed when the image is embedded in the PDF.
       const screenshotOptions = {
         path: outputFile,
@@ -445,8 +458,8 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         clip: {
           x: Math.max(0, clipRect.x),
           y: Math.max(0, clipRect.y),
-          width: Math.max(1, Math.floor(clipRect.width)),
-          height: Math.max(1, Math.floor(clipRect.height)),
+          width: Math.max(1, Math.floor(clampedWidth)),
+          height: Math.max(1, Math.floor(clampedHeight)),
         },
       };
       if (bakeFormat === "jpeg") {
@@ -489,11 +502,16 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
             throw new Error(`Could not recover capture bounds for page ${pageNumber} after reload.`);
           }
 
+          const refreshedCssSize = await refreshed.evaluate((el) => ({
+            width: el.offsetWidth,
+            height: el.offsetHeight,
+          }));
+
           screenshotOptions.clip = {
             x: Math.max(0, refreshedRect.x),
             y: Math.max(0, refreshedRect.y),
-            width: Math.max(1, Math.floor(refreshedRect.width)),
-            height: Math.max(1, Math.floor(refreshedRect.height)),
+            width: Math.max(1, Math.floor(Math.min(refreshedRect.width,  refreshedCssSize.width))),
+            height: Math.max(1, Math.floor(Math.min(refreshedRect.height, refreshedCssSize.height))),
           };
           await page.screenshot(screenshotOptions);
           captured = true;

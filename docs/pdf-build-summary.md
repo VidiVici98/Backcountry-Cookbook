@@ -1,6 +1,6 @@
 # PDF Build Summary
 
-Generated: 2026-05-19 22:55:20 UTC
+Generated: 2026-05-21 14:24:00 UTC
 
 ## Export
 
@@ -8,19 +8,19 @@ Generated: 2026-05-19 22:55:20 UTC
 |---|---|
 | Input PDF | `exports/book.pdf` |
 | Output PDF | `exports/book.pdf` |
-| File size | 3.82 MB |
+| File size | 3.63 MB |
 | Page count | — (check export log) |
-| Profile | _none (base metadata)_ |
+| Profile | `digital` |
 | Original preserved | `exports/book.orig.pdf` |
 
 ## Metadata Written (verified by read-back)
 
 | Field | Value |
 |---|---|
-| `title` | Ultimate Guide To Backcountry Cooking |
+| `title` | Ultimate Guide To Backcountry Cooking - Digital PDF Edition |
 | `author` | Bryan G. Hickman |
-| `subject` | Backpacking recipes, trail cooking methods, and backcountry food planning. |
-| `keywords` | backpacking trail cooking camping recipes backcountry cooking dehydrated meals hiking food camp food outdoor cooking field cooking meal planning thru-hiking section hiking bushcraft food ultralight backpacking campfire cooking trail meals home dehydration complete guide |
+| `subject` | Digital PDF edition of the Ultimate Guide To Backcountry Cooking with trail recipes and backcountry cooking references. |
+| `keywords` | home dehydration backcountry cooking backpacking cookbook backpacking meals trail meals campfire cooking outdoor cooking hiking recipes ultralight backpacking food dehydrated meals cold soak recipes stoveless backpacking meals camp cooking one pot camping meals backpacking food thru hiking meals camping cookbook trail recipes fuel efficient cooking dutch oven camping survival cooking hiking meal prep lightweight camping food |
 | `creator` | Custom Typesetting & Rendering Engine |
 | `producer` | pdf-lib (https://github.com/Hopding/pdf-lib) |
 
@@ -40,13 +40,16 @@ See `docs/pdf-navigation.md` for the full internal-link and anchor analysis.
 
 ## PDF Bookmarks / Outline Navigation
 
-**Not implemented in this release.**
+| Field | Value |
+|---|---|
+| Status | applied |
+| Tool | pdfcpu (pdfcpu: v0.12.1 dev) |
+| Bookmark count | 5 |
+| Bookmarks file | `../../../tmp/pdfcpu-bookmarks.json` |
+| Input PDF | `exports/book.pdf` |
+| Output PDF | `exports/book.pdf` |
 
-- pdf-lib does not support writing PDF outline trees.
-- Ghostscript is not installed on this system.
-- pdfcpu is not installed on this system.
 
-Bookmarks require a post-processing tool with outline support. See `docs/pdf-navigation.md` for the recommended path.
 
 ## Manual Checks Required Before Release
 
