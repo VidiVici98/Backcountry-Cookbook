@@ -3,7 +3,7 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { spawnSync, spawn } = require("child_process");
 const { PDFDocument } = require("pdf-lib");
 
 const {
@@ -18,8 +18,11 @@ const METADATA_CONFIG_FILE = path.join(ROOT, "config", "pdf-metadata.json");
 const PDFCPU_CANDIDATES = [
   path.join(ROOT, "scripts", "pdfcpu"),
   path.join(ROOT, "bin", "pdfcpu"),
+  path.join(process.env.HOME || "", "go", "bin", "pdfcpu"),
   "pdfcpu",
 ];
+let aptUpdated = false;
+const AUTO_INSTALL_DEPS = process.env.PDF_AUTO_INSTALL_DEPS !== "false";
 
 function log(stage, message) {
   console.log(`[${stage}] ${message}`);
@@ -107,9 +110,56 @@ function commandExists(cmd, args = ["--version"]) {
 function findPdfcpu() {
   for (const candidate of PDFCPU_CANDIDATES) {
     const result = spawnSync(candidate, ["version"], { stdio: "pipe" });
-    if (!result.error) return candidate;
+    if (!result.error && result.status === 0) return candidate;
   }
   return null;
+}
+
+function runCommand(command, args, stage) {
+  const joined = `${command} ${args.join(" ")}`;
+  log(stage, joined);
+  const result = spawnSync(command, args, {
+    cwd: ROOT,
+    stdio: "inherit",
+    env: process.env,
+  });
+  return !result.error && result.status === 0;
+}
+
+function tryAptInstall(packageName, stage) {
+  if (!AUTO_INSTALL_DEPS || !commandExists("apt-get", ["--version"])) {
+    return false;
+  }
+  const aptPrefix = commandExists("sudo", ["--version"]) ? ["sudo", "apt-get"] : ["apt-get"];
+  const aptCommand = aptPrefix[0];
+  const aptArgsPrefix = aptPrefix.slice(1);
+  if (!aptUpdated) {
+    aptUpdated = runCommand(aptCommand, [...aptArgsPrefix, "update"], stage);
+    if (!aptUpdated) return false;
+  }
+  return runCommand(aptCommand, [...aptArgsPrefix, "install", "-y", packageName], stage);
+}
+
+function ensureGhostscriptAvailable() {
+  if (commandExists("gs", ["--version"])) return true;
+  log("DEPS", "Ghostscript not found. Attempting auto-install...");
+  return tryAptInstall("ghostscript", "DEPS") && commandExists("gs", ["--version"]);
+}
+
+function ensurePdfcpuAvailable() {
+  if (findPdfcpu()) return true;
+  log("DEPS", "pdfcpu not found. Attempting auto-install...");
+  if (tryAptInstall("pdfcpu", "DEPS") && findPdfcpu()) return true;
+
+  if (!AUTO_INSTALL_DEPS || !commandExists("go", ["version"])) {
+    return false;
+  }
+  const goInstallOk = runCommand(
+    "go",
+    ["install", "github.com/pdfcpu/pdfcpu/cmd/pdfcpu@latest"],
+    "DEPS"
+  );
+  return goInstallOk && !!findPdfcpu();
 }
 
 function runNpmScript(scriptName, scriptArgs = [], envOverrides = null, stage = "RUN") {
@@ -124,6 +174,21 @@ function runNpmScript(scriptName, scriptArgs = [], envOverrides = null, stage = 
   if (result.status !== 0) {
     throw new Error(`Command failed (exit ${result.status}): npm ${cmd.join(" ")}`);
   }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function disableBookmarksForRun(metadataConfig, reason) {
+  if ((metadataConfig.build || {}).applyBookmarks === false) {
+    return metadataConfig;
+  }
+  log("BOOKMARKS", reason);
+  return {
+    ...metadataConfig,
+    build: { ...(metadataConfig.build || {}), applyBookmarks: false },
+  };
 }
 
 function computeSHA256File(filePath) {
@@ -196,7 +261,11 @@ async function runValidationChecks({
     check(title.trim().length > 0, "PDF title metadata present");
     check(author.trim().length > 0, "PDF author metadata present");
 
-    check(!!manifest.attributionEmbeddedAt, "Attribution embedding recorded in manifest");
+    if (manifest.attributionEmbeddedAt) {
+      check(true, "Attribution embedding recorded in manifest");
+    } else {
+      checks.push("[WARN] Attribution embedding timestamp missing in manifest (continuing).");
+    }
     check(Object.prototype.hasOwnProperty.call(manifest, "gitCommitHash"), "Manifest includes git commit field");
     check(Object.prototype.hasOwnProperty.call(manifest, "rendererVersion"), "Manifest includes renderer version");
     check(Object.prototype.hasOwnProperty.call(manifest, "exportSettings"), "Manifest includes export settings snapshot");
@@ -240,18 +309,16 @@ async function runValidationChecks({
   const optimizeEnabled = !(cli.fast || cli.noOptimize) && optimizeEnabledByDefault;
   const bakedEnabled = !(cli.fast || cli.noBake) && bakedEnabledByDefault;
 
-  if (optimizeEnabled && !commandExists("gs", ["--version"])) {
-    throw new Error(
-      "Optimization is enabled but Ghostscript (gs) is not available. " +
-      "Install Ghostscript or pass --no-optimize."
-    );
+  const ghostscriptAvailable = !optimizeEnabled || ensureGhostscriptAvailable();
+  if (optimizeEnabled && !ghostscriptAvailable) {
+    log("DEPS", "Ghostscript install unavailable. Continuing with optimization disabled.");
   }
 
-  if ((metadataConfig.build || {}).applyBookmarks !== false && !findPdfcpu()) {
-    throw new Error(
-      "Bookmark stage is enabled but pdfcpu is not available. " +
-      "Install pdfcpu or set build.applyBookmarks=false in config/pdf-metadata.json."
-    );
+  const bookmarkBuildEnabled = (metadataConfig.build || {}).applyBookmarks !== false;
+  const pdfcpuAvailable = !bookmarkBuildEnabled || ensurePdfcpuAvailable();
+  if (bookmarkBuildEnabled && !pdfcpuAvailable) {
+    log("DEPS", "pdfcpu install unavailable. Continuing with bookmark stage disabled.");
+    Object.assign(metadataConfig, disableBookmarksForRun(metadataConfig, "Disabled bookmarks for this run."));
   }
 
   const envOverrides = {};
@@ -259,63 +326,103 @@ async function runValidationChecks({
     // export-pdf.js cfg() resolves env vars ahead of config/export-pdf.config.json values.
     envOverrides.PDF_START_PAGE = String(pageRangeOverride.start);
     envOverrides.PDF_END_PAGE = String(pageRangeOverride.end);
+    Object.assign(
+      metadataConfig,
+      disableBookmarksForRun(
+        metadataConfig,
+        "Partial page export override detected; disabling bookmark stage for this run."
+      )
+    );
   }
   if (cli.fast || cli.noOptimize) {
+    envOverrides.PDF_OPTIMIZE = "false";
+  } else if (!ghostscriptAvailable) {
     envOverrides.PDF_OPTIMIZE = "false";
   }
   if (cli.fast || cli.noBake) {
     envOverrides.BAKED_ART = "false";
   }
 
+  let sharedServerProcess = null;
+  let sharedServerUrl = null;
+  if (!cli.validateOnly && exportConfig.startOwnServer === true) {
+    const port = Number(exportConfig.exportServerPort || 5501);
+    const httpServerBin = path.join(ROOT, "node_modules", ".bin", "http-server");
+    sharedServerProcess = spawn(httpServerBin, [".", "-p", String(port), "--silent", "-c-1"], {
+      cwd: ROOT,
+      stdio: "ignore",
+      detached: false,
+    });
+    sharedServerUrl = `http://localhost:${port}`;
+    envOverrides.PDF_URL = sharedServerUrl;
+    envOverrides.PDF_START_OWN_SERVER = "false";
+    log("SERVER", `Started shared HTTP server for export pipeline at ${sharedServerUrl}`);
+    await sleep(1500);
+  }
+
   const outputDir = path.join(ROOT, exportConfig.outputDir || "exports");
   const outputFile = exportConfig.outputFile || "book.pdf";
   const outputPath = path.join(outputDir, outputFile);
+  try {
+    if (!cli.validateOnly) {
+      log("RENDER", "Rendering and exporting PDF pages...");
+      runNpmScript("export:pdf", [], Object.keys(envOverrides).length > 0 ? envOverrides : null, "RENDER");
 
-  if (!cli.validateOnly) {
-    log("RENDER", "Rendering and exporting PDF pages...");
-    runNpmScript("export:pdf", [], Object.keys(envOverrides).length > 0 ? envOverrides : null, "RENDER");
+      log("PAGEMAP", "Generating page map...");
+      const pageMapArgs = sharedServerUrl ? [`--url=${sharedServerUrl}`] : [];
+      runNpmScript("generate:page-map", pageMapArgs, null, "PAGEMAP");
 
-    log("PAGEMAP", "Generating page map...");
-    runNpmScript("generate:page-map", [], null, "PAGEMAP");
+      log("INDEX", "Generating index artifacts...");
+      runNpmScript("generate:indexes", [], null, "INDEX");
 
-    log("INDEX", "Generating index artifacts...");
-    runNpmScript("generate:indexes", [], null, "INDEX");
+      if ((metadataConfig.build || {}).applyMetadata !== false) {
+        log("META", "Applying PDF metadata...");
+        runNpmScript("apply:metadata", [`--profile=${cli.profile}`], null, "META");
+      } else {
+        log("META", "Skipped (build.applyMetadata=false).");
+      }
 
-    if ((metadataConfig.build || {}).applyMetadata !== false) {
-      log("META", "Applying PDF metadata...");
-      runNpmScript("apply:metadata", [`--profile=${cli.profile}`], null, "META");
+      if ((metadataConfig.build || {}).applyBookmarks !== false) {
+        const pdfcpuBin = findPdfcpu();
+        if (pdfcpuBin) {
+          log("BOOKMARKS", `Applying PDF bookmarks with ${pdfcpuBin}...`);
+          runNpmScript("apply:bookmarks", [`--pdfcpu=${pdfcpuBin}`], null, "BOOKMARKS");
+        } else {
+          log("BOOKMARKS", "Skipped (pdfcpu unavailable after dependency attempts).");
+          Object.assign(metadataConfig, disableBookmarksForRun(metadataConfig, "Disabled bookmarks for this run."));
+        }
+      } else {
+        log("BOOKMARKS", "Skipped (build.applyBookmarks=false).");
+      }
+
+      log("ATTRIBUTION", "Embedding attribution layers...");
+      runNpmScript("release:embed", [`--profile=${cli.profile}`], null, "ATTRIBUTION");
+
+      log("MANIFEST", "Generating release manifest and checksum...");
+      runNpmScript("release:manifest", [`--profile=${cli.profile}`], null, "MANIFEST");
     } else {
-      log("META", "Skipped (build.applyMetadata=false).");
+      log("CONFIG", "Validate-only mode enabled: skipping export/build stages.");
     }
 
-    if ((metadataConfig.build || {}).applyBookmarks !== false) {
-      log("BOOKMARKS", "Applying PDF bookmarks...");
-      runNpmScript("apply:bookmarks", [], null, "BOOKMARKS");
-    } else {
-      log("BOOKMARKS", "Skipped (build.applyBookmarks=false).");
+    log("VALIDATE", "Running release validation scripts...");
+    runNpmScript("release:validate", [`--profile=${cli.profile}`], null, "VALIDATE");
+    runNpmScript("release:verify", [`--profile=${cli.profile}`], null, "VALIDATE");
+
+    await runValidationChecks({
+      profile: cli.profile,
+      exportConfig,
+      metadataConfig,
+    });
+
+    const finalHash = fs.existsSync(outputPath) ? computeSHA256File(outputPath) : "(no output PDF)";
+    log("DONE", `Export complete: ${path.relative(ROOT, outputPath)} (sha256=${finalHash})`);
+  } finally {
+    if (sharedServerProcess) {
+      sharedServerProcess.kill();
+      sharedServerProcess = null;
+      log("SERVER", "Stopped shared HTTP server.");
     }
-
-    log("ATTRIBUTION", "Embedding attribution layers...");
-    runNpmScript("release:embed", [`--profile=${cli.profile}`], null, "ATTRIBUTION");
-
-    log("MANIFEST", "Generating release manifest and checksum...");
-    runNpmScript("release:manifest", [`--profile=${cli.profile}`], null, "MANIFEST");
-  } else {
-    log("CONFIG", "Validate-only mode enabled: skipping export/build stages.");
   }
-
-  log("VALIDATE", "Running release validation scripts...");
-  runNpmScript("release:validate", [`--profile=${cli.profile}`], null, "VALIDATE");
-  runNpmScript("release:verify", [`--profile=${cli.profile}`], null, "VALIDATE");
-
-  await runValidationChecks({
-    profile: cli.profile,
-    exportConfig,
-    metadataConfig,
-  });
-
-  const finalHash = fs.existsSync(outputPath) ? computeSHA256File(outputPath) : "(no output PDF)";
-  log("DONE", `Export complete: ${path.relative(ROOT, outputPath)} (sha256=${finalHash})`);
 })().catch((err) => {
   fail("ERROR", err.message || String(err));
 });

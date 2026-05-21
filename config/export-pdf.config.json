@@ -17,7 +17,7 @@
   "singlePass": false,
   "bakedArt": true,
   "bakeDpi": 300,
-  "bakeFormat": "png",
-  "bakeQuality": 100,
+  "bakeFormat": "jpeg",
+  "bakeQuality": 94,
   "bakeDir": "exports/baked-art"
 }
