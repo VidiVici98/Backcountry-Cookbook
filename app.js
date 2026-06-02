@@ -1849,17 +1849,17 @@ function getAllPages(el) {
   }
   return pages;
 }
-const _pageVisibilityCache = new Map();
-let _pageVisibilityProbeHost = null;
+const pageVisibilityCache = new Map();
+let pageVisibilityProbeHost = null;
 function getPageVisibilityProbeHost() {
-  if (_pageVisibilityProbeHost && _pageVisibilityProbeHost.isConnected) {
-    return _pageVisibilityProbeHost;
+  if (pageVisibilityProbeHost && pageVisibilityProbeHost.isConnected) {
+    return pageVisibilityProbeHost;
   }
   const host = document.createElement('div');
   host.setAttribute('aria-hidden', 'true');
-  host.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;';
+  host.style.cssText = 'position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none;';
   document.body.appendChild(host);
-  _pageVisibilityProbeHost = host;
+  pageVisibilityProbeHost = host;
   return host;
 }
 function isPageVisibleForRender(page) {
@@ -1867,9 +1867,11 @@ function isPageVisibleForRender(page) {
   if (page.isConnected) {
     return getComputedStyle(page).display !== 'none';
   }
-  const key = `${page.tagName}|${page.className}|${safeString(page.getAttribute('style'))}`;
-  if (_pageVisibilityCache.has(key)) {
-    return _pageVisibilityCache.get(key);
+  const styleToken = safeString(page.getAttribute('style')).toLowerCase().replace(/\s+/g, ' ').trim();
+  const classToken = safeString(page.className).toLowerCase().replace(/\s+/g, ' ').trim();
+  const key = `${page.tagName}|${classToken}|${styleToken}`;
+  if (pageVisibilityCache.has(key)) {
+    return pageVisibilityCache.get(key);
   }
   const probeHost = getPageVisibilityProbeHost();
   const probe = page.cloneNode(false);
@@ -1877,7 +1879,7 @@ function isPageVisibleForRender(page) {
   probeHost.appendChild(probe);
   const isVisible = getComputedStyle(probe).display !== 'none';
   probe.remove();
-  _pageVisibilityCache.set(key, isVisible);
+  pageVisibilityCache.set(key, isVisible);
   return isVisible;
 }
 function countDisplayPages(pages) {
@@ -1990,11 +1992,12 @@ function buildRectoVerificationReport(book) {
     }
     const title = safeString(page.dataset.entryTitle || '').trim() || 'Untitled';
     if (previousVisiblePage && previousVisiblePage.classList?.contains('recto-blank-page')) {
+      const previousPage = Math.max(0, visiblePageNum - 2);
       blanksInserted.push({
         type: startType.type,
         label: startType.label,
         title,
-        previousPage: visiblePageNum - 2,
+        previousPage,
         blankPage: visiblePageNum - 1,
         startPage: visiblePageNum
       });
@@ -2020,6 +2023,11 @@ function buildRectoVerificationReport(book) {
   };
 }
 function logRectoVerificationReport(report) {
+  console.log('Recto parity verification report:');
+  console.log(`* Total blank pages inserted: ${report.totalBlankPagesInserted}`);
+  console.log(`* Recipes corrected: ${report.recipesCorrected}`);
+  console.log(`* Dividers corrected: ${report.dividersCorrected}`);
+  console.log(`* Any remaining parity violations: ${report.remainingParityViolations}`);
   report.blanksInserted.forEach(item => {
     const kind = item.type === 'recipe' ? 'recipe' : 'chapter divider';
     console.log(`Inserted blank page before ${kind}:`);
@@ -2028,11 +2036,6 @@ function logRectoVerificationReport(report) {
     console.log(`* Blank inserted: ${item.blankPage}`);
     console.log(`* ${item.label} now starts: ${item.startPage}`);
   });
-  console.log('Recto parity verification report:');
-  console.log(`* Total blank pages inserted: ${report.totalBlankPagesInserted}`);
-  console.log(`* Recipes corrected: ${report.recipesCorrected}`);
-  console.log(`* Dividers corrected: ${report.dividersCorrected}`);
-  console.log(`* Any remaining parity violations: ${report.remainingParityViolations}`);
   report.violations.forEach(item => {
     console.warn(`Recto parity violation: ${item.label} "${item.title}" starts on page ${item.startPage}`);
   });
@@ -2050,7 +2053,7 @@ function setRenderStatus(state) {
   }
 }
 async function initManifestRender() {
-  _pageVisibilityCache.clear();
+  pageVisibilityCache.clear();
   setRenderStatus('loading');
   await loadBlockPositionVariationConfig();
   const manifest = await loadManifest();
