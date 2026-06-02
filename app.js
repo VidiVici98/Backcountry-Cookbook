@@ -1849,8 +1849,39 @@ function getAllPages(el) {
   }
   return pages;
 }
+const _pageVisibilityCache = new Map();
+let _pageVisibilityProbeHost = null;
+function getPageVisibilityProbeHost() {
+  if (_pageVisibilityProbeHost && _pageVisibilityProbeHost.isConnected) {
+    return _pageVisibilityProbeHost;
+  }
+  const host = document.createElement('div');
+  host.setAttribute('aria-hidden', 'true');
+  host.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;';
+  document.body.appendChild(host);
+  _pageVisibilityProbeHost = host;
+  return host;
+}
+function isPageVisibleForRender(page) {
+  if (!page) return false;
+  if (page.isConnected) {
+    return getComputedStyle(page).display !== 'none';
+  }
+  const key = `${page.tagName}|${page.className}|${safeString(page.getAttribute('style'))}`;
+  if (_pageVisibilityCache.has(key)) {
+    return _pageVisibilityCache.get(key);
+  }
+  const probeHost = getPageVisibilityProbeHost();
+  const probe = page.cloneNode(false);
+  probe.removeAttribute('id');
+  probeHost.appendChild(probe);
+  const isVisible = getComputedStyle(probe).display !== 'none';
+  probe.remove();
+  _pageVisibilityCache.set(key, isVisible);
+  return isVisible;
+}
 function countDisplayPages(pages) {
-  return (pages || []).filter(page => !page.classList?.contains('chapter-divider-page')).length;
+  return (pages || []).filter(page => isPageVisibleForRender(page)).length;
 }
 function isRectoStartEntry(entry) {
   const type = safeString(entry?.type || '');
@@ -1928,6 +1959,84 @@ function alignRenderedContentToRecto(baseContent, pageStructure) {
 
   return aligned;
 }
+function classifyRectoStartPage(page) {
+  const pageId = safeString(page?.dataset?.pageId || page?.id || '');
+  if (!pageId || /--p\d+$/i.test(pageId)) return null;
+  if (page.classList?.contains('recto-blank-page')) return null;
+  if (pageId.startsWith('recipe--') && !pageId.endsWith('--field-guide')) {
+    return { type: 'recipe', label: 'Recipe' };
+  }
+  if (pageId.startsWith('chapter--') || pageId.startsWith('section--') || pageId.startsWith('cover--')) {
+    return { type: 'divider', label: 'Divider' };
+  }
+  return null;
+}
+function buildRectoVerificationReport(book) {
+  const allPages = Array.from(book.querySelectorAll('section.page'));
+  let visiblePageNum = 0;
+  const blanksInserted = [];
+  const violations = [];
+  let previousVisiblePage = null;
+
+  allPages.forEach(page => {
+    if (!isPageVisibleForRender(page)) {
+      return;
+    }
+    visiblePageNum += 1;
+    const startType = classifyRectoStartPage(page);
+    if (!startType) {
+      previousVisiblePage = page;
+      return;
+    }
+    const title = safeString(page.dataset.entryTitle || '').trim() || 'Untitled';
+    if (previousVisiblePage && previousVisiblePage.classList?.contains('recto-blank-page')) {
+      blanksInserted.push({
+        type: startType.type,
+        label: startType.label,
+        title,
+        previousPage: visiblePageNum - 2,
+        blankPage: visiblePageNum - 1,
+        startPage: visiblePageNum
+      });
+    }
+    if (visiblePageNum % 2 === 0) {
+      violations.push({
+        type: startType.type,
+        label: startType.label,
+        title,
+        startPage: visiblePageNum
+      });
+    }
+    previousVisiblePage = page;
+  });
+
+  return {
+    totalBlankPagesInserted: blanksInserted.length,
+    recipesCorrected: blanksInserted.filter(item => item.type === 'recipe').length,
+    dividersCorrected: blanksInserted.filter(item => item.type === 'divider').length,
+    remainingParityViolations: violations.length,
+    blanksInserted,
+    violations
+  };
+}
+function logRectoVerificationReport(report) {
+  report.blanksInserted.forEach(item => {
+    const kind = item.type === 'recipe' ? 'recipe' : 'chapter divider';
+    console.log(`Inserted blank page before ${kind}:`);
+    console.log(`* ${item.label}: ${item.title}`);
+    console.log(`* Previous page: ${item.previousPage}`);
+    console.log(`* Blank inserted: ${item.blankPage}`);
+    console.log(`* ${item.label} now starts: ${item.startPage}`);
+  });
+  console.log('Recto parity verification report:');
+  console.log(`* Total blank pages inserted: ${report.totalBlankPagesInserted}`);
+  console.log(`* Recipes corrected: ${report.recipesCorrected}`);
+  console.log(`* Dividers corrected: ${report.dividersCorrected}`);
+  console.log(`* Any remaining parity violations: ${report.remainingParityViolations}`);
+  report.violations.forEach(item => {
+    console.warn(`Recto parity violation: ${item.label} "${item.title}" starts on page ${item.startPage}`);
+  });
+}
 /* AUDIT: suspected unused function — targets #render-status which is absent from index.html; always a silent no-op [High confidence] — manual review required */
 function setRenderStatus(state) {
   const el = document.getElementById('render-status');
@@ -1941,6 +2050,7 @@ function setRenderStatus(state) {
   }
 }
 async function initManifestRender() {
+  _pageVisibilityCache.clear();
   setRenderStatus('loading');
   await loadBlockPositionVariationConfig();
   const manifest = await loadManifest();
@@ -2061,17 +2171,11 @@ pages.forEach(page => {
   let pageNum = 1;
   const entryToPageMap = {}; // Maps entry title to starting page number
   for (const { entry, pages } of renderedContent) {
-    if (entry.type === 'chapter-divider') {
-      // Chapter dividers are display:none — excluded from page numbering.
-      // Map to pageNum (which will be assigned to the next visible page) so
-      // TOC links point forward correctly.
-      entryToPageMap[entry.title] = pageNum;
-      continue;
-    }
+    const visiblePages = (pages || []).filter(page => isPageVisibleForRender(page));
     if (entry.type !== 'continuation') {
       entryToPageMap[entry.title] = pageNum;
     }
-    for (const page of pages) {
+    for (const page of visiblePages) {
       pageMap.push({ page, entry, startPage: pageNum });
       pageNum++;
     }
@@ -2140,8 +2244,8 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
   let mainContentNum = 1;
   let printedPageIndex = 0;
   allPages.forEach((page, pageIndex) => {
-    if (page.classList.contains('chapter-divider-page')) {
-      return; // Not counted, no footer
+    if (!isPageVisibleForRender(page)) {
+      return;
     }
 
     printedPageIndex += 1;
@@ -2164,6 +2268,10 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     }
     mainContentNum += 1;
   });
+  const rectoReport = buildRectoVerificationReport(book);
+  window.__rectoParityReport = rectoReport;
+  window.__rectoReportReady = true;
+  logRectoVerificationReport(rectoReport);
   // Step 6: Calibrate variation card header zones to match the PNG header band.
   // background-size: 100% 100% means the band (23.1% of image height) is always
   // 23.1% of the card's rendered height. A fixed pixel value only works at one
