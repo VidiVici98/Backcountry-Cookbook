@@ -7,17 +7,17 @@
   Profile:              digital
   Channel:              pre-release
   Build:                0001
-  Generated:            2026-05-21T14:24:03.314Z
+  Generated:            2026-06-02T00:42:00.590Z
   Manifest schema:      1.0
 
 ──────────────────────────────────────────────────────────────
   ARTIFACT
 ──────────────────────────────────────────────────────────────
 
-  Output file:          book.pdf
-  File size:            3.64 MB
-  Page count:           5
-  SHA-256:              fe6988399dcd218718a005e24bf7354a329c1825011b0fdeb1a1871e367a9052
+  Output file:          backcountry-cookbook-pre-release.pdf
+  File size:            6.92 MB
+  Page count:           10
+  SHA-256:              b819c25e0fc0df5d5e15a266187aaadc6361c114d96606b60ff757f64ab2ba78
   Source SHA-256:       1f675ffa2bf466f2c54538b09d1167e2971ee5febbf4f76c8a40cd38f07a9e91
 
 ──────────────────────────────────────────────────────────────
@@ -40,6 +40,6 @@
 ──────────────────────────────────────────────────────────────
 
   Status:               valid-with-warnings
-  Last checked:         2026-05-21T14:24:04.146Z
+  Last checked:         2026-06-02T00:42:01.526Z
 
 ══════════════════════════════════════════════════════════════

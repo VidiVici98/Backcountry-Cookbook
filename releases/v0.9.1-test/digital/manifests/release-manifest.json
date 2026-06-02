@@ -6,33 +6,33 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-05-21T14:24:03.314Z",
+  "exportTimestamp": "2026-06-02T00:42:00.590Z",
   "sourceChecksum": {
     "sha256": "1f675ffa2bf466f2c54538b09d1167e2971ee5febbf4f76c8a40cd38f07a9e91"
   },
   "outputChecksum": {
-    "sha256": "fe6988399dcd218718a005e24bf7354a329c1825011b0fdeb1a1871e367a9052"
+    "sha256": "b819c25e0fc0df5d5e15a266187aaadc6361c114d96606b60ff757f64ab2ba78"
   },
-  "outputFile": "book.pdf",
-  "outputFileSizeBytes": 3815137,
-  "pageCount": 5,
-  "gitCommitHash": "9e248a015b155daed1e204cf88ee5df7ddbc81dd",
+  "outputFile": "backcountry-cookbook-pre-release.pdf",
+  "outputFileSizeBytes": 7257158,
+  "pageCount": 10,
+  "gitCommitHash": "1df9089f19a18f01135eede7609e0d35d8c54da8",
   "rendererVersion": "1.0.0",
   "pageRange": {
     "startPage": 1,
-    "endPage": 5,
+    "endPage": 10,
     "maxPages": null
   },
   "exportSettings": {
     "url": "http://localhost:5500",
     "chunkSize": 5,
     "optimize": true,
-    "optimizeQuality": 95,
+    "optimizeQuality": 98,
     "bakedArt": true,
     "bakeDpi": 300,
     "bakeFormat": "jpeg",
     "outputDir": "exports",
-    "outputFile": "book.pdf"
+    "outputFile": "backcountry-cookbook-pre-release.pdf"
   },
   "attributionLayersConfigured": {
     "pdfMetadata": true,
@@ -40,7 +40,7 @@
     "manifest": true,
     "checksums": true
   },
-  "attributionEmbeddedAt": "2026-05-21T14:26:43.138Z",
+  "attributionEmbeddedAt": null,
   "effectiveMetadata": {
     "title": "Ultimate Guide To Backcountry Cooking - Digital PDF Edition",
     "author": "Bryan G. Hickman",
@@ -91,5 +91,5 @@
   },
   "provenanceSeed": "731b00ff695f3412",
   "validationStatus": "valid-with-warnings",
-  "lastValidated": "2026-05-21T14:24:04.146Z"
+  "lastValidated": "2026-06-02T00:42:01.526Z"
 }

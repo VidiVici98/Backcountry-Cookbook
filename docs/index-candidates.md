@@ -1,7 +1,7 @@
 # Index Candidates Report
 
-Generated: 2026-05-21 14:23:59 UTC  
-Page map: loaded (generated 2026-05-21 14:23:58 UTC, 255 pages)
+Generated: 2026-06-02 00:41:56 UTC  
+Page map: loaded (generated 2026-06-02 00:41:55 UTC, 255 pages)
 
 ---
 

@@ -92,7 +92,7 @@ header h1 {
    3. PAGE AND PRINT SETUP
    ============================================================ */
 @page {
-  size: 8.5in 11in;
+  size: 816px 1056px; /* ~8.5in x 11in @96dpi */
   margin: 0;
 }
 /* ============================================================
@@ -207,10 +207,10 @@ header h1 {
   position: absolute;
   bottom: 30px !important;
   right: 40px !important;
-  z-index: 0 !important; /* Ensures variation cards and other content are not obstructed by the page-number::before background*/
+  z-index: 0 !important; 
   padding: 6px 12px;
   font-size: 1.1em;
-  font-family: Georgia;
+  font-family: Georgia, Georgia, 'Times New Roman', Times, serif;
   font-weight: bold;
   font-style: italic;
   color: hsla(35, 40%, 10%, 0.75);
@@ -231,9 +231,39 @@ header h1 {
   padding-left: 12px;
   z-index: 200;
 }
+.page[data-footer-parity="even"] .page-number {
+  left: auto !important;
+  right: 40px !important;
+}
+.page[data-footer-parity="odd"] .page-number {
+  left: 40px !important;
+  right: auto !important;
+}
+.page[data-footer-parity="odd"] .page-footer-number {
+  border-left: none;
+  padding-left: 0;
+  border-right: 2px dashed hsla(35, 40%, 10%, 0.4);
+  padding-right: 12px;
+}
+.page[data-footer-parity="odd"] .page-footer-section {
+  padding-right: 0;
+  padding-left: 12px;
+}
 .page.recipe {
+  --recipe-hero-height: 300px;
+  --recipe-meta-margin-top: 25px;
+  --recipe-meta-margin-bottom: -20px;
+  --recipe-content-margin-top: 20px;
+  --recipe-content-padding-v: var(--space-lg);
+  --recipe-ingredient-line-height: 1.35;
+  --recipe-ingredient-gap: var(--space-xs);
+  --recipe-step-line-height: 1.35;
+  --recipe-step-padding-v: 4px;
+  --recipe-quote-margin-bottom: 10px;
+  --recipe-fgl-padding-top: 20px;
   position: relative;
   height:  1056px;
+  width: 816px;
   overflow: hidden;
   clip-path: inset(0);
   contain: layout paint;
@@ -1007,23 +1037,6 @@ header h1 {
 .quote .hw-visual {
   display: inline;
 }
-.block-quote .hw-word,
-.quote .hw-word {
-  display: inline-block;
-  vertical-align: top;
-  white-space: nowrap;
-  transform-origin: center bottom;
-  position: relative;
-  transform:
-    rotate(var(--hw-rotation, 0deg))
-    translateX(var(--hw-shift-x, 0px))
-    translateY(var(--hw-shift-y, 0px))
-    scale(var(--hw-scale, 1));
-  letter-spacing: var(--hw-spacing, 0em);
-  opacity: var(--hw-word-opacity, 1);
-  color: hsla(28, 10%, 22%, 0.85);
-}
-@supports (-webkit-background-clip: text) {
   .block-quote .hw-word,
   .quote .hw-word {
     background-image:
@@ -1032,21 +1045,18 @@ header h1 {
         calc(var(--hw-gradient-angle, 128deg) + 90deg),
         transparent 0,
         transparent calc(var(--hw-streak-spacing, 3.5px) * 0.65),
-        hsla(24, 5%, 6%, var(--hw-streak-alpha, 0.22)) var(--hw-streak-spacing, 3.5px)
-      ),
+        hsla(24, 5%, 6%, var(--hw-streak-alpha, 0.22)) var(--hw-streak-spacing, 3.5px)),
       repeating-linear-gradient(
         calc(var(--hw-gradient-angle, 128deg) - 68deg),
         transparent 0,
         transparent calc(var(--hw-cross-spacing, 6.5px) * 0.67),
-        hsla(30, 8%, 8%, var(--hw-cross-alpha, 0.13)) var(--hw-cross-spacing, 6.5px)
-      ),
+        hsla(30, 8%, 8%, var(--hw-cross-alpha, 0.13)) var(--hw-cross-spacing, 6.5px)),
       linear-gradient(
         var(--hw-gradient-angle, 128deg),
         var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))   0%,
         var(--hw-ink-mid-c,   hsla(24, 7%, 28%, 0.92))  35%,
         var(--hw-ink-light-c, hsla(30, 5%, 60%, 0.80))  62%,
-        var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))  100%
-      );
+        var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))  100%);
     background-size:
       var(--hw-texture-tile, 256px) var(--hw-texture-tile, 256px), /* graphite noise PNG */
       auto,       /* paper-tooth: fills element, repeats at --hw-streak-spacing */
@@ -1066,7 +1076,6 @@ header h1 {
     background-clip:         text;
     -webkit-text-fill-color: transparent;
   }
-}
 .block-quote .hw-word[data-word]::before,
 .quote .hw-word[data-word]::before {
   content:         attr(data-word);
@@ -1637,7 +1646,7 @@ filter:
 }
 #copyright-meta-name {
   font-size: 20px;
-  font-family: 'Fredericka', serif;
+  font-family: 'Fredericka';
   color: hsl(35, 40%, 14%);
   text-shadow: 0 1px 1px hsla(28, 10%, 20%, 0.75);
   letter-spacing: 0.09em;
@@ -1649,7 +1658,7 @@ filter:
 }
 #copyright-meta-rights {
   font-size: 17px;
-  font-family: 'Fredericka', serif;
+  font-family: 'Fredericka';
   color: hsl(35, 28%, 32%);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1936,6 +1945,7 @@ filter:
 }
 .variation-title-text::before {
   content: "";
+  z-index: -1;
   position: absolute;
   transform: scaleY(1.75);
   border-radius: 25%;
@@ -2006,9 +2016,6 @@ filter:
   z-index: 3;
   display: inline;
   isolation: isolate;
-}
-.variation-title-text::before {
-  z-index: -1;
 }
 .variation-card-body {
   padding: var(--vc-body-gap) var(--vc-inset-h) var(--vc-bottom-safe);
@@ -2208,10 +2215,6 @@ filter:
    All styles scoped to .page.chapter-divider-page.
    Layout uses absolute positioning relative to the .page container.
    ============================================================ */
-.page.chapter-divider-page {
-  background-image: url("/assets/images/parchment.png");
-  overflow: hidden;
-}
 .page.chapter-divider-page.chapter-divider--sidebar-layout::after {
   display: none;
 }
@@ -2358,20 +2361,6 @@ filter:
      - No two flow elements may visually overlap
    ============================================================ */
 
-/* ── Baseline custom property defaults (recipe pages only) ────────────── */
-.page.recipe {
-  --recipe-hero-height: 300px;
-  --recipe-meta-margin-top: 25px;
-  --recipe-meta-margin-bottom: -20px;
-  --recipe-content-margin-top: 20px;
-  --recipe-content-padding-v: var(--space-lg);
-  --recipe-ingredient-line-height: 1.35;
-  --recipe-ingredient-gap: var(--space-xs);
-  --recipe-step-line-height: 1.35;
-  --recipe-step-padding-v: 4px;
-  --recipe-quote-margin-bottom: 10px;
-  --recipe-fgl-padding-top: 20px;
-}
 
 /* ── Tier 1: Decorative margins only — imperceptible (~15px savings) ───── */
 /* Trims outer decorative space: meta top gap, quote bottom gap,            */
@@ -2463,7 +2452,6 @@ filter:
     page-break-before: auto;
   }
   .page {
-    width: 816px;
     width: 816px;
     height: 1056px;
     min-height: 0;

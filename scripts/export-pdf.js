@@ -114,6 +114,7 @@ const START_OWN_SERVER = cfg("PDF_START_OWN_SERVER", "startOwnServer", false, (v
 const EXPORT_SERVER_PORT = cfg("PDF_EXPORT_SERVER_PORT", "exportServerPort", 5501, Number);
 const AUTO_INSTALL_DEPS = cfg("PDF_AUTO_INSTALL_DEPS", "autoInstallDeps", true, (v) => v !== "false" && v !== "0");
 const VERBOSE_TERMINAL = cfg("PDF_VERBOSE_TERMINAL", "verboseTerminal", false, (v) => v !== "false" && v !== "0");
+const VERBOSE = cfg("PDF_VERBOSE", "verbose", VERBOSE_TERMINAL, (v) => v !== "false" && v !== "0");
 const PROGRESS_UPDATE_MS = Math.max(250, cfg("PDF_PROGRESS_UPDATE_MS", "progressUpdateMs", 1000, Number));
 const BAKED_ART = cliOptions.bakedArt ?? cfg("BAKED_ART", "bakedArt", false, (v) => v !== "false" && v !== "0");
 const BAKE_DPI = cliOptions.bakeDpi ?? cfg("BAKE_DPI", "bakeDpi", 300, Number);
@@ -478,9 +479,11 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         } catch (err) {
           lastErr = err;
           const msg = err && err.message ? err.message : String(err);
-          console.warn(
-            `[baked-art] Page ${pageNumber} capture attempt ${attempt} failed: ${msg}`
-          );
+          if (VERBOSE) {
+            console.warn(
+              `[baked-art] Page ${pageNumber} capture attempt ${attempt} failed: ${msg}`
+            );
+          }
           if (attempt < 2) {
             await page.waitForTimeout(350);
           }
@@ -529,7 +532,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
       const compositeNote = bakeFormat === "jpeg"
         ? `opaque RGB JPEG quality=${bakeQuality}`
         : "opaque RGB PNG (lossless)";
-      if (VERBOSE_TERMINAL) {
+      if (VERBOSE) {
         console.log(`  Plate captured: ${outputFile} [${compositeNote}]`);
       }
     }
@@ -638,10 +641,12 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
     const base64 = fs.readFileSync(plateFile).toString("base64");
     plateDataUris[String(pageNumber)] = `data:${mime};base64,${base64}`;
     const dataUriBytes = plateDataUris[String(pageNumber)].length;
-    console.log(
-      `  [baked-art] Plate loaded: page ${pageNumber} → ${plateFile}` +
-      ` (data URI: ${(dataUriBytes / 1024 / 1024).toFixed(2)} MB)`
-    );
+    if (VERBOSE) {
+      console.log(
+        `  [baked-art] Plate loaded: page ${pageNumber} → ${plateFile}` +
+        ` (data URI: ${(dataUriBytes / 1024 / 1024).toFixed(2)} MB)`
+      );
+    }
   }
 
   // NOTE: background-image is set directly on the element's inline style (not only via the CSS
@@ -898,8 +903,167 @@ function formatDuration(ms) {
 const SPINNER_FRAMES = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
 let spinnerIndex = 0;
 let currentStep = "initializing export";
+const DASHBOARD_SEPARATOR = "──────────────────────────────────────────────";
+const DASHBOARD_LINE_COUNT = 13;
+const DASHBOARD_REFRESH_MS = 3000;
+const dashboardState = {
+  enabled: process.stdout.isTTY,
+  rendered: false,
+  lineCount: DASHBOARD_LINE_COUNT,
+  mode: "Standard Export",
+  operation: "Starting",
+  thermalWarning: "",
+  thermalDetails: "",
+  lastSnapshot: null,
+  lastRenderedAt: 0,
+  resources: {
+    ramUsedGb: null,
+    ramTotalGb: null,
+    swapUsedGb: null,
+    swapTotalGb: null,
+  },
+  thermalAlertChunkKey: "",
+};
+
+const originalConsoleLog = console.log.bind(console);
+const originalConsoleWarn = console.warn.bind(console);
+const originalConsoleError = console.error.bind(console);
+
+function clearDashboard() {
+  if (!dashboardState.enabled || !dashboardState.rendered) return;
+  process.stdout.write(`\x1b[${dashboardState.lineCount}A`);
+  process.stdout.write("\x1b[J");
+  dashboardState.rendered = false;
+}
+
+function drawDashboardIfDue(force = false) {
+  if (!dashboardState.lastSnapshot) return;
+  const now = Date.now();
+  if (!force && now - dashboardState.lastRenderedAt < DASHBOARD_REFRESH_MS) return;
+  renderDashboard(dashboardState.lastSnapshot);
+  dashboardState.lastRenderedAt = now;
+}
+
+function dashboardAwareConsoleWrite(writeFn, args, forceRefresh = false) {
+  if (!dashboardState.enabled) {
+    writeFn(...args);
+    return;
+  }
+  clearDashboard();
+  writeFn(...args);
+  if (dashboardState.lastSnapshot) {
+    drawDashboardIfDue(forceRefresh);
+  }
+}
+
+console.log = (...args) => dashboardAwareConsoleWrite(originalConsoleLog, args, false);
+console.warn = (...args) => dashboardAwareConsoleWrite(originalConsoleWarn, args, true);
+console.error = (...args) => dashboardAwareConsoleWrite(originalConsoleError, args, true);
+
+function renderDashboard(snapshot) {
+  if (!dashboardState.enabled) {
+    // Non-TTY environments keep plain logs for CI files/pipes.
+    process.stdout.write(`\r[${snapshot.spinner}] ${snapshot.percent}% ${snapshot.chunkLabel} ${snapshot.pageLabel} Elapsed:${snapshot.elapsedText} ETA:${snapshot.etaText} ${snapshot.speedText}${snapshot.stepLabel ? ` | ${snapshot.stepLabel}` : ""}${snapshot.thermalWarning}`);
+    return;
+  }
+
+  if (dashboardState.rendered) {
+    process.stdout.write(`\x1b[${dashboardState.lineCount}A`);
+  }
+
+  const lines = [
+    DASHBOARD_SEPARATOR,
+    `${snapshot.spinner}  Chunk:      ${snapshot.chunkValue}`,
+    `Pages:      ${snapshot.pagesValue}`,
+    `Progress:   ${snapshot.percent}%`,
+    "",
+    `Elapsed:    ${snapshot.elapsedText}`,
+    `ETA:        ${snapshot.etaText}`,
+    `Speed:      ${snapshot.speedText}`,
+    `RAM:        ${snapshot.ramText}`,
+    `Swap:       ${snapshot.swapText}`,
+    `Mode:       ${dashboardState.mode}`,
+    `Status:     ${dashboardState.operation}${dashboardState.thermalWarning && dashboardState.thermalDetails ? ` | ${dashboardState.thermalDetails}` : ""}`,
+    DASHBOARD_SEPARATOR,
+  ];
+
+  process.stdout.write(`${lines.join("\n")}\n`);
+  dashboardState.rendered = true;
+}
+
+function completeDashboard() {
+  if (!dashboardState.enabled) {
+    process.stdout.write("\n");
+    return;
+  }
+  if (dashboardState.rendered) {
+    clearDashboard();
+  }
+}
+
+function setDashboardMode(mode, forceRender = true) {
+  dashboardState.mode = mode;
+  drawDashboardIfDue(forceRender);
+}
+
+function setDashboardOperation(operation, forceRender = true) {
+  dashboardState.operation = operation;
+  drawDashboardIfDue(forceRender);
+}
+
+function formatGigabytes(bytes) {
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+}
+
+function readLinuxMemorySnapshot() {
+  try {
+    const raw = fs.readFileSync("/proc/meminfo", "utf8");
+    const wanted = [
+      "MemTotal",
+      "MemAvailable",
+      "SwapTotal",
+      "SwapFree",
+    ];
+    const values = {};
+    raw.split("\n").forEach((line) => {
+      const match = line.match(/^(\w+):\s+(\d+)\s+kB$/);
+      if (!match) return;
+      const key = match[1];
+      if (!wanted.includes(key)) return;
+      values[key] = Number(match[2]) * 1024;
+    });
+
+    if (!values.MemTotal || !values.MemAvailable) return null;
+
+    const memUsed = Math.max(0, values.MemTotal - values.MemAvailable);
+    const swapTotal = values.SwapTotal || 0;
+    const swapFree = values.SwapFree || 0;
+    const swapUsed = Math.max(0, swapTotal - swapFree);
+
+    return {
+      ramUsedGb: formatGigabytes(memUsed),
+      ramTotalGb: formatGigabytes(values.MemTotal),
+      swapUsedGb: formatGigabytes(swapUsed),
+      swapTotalGb: formatGigabytes(swapTotal),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function updateDashboardResources() {
+  const snapshot = readLinuxMemorySnapshot();
+  if (!snapshot) return;
+  dashboardState.resources = snapshot;
+}
+
+function formatSizeMb(bytes) {
+  return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+}
+
 function setCurrentStep(step, announce = true) {
   currentStep = step;
+  setDashboardOperation(step, true);
   if (announce) {
     console.log(`[step] ${step}`);
   }
@@ -915,6 +1079,8 @@ function renderProgressLine({
   averageChunkTimeMs,
   inFlight = false,
   stepLabel = "",
+  chunkStartedAtMs = 0,
+  forceRender = false,
 }) {
   const elapsedMs = Date.now() - startedAt;
   const safeAverageChunkMs = Number.isFinite(averageChunkTimeMs) && averageChunkTimeMs > 0
@@ -933,28 +1099,65 @@ function renderProgressLine({
   const progress = totalChunks
     ? completedChunks / totalChunks
     : 0;
-  const barWidth = 24;
-  const filled = Math.round(progress * barWidth);
-
-  const bar =
-    "█".repeat(filled) +
-    "░".repeat(barWidth - filled);
   const percent = (progress * 100).toFixed(1);
-  const chunkTimeMs = elapsedMs - safeAverageChunkMs * Math.max(0, completedChunks - 1);
-  const slowdownFactor = safeAverageChunkMs > 0 ? chunkTimeMs / safeAverageChunkMs : 0;
-  const thermalWarning = inFlight && slowdownFactor > 1.6 ? " THROTTLING?" : "";
-  process.stdout.write(
-    "\r" +
-    `[${spinner} ${percent}% ` +
-    `Chunk ${Math.min(completedChunks + (inFlight ? 1 : 0), totalChunks)}/${totalChunks}${inFlight ? "*" : ""} ` +
-    `Pages ${chunkStart}-${chunkEnd}/${actualLastPage} ` +
-    `Elapsed: ${formatDuration(elapsedMs)} ` +
-    `ETA: ${formatDuration(estimatedRemainingMs)}   ` +
-    ' @ ' +
-    `${pagesPerMinute.toFixed(1)} p/min ` +
-    `${stepLabel ? `| ${stepLabel} ` : ""}` +
-    thermalWarning
-  );
+  const currentChunkElapsedMs = inFlight && chunkStartedAtMs > 0
+    ? Date.now() - chunkStartedAtMs
+    : 0;
+  const baselineChunkMs = Number.isFinite(averageChunkTimeMs) && averageChunkTimeMs > 0
+    ? averageChunkTimeMs
+    : 0;
+  const slowdownFactor = baselineChunkMs > 0 ? currentChunkElapsedMs / baselineChunkMs : 0;
+  const slowdownPercent = baselineChunkMs > 0
+    ? ((currentChunkElapsedMs - baselineChunkMs) / baselineChunkMs) * 100
+    : 0;
+  const thermalWarning = inFlight && completedChunks >= 1 && slowdownFactor >= 1.6
+    ? "Thermal slowdown suspected"
+    : "";
+  const thermalChunkKey = `${completedChunks + 1}:${chunkStart}-${chunkEnd}`;
+  if (thermalWarning) {
+    dashboardState.thermalDetails =
+      `Chunk average: ${formatDuration(baselineChunkMs)} | ` +
+      `Current chunk: ${formatDuration(currentChunkElapsedMs)} | ` +
+      `${Math.round(Math.max(0, slowdownPercent))}% slower than baseline`;
+    if (dashboardState.thermalAlertChunkKey !== thermalChunkKey) {
+      dashboardState.thermalAlertChunkKey = thermalChunkKey;
+      console.warn(
+        "Thermal slowdown suspected\n" +
+        `Chunk average: ${formatDuration(baselineChunkMs)}\n` +
+        `Current chunk: ${formatDuration(currentChunkElapsedMs)}\n` +
+        `${Math.round(Math.max(0, slowdownPercent))}% slower than baseline`
+      );
+    }
+  } else {
+    dashboardState.thermalDetails = "";
+  }
+  dashboardState.thermalWarning = thermalWarning;
+  if (stepLabel) {
+    setDashboardOperation(stepLabel, false);
+  }
+  const chunkCurrent = Math.min(completedChunks + (inFlight ? 1 : 0), totalChunks);
+
+  const memory = dashboardState.resources;
+  dashboardState.lastSnapshot = {
+    spinner,
+    percent,
+    chunkLabel: `Chunk ${chunkCurrent}/${totalChunks}${inFlight ? "*" : ""}`,
+    pageLabel: `Pages ${chunkStart}-${chunkEnd}/${actualLastPage}`,
+    chunkValue: `${chunkCurrent} / ${totalChunks}${inFlight ? " *" : ""}`,
+    pagesValue: `${chunkStart}-${chunkEnd} / ${actualLastPage}`,
+    elapsedText: formatDuration(elapsedMs),
+    etaText: formatDuration(estimatedRemainingMs),
+    speedText: `${pagesPerMinute.toFixed(1)} p/min`,
+    ramText: memory.ramUsedGb && memory.ramTotalGb
+      ? `${memory.ramUsedGb} / ${memory.ramTotalGb}`
+      : "n/a",
+    swapText: memory.swapUsedGb && memory.swapTotalGb
+      ? `${memory.swapUsedGb} / ${memory.swapTotalGb}`
+      : "n/a",
+    stepLabel,
+    thermalWarning,
+  };
+  drawDashboardIfDue(forceRender);
 }
 
 function getChunkCount(startPage, endPage, chunkSize) {
@@ -1036,7 +1239,7 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
 
   page.on("console", (msg) => {
     const msgType = msg.type();
-    if (VERBOSE_TERMINAL || msgType === "warning" || msgType === "error" || msgType === "assert") {
+    if (VERBOSE || msgType === "warning" || msgType === "error" || msgType === "assert") {
       console.log(`[browser:${msgType}] ${msg.text()}`);
     }
   });
@@ -1061,6 +1264,7 @@ const exportPages = MAX_PAGES
 console.log(`Rendered pages (visible): ${totalPages}`);
 console.log(`Exporting pages ${computedStart}–${exportPages} in chunks of ${CHUNK_SIZE}...`);
 if (BAKED_ART) {
+  setDashboardMode("Baked-Art Pass A/B");
   setCurrentStep("configuring baked-art capture context");
   const firstPageSize = await getVisiblePageSize(page);
   if (!firstPageSize || !firstPageSize.width || !firstPageSize.height) {
@@ -1107,18 +1311,27 @@ if (bakedArtEnabled) {
   bakePage = await bakeContext.newPage();
   bakePage.on("console", (msg) => {
     const msgType = msg.type();
-    if (VERBOSE_TERMINAL || msgType === "warning" || msgType === "error" || msgType === "assert") {
+    if (VERBOSE || msgType === "warning" || msgType === "error" || msgType === "assert") {
       console.log(`[bake:${msgType}] ${msg.text()}`);
     }
   });
   bakePage.on("pageerror", (err) => { console.error("[bake page error]", err); });
-  console.log(`  Bake viewport:       ${bakeViewW}\u00d7${bakeViewH} CSS px (page-matched \u2014 bounds DPR raster surface to one page at a time)`);
-  console.log(`Loading baked-art capture page (one load shared across all chunks)...`);
+  if (VERBOSE) {
+    console.log(`  Bake viewport:       ${bakeViewW}\u00d7${bakeViewH} CSS px (page-matched \u2014 bounds DPR raster surface to one page at a time)`);
+    console.log(`Loading baked-art capture page (one load shared across all chunks)...`);
+  }
   totalBakePages = await loadRenderablePage(bakePage, effectiveUrl);
-  console.log(`  [baked-art] Bake page loaded: ${totalBakePages} pages`);
+  if (VERBOSE) {
+    console.log(`  [baked-art] Bake page loaded: ${totalBakePages} pages`);
+  }
 }
 
 actualLastPage = exportPages;
+if (bakedArtEnabled) {
+  setDashboardMode("Baked-Art Pass A/B");
+} else {
+  setDashboardMode("Standard Export");
+}
 removeFileIfExists(OUTPUT_FILE);
 removeFileIfExists(OUTPUT_FILE.replace(/\.pdf$/i, ".merging.pdf"));
 
@@ -1130,7 +1343,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
   const chunkStartedAt = Date.now();
   let end = Math.min(start + CHUNK_SIZE - 1, actualLastPage);
     setCurrentStep(`processing chunk ${completedChunks + 1}/${totalChunks} (pages ${start}-${end})`);
-    const liveProgressTick = () => {
+    const liveProgressTick = (forceRender = false) => {
       renderProgressLine({
         completedChunks,
         totalChunks,
@@ -1141,9 +1354,11 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         averageChunkTimeMs: completedChunks > 0 ? totalChunkTimeMs / completedChunks : 0,
         inFlight: true,
         stepLabel: currentStep,
+        chunkStartedAtMs: chunkStartedAt,
+        forceRender,
       });
     };
-    liveProgressTick();
+    liveProgressTick(true);
     const progressTimer = setInterval(liveProgressTick, PROGRESS_UPDATE_MS);
     const partFile = path.join(
       OUTPUT_DIR,
@@ -1157,11 +1372,15 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     if (bakedArtEnabled) {
       try {
         const fmtNote = BAKE_FORMAT === "jpeg" ? ` (JPEG quality=${BAKE_QUALITY})` : " (PNG lossless)";
+        setDashboardMode("Baked-Art Pass A");
+        setDashboardOperation(`Capturing page plates (${start}-${end})`);
         console.log(`Baked-art Pass A (pages ${start}-${end}): capturing plates${fmtNote}...`);
         // bakePage was loaded once before the chunk loop in a separate page-matched
         // viewport context at BAKE_SCALE. No per-chunk reload needed — suppressing
         // and restoring text ink leaves the page in its original state between chunks.
-        console.log(`  [baked-art] Pass A page count: ${totalBakePages}`);
+        if (VERBOSE) {
+          console.log(`  [baked-art] Pass A page count: ${totalBakePages}`);
+        }
         if (totalBakePages < start) {
           console.warn(`Chunk start ${start} is beyond rendered page count ${totalBakePages}. Stopping export.`);
           actualLastPage = start - 1;
@@ -1170,9 +1389,13 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         end = Math.min(end, totalBakePages);
         await bakeArtPlatesForChunk(bakePage, start, end, BAKE_FORMAT, BAKE_DIR, BAKE_QUALITY);
 
+  setDashboardMode("Baked-Art Pass B");
+        setDashboardOperation(`Applying baked plates (${start}-${end})`);
         console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
         const passBPages = await loadRenderablePage(page, effectiveUrl);
-        console.log(`  [baked-art] Pass B page count: ${passBPages}`);
+        if (VERBOSE) {
+          console.log(`  [baked-art] Pass B page count: ${passBPages}`);
+        }
         if (totalBakePages !== passBPages) {
           console.warn(
             `  [baked-art] WARNING: Pass A page count (${totalBakePages}) differs from Pass B (${passBPages}). ` +
@@ -1192,7 +1415,9 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         const anchorsBefore = await measureAnchorOffsets(page, start, end);
 
         await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
-        console.log(`  Pass B ready: baked plates applied, original visual layers suppressed, text nodes live.`);
+        if (VERBOSE) {
+          console.log(`  Pass B ready: baked plates applied, original visual layers suppressed, text nodes live.`);
+        }
 
         // Re-measure anchors after suppression and warn on any layout shift.
         const anchorsAfter = await measureAnchorOffsets(page, start, end);
@@ -1210,7 +1435,9 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
             console.warn(`    ... and ${anchorDrifts.length - 10} more.`);
           }
         } else {
-          console.log(`  [baked-art] Anchor check: no layout drift detected (all elements within 1px).`);
+          if (VERBOSE) {
+            console.log(`  [baked-art] Anchor check: no layout drift detected (all elements within 1px).`);
+          }
         }
 
         await verifyBakedPlatesBeforePdf(page, start, end, BAKE_DEBUG);
@@ -1219,6 +1446,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         console.warn(`[baked-art] ${message}`);
         console.warn("[baked-art] Falling back to non-baked export mode for remaining chunks.");
         bakedArtEnabled = false;
+        setDashboardMode("Fallback Export");
         setCurrentStep(`fallback export without baked-art for pages ${start}-${end}`);
         if (bakeContext) {
           await bakeContext.close().catch(() => {});
@@ -1237,6 +1465,8 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
 
     while (!exported && !singlePageFailed && end >= start) {
       try {
+        setDashboardMode(bakedArtEnabled ? "Baked-Art PDF Print" : "Standard PDF Print");
+        setDashboardOperation(`Printing pages ${start}-${end}`);
         await page.pdf({
           path: partFile,
           printBackground: true,
@@ -1272,10 +1502,16 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
     }
 if (exported) {
   if (OPTIMIZE) {
+    setDashboardMode("Optimize Chunk");
+    setDashboardOperation(`Optimizing ${path.basename(partFile)}`);
     optimizePdfInPlace(partFile, OPTIMIZE_QUALITY);
+    setDashboardOperation(`Optimization complete ${path.basename(partFile)}`);
   }
 
+  setDashboardMode("Merge Chunk");
+  setDashboardOperation(`Merging ${path.basename(partFile)}`);
   await appendPdfToMerged(partFile, OUTPUT_FILE);
+  setDashboardOperation(`Merge complete ${path.basename(partFile)}`);
 
   expectedMergedPages += end - start + 1;
   const actualMergedPages = await getPdfPageCount(OUTPUT_FILE);
@@ -1288,15 +1524,30 @@ if (exported) {
 
   partFiles.push(partFile);
 
+  const chunkFileSizeBytes = fs.existsSync(partFile) ? fs.statSync(partFile).size : 0;
+
   if (DELETE_CHUNKS) {
+    setDashboardMode("Cleanup");
+    setDashboardOperation(`Removing temporary chunk ${path.basename(partFile)}`);
     removeFileIfExists(partFile);
     emptyLinuxTrash();
   }
-  completedChunks += 1;
-
   const chunkTimeMs = Date.now() - chunkStartedAt;
+  completedChunks += 1;
   totalChunkTimeMs += chunkTimeMs;
   const averageChunkTimeMs = totalChunkTimeMs / completedChunks;
+  updateDashboardResources();
+
+  const elapsedSinceStartMs = Date.now() - exportStartedAt;
+  const averageSpeedPpm = elapsedSinceStartMs > 0
+    ? (expectedMergedPages / (elapsedSinceStartMs / 1000)) * 60
+    : 0;
+
+  console.log(`Chunk ${completedChunks}/${totalChunks} Complete`);
+  console.log(`Pages: ${start}-${end}`);
+  console.log(`Time: ${formatDuration(chunkTimeMs)}`);
+  console.log(`Output Size: ${formatSizeMb(chunkFileSizeBytes)}`);
+  console.log(`Average Speed: ${averageSpeedPpm.toFixed(2)} p/min`);
 
   renderProgressLine({
     completedChunks,
@@ -1308,13 +1559,15 @@ if (exported) {
     averageChunkTimeMs,
     inFlight: false,
     stepLabel: currentStep,
+    chunkStartedAtMs: chunkStartedAt,
+    forceRender: true,
   });
 }
     } finally {
       clearInterval(progressTimer);
     }
   }
-process.stdout.write("\n");
+completeDashboard();
 } finally {
     if (bakeContext) await bakeContext.close().catch(() => {});
     if (context) await context.close().catch(() => {});

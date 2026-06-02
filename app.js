@@ -1781,18 +1781,49 @@ function addPageFooter(page, pageNum) {
     footer.setAttribute('aria-hidden', 'true');
     page.appendChild(footer);
   }
-  const section = page.dataset.section || '';
+  const section = safeString(page.dataset.section || '').trim();
+  const entryTitle = safeString(page.dataset.entryTitle || '').trim();
+  const parity = page.dataset.footerParity === 'even' ? 'even' : 'odd';
+  const isMainContent = page.dataset.footerPhase === 'main';
+  const sectionText = (isMainContent && parity === 'odd')
+    ? (entryTitle || section)
+    : section;
+
   footer.innerHTML = '';
-  if (section) {
-    const sectionEl = document.createElement('span');
-    sectionEl.className = 'page-footer-section';
-    sectionEl.textContent = section;
-    footer.appendChild(sectionEl);
-  }
+
+  const sectionEl = document.createElement('span');
+  sectionEl.className = 'page-footer-section';
+  sectionEl.textContent = sectionText;
+
   const numberEl = document.createElement('span');
   numberEl.className = 'page-footer-number';
   numberEl.textContent = pageNum;
-  footer.appendChild(numberEl);
+
+  if (parity === 'even') {
+    footer.appendChild(sectionEl);
+    footer.appendChild(numberEl);
+  } else {
+    footer.appendChild(numberEl);
+    footer.appendChild(sectionEl);
+  }
+}
+function toLowerRoman(num) {
+  const value = Number(num);
+  if (!Number.isInteger(value) || value <= 0) return '';
+  const table = [
+    [1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'],
+    [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'],
+    [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']
+  ];
+  let n = value;
+  let out = '';
+  for (const [arabic, roman] of table) {
+    while (n >= arabic) {
+      out += roman;
+      n -= arabic;
+    }
+  }
+  return out;
 }
 // Helper: get all page elements from a rendering result
 function getAllPages(el) {
@@ -1817,6 +1848,85 @@ function getAllPages(el) {
     });
   }
   return pages;
+}
+function countDisplayPages(pages) {
+  return (pages || []).filter(page => !page.classList?.contains('chapter-divider-page')).length;
+}
+function isRectoStartEntry(entry) {
+  const type = safeString(entry?.type || '');
+  if (!type) return false;
+  return type === 'recipe' || type === 'cover' || type === 'chapter-cover' || type.includes('divider');
+}
+function estimateTocPageCount(pageStructure, renderedContent) {
+  const entryToPageMap = {};
+  let pageNum = 1;
+  for (const { entry, pages } of renderedContent) {
+    if (entry.type === 'chapter-divider') {
+      entryToPageMap[entry.title] = pageNum;
+      continue;
+    }
+    if (entry.type !== 'continuation') {
+      entryToPageMap[entry.title] = pageNum;
+    }
+    pageNum += countDisplayPages(pages);
+  }
+  const tocPages = buildTOC(pageStructure, entryToPageMap, pageNum, new Map());
+  return tocPages.length;
+}
+function getRectoAlignmentSignature(items) {
+  return items
+    .map(item => `${item.entry?.type || ''}:${item.entry?.title || ''}`)
+    .join('|');
+}
+function insertRectoBlankPages(baseContent, pageStructure, tocPageCount) {
+  const tocIndex = pageStructure.findIndex(entry => entry.type === 'toc');
+  const output = [];
+  let blankCount = 0;
+  let displayPageNum = 1;
+  let tocInserted = false;
+
+  for (const item of baseContent) {
+    const itemIndex = pageStructure.indexOf(item.entry);
+    if (!tocInserted && tocIndex !== -1 && itemIndex > tocIndex) {
+      displayPageNum += tocPageCount;
+      tocInserted = true;
+    }
+
+    const itemDisplayPages = countDisplayPages(item.pages);
+    if (isRectoStartEntry(item.entry) && itemDisplayPages > 0 && displayPageNum % 2 === 0) {
+      blankCount += 1;
+      const blankPage = document.createElement('section');
+      blankPage.className = 'page recto-blank-page';
+      blankPage.setAttribute('aria-label', 'Blank page');
+      output.push({
+        entry: { type: 'recto-blank', title: `Recto Blank ${blankCount}` },
+        pages: [blankPage]
+      });
+      displayPageNum += 1;
+    }
+
+    output.push(item);
+    displayPageNum += itemDisplayPages;
+  }
+
+  return output;
+}
+function alignRenderedContentToRecto(baseContent, pageStructure) {
+  let aligned = baseContent.slice();
+  let lastSignature = '';
+
+  for (let i = 0; i < 8; i++) {
+    const tocPages = estimateTocPageCount(pageStructure, aligned);
+    const nextAligned = insertRectoBlankPages(baseContent, pageStructure, tocPages);
+    const signature = `${tocPages}::${getRectoAlignmentSignature(nextAligned)}`;
+    if (signature === lastSignature) {
+      return nextAligned;
+    }
+    lastSignature = signature;
+    aligned = nextAligned;
+  }
+
+  return aligned;
 }
 /* AUDIT: suspected unused function — targets #render-status which is absent from index.html; always a silent no-op [High confidence] — manual review required */
 function setRenderStatus(state) {
@@ -1911,6 +2021,10 @@ async function initManifestRender() {
       renderedContent.push({ entry, pages });
     }
   }
+  const baseRenderedContent = renderedContent.slice();
+  const rectoAlignedContent = alignRenderedContentToRecto(baseRenderedContent, pageStructure);
+  renderedContent.length = 0;
+  renderedContent.push(...rectoAlignedContent);
   // Step 1b: Assign stable page IDs; detect and log duplicate slugs
   const entryIdMap = new Map(); // entry object → stable base id
   const _usedPageIds = new Set();
@@ -1930,6 +2044,12 @@ async function initManifestRender() {
   currentSectionTitle = entry.title;
 }
 pages.forEach(page => {
+  if (entry.type === 'recto-blank') {
+    page.dataset.entryTitle = '';
+    page.dataset.section = '';
+    return;
+  }
+  page.dataset.entryTitle = safeString(entry.title || '');
   page.dataset.section = currentSectionTitle;
 });
     _usedPageIds.add(baseId);
@@ -1974,6 +2094,17 @@ pages.forEach(page => {
   tocPages.forEach((page, i) => {
     page.id = i === 0 ? 'toc' : `toc--p${i + 1}`;
   });
+  // TOC pages are generated outside renderedContent, so inherit front-matter
+  // section metadata explicitly to ensure normal footer section rendering.
+  const frontMatterSectionTitle = safeString(
+    pageStructure.find(entry => entry.type === 'chapter-cover')?.title || ''
+  );
+  if (frontMatterSectionTitle) {
+    tocPages.forEach(page => {
+      page.dataset.section = frontMatterSectionTitle;
+      page.dataset.entryTitle = 'Table of Contents';
+    });
+  }
 // Step 4: Assemble final book
 book.innerHTML = '';
 const tocIndex = pageStructure.findIndex(entry => entry.type === 'toc');
@@ -1990,18 +2121,48 @@ if (!tocInserted) {
 tocPages.forEach(tocPage => book.appendChild(tocPage));
 }
   // Step 5: Number all pages
+  // Display logic only:
+  // - Front matter (before Field Cooking Philosophy) uses lowercase Roman numerals.
+  // - Main content restarts at Arabic 1 on Field Cooking Philosophy.
   // Chapter-divider pages are display:none and excluded from PDF — no footer assigned.
-  // Cover pages are counted in the sequence but their footer is not rendered.
+  // Cover pages are still counted in main-content progression, but their footer
+  // remains hidden to preserve existing behavior.
   const allPages = Array.from(book.querySelectorAll('section.page'));
-  let sequentialPageNum = 1;
-  allPages.forEach((page) => {
+  const mainStartId = 'content--field-philosophy';
+  let mainStartIndex = allPages.findIndex(page => page.id === mainStartId);
+  if (mainStartIndex === -1) {
+    mainStartIndex = allPages.findIndex(page => {
+      const heading = page.querySelector('.page-title');
+      return safeString(heading?.textContent).trim() === 'Field Cooking Philosophy';
+    });
+  }
+  let frontMatterNum = 0;
+  let mainContentNum = 1;
+  let printedPageIndex = 0;
+  allPages.forEach((page, pageIndex) => {
     if (page.classList.contains('chapter-divider-page')) {
       return; // Not counted, no footer
     }
-    if (!page.classList.contains('cover-template')) {
-      addPageFooter(page, sequentialPageNum);
+
+    printedPageIndex += 1;
+    page.dataset.footerParity = printedPageIndex % 2 === 0 ? 'even' : 'odd';
+
+    const isCoverPage = page.classList.contains('cover-template');
+    const isFrontMatter = mainStartIndex !== -1 && pageIndex < mainStartIndex;
+    page.dataset.footerPhase = isFrontMatter ? 'front' : 'main';
+
+    if (isFrontMatter) {
+      if (!isCoverPage) {
+        frontMatterNum += 1;
+        addPageFooter(page, toLowerRoman(frontMatterNum));
+      }
+      return;
     }
-    sequentialPageNum++;
+
+    if (!isCoverPage) {
+      addPageFooter(page, mainContentNum);
+    }
+    mainContentNum += 1;
   });
   // Step 6: Calibrate variation card header zones to match the PNG header band.
   // background-size: 100% 100% means the band (23.1% of image height) is always
