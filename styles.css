@@ -200,6 +200,21 @@ header h1 {
   position: absolute;
   z-index: 1;
 }
+.page.recto-blank-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recto-blank-note {
+  margin: 0;
+  font-family: 'DoublePica';
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsla(35, 25%, 18%, 0.8);
+  text-align: center;
+}
 .page-group {
   display: contents;
 }

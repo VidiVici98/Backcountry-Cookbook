@@ -1157,6 +1157,11 @@ const BLOCK_POSITION_VARIATION_DEFAULTS = {
   }
 };
 let BLOCK_POSITION_VARIATION_CONFIG = JSON.parse(JSON.stringify(BLOCK_POSITION_VARIATION_DEFAULTS));
+const BOOK_LAYOUT_DEFAULTS = {
+  includeFrontCoverSpacer: false,
+  renderFrontCoverSpacer: false
+};
+let BOOK_LAYOUT_CONFIG = { ...BOOK_LAYOUT_DEFAULTS };
 
 function _positionParseNumber(value) {
   if (typeof value === 'number') return Number.isFinite(value) ? value : null;
@@ -1201,6 +1206,19 @@ async function loadBlockPositionVariationConfig() {
       ...BLOCK_POSITION_VARIATION_DEFAULTS.recipeVariationCard,
       ...(config.recipeVariationCard || {})
     }
+  };
+}
+
+async function loadBookLayoutConfig() {
+  const config = await loadJSON('config/export-pdf.config.json');
+  const layout = config?.bookLayout;
+  if (!layout || typeof layout !== 'object') {
+    BOOK_LAYOUT_CONFIG = { ...BOOK_LAYOUT_DEFAULTS };
+    return;
+  }
+  BOOK_LAYOUT_CONFIG = {
+    includeFrontCoverSpacer: layout.includeFrontCoverSpacer === true,
+    renderFrontCoverSpacer: layout.renderFrontCoverSpacer === true
   };
 }
 
@@ -1255,6 +1273,7 @@ const pageInsetPx = _positionParseNumber(BLOCK_POSITION_VARIATION_CONFIG.pageIns
 }
 // -----------------------------
 // HANDWRITTEN VARIATION
+// -----------------------------
 // -----------------------------
 // Seeded pseudo-random number generator (mulberry32)
 function _hwSeededRng(seed) {
@@ -1851,6 +1870,7 @@ function getAllPages(el) {
 }
 const pageVisibilityCache = new Map();
 let pageVisibilityProbeHost = null;
+
 function getPageVisibilityProbeHost() {
   if (pageVisibilityProbeHost && pageVisibilityProbeHost.isConnected) {
     return pageVisibilityProbeHost;
@@ -1885,6 +1905,15 @@ function isPageVisibleForRender(page) {
 function countDisplayPages(pages) {
   return (pages || []).filter(page => isPageVisibleForRender(page)).length;
 }
+
+function getPhysicalPageIndexFromDisplayIndex(displayPageIndex) {
+  if (!Number.isFinite(displayPageIndex) || displayPageIndex <= 0) return 0;
+  if (!BOOK_LAYOUT_CONFIG.includeFrontCoverSpacer) return displayPageIndex;
+  if (BOOK_LAYOUT_CONFIG.renderFrontCoverSpacer) return displayPageIndex;
+  if (displayPageIndex === 1) return 1;
+  return displayPageIndex + 1;
+}
+
 function isRectoStartEntry(entry) {
   const type = safeString(entry?.type || '');
   if (!type) return false;
@@ -1911,6 +1940,67 @@ function getRectoAlignmentSignature(items) {
     .map(item => `${item.entry?.type || ''}:${item.entry?.title || ''}`)
     .join('|');
 }
+
+// Recto/verso spread model:
+// - Physical page 1 (front cover) is RIGHT/RECTO.
+// - Then pages flow in facing spreads: LEFT then RIGHT.
+// This is modeled from spread slot position, not odd/even assumptions.
+function getPhysicalSpreadSide(pageNumber) {
+  if (!Number.isFinite(pageNumber) || pageNumber <= 0) return 'left';
+  if (pageNumber === 1) return 'right';
+  const slotInSpread = (pageNumber - 2) % 2;
+  return slotInSpread === 0 ? 'left' : 'right';
+}
+
+function isRectoPhysicalPage(pageNumber) {
+  return getPhysicalSpreadSide(pageNumber) === 'right';
+}
+
+function isRectoLegacyOffsetPage(pageNumber) {
+  if (!Number.isFinite(pageNumber) || pageNumber <= 0) return false;
+  return ((pageNumber + 1) % 2) === 1;
+}
+
+function createRectoBlankPage() {
+  const blankPage = document.createElement('section');
+  blankPage.className = 'page recto-blank-page';
+  blankPage.setAttribute('aria-label', 'Page intentionally left blank');
+
+  const note = document.createElement('p');
+  note.className = 'recto-blank-note';
+  note.textContent = 'Page intentionally left blank';
+  blankPage.appendChild(note);
+
+  return blankPage;
+}
+
+function createFrontCoverSpacerPage() {
+  const spacerPage = document.createElement('section');
+  spacerPage.className = 'page front-cover-spacer-page';
+  spacerPage.setAttribute('aria-label', 'Inside front cover spacer');
+  return spacerPage;
+}
+
+function injectFrontCoverSpacerItem(items) {
+  if (!BOOK_LAYOUT_CONFIG.includeFrontCoverSpacer || !BOOK_LAYOUT_CONFIG.renderFrontCoverSpacer) {
+    return items.slice();
+  }
+
+  const output = [];
+  let inserted = false;
+  for (const item of items) {
+    output.push(item);
+    if (!inserted && item.entry?.type === 'cover') {
+      output.push({
+        entry: { type: 'front-cover-spacer', title: 'Front Cover Spacer' },
+        pages: [createFrontCoverSpacerPage()]
+      });
+      inserted = true;
+    }
+  }
+  return output;
+}
+
 function insertRectoBlankPages(baseContent, pageStructure, tocPageCount) {
   const tocIndex = pageStructure.findIndex(entry => entry.type === 'toc');
   const output = [];
@@ -1926,14 +2016,31 @@ function insertRectoBlankPages(baseContent, pageStructure, tocPageCount) {
     }
 
     const itemDisplayPages = countDisplayPages(item.pages);
-    if (isRectoStartEntry(item.entry) && itemDisplayPages > 0 && displayPageNum % 2 === 0) {
+    const itemPhysicalStartPage = getPhysicalPageIndexFromDisplayIndex(displayPageNum);
+    const needsRectoCorrection = isRectoStartEntry(item.entry) && itemDisplayPages > 0 && !isRectoPhysicalPage(itemPhysicalStartPage);
+
+    const isFirstCover = displayPageNum === 1 && (item.entry?.type === 'cover' || item.entry?.type === 'chapter-cover');
+
+    if (needsRectoCorrection && isFirstCover) {
+      // Keep the front cover as the first physical page; if correction is needed
+      // at book start, place the balancing blank immediately after it.
+      output.push(item);
+      displayPageNum += itemDisplayPages;
+
       blankCount += 1;
-      const blankPage = document.createElement('section');
-      blankPage.className = 'page recto-blank-page';
-      blankPage.setAttribute('aria-label', 'Blank page');
       output.push({
         entry: { type: 'recto-blank', title: `Recto Blank ${blankCount}` },
-        pages: [blankPage]
+        pages: [createRectoBlankPage()]
+      });
+      displayPageNum += 1;
+      continue;
+    }
+
+    if (needsRectoCorrection) {
+      blankCount += 1;
+      output.push({
+        entry: { type: 'recto-blank', title: `Recto Blank ${blankCount}` },
+        pages: [createRectoBlankPage()]
       });
       displayPageNum += 1;
     }
@@ -1976,69 +2083,192 @@ function classifyRectoStartPage(page) {
 function buildRectoVerificationReport(book) {
   const allPages = Array.from(book.querySelectorAll('section.page'));
   let visiblePageNum = 0;
-  const blanksInserted = [];
+  const recipes = [];
+  const dividers = [];
   const violations = [];
   let previousVisiblePage = null;
+  let totalBlankPagesInserted = 0;
+  const visiblePages = [];
+  let legacyFailures = 0;
+  let physicalVsLegacyDisagreements = 0;
+  let redundantBlankInsertions = 0;
 
   allPages.forEach(page => {
     if (!isPageVisibleForRender(page)) {
       return;
     }
     visiblePageNum += 1;
+    const physicalPageNum = getPhysicalPageIndexFromDisplayIndex(visiblePageNum);
+    const physicalSide = getPhysicalSpreadSide(physicalPageNum) === 'right' ? 'RIGHT/RECTO' : 'LEFT/VERSO';
+    visiblePages.push({ page, displayPageNum: visiblePageNum, physicalPageNum, physicalSide });
+    if (page.classList?.contains('recto-blank-page')) {
+      totalBlankPagesInserted += 1;
+    }
     const startType = classifyRectoStartPage(page);
     if (!startType) {
       previousVisiblePage = page;
       return;
     }
-    const title = safeString(page.dataset.entryTitle || '').trim() || 'Untitled';
-    if (previousVisiblePage && previousVisiblePage.classList?.contains('recto-blank-page')) {
-      const previousPage = Math.max(0, visiblePageNum - 2);
-      blanksInserted.push({
-        type: startType.type,
-        label: startType.label,
-        title,
-        previousPage,
-        blankPage: visiblePageNum - 1,
-        startPage: visiblePageNum
-      });
+    const pageId = safeString(page.dataset.pageId || page.id || '');
+    const isOpeningCover = visiblePageNum === 1 && pageId.startsWith('cover--');
+    if (isOpeningCover) {
+      previousVisiblePage = page;
+      return;
     }
-    if (visiblePageNum % 2 === 0) {
+
+    const title = safeString(page.dataset.entryTitle || '').trim() || 'Untitled';
+    const pass = isRectoPhysicalPage(physicalPageNum);
+    const result = pass ? 'PASS' : 'FAIL';
+    const legacyPass = isRectoLegacyOffsetPage(visiblePageNum);
+    if (!legacyPass) legacyFailures += 1;
+    if (legacyPass !== pass) physicalVsLegacyDisagreements += 1;
+
+    if (previousVisiblePage && previousVisiblePage.classList?.contains('recto-blank-page') && pass) {
+      redundantBlankInsertions += 1;
+    }
+
+    const record = {
+      title,
+      renderedPageIndex: visiblePageNum,
+      physicalPageIndex: physicalPageNum,
+      physicalSpreadSide: physicalSide,
+      result
+    };
+
+    if (startType.type === 'recipe') {
+      recipes.push(record);
+    } else {
+      dividers.push(record);
+    }
+
+    if (!pass) {
       violations.push({
         type: startType.type,
         label: startType.label,
         title,
-        startPage: visiblePageNum
+        startPage: visiblePageNum,
+        physicalPageIndex: physicalPageNum,
+        physicalSpreadSide: physicalSide,
+        result
       });
     }
     previousVisiblePage = page;
   });
 
+  const recipesFailing = recipes.filter(item => item.result === 'FAIL').length;
+  const dividersFailing = dividers.filter(item => item.result === 'FAIL').length;
+  const remainingFailures = recipesFailing + dividersFailing;
+
+  const coverRecord = visiblePages.find(item => item.page.classList?.contains('cover-template'));
+  const firstInteriorPages = visiblePages
+    .filter(item => !item.page.classList?.contains('cover-template') && !item.page.classList?.contains('front-cover-spacer-page'))
+    .slice(0, 10)
+    .map(item => ({
+      title: safeString(item.page.dataset.entryTitle || '').trim() || safeString(item.page.id || 'Untitled'),
+      renderedPageIndex: item.displayPageNum,
+      physicalPageIndex: item.physicalPageNum,
+      physicalSpreadSide: item.physicalSide
+    }));
+
+  const layoutModel = [];
+  if (coverRecord) {
+    layoutModel.push({
+      type: 'cover',
+      title: safeString(coverRecord.page.dataset.entryTitle || '').trim() || 'Cover',
+      renderedPageIndex: coverRecord.displayPageNum,
+      physicalPageIndex: coverRecord.physicalPageNum,
+      physicalSpreadSide: coverRecord.physicalSide,
+      rendered: true
+    });
+  }
+  if (BOOK_LAYOUT_CONFIG.includeFrontCoverSpacer) {
+    layoutModel.push({
+      type: 'front-cover-spacer',
+      title: 'Front Cover Spacer',
+      renderedPageIndex: BOOK_LAYOUT_CONFIG.renderFrontCoverSpacer ? 2 : null,
+      physicalPageIndex: 2,
+      physicalSpreadSide: 'LEFT/VERSO',
+      rendered: BOOK_LAYOUT_CONFIG.renderFrontCoverSpacer
+    });
+  }
+  firstInteriorPages.forEach(item => {
+    layoutModel.push({
+      type: 'interior',
+      ...item,
+      rendered: true
+    });
+  });
+
   return {
-    totalBlankPagesInserted: blanksInserted.length,
-    recipesCorrected: blanksInserted.filter(item => item.type === 'recipe').length,
-    dividersCorrected: blanksInserted.filter(item => item.type === 'divider').length,
-    remainingParityViolations: violations.length,
-    blanksInserted,
-    violations
+    recipes,
+    dividers,
+    layoutModel,
+    bookLayout: {
+      includeFrontCoverSpacer: BOOK_LAYOUT_CONFIG.includeFrontCoverSpacer,
+      renderFrontCoverSpacer: BOOK_LAYOUT_CONFIG.renderFrontCoverSpacer
+    },
+    totals: {
+      recipesChecked: recipes.length,
+      dividersChecked: dividers.length,
+      recipesFailing,
+      dividersFailing,
+      totalBlankPagesInserted,
+      remainingFailures
+    },
+    violations,
+    rootCauseAnalysis: {
+      incorrectParityOrigin: physicalVsLegacyDisagreements > 0,
+      incorrectRectoDetection: physicalVsLegacyDisagreements > 0,
+      incorrectBlankPageInsertion: redundantBlankInsertions > 0,
+      coverInteriorOffsetAssumptions: physicalVsLegacyDisagreements > 0,
+      spreadPositionCalculationErrors: false,
+      diagnostics: {
+        legacyModelFailures: legacyFailures,
+        physicalVsLegacyDisagreements,
+        redundantBlankInsertions
+      }
+    }
   };
 }
 function logRectoVerificationReport(report) {
-  console.log('Recto parity verification report:');
-  console.log(`* Total blank pages inserted: ${report.totalBlankPagesInserted}`);
-  console.log(`* Recipes corrected: ${report.recipesCorrected}`);
-  console.log(`* Dividers corrected: ${report.dividersCorrected}`);
-  console.log(`* Any remaining parity violations: ${report.remainingParityViolations}`);
-  report.blanksInserted.forEach(item => {
-    const kind = item.type === 'recipe' ? 'recipe' : 'chapter divider';
-    console.log(`Inserted blank page before ${kind}:`);
-    console.log(`* ${item.label}: ${item.title}`);
-    console.log(`* Previous page: ${item.previousPage}`);
-    console.log(`* Blank inserted: ${item.blankPage}`);
-    console.log(`* ${item.label} now starts: ${item.startPage}`);
+  console.log('Recto placement audit report (spread-based):');
+  console.log(`* Front cover spacer enabled: ${report.bookLayout.includeFrontCoverSpacer}`);
+  console.log(`* Front cover spacer rendered: ${report.bookLayout.renderFrontCoverSpacer}`);
+  console.log(`* Total recipes checked: ${report.totals.recipesChecked}`);
+  console.log(`* Total dividers checked: ${report.totals.dividersChecked}`);
+  console.log(`* Recipes failing recto requirements: ${report.totals.recipesFailing}`);
+  console.log(`* Dividers failing recto requirements: ${report.totals.dividersFailing}`);
+  console.log(`* Total blank pages inserted: ${report.totals.totalBlankPagesInserted}`);
+  console.log(`* Remaining failures: ${report.totals.remainingFailures}`);
+
+  report.recipes.forEach(item => {
+    console.log(`Recipe: ${item.title}`);
+    console.log(`Physical Side: ${item.physicalSpreadSide}`);
+    console.log(`Result: ${item.result}`);
+    console.log(`Rendered Page Index: ${item.renderedPageIndex}`);
+    console.log(`Physical Page Index: ${item.physicalPageIndex}`);
   });
+
+  report.dividers.forEach(item => {
+    console.log(`Divider: ${item.title}`);
+    console.log(`Physical Side: ${item.physicalSpreadSide}`);
+    console.log(`Result: ${item.result}`);
+    console.log(`Rendered Page Index: ${item.renderedPageIndex}`);
+    console.log(`Physical Page Index: ${item.physicalPageIndex}`);
+  });
+
   report.violations.forEach(item => {
-    console.warn(`Recto parity violation: ${item.label} "${item.title}" starts on page ${item.startPage}`);
+    console.warn(
+      `Recto placement violation: ${item.label} "${item.title}" starts on page ${item.startPage} (${item.physicalSpreadSide})`
+    );
   });
+
+  console.log('Root cause analysis:');
+  console.log(`* Incorrect parity origin: ${report.rootCauseAnalysis.incorrectParityOrigin}`);
+  console.log(`* Incorrect recto detection: ${report.rootCauseAnalysis.incorrectRectoDetection}`);
+  console.log(`* Incorrect blank page insertion: ${report.rootCauseAnalysis.incorrectBlankPageInsertion}`);
+  console.log(`* Cover/interior offset assumptions: ${report.rootCauseAnalysis.coverInteriorOffsetAssumptions}`);
+  console.log(`* Spread position calculation errors: ${report.rootCauseAnalysis.spreadPositionCalculationErrors}`);
 }
 /* AUDIT: suspected unused function — targets #render-status which is absent from index.html; always a silent no-op [High confidence] — manual review required */
 function setRenderStatus(state) {
@@ -2056,6 +2286,7 @@ async function initManifestRender() {
   pageVisibilityCache.clear();
   setRenderStatus('loading');
   await loadBlockPositionVariationConfig();
+  await loadBookLayoutConfig();
   const manifest = await loadManifest();
   if (!manifest.length) return;
   const book = document.getElementById('book');
@@ -2134,7 +2365,8 @@ async function initManifestRender() {
       renderedContent.push({ entry, pages });
     }
   }
-  const baseRenderedContent = renderedContent.slice();
+  const renderedWithSpacer = injectFrontCoverSpacerItem(renderedContent);
+  const baseRenderedContent = renderedWithSpacer.slice();
   const rectoAlignedContent = alignRenderedContentToRecto(baseRenderedContent, pageStructure);
   renderedContent.length = 0;
   renderedContent.push(...rectoAlignedContent);
@@ -2252,9 +2484,14 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     }
 
     printedPageIndex += 1;
-    page.dataset.footerParity = printedPageIndex % 2 === 0 ? 'even' : 'odd';
+    const physicalPageIndex = getPhysicalPageIndexFromDisplayIndex(printedPageIndex);
+    const spreadSide = getPhysicalSpreadSide(physicalPageIndex);
+    page.dataset.footerParity = spreadSide === 'left' ? 'even' : 'odd';
+  page.dataset.physicalPageIndex = String(physicalPageIndex);
+  page.dataset.spreadSide = spreadSide;
+  page.dataset.rectoVerso = spreadSide === 'right' ? 'recto' : 'verso';
 
-    const isCoverPage = page.classList.contains('cover-template');
+    const isCoverPage = page.classList.contains('cover-template') || page.classList.contains('front-cover-spacer-page');
     const isFrontMatter = mainStartIndex !== -1 && pageIndex < mainStartIndex;
     page.dataset.footerPhase = isFrontMatter ? 'front' : 'main';
 

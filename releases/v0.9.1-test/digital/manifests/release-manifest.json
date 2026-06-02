@@ -6,21 +6,21 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-06-02T00:42:00.590Z",
+  "exportTimestamp": "2026-06-02T21:47:21.798Z",
   "sourceChecksum": {
-    "sha256": "1f675ffa2bf466f2c54538b09d1167e2971ee5febbf4f76c8a40cd38f07a9e91"
+    "sha256": "0bec5c772a2fa684dd79b9df52c5c6dbebecb89cd94cd1dd836cbb52f7149938"
   },
   "outputChecksum": {
-    "sha256": "b819c25e0fc0df5d5e15a266187aaadc6361c114d96606b60ff757f64ab2ba78"
+    "sha256": "7c1ce90f424e8c143da0ec5727fd0af6772cfd6312f7fefd9719645aa7c5c9cd"
   },
   "outputFile": "backcountry-cookbook-pre-release.pdf",
-  "outputFileSizeBytes": 7257158,
-  "pageCount": 10,
-  "gitCommitHash": "1df9089f19a18f01135eede7609e0d35d8c54da8",
+  "outputFileSizeBytes": 18460506,
+  "pageCount": 25,
+  "gitCommitHash": "19f6f2cc718a324bd60b2fdbc3c8e28ffac8ccc8",
   "rendererVersion": "1.0.0",
   "pageRange": {
     "startPage": 1,
-    "endPage": 10,
+    "endPage": 25,
     "maxPages": null
   },
   "exportSettings": {
@@ -91,5 +91,5 @@
   },
   "provenanceSeed": "731b00ff695f3412",
   "validationStatus": "valid-with-warnings",
-  "lastValidated": "2026-06-02T00:42:01.526Z"
+  "lastValidated": "2026-06-02T21:47:22.804Z"
 }

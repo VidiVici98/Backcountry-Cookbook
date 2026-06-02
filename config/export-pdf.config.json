@@ -4,7 +4,7 @@
   "outputFile": "backcountry-cookbook-pre-release.pdf",
   "chunkSize": 5,
   "startPage": 1,
-  "endPage": 5,
+  "endPage": 25,
   "maxPages": null,
   "maxStabilizeChecks": 120,
   "stabilizeIntervalMs": 2000,
@@ -19,5 +19,9 @@
   "bakeDpi": 300,
   "bakeFormat": "jpeg",
   "bakeQuality": 98,
-  "bakeDir": "exports/baked-art"
+  "bakeDir": "exports/baked-art",
+  "bookLayout": {
+    "includeFrontCoverSpacer": true,
+    "renderFrontCoverSpacer": false
+  }
 }
