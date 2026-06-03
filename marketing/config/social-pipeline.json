@@ -1,0 +1,66 @@
+{
+  "projectName": "Backcountry Cookbook",
+  "brandName": "Backcountry Cookbook",
+  "defaultHashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking"
+  ],
+  "supportedPlatforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "outputImageSizes": {
+    "instagram": {
+      "feed": {
+        "width": 1080,
+        "height": 1080
+      },
+      "portrait": {
+        "width": 1080,
+        "height": 1350
+      }
+    },
+    "facebook": {
+      "feed": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "pinterest": {
+      "pin": {
+        "width": 1000,
+        "height": 1500
+      }
+    }
+  },
+  "captionToneOptions": [
+    "practical",
+    "encouraging",
+    "behind-the-scenes",
+    "technical"
+  ],
+  "ctaTextOptions": [
+    "Tell us what you'd try first.",
+    "Save this for your next trip.",
+    "Share this with your camp crew.",
+    "Drop your favorite trail tweak below."
+  ],
+  "sourceFoldersToScan": [
+    "marketing/bts/raw",
+    "marketing/bts/processed",
+    "exports",
+    "reports",
+    "data/recipes",
+    "data/covers",
+    "docs",
+    "assets"
+  ],
+  "ai": {
+    "enabled": false,
+    "provider": "none"
+  }
+}
