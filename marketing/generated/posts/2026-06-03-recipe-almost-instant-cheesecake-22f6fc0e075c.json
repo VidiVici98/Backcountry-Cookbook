@@ -1,5 +1,5 @@
 {
-  "id": "2026-06-03-recipe-almost-instant-cheescake-22f6fc0e075c",
+  "id": "2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c",
   "status": "draft",
   "source": "data/recipes/almost-instant-cheescake.json",
   "platforms": [
@@ -8,9 +8,9 @@
     "pinterest"
   ],
   "content_type": "recipe",
-  "title": "Recipe Spotlight: Almost Instant Cheescake",
-  "caption": "Behind the scenes: Almost Instant Cheescake. Share this with your camp crew.",
-  "short_caption": "Behind the scenes: Almost Instant Cheescake.",
+  "title": "Recipe Spotlight: Almost Instant Cheesecake",
+  "caption": "Behind the scenes: Almost Instant Cheesecake. Share this with your camp crew.",
+  "short_caption": "Behind the scenes: Almost Instant Cheesecake.",
   "hashtags": [
     "#BackcountryCookbook",
     "#BackcountryCooking",
@@ -22,7 +22,7 @@
   ],
   "cta": "Share this with your camp crew.",
   "image_prompt_or_source": "data/recipes/almost-instant-cheescake.json",
-  "image_output": "marketing/generated/images/2026-06-03-recipe-almost-instant-cheescake-22f6fc0e075c-instagram.png",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c-instagram.png",
   "notes": "Auto-generated from recipe-json. Review and edit before posting.",
-  "created_at": "2026-06-03T02:36:38.251Z"
+  "created_at": "2026-06-03T02:38:44.181Z"
 }

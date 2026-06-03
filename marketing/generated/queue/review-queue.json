@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-03T02:37:01.352Z",
+  "generated_at": "2026-06-03T02:40:30.757Z",
   "items": [
     {
       "post_id": "2026-06-03-bts-page-0001-65a007fc1fad",
@@ -483,16 +483,16 @@
       "source_path": "docs/release-provenance-workflow.md"
     },
     {
-      "post_id": "2026-06-03-recipe-almost-instant-cheescake-22f6fc0e075c",
-      "title": "Recipe Spotlight: Almost Instant Cheescake",
+      "post_id": "2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c",
+      "title": "Recipe Spotlight: Almost Instant Cheesecake",
       "platforms": [
         "instagram",
         "facebook",
         "pinterest"
       ],
       "status": "draft",
-      "image_path": "marketing/generated/images/2026-06-03-recipe-almost-instant-cheescake-22f6fc0e075c-instagram.png",
-      "caption_path": "marketing/generated/captions/2026-06-03-recipe-almost-instant-cheescake-22f6fc0e075c.md",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c.md",
       "source_path": "data/recipes/almost-instant-cheescake.json"
     },
     {
@@ -1003,16 +1003,16 @@
       "source_path": "data/recipes/red-lentil-sloppy-joes.json"
     },
     {
-      "post_id": "2026-06-03-recipe-shephards-pie-4c60641909c0",
-      "title": "Recipe Spotlight: Shephards Pie",
+      "post_id": "2026-06-03-recipe-shepherds-pie-4c60641909c0",
+      "title": "Recipe Spotlight: Shepherds Pie",
       "platforms": [
         "instagram",
         "facebook",
         "pinterest"
       ],
       "status": "draft",
-      "image_path": "marketing/generated/images/2026-06-03-recipe-shephards-pie-4c60641909c0-instagram.png",
-      "caption_path": "marketing/generated/captions/2026-06-03-recipe-shephards-pie-4c60641909c0.md",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-shepherds-pie-4c60641909c0-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-shepherds-pie-4c60641909c0.md",
       "source_path": "data/recipes/shephards-pie.json"
     },
     {

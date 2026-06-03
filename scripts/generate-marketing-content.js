@@ -157,6 +157,8 @@ function titleFromPath(relPath) {
     .replace(/[-_]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
+    .replace(/\bcheescake\b/gi, "cheesecake")
+    .replace(/\bshephards\b/gi, "shepherds")
     .replace(/\b\w/g, (m) => m.toUpperCase());
 }
 

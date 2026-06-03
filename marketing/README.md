@@ -6,9 +6,9 @@ This pipeline generates **reviewable social content drafts** from project files.
 
 Drop source BTS material into:
 
-- `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/bts/raw/`
-- `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/bts/processed/`
-- Archive old source files in `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/bts/archive/`
+- `marketing/bts/raw/`
+- `marketing/bts/processed/`
+- Archive old source files in `marketing/bts/archive/`
 
 The generator also scans configured project folders (recipes, covers, docs, exports, reports, assets).
 
@@ -16,10 +16,10 @@ The generator also scans configured project folders (recipes, covers, docs, expo
 
 From repository root:
 
-- `node scripts/generate-marketing-content.js --scan`
-- `node scripts/generate-marketing-content.js --generate`
-- `node scripts/generate-marketing-content.js --render`
-- `node scripts/generate-marketing-content.js --all`
+- `node scripts/generate-marketing-content.js --scan` → scans configured folders and writes discovered source metadata
+- `node scripts/generate-marketing-content.js --generate` → creates/updates draft JSON posts + Markdown captions
+- `node scripts/generate-marketing-content.js --render` → renders PNG review cards from generated posts
+- `node scripts/generate-marketing-content.js --all` → runs scan + generate + render in sequence
 
 If `package.json` scripts are available, you can also run:
 
@@ -28,14 +28,25 @@ If `package.json` scripts are available, you can also run:
 - `npm run marketing:render`
 - `npm run marketing:all`
 
+## Source folder expectations
+
+`marketing/config/social-pipeline.json` controls scan sources via `sourceFoldersToScan`. The default folder intent is:
+
+- `marketing/bts/raw`, `marketing/bts/processed` → screenshots, WIP images, and visual BTS material
+- `exports`, `reports` → export logs, render summaries, and process artifacts
+- `data/recipes` → recipe JSON source files
+- `data/covers` → cover/chapter cover metadata JSON
+- `docs` → changelog-style notes, audit notes, and milestone documentation
+- `assets` → source images and design assets used during production
+
 ## Output locations
 
 Generated drafts are written to:
 
-- JSON posts: `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/generated/posts/`
-- Markdown captions: `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/generated/captions/`
-- Rendered PNG cards: `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/generated/images/`
-- Review queue: `/tmp/workspace/VidiVici98/Backcountry-Cookbook/marketing/generated/queue/review-queue.json`
+- JSON posts: `marketing/generated/posts/`
+- Markdown captions: `marketing/generated/captions/`
+- Rendered PNG cards: `marketing/generated/images/`
+- Review queue: `marketing/generated/queue/review-queue.json`
 
 ## Review workflow (approve/reject)
 
