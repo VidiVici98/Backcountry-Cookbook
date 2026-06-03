@@ -783,7 +783,7 @@ function renderChecklist(block) {
   }
   return ul;
 }
-function renderTable(block) {
+function renderTable(block, rowsOverride = null) {
   const container = document.createElement('div');
   container.className = 'block block-table-wrapper';
   const table = document.createElement('table');
@@ -800,9 +800,10 @@ function renderTable(block) {
     thead.appendChild(headerRow);
     table.appendChild(thead);
   }
-  if (Array.isArray(block.rows) && block.rows.length > 0) {
+  const rows = Array.isArray(rowsOverride) ? rowsOverride : block.rows;
+  if (Array.isArray(rows) && rows.length > 0) {
     const tbody = document.createElement('tbody');
-    block.rows.forEach(rowData => {
+    rows.forEach(rowData => {
       const tr = document.createElement('tr');
       if (Array.isArray(rowData)) {
         rowData.forEach(cell => {
@@ -1068,20 +1069,84 @@ applyHeadingDivider(h1, 0);
       applyHeadingDivider(el, baseIndex + index);
     });
 }
+    function measureTableFragment(block, rows) {
+      const fragment = renderTable(block, rows);
+      currentPageWrapper.appendChild(fragment);
+      applyHeadingDividersWithin(fragment);
+      const fragmentHeight = currentPageWrapper.scrollHeight;
+      currentPageWrapper.removeChild(fragment);
+      return fragmentHeight;
+    }
+    function appendTableBlockWithPagination(block) {
+      const rows = Array.isArray(block.rows) ? block.rows.slice() : [];
+      if (rows.length === 0) {
+        const tableEl = renderTable(block);
+        currentPageWrapper.appendChild(tableEl);
+        applyHeadingDividersWithin(tableEl);
+        return;
+      }
+
+      let remainingRows = rows;
+      while (remainingRows.length > 0) {
+        let low = 1;
+        let high = remainingRows.length;
+        let bestFit = 0;
+
+        while (low <= high) {
+          const mid = Math.floor((low + high) / 2);
+          const fragmentHeight = measureTableFragment(block, remainingRows.slice(0, mid));
+          if (fragmentHeight <= WRAPPER_MAX_HEIGHT) {
+            bestFit = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+
+        if (bestFit === 0) {
+          if (currentPageWrapper.children.length > 0) {
+            startNewPage();
+            continue;
+          }
+
+          const tableEl = renderTable(block);
+          currentPageWrapper.appendChild(tableEl);
+          applyHeadingDividersWithin(tableEl);
+          console.warn(
+            `[pagination] Oversized table block in "${safeString(data.title)}" ` +
+            `exceeds the ${WRAPPER_MAX_HEIGHT}px footer-safe limit even on an empty page. ` +
+            `Rows may still clip if individual rows are taller than the page.`
+          );
+          return;
+        }
+
+        const chunkRows = remainingRows.slice(0, bestFit);
+        const fragment = renderTable(block, chunkRows);
+        currentPageWrapper.appendChild(fragment);
+        applyHeadingDividersWithin(fragment);
+        remainingRows = remainingRows.slice(bestFit);
+
+        if (remainingRows.length > 0) {
+          startNewPage();
+        }
+      }
+    }
     // Add all blocks with pagination
     data.blocks.forEach((block) => {
+      if (!block || !block.type) return;
+      if (block.type === 'table') {
+        appendTableBlockWithPagination(block);
+        return;
+      }
+
       const blockEl = renderBlock(block);
       if (!blockEl) return;
-      // Add to current page
       currentPageWrapper.appendChild(blockEl);
       applyHeadingDividersWithin(blockEl);
-      // Check wrapper height against the footer-safe limit
       const wrapperHeight = currentPageWrapper.scrollHeight;
       if (wrapperHeight > WRAPPER_MAX_HEIGHT) {
-        // Overflow — remove the block from the current page
         currentPageWrapper.removeChild(blockEl);
         if (currentPageWrapper.children.length > 0) {
-          // Defer block to a new page
           console.info(
             `[pagination] Deferred "${block.type}" block to new page in "${safeString(data.title)}" ` +
             `(page ${pageCount}: ${wrapperHeight}px > ${WRAPPER_MAX_HEIGHT}px limit)`
@@ -1089,7 +1154,6 @@ applyHeadingDivider(h1, 0);
           startNewPage();
           currentPageWrapper.appendChild(blockEl);
           applyHeadingDividersWithin(blockEl);
-          // Warn if the block alone already exceeds the safe limit
           if (currentPageWrapper.scrollHeight > WRAPPER_MAX_HEIGHT) {
             console.warn(
               `[pagination] Oversized block: "${block.type}" in "${safeString(data.title)}" ` +
@@ -1099,7 +1163,6 @@ applyHeadingDivider(h1, 0);
             );
           }
         } else {
-          // Block is too big for a page on its own — keep it and warn
           currentPageWrapper.appendChild(blockEl);
           applyHeadingDividersWithin(blockEl);
           console.warn(

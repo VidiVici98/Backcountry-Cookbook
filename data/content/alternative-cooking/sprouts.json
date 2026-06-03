@@ -1,18 +1,12 @@
 {
   "type": "content",
-  "id": "sprouts-and-microgreens",
-  "title": "Sprouts & Microgreens",
+  "id": "sprouts-on-the-trail",
+  "title": "Sprouts on the Trail",
   "section": "Backcountry Nutrition",
   "blocks": [
     {
       "type": "intro",
-      "text": "Sprouts and microgreens are one of the few ways to introduce fresh, living food into a backcountry diet. They require minimal space, water, and equipment while providing high nutritional value and texture variety."
-    },
-    {
-      "type": "callout",
-      "variant": "note",
-      "text": "Sprouts are especially useful on long trips where fresh produce is unavailable for extended periods.",
-      "id": "sprouts-and-microgreens--callout-note-1"
+      "text": "After weeks of trail food, fresh texture and flavor can become surprisingly valuable. Sprouts are one of the few practical ways to add fresh greens to a backpacking diet without carrying perishable produce."
     },
     {
       "type": "section",
@@ -21,22 +15,39 @@
       "id": "sprouts-and-microgreens--basic-sprouting-method"
     },
     {
-      "type": "image",
-      "src": "assets/images/sprouts.png",
-      "alt": "A simple sprouting setup using a jar and coffee filter secured by a rubber band for a lid.",
-      "height": "250px",
-      "width": ""
+      "type": "grid",
+      "id": "sprout-method-grid-2",
+      "columns": 2,
+      "items": [
+      {
+        "type": "image",
+        "src": "assets/images/sprouts.png",
+        "alt": "A simple sprouting setup using a jar and coffee filter secured by a rubber band for a lid.",
+        "height": "250px",
+        "width": "",
+        "marginLeft": "90px"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Soak seeds in **clean water** for **6–12 hours**",
+          "Drain and rinse thoroughly",
+          "Keep seeds moist but not submerged",
+          "Rinse **1–2 times daily**",
+          "**Allow airflow** to prevent mold growth"
+        ],
+        "id": "sprouts-and-microgreens--list-1",
+                "marginRight": "90px",
+                "marginLeft": "-90px"
+
+      }
+      ]
     },
     {
-      "type": "list",
-      "items": [
-        "Soak seeds in **clean water** for **6–12 hours**",
-        "Drain and rinse thoroughly",
-        "Keep seeds moist but not submerged",
-        "Rinse **1–2 times daily**",
-        "**Allow airflow** to prevent mold growth"
-      ],
-      "id": "sprouts-and-microgreens--list-1"
+      "type": "callout",
+      "variant": "note",
+      "id": "water-for-sprouts-callout",
+      "text": "They require very little space and equipment, though they are most practical when water is readily available."
     },
     {
       "type": "section",

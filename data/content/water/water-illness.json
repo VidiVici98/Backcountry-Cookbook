@@ -6,71 +6,270 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "**Untreated backcountry water** can carry harmful pathogens that lead to serious illness. Understanding risks and treatment methods is essential for safe field travel."
+      "text": "**Waterborne illness can turn a thru-hike into a safety problem fast.** Vomiting, diarrhea, cramps, fever, and dehydration are not just uncomfortable on trail; they can affect mileage, judgment, strength, food intake, and your ability to reach the next safe stop."
     },
     {
       "type": "paragraph",
-      "text": "**Even clear, cold, fast-moving water** can contain microscopic organisms. Contamination often comes from wildlife, upstream human activity, and environmental runoff."
-    },
-    {
-      "type": "section",
-      "heading": "Common Waterborne Pathogens",
-      "content": "Backcountry water sources may contain protozoa, bacteria, and viruses depending on location and exposure risk.",
-      "id": "waterborne-illness-risks--common-waterborne-pathogens"
-    },
-    {
-      "type": "list",
-      "items": [
-        "*Giardia* (protozoa causing prolonged gastrointestinal illness)",
-        "*Cryptosporidium* (highly resistant protozoa)",
-        "*E. coli* (bacterial contamination from fecal matter)",
-        "*Norovirus* (highly contagious viral illness in some regions)"
-      ],
-      "id": "waterborne-illness-risks--list-1"
-    },
-    {
-      "type": "section",
-      "heading": "Symptoms of Infection",
-      "content": "Symptoms typically appear within hours to days depending on pathogen type and exposure level.",
-      "id": "waterborne-illness-risks--symptoms-of-infection"
-    },
-    {
-      "type": "list",
-      "items": [
-        "Nausea and vomiting",
-        "Diarrhea (sometimes severe or prolonged)",
-        "Abdominal cramping",
-        "Fatigue and dehydration",
-        "Fever in some bacterial infections"
-      ],
-      "id": "waterborne-illness-risks--list-2"
+      "text": "This section focuses on **risk recognition**: where contamination comes from, which sources deserve more caution, what symptoms may look like, and when stomach illness should change your hiking plan. Specific water treatment methods and hygiene practices are covered separately."
     },
     {
       "type": "callout",
       "variant": "warning",
-      "text": "**Even a small amount of contaminated water** can cause illness. **Always treat water** unless you are certain of its safety.",
-      "id": "waterborne-illness-risks--callout-warning-1"
+      "text": "**Clear water is not proof of safe water.** Cold, fast-moving, clean-looking water can still carry pathogens from wildlife, livestock, upstream hikers, campsites, privies, flooded soil, or runoff.",
+      "id": "waterborne-illness-risks--clear-water-warning"
     },
     {
       "type": "section",
-      "heading": "Prevention Methods",
-      "content": "Multiple redundant strategies reduce risk in remote environments.",
-      "id": "waterborne-illness-risks--prevention-methods"
+      "heading": "Why This Matters More on a Long Trail",
+      "content": "At home, a stomach bug is miserable. On a long trail, the same illness can become a logistics problem, a hydration problem, and a safety problem."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Fluids Disappear Quickly",
+          "content": "Vomiting and diarrhea can drain fluids faster than you can replace them, especially in heat, at altitude, or during long dry stretches."
+        },
+        {
+          "type": "section",
+          "heading": "Calories Stop Going In",
+          "content": "Nausea, cramps, and diarrhea can make eating difficult. Less food means less energy for hiking, staying warm, and recovering."
+        },
+        {
+          "type": "section",
+          "heading": "Judgment Gets Worse",
+          "content": "Dehydration, fever, dizziness, and weakness can make normal trail decisions riskier: river crossings, road walks, exposed ridges, steep descents, and night hiking."
+        },
+        {
+          "type": "section",
+          "heading": "Distance Raises the Stakes",
+          "content": "Being sick two miles from town is different from being sick ten miles from the next road. Bailout distance matters."
+        }
+      ],
+      "id": "waterborne-illness-risks--why-it-matters-grid"
+    },
+    {
+      "type": "section",
+      "heading": "Risk Is Context, Not Appearance",
+      "content": "The best question is not simply, “Does this water look clean?” A better question is, “What could have entered this water before it reached me?”"
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "items": [
+        {
+          "type": "section",
+          "heading": "Upstream",
+          "content": "Campsites, shelters, privies, farms, roads, trail crossings, livestock, and popular swimming areas can all affect water before it reaches you."
+        },
+        {
+          "type": "section",
+          "heading": "Nearby",
+          "content": "Feces, toilet paper, trash, dead animals, trampled banks, muddy animal access, algae, chemical odor, or oily sheen are warning signs."
+        },
+        {
+          "type": "section",
+          "heading": "Recently",
+          "content": "Heavy rain, flooding, snowmelt, drought, heat, and high seasonal use can change the risk level of an otherwise familiar source."
+        }
+      ],
+      "id": "waterborne-illness-risks--context-grid"
+    },
+    {
+      "type": "section",
+      "heading": "Source Risk Levels",
+      "content": "These categories are not absolute rules, but they help a hiker make better decisions when choosing between available water sources."
+    },
+    {
+      "type": "table",
+      "headers": ["Risk Level", "Examples", "Why It Matters"],
+      "rows": [
+        [
+          "Lower concern",
+          "Cold flowing water collected upstream from obvious human or animal activity",
+          "Usually a better starting point, though still not automatically safe"
+        ],
+        [
+          "Moderate concern",
+          "Popular springs, small streams near trail corridors, sources near established camps",
+          "Heavy use increases the chance of human contamination, runoff, and poor source handling"
+        ],
+        [
+          "High concern",
+          "Stagnant ponds, cow tanks, beaver ponds, muddy seeps, shallow pools, warm slow water",
+          "Warm, stagnant, or animal-impacted water generally deserves more caution"
+        ],
+        [
+          "Avoid when possible",
+          "Chemical odor, oily sheen, unnatural color, mining runoff, agricultural drainage, heavy algae, dead animals nearby",
+          "These may involve chemical, environmental, or toxin hazards rather than ordinary biological contamination"
+        ]
+      ],
+      "id": "waterborne-illness-risks--source-risk-table"
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "**Not all water problems are the same.** A remote mountain spring, a desert cattle tank, a crowded shelter source, and a stream below farmland should not be treated as equal-risk sources.",
+      "id": "waterborne-illness-risks--source-context-note"
+    },
+    {
+      "type": "section",
+      "heading": "Common Risk Categories",
+      "content": "Backcountry water illness is often discussed as if “dirty water” is one single problem. In reality, different hazards behave differently and come from different situations."
+    },
+    {
+      "type": "table",
+      "headers": ["Category", "Examples", "Common Concern"],
+      "rows": [
+        [
+          "Protozoa",
+          "*Giardia*, *Cryptosporidium*",
+          "Classic untreated-surface-water risks; may cause prolonged diarrhea, cramps, gas, nausea, fatigue, and dehydration"
+        ],
+        [
+          "Bacteria",
+          "*E. coli*, *Salmonella*, *Campylobacter*",
+          "Often associated with fecal contamination, runoff, livestock, wildlife, and poor sanitation"
+        ],
+        [
+          "Viruses",
+          "Norovirus and other enteric viruses",
+          "More concerning where people cluster: shelters, hostels, privies, shared water areas, group meals, and crowded camps"
+        ],
+        [
+          "Chemical or environmental hazards",
+          "Mining residue, agricultural runoff, fuel spills, industrial pollution, harmful algal blooms",
+          "Different from germs; suspicious sources should be avoided rather than treated as normal trail water"
+        ]
+      ],
+      "id": "waterborne-illness-risks--risk-category-table"
+    },
+    {
+      "type": "section",
+      "heading": "Trail Situations That Raise Risk",
+      "content": "The same source can become more or less concerning depending on weather, crowding, season, and land use."
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "items": [
+        {
+          "type": "section",
+          "heading": "After Heavy Rain",
+          "content": "Runoff can wash fecal matter, sediment, and surface contamination into streams. A source may look only slightly cloudy while carrying more contamination than usual."
+        },
+        {
+          "type": "section",
+          "heading": "Near Shelters and Privies",
+          "content": "High hiker traffic raises the chance of human contamination and illness spreading through shared spaces."
+        },
+        {
+          "type": "section",
+          "heading": "Near Livestock or Grazing Land",
+          "content": "Cattle, horses, and other livestock can heavily contaminate shallow tanks, muddy banks, and slow-moving creeks."
+        },
+        {
+          "type": "section",
+          "heading": "During Outbreak Chatter",
+          "content": "If multiple hikers report sudden vomiting or diarrhea along the same corridor, treat it as a trail-community illness risk, not just a water-source problem."
+        },
+        {
+          "type": "section",
+          "heading": "During Long Dry Stretches",
+          "content": "Scarce water can force hikers toward marginal sources. Risk decisions get harder when the next option is many miles away."
+        },
+        {
+          "type": "section",
+          "heading": "Around Town Stops",
+          "content": "Hostels, shuttles, restaurants, shared rooms, grocery stores, and crowded camps can be part of the illness chain. Not every stomach bug comes directly from a stream."
+        }
+      ],
+      "id": "waterborne-illness-risks--trail-situation-grid"
+    },
+    {
+      "type": "section",
+      "heading": "Symptoms and Timing",
+      "content": "Illness timing can be misleading. The water or contact that made you sick may not be the last source you used."
+    },
+    {
+      "type": "table",
+      "headers": ["Likely Timing", "Possible Cause", "Common Pattern"],
+      "rows": [
+        [
+          "12–48 hours",
+          "Norovirus-like illness",
+          "Sudden vomiting, diarrhea, nausea, stomach pain, body aches, headache, or low-grade fever"
+        ],
+        [
+          "Roughly 1 to several days",
+          "Some bacterial illnesses",
+          "Diarrhea, cramps, vomiting, fever, and sometimes bloody stool; timing varies by organism"
+        ],
+        [
+          "About 2–10 days",
+          "*Cryptosporidium*",
+          "Watery diarrhea, cramps, nausea, vomiting, low-grade fever, fatigue, and dehydration"
+        ],
+        [
+          "Often 1–2 weeks",
+          "*Giardia*",
+          "Diarrhea, gas, greasy or floating stool, stomach cramps, nausea, fatigue, and dehydration; symptoms may last for weeks"
+        ]
+      ],
+      "id": "waterborne-illness-risks--symptom-timing-table"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "**Delayed symptoms make blame unreliable.** The exposure that made you sick may be far behind you, especially with protozoan illness.",
+      "id": "waterborne-illness-risks--delayed-symptoms-warning"
+    },
+    {
+      "type": "section",
+      "heading": "When Illness Becomes a Safety Problem",
+      "content": "Thru-hikers are good at pushing through discomfort. Gastrointestinal illness deserves a different mindset because dehydration, weakness, and fever can make ordinary trail hazards more dangerous."
     },
     {
       "type": "checklist",
       "items": [
-        "**Filter water using a 0.1–0.2 micron filter**",
-        "**Boil water for at least 1 minute** (longer at high altitude)",
-        "Use chemical treatment (chlorine dioxide or iodine)",
-        "**Avoid collecting water downstream from trails or camps**",
-        "Source water from moving streams when possible"
+        "**Stop pushing mileage** if vomiting, diarrhea, dizziness, weakness, or cramps make hiking unsafe.",
+        "**Reassess terrain choices** before climbs, descents, road walks, river crossings, night hiking, or exposed ridges.",
+        "**Take severe weakness, confusion, or inability to keep fluids down seriously**, especially in heat or remote terrain.",
+        "**Consider a bailout** if symptoms are worsening, water access is limited, or you cannot reliably rehydrate.",
+        "**Seek medical care urgently** for bloody stool, severe dehydration, confusion, persistent high fever, inability to keep fluids down, or vomiting/diarrhea lasting more than **2 days**."
       ],
-      "id": "waterborne-illness-risks--checklist-1"
+      "id": "waterborne-illness-risks--safety-checklist"
+    },
+    {
+      "type": "section",
+      "heading": "Fast Source Red Flags",
+      "content": "These signs do not prove a source will make you sick, but they should make you slow down, compare options, and choose more conservatively."
+    },
+    {
+      "type": "list",
+      "variant": "compact",
+      "items": [
+        "**Feces, toilet paper, trash, soap residue, or dishwater runoff nearby**",
+        "**Dead animals, heavy insects, strong organic odor, or obvious animal access**",
+        "**Livestock tracks, muddy banks, cow tanks, beaver ponds, or warm stagnant water**",
+        "**Recent flooding, heavy rain, rapid snowmelt, unusual turbidity, or debris flow**",
+        "**Fuel smell, oily sheen, mining area, agricultural drainage, unnatural color, or heavy algae**",
+        "**Crowded shelter, hostel, or campsite area with reports of vomiting or diarrhea**"
+      ],
+      "id": "waterborne-illness-risks--red-flags-list"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "**Better water decisions start before treatment.** Choose the best available source, think upstream, notice recent weather, and adjust caution around livestock, crowding, or suspicious contamination.",
+      "id": "waterborne-illness-risks--decision-tip"
     },
     {
       "type": "quote",
-      "text": "The safest water in the backcountry is the water you’ve treated yourself.",
+      "text": "The riskiest water is not always the dirtiest-looking water. It is the water whose risk you underestimated.",
       "id": "waterborne-illness-risks--quote-1"
     }
   ]

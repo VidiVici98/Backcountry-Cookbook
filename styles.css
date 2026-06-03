@@ -1303,10 +1303,21 @@ header h1 {
   border-radius: 16px;
   border-right: 1px solid #333333b5;
 }
-.block-table thead {
-    font-weight: bold;
-    font-size: 13pt;
-    border-bottom: 3px groove hsla(35, 40%, 30%, 0.5);
+.block-table thead,
+.ref-table thead {
+  display: table-header-group;
+  font-weight: bold;
+  font-size: 13pt;
+  border-bottom: 3px groove hsla(35, 40%, 30%, 0.5);
+}
+.block-table tbody,
+.ref-table tbody {
+  display: table-row-group;
+}
+.block-table tr,
+.ref-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 /* ============================================================
    10. CHAPTER / FRONT / BACK MATTER PAGES
@@ -1428,7 +1439,7 @@ header h1 {
   color: #333;
   font-weight: bold;
 }
-.ref-table td
+.ref-table td,
 .block-table td {
     background: linear-gradient(-2deg, 
                                 #c1a98585, 
@@ -1806,7 +1817,7 @@ filter:
   mask-size: 100% 100%;
   z-index: 100;
   left: 30px;
-  top: 30px;
+  top: 34px;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
@@ -2520,6 +2531,29 @@ filter:
   .block-table {
     break-inside: auto;
     page-break-inside: auto;
+  }
+  .block-table-wrapper,
+  .block-table,
+  .ref-table {
+    overflow: visible;
+  }
+  .block-table,
+  .ref-table {
+    margin: 0;
+    border-radius: 0;
+  }
+  .block-table thead,
+  .ref-table thead {
+    display: table-header-group;
+  }
+  .block-table tbody,
+  .ref-table tbody {
+    display: table-row-group;
+  }
+  .block-table tr,
+  .ref-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .block-callout {
     break-inside: avoid;
