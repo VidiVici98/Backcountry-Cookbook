@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-making-of-back-cover-58b2fcd2a823",
+  "status": "draft",
+  "source": "assets/images/back-cover.png",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "making-of",
+  "title": "Behind the scenes: Back Cover",
+  "caption": "Behind the scenes: Back Cover. Tell us what you'd try first.",
+  "short_caption": "Behind the scenes: Back Cover.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Tell us what you'd try first.",
+  "image_prompt_or_source": "assets/images/back-cover.png",
+  "image_output": "marketing/generated/images/2026-06-03-making-of-back-cover-58b2fcd2a823-instagram.png",
+  "notes": "Auto-generated from cover-image. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.179Z"
+}

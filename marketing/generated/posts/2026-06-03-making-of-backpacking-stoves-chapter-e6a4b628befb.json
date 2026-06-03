@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-making-of-backpacking-stoves-chapter-e6a4b628befb",
+  "status": "draft",
+  "source": "data/covers/backpacking-stoves-chapter.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "making-of",
+  "title": "Behind the scenes: Backpacking Stoves Chapter",
+  "caption": "Behind the scenes: Backpacking Stoves Chapter. Share this with your camp crew.",
+  "short_caption": "Behind the scenes: Backpacking Stoves Chapter.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Share this with your camp crew.",
+  "image_prompt_or_source": "data/covers/backpacking-stoves-chapter.json",
+  "image_output": "marketing/generated/images/2026-06-03-making-of-backpacking-stoves-chapter-e6a4b628befb-instagram.png",
+  "notes": "Auto-generated from cover-image. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.180Z"
+}

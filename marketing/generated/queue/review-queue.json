@@ -1,0 +1,1097 @@
+{
+  "generated_at": "2026-06-03T02:40:30.757Z",
+  "items": [
+    {
+      "post_id": "2026-06-03-bts-page-0001-65a007fc1fad",
+      "title": "Behind the scenes: Page 0001",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-bts-page-0001-65a007fc1fad-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-bts-page-0001-65a007fc1fad.md",
+      "source_path": "exports/baked-art/page-0001.jpg"
+    },
+    {
+      "post_id": "2026-06-03-bts-weathered-page-2da65ba7bf04",
+      "title": "Behind the scenes: Weathered Page",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-bts-weathered-page-2da65ba7bf04-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-bts-weathered-page-2da65ba7bf04.md",
+      "source_path": "assets/images/weathered-page.png"
+    },
+    {
+      "post_id": "2026-06-03-bugfix-recto-placement-audit-c433abf2f8d1",
+      "title": "Behind the scenes: Recto Placement Audit",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-bugfix-recto-placement-audit-c433abf2f8d1-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-bugfix-recto-placement-audit-c433abf2f8d1.md",
+      "source_path": "exports/recto-placement-audit.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-alternative-chapter-3e5244c3ddc9",
+      "title": "Behind the scenes: Alternative Chapter",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-alternative-chapter-3e5244c3ddc9-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-alternative-chapter-3e5244c3ddc9.md",
+      "source_path": "data/covers/alternative-chapter.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-appendix-e76801e73478",
+      "title": "Behind the scenes: Appendix",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-appendix-e76801e73478-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-appendix-e76801e73478.md",
+      "source_path": "data/covers/appendix.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-back-cover-58b2fcd2a823",
+      "title": "Behind the scenes: Back Cover",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-back-cover-58b2fcd2a823-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-back-cover-58b2fcd2a823.md",
+      "source_path": "assets/images/back-cover.png"
+    },
+    {
+      "post_id": "2026-06-03-making-of-backpacking-stoves-chapter-e6a4b628befb",
+      "title": "Behind the scenes: Backpacking Stoves Chapter",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-backpacking-stoves-chapter-e6a4b628befb-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-backpacking-stoves-chapter-e6a4b628befb.md",
+      "source_path": "data/covers/backpacking-stoves-chapter.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-camp-kitchens-chapter-4f66d0c3e870",
+      "title": "Behind the scenes: Camp Kitchens Chapter",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-camp-kitchens-chapter-4f66d0c3e870-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-camp-kitchens-chapter-4f66d0c3e870.md",
+      "source_path": "data/covers/camp-kitchens-chapter.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-campfire-chapter-985264ae345c",
+      "title": "Behind the scenes: Campfire Chapter",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-campfire-chapter-985264ae345c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-campfire-chapter-985264ae345c.md",
+      "source_path": "data/covers/campfire-chapter.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-cookbook-back-7af92dc96989",
+      "title": "Behind the scenes: Cookbook Back",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-cookbook-back-7af92dc96989-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-cookbook-back-7af92dc96989.md",
+      "source_path": "data/covers/cookbook-back.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-cookbook-front-ba1a2d8ccbce",
+      "title": "Behind the scenes: Cookbook Front",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-cookbook-front-ba1a2d8ccbce-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-cookbook-front-ba1a2d8ccbce.md",
+      "source_path": "data/covers/cookbook-front.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-foundations-chapter-0adff1df1ad7",
+      "title": "Behind the scenes: Foundations Chapter",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-foundations-chapter-0adff1df1ad7-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-foundations-chapter-0adff1df1ad7.md",
+      "source_path": "data/covers/foundations-chapter.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-front-cover-ce5a41d993eb",
+      "title": "Behind the scenes: Front Cover",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-front-cover-ce5a41d993eb-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-front-cover-ce5a41d993eb.md",
+      "source_path": "assets/images/front-cover.png"
+    },
+    {
+      "post_id": "2026-06-03-making-of-make-ahead-chapter-2dcf00fe7e58",
+      "title": "Behind the scenes: Make Ahead Chapter",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-make-ahead-chapter-2dcf00fe7e58-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-make-ahead-chapter-2dcf00fe7e58.md",
+      "source_path": "data/covers/make-ahead-chapter.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-stoveless-chapter-sidebar-3a7f23ec4018",
+      "title": "Behind the scenes: Stoveless Chapter Sidebar",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-stoveless-chapter-sidebar-3a7f23ec4018-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-stoveless-chapter-sidebar-3a7f23ec4018.md",
+      "source_path": "data/covers/stoveless-chapter-sidebar.json"
+    },
+    {
+      "post_id": "2026-06-03-making-of-water-safety-chapter-sidebar-f140c7c7389e",
+      "title": "Behind the scenes: Water Safety Chapter Sidebar",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-making-of-water-safety-chapter-sidebar-f140c7c7389e-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-making-of-water-safety-chapter-sidebar-f140c7c7389e.md",
+      "source_path": "data/covers/water-safety-chapter-sidebar.json"
+    },
+    {
+      "post_id": "2026-06-03-milestone-accessibility-render-audit-fe6ec097c1b2",
+      "title": "Behind the scenes: Accessibility Render Audit",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-accessibility-render-audit-fe6ec097c1b2-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-accessibility-render-audit-fe6ec097c1b2.md",
+      "source_path": "docs/accessibility-render-audit.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-audit-rules-93aef9a948b0",
+      "title": "Behind the scenes: Audit Rules",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-audit-rules-93aef9a948b0-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-audit-rules-93aef9a948b0.md",
+      "source_path": "docs/audit-rules.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-book-map-16b492ca612c",
+      "title": "Behind the scenes: Book Map",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-book-map-16b492ca612c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-book-map-16b492ca612c.md",
+      "source_path": "docs/book-map.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-content-identifiers-1b7e37d59ea3",
+      "title": "Behind the scenes: Content Identifiers",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-content-identifiers-1b7e37d59ea3-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-content-identifiers-1b7e37d59ea3.md",
+      "source_path": "docs/content-identifiers.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-copyright-content-protection-c36e44e7b60c",
+      "title": "Behind the scenes: Copyright Content Protection",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-copyright-content-protection-c36e44e7b60c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-copyright-content-protection-c36e44e7b60c.md",
+      "source_path": "docs/copyright-content-protection.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-export-pdf-bb030205831e",
+      "title": "Behind the scenes: Export Pdf",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-export-pdf-bb030205831e-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-export-pdf-bb030205831e.md",
+      "source_path": "docs/export-pdf.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-full-book-audit-bdd67a1e2bd2",
+      "title": "Behind the scenes: Full Book Audit",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-full-book-audit-bdd67a1e2bd2-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-full-book-audit-bdd67a1e2bd2.md",
+      "source_path": "docs/full-book-audit.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-generated-indexes-d97001d89751",
+      "title": "Behind the scenes: Generated Indexes",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-generated-indexes-d97001d89751-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-generated-indexes-d97001d89751.md",
+      "source_path": "docs/generated-indexes.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-gimp-assistant-readme-c696d1cea9b7",
+      "title": "Behind the scenes: GIMP Assistant README",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-gimp-assistant-readme-c696d1cea9b7-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-gimp-assistant-readme-c696d1cea9b7.md",
+      "source_path": "docs/GIMP_Assistant_README.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-id-audit-64b598a0917b",
+      "title": "Behind the scenes: Id Audit",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-id-audit-64b598a0917b-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-id-audit-64b598a0917b.md",
+      "source_path": "docs/id-audit.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-index-candidates-6df62f07f7ea",
+      "title": "Behind the scenes: Index Candidates",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-index-candidates-6df62f07f7ea-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-index-candidates-6df62f07f7ea.md",
+      "source_path": "docs/index-candidates.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-metadata-keyword-workflow-c58ae86f6707",
+      "title": "Behind the scenes: Metadata Keyword Workflow",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-metadata-keyword-workflow-c58ae86f6707-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-metadata-keyword-workflow-c58ae86f6707.md",
+      "source_path": "docs/metadata-keyword-workflow.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-notes-render-map-41904031126a",
+      "title": "Behind the scenes: Notes Render Map",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-notes-render-map-41904031126a-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-notes-render-map-41904031126a.md",
+      "source_path": "docs/notes-render-map.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-pdf-accessibility-readiness-293657a0efb6",
+      "title": "Behind the scenes: Pdf Accessibility Readiness",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-pdf-accessibility-readiness-293657a0efb6-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-pdf-accessibility-readiness-293657a0efb6.md",
+      "source_path": "docs/pdf-accessibility-readiness.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-pdf-bookmarks-39c9e3830d51",
+      "title": "Behind the scenes: Pdf Bookmarks",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-pdf-bookmarks-39c9e3830d51-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-pdf-bookmarks-39c9e3830d51.md",
+      "source_path": "docs/pdf-bookmarks.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-pdf-build-summary-52add1ba42dd",
+      "title": "Behind the scenes: Pdf Build Summary",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-pdf-build-summary-52add1ba42dd-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-pdf-build-summary-52add1ba42dd.md",
+      "source_path": "docs/pdf-build-summary.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-pdf-export-settings-fe1aa6dd90b5",
+      "title": "Behind the scenes: Pdf Export Settings",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-pdf-export-settings-fe1aa6dd90b5-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-pdf-export-settings-fe1aa6dd90b5.md",
+      "source_path": "docs/pdf-export-settings.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-pdf-navigation-72af3db70a6c",
+      "title": "Behind the scenes: Pdf Navigation",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-pdf-navigation-72af3db70a6c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-pdf-navigation-72af3db70a6c.md",
+      "source_path": "docs/pdf-navigation.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-pdf-page-map-3605b93c5111",
+      "title": "Behind the scenes: Pdf Page Map",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-pdf-page-map-3605b93c5111-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-pdf-page-map-3605b93c5111.md",
+      "source_path": "docs/pdf-page-map.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-recto-placement-audit-ab7947eec6db",
+      "title": "Behind the scenes: Recto Placement Audit",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-recto-placement-audit-ab7947eec6db-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-recto-placement-audit-ab7947eec6db.md",
+      "source_path": "docs/recto-placement-audit.md"
+    },
+    {
+      "post_id": "2026-06-03-milestone-release-provenance-workflow-49d6168975fc",
+      "title": "Behind the scenes: Release Provenance Workflow",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-milestone-release-provenance-workflow-49d6168975fc-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-milestone-release-provenance-workflow-49d6168975fc.md",
+      "source_path": "docs/release-provenance-workflow.md"
+    },
+    {
+      "post_id": "2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c",
+      "title": "Recipe Spotlight: Almost Instant Cheesecake",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-almost-instant-cheesecake-22f6fc0e075c.md",
+      "source_path": "data/recipes/almost-instant-cheescake.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-apple-crisp-ac9001b70a9c",
+      "title": "Recipe Spotlight: Apple Crisp",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-apple-crisp-ac9001b70a9c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-apple-crisp-ac9001b70a9c.md",
+      "source_path": "data/recipes/apple-crisp.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-bacon-pepper-frittata-94d86f343b8f",
+      "title": "Recipe Spotlight: Bacon Pepper Frittata",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-bacon-pepper-frittata-94d86f343b8f-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-bacon-pepper-frittata-94d86f343b8f.md",
+      "source_path": "data/recipes/bacon-pepper-frittata.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-bean-burrito-cb19f28810ac",
+      "title": "Recipe Spotlight: Bean Burrito",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-bean-burrito-cb19f28810ac-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-bean-burrito-cb19f28810ac.md",
+      "source_path": "data/recipes/bean-burrito.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-bread-pudding-20f194b16468",
+      "title": "Recipe Spotlight: Bread Pudding",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-bread-pudding-20f194b16468-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-bread-pudding-20f194b16468.md",
+      "source_path": "data/recipes/bread-pudding.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-breakfast-quesadillas-53c9bab1a890",
+      "title": "Recipe Spotlight: Breakfast Quesadillas",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-breakfast-quesadillas-53c9bab1a890-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-breakfast-quesadillas-53c9bab1a890.md",
+      "source_path": "data/recipes/breakfast-quesadillas.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-breakfast-rice-1cc2cc03cb4f",
+      "title": "Recipe Spotlight: Breakfast Rice",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-breakfast-rice-1cc2cc03cb4f-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-breakfast-rice-1cc2cc03cb4f.md",
+      "source_path": "data/recipes/breakfast-rice.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-campfire-baked-potato-d1bfe6ddb3b7",
+      "title": "Recipe Spotlight: Campfire Baked Potato",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-campfire-baked-potato-d1bfe6ddb3b7-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-campfire-baked-potato-d1bfe6ddb3b7.md",
+      "source_path": "data/recipes/campfire-baked-potato.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-campfire-calzone-f3a4e2ac41ea",
+      "title": "Recipe Spotlight: Campfire Calzone",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-campfire-calzone-f3a4e2ac41ea-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-campfire-calzone-f3a4e2ac41ea.md",
+      "source_path": "data/recipes/campfire-calzone.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-campfire-donut-holes-510cb4a1f8f6",
+      "title": "Recipe Spotlight: Campfire Donut Holes",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-campfire-donut-holes-510cb4a1f8f6-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-campfire-donut-holes-510cb4a1f8f6.md",
+      "source_path": "data/recipes/campfire-donut-holes.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-campfire-muffins-5c2b29ecc3b0",
+      "title": "Recipe Spotlight: Campfire Muffins",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-campfire-muffins-5c2b29ecc3b0-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-campfire-muffins-5c2b29ecc3b0.md",
+      "source_path": "data/recipes/campfire-muffins.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-cheddar-chicken-casserole-dd7fb3252ef3",
+      "title": "Recipe Spotlight: Cheddar Chicken Casserole",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-cheddar-chicken-casserole-dd7fb3252ef3-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-cheddar-chicken-casserole-dd7fb3252ef3.md",
+      "source_path": "data/recipes/cheddar-chicken-casserole.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-cheeseburger-baozi-095522fefa4e",
+      "title": "Recipe Spotlight: Cheeseburger Baozi",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-cheeseburger-baozi-095522fefa4e-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-cheeseburger-baozi-095522fefa4e.md",
+      "source_path": "data/recipes/cheeseburger-baozi.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-chia-pudding-409aa56006e8",
+      "title": "Recipe Spotlight: Chia Pudding",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-chia-pudding-409aa56006e8-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-chia-pudding-409aa56006e8.md",
+      "source_path": "data/recipes/chia-pudding.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-chicken-pot-pie-6884c606b40b",
+      "title": "Recipe Spotlight: Chicken Pot Pie",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-chicken-pot-pie-6884c606b40b-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-chicken-pot-pie-6884c606b40b.md",
+      "source_path": "data/recipes/chicken-pot-pie.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-chili-mac-9020d914a1ea",
+      "title": "Recipe Spotlight: Chili Mac",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-chili-mac-9020d914a1ea-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-chili-mac-9020d914a1ea.md",
+      "source_path": "data/recipes/chili-mac.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-cinnamon-rolls-fa11138c8688",
+      "title": "Recipe Spotlight: Cinnamon Rolls",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-cinnamon-rolls-fa11138c8688-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-cinnamon-rolls-fa11138c8688.md",
+      "source_path": "data/recipes/cinnamon-rolls.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-cold-soak-smoothie-6f044f27121b",
+      "title": "Recipe Spotlight: Cold Soak Smoothie",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-cold-soak-smoothie-6f044f27121b-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-cold-soak-smoothie-6f044f27121b.md",
+      "source_path": "data/recipes/cold-soak-smoothie.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-dehydrated-soup-8ba86d314531",
+      "title": "Recipe Spotlight: Dehydrated Soup",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-dehydrated-soup-8ba86d314531-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-dehydrated-soup-8ba86d314531.md",
+      "source_path": "data/recipes/dehydrated-soup.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-dump-cake-a2316f54b7a6",
+      "title": "Recipe Spotlight: Dump Cake",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-dump-cake-a2316f54b7a6-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-dump-cake-a2316f54b7a6.md",
+      "source_path": "data/recipes/dump-cake.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-dutch-babies-0dc738426dc6",
+      "title": "Recipe Spotlight: Dutch Babies",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-dutch-babies-0dc738426dc6-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-dutch-babies-0dc738426dc6.md",
+      "source_path": "data/recipes/dutch-babies.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-dutch-oven-lasagna-281840240fe0",
+      "title": "Recipe Spotlight: Dutch Oven Lasagna",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-dutch-oven-lasagna-281840240fe0-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-dutch-oven-lasagna-281840240fe0.md",
+      "source_path": "data/recipes/dutch-oven-lasagna.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-foil-philly-cheese-282b84bed459",
+      "title": "Recipe Spotlight: Foil Philly Cheese",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-foil-philly-cheese-282b84bed459-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-foil-philly-cheese-282b84bed459.md",
+      "source_path": "data/recipes/foil-philly-cheese.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-garlic-parm-ramen-0722d283229c",
+      "title": "Recipe Spotlight: Garlic Parm Ramen",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-garlic-parm-ramen-0722d283229c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-garlic-parm-ramen-0722d283229c.md",
+      "source_path": "data/recipes/garlic-parm-ramen.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-gorp-fb9820f39ce3",
+      "title": "Recipe Spotlight: Gorp",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-gorp-fb9820f39ce3-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-gorp-fb9820f39ce3.md",
+      "source_path": "data/recipes/gorp.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-jerky-noodles-57713636ad3e",
+      "title": "Recipe Spotlight: Jerky Noodles",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-jerky-noodles-57713636ad3e-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-jerky-noodles-57713636ad3e.md",
+      "source_path": "data/recipes/jerky-noodles.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-loaded-trail-grits-a9fef82daa20",
+      "title": "Recipe Spotlight: Loaded Trail Grits",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-loaded-trail-grits-a9fef82daa20-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-loaded-trail-grits-a9fef82daa20.md",
+      "source_path": "data/recipes/loaded-trail-grits.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-maple-beef-jerky-49c2f31ab106",
+      "title": "Recipe Spotlight: Maple Beef Jerky",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-maple-beef-jerky-49c2f31ab106-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-maple-beef-jerky-49c2f31ab106.md",
+      "source_path": "data/recipes/maple-beef-jerky.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-meatloaf-1466cbca9a28",
+      "title": "Recipe Spotlight: Meatloaf",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-meatloaf-1466cbca9a28-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-meatloaf-1466cbca9a28.md",
+      "source_path": "data/recipes/meatloaf.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-mochi-fa438687b5ba",
+      "title": "Recipe Spotlight: Mochi",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-mochi-fa438687b5ba-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-mochi-fa438687b5ba.md",
+      "source_path": "data/recipes/mochi.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-oatmeal-377de0736efc",
+      "title": "Recipe Spotlight: Oatmeal",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-oatmeal-377de0736efc-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-oatmeal-377de0736efc.md",
+      "source_path": "data/recipes/oatmeal.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-one-pot-thanksgiving-3d63e1e91421",
+      "title": "Recipe Spotlight: One Pot Thanksgiving",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-one-pot-thanksgiving-3d63e1e91421-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-one-pot-thanksgiving-3d63e1e91421.md",
+      "source_path": "data/recipes/one-pot-thanksgiving.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-pina-colada-energy-balls-1646105109c3",
+      "title": "Recipe Spotlight: Pina Colada Energy Balls",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-pina-colada-energy-balls-1646105109c3-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-pina-colada-energy-balls-1646105109c3.md",
+      "source_path": "data/recipes/pina-colada-energy-balls.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-pizza-wraps-6b44b69f737c",
+      "title": "Recipe Spotlight: Pizza Wraps",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-pizza-wraps-6b44b69f737c-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-pizza-wraps-6b44b69f737c.md",
+      "source_path": "data/recipes/pizza-wraps.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-potato-chowder-0c233ae4b999",
+      "title": "Recipe Spotlight: Potato Chowder",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-potato-chowder-0c233ae4b999-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-potato-chowder-0c233ae4b999.md",
+      "source_path": "data/recipes/potato-chowder.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-powdered-custard-a32bfa208e45",
+      "title": "Recipe Spotlight: Powdered Custard",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-powdered-custard-a32bfa208e45-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-powdered-custard-a32bfa208e45.md",
+      "source_path": "data/recipes/powdered-custard.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-protein-bars-9896baa10724",
+      "title": "Recipe Spotlight: Protein Bars",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-protein-bars-9896baa10724-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-protein-bars-9896baa10724.md",
+      "source_path": "data/recipes/protein-bars.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-ramen-carbonara-a81e6e868c16",
+      "title": "Recipe Spotlight: Ramen Carbonara",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-ramen-carbonara-a81e6e868c16-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-ramen-carbonara-a81e6e868c16.md",
+      "source_path": "data/recipes/ramen-carbonara.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-ramen-pad-thai-06ada7062af1",
+      "title": "Recipe Spotlight: Ramen Pad Thai",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-ramen-pad-thai-06ada7062af1-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-ramen-pad-thai-06ada7062af1.md",
+      "source_path": "data/recipes/ramen-pad-thai.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-red-lentil-sloppy-joes-16855d0c5895",
+      "title": "Recipe Spotlight: Red Lentil Sloppy Joes",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-red-lentil-sloppy-joes-16855d0c5895-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-red-lentil-sloppy-joes-16855d0c5895.md",
+      "source_path": "data/recipes/red-lentil-sloppy-joes.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-shepherds-pie-4c60641909c0",
+      "title": "Recipe Spotlight: Shepherds Pie",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-shepherds-pie-4c60641909c0-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-shepherds-pie-4c60641909c0.md",
+      "source_path": "data/recipes/shephards-pie.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-stuffed-french-toast-f23e8f48e635",
+      "title": "Recipe Spotlight: Stuffed French Toast",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-stuffed-french-toast-f23e8f48e635-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-stuffed-french-toast-f23e8f48e635.md",
+      "source_path": "data/recipes/stuffed-french-toast.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-taco-hashbrowns-8c8004723cd3",
+      "title": "Recipe Spotlight: Taco Hashbrowns",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-taco-hashbrowns-8c8004723cd3-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-taco-hashbrowns-8c8004723cd3.md",
+      "source_path": "data/recipes/taco-hashbrowns.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-trail-flatbread-f6de86740441",
+      "title": "Recipe Spotlight: Trail Flatbread",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-trail-flatbread-f6de86740441-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-trail-flatbread-f6de86740441.md",
+      "source_path": "data/recipes/trail-flatbread.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-trail-fudge-522eafbead27",
+      "title": "Recipe Spotlight: Trail Fudge",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-trail-fudge-522eafbead27-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-trail-fudge-522eafbead27.md",
+      "source_path": "data/recipes/trail-fudge.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-trail-pancakes-f5877909f96f",
+      "title": "Recipe Spotlight: Trail Pancakes",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-trail-pancakes-f5877909f96f-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-trail-pancakes-f5877909f96f.md",
+      "source_path": "data/recipes/trail-pancakes.json"
+    },
+    {
+      "post_id": "2026-06-03-recipe-unstuffed-peppers-6a3893580363",
+      "title": "Recipe Spotlight: Unstuffed Peppers",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "pinterest"
+      ],
+      "status": "draft",
+      "image_path": "marketing/generated/images/2026-06-03-recipe-unstuffed-peppers-6a3893580363-instagram.png",
+      "caption_path": "marketing/generated/captions/2026-06-03-recipe-unstuffed-peppers-6a3893580363.md",
+      "source_path": "data/recipes/unstuffed-peppers.json"
+    }
+  ]
+}

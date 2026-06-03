@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-gorp-fb9820f39ce3",
+  "status": "draft",
+  "source": "data/recipes/gorp.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Gorp",
+  "caption": "Behind the scenes: Gorp. Drop your favorite trail tweak below.",
+  "short_caption": "Behind the scenes: Gorp.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Drop your favorite trail tweak below.",
+  "image_prompt_or_source": "data/recipes/gorp.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-gorp-fb9820f39ce3-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.183Z"
+}
