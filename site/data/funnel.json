@@ -1,0 +1,79 @@
+{
+  "hero": {
+    "eyebrow": "Trail-ready camp cooking, built for launch",
+    "title": "Backcountry Cookbook",
+    "subtitle": "A practical guide to trail-ready recipes, dehydration strategy, campfire favorites, and smarter meal planning for nights outside.",
+    "primaryCtaLabel": "Buy the Book",
+    "secondaryCtaLabel": "Read Preview",
+    "primaryProductId": "digital-edition-pdf",
+    "availability": [
+      "Digital / PDF delivery placeholder",
+      "Print-ready edition placeholder",
+      "Bundle and browser reader hooks ready for later integration"
+    ],
+    "highlights": [
+      "Designed for hikers, campers, and practical outdoor cooks",
+      "Built from structured recipe data and print-focused layouts",
+      "Ready to plug into checkout, email, and preview systems later"
+    ]
+  },
+  "problem": {
+    "headline": "Trail food should not feel expensive, repetitive, or bulky.",
+    "points": [
+      "Store-bought trail meals can be costly and one-note.",
+      "Meal planning often creates extra bulk, waste, or guesswork.",
+      "Many camping recipes ignore dehydration, packability, or real field constraints."
+    ]
+  },
+  "solution": {
+    "headline": "A cookbook shaped around how people actually cook outdoors.",
+    "body": "Backcountry Cookbook brings together practical recipes, dehydration guidance, campfire ideas, stoveless options, and planning support in a format that is ready for digital delivery now and print distribution later.",
+    "pillars": [
+      "Trail-ready recipes for different cooking setups",
+      "Dehydration and make-ahead guidance",
+      "Campfire and backpacking stove workflows",
+      "Meal planning support for real trips"
+    ]
+  },
+  "proof": {
+    "headline": "Built on a real publishing workflow, not a quick landing page mockup.",
+    "items": [
+      "Structured cookbook project with JSON-driven content and repeatable rendering.",
+      "Print-ready layout work already in progress across the repository.",
+      "Practical outdoor focus covering recipes, fuel, water, and camp systems.",
+      "Sample recipe previews and behind-the-scenes assets ready for future funnel use."
+    ]
+  },
+  "offer": {
+    "headline": "Choose the format that fits your launch plan.",
+    "body": "Start with a digital-first sale, keep print and bundle options visible, and leave room for reader access, fulfillment, and future upsells.",
+    "actions": [
+      "Buy the book",
+      "Read the preview",
+      "Join the email list placeholder"
+    ]
+  },
+  "socialProof": {
+    "headline": "Behind the scenes",
+    "items": [
+      {
+        "title": "Structured content system",
+        "description": "The cookbook is assembled from structured recipe and guide data so content, layout, and delivery can evolve cleanly.",
+        "image": "assets/social/render-pipeline.png",
+        "alt": "Topographic render background representing the structured render pipeline."
+      },
+      {
+        "title": "Print layout work",
+        "description": "Pages are already being shaped for print-ready output, giving the sales platform a trustworthy production story.",
+        "image": "assets/social/layout-process.png",
+        "alt": "Cookbook layout artwork placeholder representing page rendering and print layout work."
+      },
+      {
+        "title": "Practical recipe development",
+        "description": "Recipe development stays focused on trail use, camp systems, and realistic outdoor cooking constraints.",
+        "image": "assets/social/recipe-development.png",
+        "alt": "Sample dish photography placeholder representing practical recipe development."
+      }
+    ]
+  }
+}

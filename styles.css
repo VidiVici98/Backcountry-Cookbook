@@ -13,12 +13,16 @@
   --space-md: calc(var(--base-size) * 0.85);
   --space-lg: calc(var(--base-size) * 1.2);
   --max-prose-width: 80ch;
-  --spacing-lg: 1.5rem;
+  /* AUDIT: auto-commented — CSS custom property "--spacing-lg" defined in :root but not referenced via var() in any active file [High confidence] */
+  /* --spacing-lg: 1.5rem; */
+  /* END AUDIT */
   --font-size-base: 1rem;
   --font-size-sm: 0.875rem;
   --line-height-base: 1.5;
   --color-text: #333;
-  --color-text-light: #666;
+  /* AUDIT: auto-commented — CSS custom property "--color-text-light" defined in :root but not referenced via var() in any active file [High confidence] */
+  /* --color-text-light: #666; */
+  /* END AUDIT */
 }
 /* ============================================================
    2. RESET / BASE DOCUMENT RULES
@@ -679,8 +683,12 @@ header h1 {
    asymmetric cast shadow, inked label above the text.
    ============================================================ */
 .block-callout {
-  --callout-random-rotation: 0deg;
-  --callout-base-rotation: -0.5deg;
+  /* AUDIT: auto-commented — duplicate property "--callout-random-rotation" in ruleset ".block-callout" — overridden by later declaration [High confidence] */
+  /* --callout-random-rotation: 0deg; */
+  /* END AUDIT */
+  /* AUDIT: auto-commented — duplicate property "--callout-base-rotation" in ruleset ".block-callout" — overridden by later declaration [High confidence] */
+  /* --callout-base-rotation: -0.5deg; */
+  /* END AUDIT */
   --callout-random-rotation: 0deg;
   --callout-base-rotation: -0.5deg;
   position: relative;
@@ -696,7 +704,9 @@ header h1 {
                       transparent 70%,
                       rgba(0,0,0,0.04) 100%
                 );
-  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
+  /* AUDIT: auto-commented — duplicate property "transform" in ruleset ".block-callout" — overridden by later declaration [High confidence] */
+  /* transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation))); */
+  /* END AUDIT */
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   break-inside: avoid;
   page-break-inside: avoid;
@@ -711,7 +721,9 @@ header h1 {
   display: block;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.44em;
+  /* AUDIT: auto-commented — duplicate property "letter-spacing" in ruleset ".block-callout::before" — overridden by later declaration [High confidence] */
+  /* letter-spacing: 0.44em; */
+  /* END AUDIT */
   text-transform: uppercase;
   color: hsl(35, 40%, 30%);
   margin-bottom: 6px;
@@ -854,8 +866,12 @@ header h1 {
   --callout-wear-angle: 112deg;
 }
 .callout-warning-wrapper {
-  --callout-random-rotation: 0deg;
-  --callout-base-rotation: -1.5deg;
+  /* AUDIT: auto-commented — duplicate property "--callout-random-rotation" in ruleset ".callout-warning-wrapper" — overridden by later declaration [High confidence] */
+  /* --callout-random-rotation: 0deg; */
+  /* END AUDIT */
+  /* AUDIT: auto-commented — duplicate property "--callout-base-rotation" in ruleset ".callout-warning-wrapper" — overridden by later declaration [High confidence] */
+  /* --callout-base-rotation: -1.5deg; */
+  /* END AUDIT */
   --callout-random-rotation: 0deg;
   --callout-base-rotation: -1.5deg;
   position: relative;
@@ -866,7 +882,9 @@ header h1 {
   border: none;
   padding: 0;
   box-shadow: none;
-  transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
+  /* AUDIT: auto-commented — duplicate property "transform" in ruleset ".callout-warning-wrapper" — overridden by later declaration [High confidence] */
+  /* transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation))); */
+  /* END AUDIT */
   transform: rotate(calc(var(--callout-base-rotation) + var(--callout-random-rotation)));
   filter: drop-shadow(
     var(--callout-shadow-x, 4px)
@@ -991,7 +1009,9 @@ header h1 {
   background-image: none;
   box-shadow: none;
   border-left: 4px groove hsla(35, 40%, 30%, 0.5);
-  --callout-base-rotation: 0deg;
+  /* AUDIT: auto-commented — duplicate property "--callout-base-rotation" in ruleset ".callout-copyright" — overridden by later declaration [High confidence] */
+  /* --callout-base-rotation: 0deg; */
+  /* END AUDIT */
   --callout-base-rotation: 0deg;
   overflow: hidden;
   margin-right: 60px;
@@ -1005,7 +1025,9 @@ header h1 {
   display: block;
   font-size: 17px;
   font-weight: bold;
-  letter-spacing: 0.44em;
+  /* AUDIT: auto-commented — duplicate property "letter-spacing" in ruleset ".callout-copyright .callout-title" — overridden by later declaration [High confidence] */
+  /* letter-spacing: 0.44em; */
+  /* END AUDIT */
   text-transform: uppercase;
   letter-spacing: .15em;
   color: hsl(35, 40%, 30%);
@@ -1055,7 +1077,9 @@ header h1 {
   .block-quote .hw-word,
   .quote .hw-word {
     background-image:
-      url('../assets/images/graphite-noise.png'),
+      /* AUDIT: auto-commented — CSS declaration references missing asset: ../assets/images/graphite-noise.png [High confidence] */
+      /* url('../assets/images/graphite-noise.png'), */
+      /* END AUDIT */
       repeating-linear-gradient(
         calc(var(--hw-gradient-angle, 128deg) + 90deg),
         transparent 0,
@@ -1473,8 +1497,12 @@ header h1 {
    --vc-bottom-safe keeps body text above the frame's bottom border.
    ============================================================ */
 .variation-section {
-  --variation-random-rotation: 0deg;
-  --variation-base-rotation: 1.5deg;
+  /* AUDIT: auto-commented — duplicate property "--variation-random-rotation" in ruleset ".variation-section" — overridden by later declaration [High confidence] */
+  /* --variation-random-rotation: 0deg; */
+  /* END AUDIT */
+  /* AUDIT: auto-commented — duplicate property "--variation-base-rotation" in ruleset ".variation-section" — overridden by later declaration [High confidence] */
+  /* --variation-base-rotation: 1.5deg; */
+  /* END AUDIT */
   --variation-random-rotation: 0deg;
   --variation-base-rotation: 1.5deg;
   --vc-header-height: 38px;
