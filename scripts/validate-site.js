@@ -53,8 +53,8 @@ previewPages.forEach((page, index) => {
 });
 
 const html = fs.readFileSync(path.join(siteRoot, 'index.html'), 'utf8');
-assert(html.includes('data-product-id') === false, 'Product button hooks should be rendered by app.js, not hard-coded in index.html');
-assert(html.includes('site/data/products.json') || html.includes('data/products.json'), 'index.html should describe the JSON-driven product source');
+assert(!html.includes('data-product-id'), 'Product button hooks should be rendered by app.js, not hard-coded in index.html');
+assert(html.includes('<code>site/data/products.json</code>'), 'index.html should clearly describe the JSON-driven product source');
 
 const appJs = fs.readFileSync(path.join(siteRoot, 'app.js'), 'utf8');
 assert(appJs.includes('function startCheckout(productId)'), 'app.js must expose startCheckout(productId)');

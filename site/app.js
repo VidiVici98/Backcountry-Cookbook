@@ -14,6 +14,41 @@ async function loadJSON(path) {
   return response.json();
 }
 
+function clearElement(element) {
+  if (!element) return;
+  element.replaceChildren();
+}
+
+function appendTextItems(container, items, tagName) {
+  clearElement(container);
+  items.forEach((item) => {
+    const child = document.createElement(tagName);
+    child.textContent = item;
+    container.appendChild(child);
+  });
+}
+
+function createButton({ text, className, dataset = {}, onClick }) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = text;
+  Object.entries(dataset).forEach(([key, value]) => {
+    button.dataset[key] = value;
+  });
+  if (onClick) {
+    button.addEventListener('click', onClick);
+  }
+  return button;
+}
+
+function createElement(tagName, { className, text } = {}) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
 function showToast(message) {
   const toast = document.getElementById('site-toast');
   if (!toast) return;
@@ -35,137 +70,164 @@ function renderHero(hero) {
   const featuredProduct = state.productMap.get(hero.primaryProductId) || state.products[0];
 
   primaryButton.textContent = hero.primaryCtaLabel;
+  primaryButton.setAttribute('aria-label', hero.primaryCtaLabel);
   primaryButton.dataset.productId = featuredProduct?.id || '';
   primaryButton.dataset.stripePriceId = featuredProduct?.stripe_price_id || '';
   primaryButton.dataset.checkoutMode = featuredProduct?.checkout_mode || 'payment';
 
   previewButton.textContent = hero.secondaryCtaLabel;
+  previewButton.setAttribute('aria-label', hero.secondaryCtaLabel);
   previewButton.addEventListener('click', () => openPreview(0));
 
-  const availabilityList = document.getElementById('hero-availability');
-  availabilityList.innerHTML = hero.availability.map((item) => `<li>${item}</li>`).join('');
-
-  const highlights = document.getElementById('hero-highlights');
-  highlights.innerHTML = hero.highlights.map((item) => `<div>${item}</div>`).join('');
+  appendTextItems(document.getElementById('hero-availability'), hero.availability, 'li');
+  appendTextItems(document.getElementById('hero-highlights'), hero.highlights, 'div');
 }
 
 function renderProblem(problem) {
   document.getElementById('problem-headline').textContent = problem.headline;
-  document.getElementById('problem-points').innerHTML = problem.points.map((point) => `<li>${point}</li>`).join('');
+  appendTextItems(document.getElementById('problem-points'), problem.points, 'li');
 }
 
 function renderSolution(solution) {
   document.getElementById('solution-headline').textContent = solution.headline;
   document.getElementById('solution-body').textContent = solution.body;
-  document.getElementById('solution-pillars').innerHTML = solution.pillars.map((pillar) => `<li>${pillar}</li>`).join('');
+  appendTextItems(document.getElementById('solution-pillars'), solution.pillars, 'li');
 }
 
 function renderProof(proof) {
   document.getElementById('proof-headline').textContent = proof.headline;
-  document.getElementById('proof-items').innerHTML = proof.items
-    .map((item) => `
-      <article class="content-card">
-        <p>${item}</p>
-      </article>
-    `)
-    .join('');
+  const container = document.getElementById('proof-items');
+  clearElement(container);
+  proof.items.forEach((item) => {
+    const article = createElement('article', { className: 'content-card' });
+    article.appendChild(createElement('p', { text: item }));
+    container.appendChild(article);
+  });
 }
 
 function renderOffer(offer) {
   document.getElementById('offer-headline').textContent = offer.headline;
   document.getElementById('offer-body').textContent = offer.body;
-  document.getElementById('offer-actions').innerHTML = offer.actions
-    .map((action, index) => {
-      if (index === 0) {
-        const featured = state.products.find((product) => product.featured) || state.products[0];
-        return `
-          <div>
-            <p>${action}</p>
-            <button class="button button-primary" type="button" data-product-id="${featured?.id || ''}" data-stripe-price-id="${featured?.stripe_price_id || ''}" data-checkout-mode="${featured?.checkout_mode || 'payment'}">Buy the Book</button>
-          </div>
-        `;
-      }
-      if (index === 1) {
-        return `
-          <div>
-            <p>${action}</p>
-            <button class="button button-secondary" type="button" data-preview-trigger="true">Read Preview</button>
-          </div>
-        `;
-      }
-      return `
-        <div>
-          <p>${action}</p>
-          <button class="button button-secondary" type="button" data-scroll-target="#signup">Join the List</button>
-        </div>
-      `;
-    })
-    .join('');
+  const container = document.getElementById('offer-actions');
+  clearElement(container);
+
+  offer.actions.forEach((action, index) => {
+    const wrapper = createElement('div');
+    wrapper.appendChild(createElement('p', { text: action }));
+
+    if (index === 0) {
+      const featured = state.products.find((product) => product.featured) || state.products[0];
+      wrapper.appendChild(createButton({
+        text: 'Buy the Book',
+        className: 'button button-primary',
+        dataset: {
+          productId: featured?.id || '',
+          stripePriceId: featured?.stripe_price_id || '',
+          checkoutMode: featured?.checkout_mode || 'payment',
+        },
+      }));
+    } else if (index === 1) {
+      wrapper.appendChild(createButton({
+        text: 'Read Preview',
+        className: 'button button-secondary',
+        dataset: { previewTrigger: 'true' },
+      }));
+    } else {
+      wrapper.appendChild(createButton({
+        text: 'Join the List',
+        className: 'button button-secondary',
+        dataset: { scrollTarget: '#signup' },
+      }));
+    }
+
+    container.appendChild(wrapper);
+  });
 }
 
 function createProductCard(product) {
-  return `
-    <article class="product-card ${product.featured ? 'featured' : ''}">
-      <div class="product-header">
-        <div>
-          <p class="card-kicker">${product.availability}</p>
-          <h3>${product.title}</h3>
-        </div>
-        <div class="product-price">${product.price}</div>
-      </div>
-      <p>${product.description}</p>
-      <div class="product-meta">
-        <span>${product.format}</span>
-        <span>${product.stripe_price_id}</span>
-      </div>
-      <ul>
-        ${product.includedItems.map((item) => `<li>${item}</li>`).join('')}
-      </ul>
-      <button
-        class="button ${product.featured ? 'button-primary' : 'button-secondary'}"
-        type="button"
-        data-product-id="${product.id}"
-        data-stripe-price-id="${product.stripe_price_id}"
-        data-checkout-mode="${product.checkout_mode}"
-      >${product.ctaLabel}</button>
-    </article>
-  `;
+  const article = createElement('article', {
+    className: `product-card ${product.featured ? 'featured' : ''}`.trim(),
+  });
+  const header = createElement('div', { className: 'product-header' });
+  const titleGroup = createElement('div');
+  titleGroup.appendChild(createElement('p', { className: 'card-kicker', text: product.availability }));
+  titleGroup.appendChild(createElement('h3', { text: product.title }));
+  header.appendChild(titleGroup);
+  header.appendChild(createElement('div', { className: 'product-price', text: product.price }));
+
+  const description = createElement('p', { text: product.description });
+  const meta = createElement('div', { className: 'product-meta' });
+  meta.appendChild(createElement('span', { text: product.format }));
+  meta.appendChild(createElement('span', { text: product.stripe_price_id }));
+
+  const includedItems = createElement('ul');
+  appendTextItems(includedItems, product.includedItems, 'li');
+
+  article.append(header, description, meta, includedItems);
+  article.appendChild(createButton({
+    text: product.ctaLabel,
+    className: `button ${product.featured ? 'button-primary' : 'button-secondary'}`,
+    dataset: {
+      productId: product.id,
+      stripePriceId: product.stripe_price_id,
+      checkoutMode: product.checkout_mode,
+    },
+  }));
+
+  return article;
 }
 
 function renderProducts(products) {
   const grid = document.getElementById('product-grid');
-  grid.innerHTML = products.map(createProductCard).join('');
+  clearElement(grid);
+  products.forEach((product) => {
+    grid.appendChild(createProductCard(product));
+  });
 }
 
 function createPreviewCard(page, index) {
-  return `
-    <article class="preview-card">
-      <img src="${page.image}" alt="${page.title}">
-      <div class="preview-meta">
-        <h3>${page.title}</h3>
-        <span class="preview-type">${page.type}</span>
-      </div>
-      <p>${page.description}</p>
-      <button class="button button-secondary" type="button" data-preview-index="${index}">Open Preview</button>
-    </article>
-  `;
+  const article = createElement('article', { className: 'preview-card' });
+  const image = document.createElement('img');
+  image.src = page.image;
+  image.alt = page.title;
+
+  const meta = createElement('div', { className: 'preview-meta' });
+  meta.appendChild(createElement('h3', { text: page.title }));
+  meta.appendChild(createElement('span', { className: 'preview-type', text: page.type }));
+
+  article.append(image, meta, createElement('p', { text: page.description }));
+  article.appendChild(createButton({
+    text: 'Open Preview',
+    className: 'button button-secondary',
+    dataset: { previewIndex: String(index) },
+  }));
+  return article;
 }
 
 function renderPreviewPages(pages) {
-  document.getElementById('preview-grid').innerHTML = pages.map(createPreviewCard).join('');
+  const container = document.getElementById('preview-grid');
+  clearElement(container);
+  pages.forEach((page, index) => {
+    container.appendChild(createPreviewCard(page, index));
+  });
 }
 
 function renderSocialProof(section) {
   document.getElementById('social-headline').textContent = section.headline;
-  document.getElementById('social-grid').innerHTML = section.items
-    .map((item) => `
-      <article class="social-card">
-        <img src="${item.image}" alt="${item.alt}">
-        <h3>${item.title}</h3>
-        <p>${item.description}</p>
-      </article>
-    `)
-    .join('');
+  const container = document.getElementById('social-grid');
+  clearElement(container);
+  section.items.forEach((item) => {
+    const article = createElement('article', { className: 'social-card' });
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = item.alt;
+    article.append(
+      image,
+      createElement('h3', { text: item.title }),
+      createElement('p', { text: item.description }),
+    );
+    container.appendChild(article);
+  });
 }
 
 function updateReader() {
@@ -224,7 +286,15 @@ function handleSignupSubmit(event) {
     return;
   }
 
-  const signups = JSON.parse(localStorage.getItem('site.testSignups') || '[]');
+  let signups = [];
+  try {
+    signups = JSON.parse(localStorage.getItem('site.testSignups') || '[]');
+    if (!Array.isArray(signups)) {
+      signups = [];
+    }
+  } catch (_error) {
+    signups = [];
+  }
   signups.push({ email, submittedAt: new Date().toISOString() });
   localStorage.setItem('site.testSignups', JSON.stringify(signups));
   event.target.reset();
