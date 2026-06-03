@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-making-of-front-cover-ce5a41d993eb",
+  "status": "draft",
+  "source": "assets/images/front-cover.png",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "making-of",
+  "title": "Behind the scenes: Front Cover",
+  "caption": "Behind the scenes: Front Cover. Share this with your camp crew.",
+  "short_caption": "Behind the scenes: Front Cover.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Share this with your camp crew.",
+  "image_prompt_or_source": "assets/images/front-cover.png",
+  "image_output": "marketing/generated/images/2026-06-03-making-of-front-cover-ce5a41d993eb-instagram.png",
+  "notes": "Auto-generated from cover-image. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.179Z"
+}

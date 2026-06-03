@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "title": "Cover Preview",
+      "type": "cover",
+      "image": "assets/preview/book-cover.png",
+      "description": "Front cover placeholder showing the launch-ready book identity."
+    },
+    {
+      "title": "Sample Recipe",
+      "type": "recipe",
+      "image": "assets/preview/sample-recipe.png",
+      "description": "Preview page placeholder for a trail breakfast recipe spread."
+    },
+    {
+      "title": "Trail Guide Spread",
+      "type": "guide",
+      "image": "assets/preview/trail-guide.png",
+      "description": "Preview page placeholder for planning, field notes, or supporting reference content."
+    }
+  ]
+}

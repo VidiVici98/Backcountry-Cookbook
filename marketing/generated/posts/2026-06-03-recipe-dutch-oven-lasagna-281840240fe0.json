@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-dutch-oven-lasagna-281840240fe0",
+  "status": "draft",
+  "source": "data/recipes/dutch-oven-lasagna.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Dutch Oven Lasagna",
+  "caption": "Behind the scenes: Dutch Oven Lasagna. Tell us what you'd try first.",
+  "short_caption": "Behind the scenes: Dutch Oven Lasagna.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Tell us what you'd try first.",
+  "image_prompt_or_source": "data/recipes/dutch-oven-lasagna.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-dutch-oven-lasagna-281840240fe0-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.183Z"
+}

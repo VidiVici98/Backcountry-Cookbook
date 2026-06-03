@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-campfire-donut-holes-510cb4a1f8f6",
+  "status": "draft",
+  "source": "data/recipes/campfire-donut-holes.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Campfire Donut Holes",
+  "caption": "Behind the scenes: Campfire Donut Holes. Save this for your next trip.",
+  "short_caption": "Behind the scenes: Campfire Donut Holes.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "data/recipes/campfire-donut-holes.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-campfire-donut-holes-510cb4a1f8f6-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.181Z"
+}

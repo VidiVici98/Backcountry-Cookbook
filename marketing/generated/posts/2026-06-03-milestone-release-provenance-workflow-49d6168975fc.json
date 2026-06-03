@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-milestone-release-provenance-workflow-49d6168975fc",
+  "status": "draft",
+  "source": "docs/release-provenance-workflow.md",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "milestone",
+  "title": "Behind the scenes: Release Provenance Workflow",
+  "caption": "Building the book from structured data lets us iterate faster while keeping page quality consistent. Save this for your next trip.",
+  "short_caption": "Building the book from structured data lets us iterate faster while keeping page quality consistent.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "docs/release-provenance-workflow.md",
+  "image_output": "marketing/generated/images/2026-06-03-milestone-release-provenance-workflow-49d6168975fc-instagram.png",
+  "notes": "Auto-generated from changelog-note. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.186Z"
+}

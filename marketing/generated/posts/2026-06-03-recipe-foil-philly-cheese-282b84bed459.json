@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-foil-philly-cheese-282b84bed459",
+  "status": "draft",
+  "source": "data/recipes/foil-philly-cheese.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Foil Philly Cheese",
+  "caption": "Behind the scenes: Foil Philly Cheese. Tell us what you'd try first.",
+  "short_caption": "Behind the scenes: Foil Philly Cheese.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Tell us what you'd try first.",
+  "image_prompt_or_source": "data/recipes/foil-philly-cheese.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-foil-philly-cheese-282b84bed459-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.183Z"
+}

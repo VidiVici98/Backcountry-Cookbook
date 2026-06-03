@@ -1,0 +1,53 @@
+{
+  "products": [
+    {
+      "id": "digital-edition-pdf",
+      "title": "Digital Edition PDF",
+      "description": "Instant-access digital cookbook for phones, tablets, and offline camp planning.",
+      "price": "$19 \u2014 placeholder",
+      "format": "Digital PDF",
+      "availability": "Available at launch",
+      "includedItems": [
+        "Full digital cookbook PDF",
+        "Trail meal planning reference pages",
+        "Print-at-home friendly file delivery placeholder"
+      ],
+      "ctaLabel": "Buy the Book",
+      "stripe_price_id": "price_placeholder_digital_pdf",
+      "checkout_mode": "payment",
+      "featured": true
+    },
+    {
+      "id": "print-edition-paperback",
+      "title": "Print Edition / Paperback",
+      "description": "A future print-ready edition for shelf, trailhead, and gift-table use.",
+      "price": "$34 \u2014 placeholder",
+      "format": "Paperback placeholder",
+      "availability": "Coming soon",
+      "includedItems": [
+        "Print-ready cookbook placeholder",
+        "Durable field-use format placeholder",
+        "Fulfillment and shipping connection pending"
+      ],
+      "ctaLabel": "Reserve Interest",
+      "stripe_price_id": "price_placeholder_print_book",
+      "checkout_mode": "payment"
+    },
+    {
+      "id": "trail-kitchen-bundle",
+      "title": "Bundle Placeholder",
+      "description": "Bundle the digital cookbook with a future print copy and expanded reader extras.",
+      "price": "$49 \u2014 placeholder",
+      "format": "Bundle placeholder",
+      "availability": "Planned offer",
+      "includedItems": [
+        "Digital edition PDF",
+        "Paperback placeholder",
+        "Expanded preview or reader unlock placeholder"
+      ],
+      "ctaLabel": "Get the Bundle",
+      "stripe_price_id": "price_placeholder_bundle",
+      "checkout_mode": "payment"
+    }
+  ]
+}

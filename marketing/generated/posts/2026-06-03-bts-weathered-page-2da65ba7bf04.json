@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-bts-weathered-page-2da65ba7bf04",
+  "status": "draft",
+  "source": "assets/images/weathered-page.png",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "bts",
+  "title": "Behind the scenes: Weathered Page",
+  "caption": "Behind the scenes: Weathered Page. Save this for your next trip.",
+  "short_caption": "Behind the scenes: Weathered Page.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "assets/images/weathered-page.png",
+  "image_output": "marketing/generated/images/2026-06-03-bts-weathered-page-2da65ba7bf04-instagram.png",
+  "notes": "Auto-generated from rendered-preview. Review and edit before posting.",
+  "created_at": "2026-06-03T02:38:44.179Z"
+}
