@@ -15,59 +15,82 @@
   --radius-sm: 14px;
   --content-width: min(1120px, calc(100vw - 2rem));
 }
-
+@font-face {
+  font-family: 'Fredericka';
+  src: url("assets/fonts/Fredericka/Fredericka-Regular.ttf") format("truetype");
+}
 * {
   box-sizing: border-box;
 }
-
 html {
   scroll-behavior: smooth;
 }
-
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Georgia, 'Times New Roman', Times, serif;
   color: var(--text);
-  background:
-    radial-gradient(circle at top, rgba(92, 140, 120, 0.28), transparent 32%),
-    linear-gradient(180deg, #f7f1e4 0%, #efe7d6 48%, #f8f4ee 100%);
+  background: url('assets/parchment.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
-
+/* topo fuzzy border overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("assets/topo-mcafee-source.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  /* hide center, show edges with soft transition */
+  mask-image: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 48%,
+    black 72%,
+    black 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 48%,
+    black 72%,
+    black 100%
+  );
+  z-index: -1;
+}
 img {
   max-width: 100%;
   display: block;
 }
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
 button,
 input {
   font: inherit;
 }
-
 code {
   padding: 0.1rem 0.35rem;
   border-radius: 999px;
   background: rgba(24, 52, 45, 0.08);
 }
-
 .site-shell {
   padding-bottom: 4rem;
 }
-
 .hero,
 .section {
   width: var(--content-width);
   margin: 0 auto;
 }
-
 .hero {
   padding: 1rem 0 1.5rem;
 }
-
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -75,26 +98,22 @@ code {
   gap: 1rem;
   padding: 0.75rem 0 1.25rem;
 }
-
 .brand {
   font-weight: 800;
   letter-spacing: 0.02em;
 }
-
 .nav-links {
   display: flex;
   gap: 1rem;
   color: var(--muted);
   font-size: 0.95rem;
 }
-
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
   gap: 1.5rem;
   align-items: stretch;
 }
-
 .hero-copy,
 .hero-card,
 .content-card,
@@ -107,7 +126,6 @@ code {
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
 }
-
 .hero-copy {
   padding: clamp(1.5rem, 2vw, 3rem);
   border-radius: var(--radius-lg);
@@ -115,7 +133,6 @@ code {
     linear-gradient(150deg, rgba(255, 250, 242, 0.98), rgba(250, 244, 235, 0.94)),
     url('assets/social/render-pipeline.png') center/cover;
 }
-
 .eyebrow,
 .section-kicker,
 .card-kicker,
@@ -128,16 +145,42 @@ code {
   font-size: 0.78rem;
   font-weight: 700;
 }
-
 #hero-title,
 .section h2 {
   margin: 0;
   line-height: 1.05;
 }
-
 #hero-title {
-  font-size: clamp(2.8rem, 7vw, 5.4rem);
-  max-width: 10ch;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  font-family: "Fredericka";
+  font-size: 3rem;
+  max-width: none;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  color: hsl(35, 40%, 20%);
+}
+
+.hero-title-line {
+  display: block;
+  line-height: 1.05;
+}
+
+.hero-title-line-small {
+  font-size: 1.25rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.95;
+  font-family: "Fredericka";
+  text-align: center;
+}
+
+.hero-title-line-main {
+  font-size: 1em;
+  white-space: nowrap;
 }
 
 .hero-lede,

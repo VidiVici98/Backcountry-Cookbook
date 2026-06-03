@@ -62,7 +62,10 @@ function showToast(message) {
 
 function renderHero(hero) {
   document.getElementById('hero-eyebrow').textContent = hero.eyebrow;
-  document.getElementById('hero-title').textContent = hero.title;
+  document.getElementById('hero-title-1').textContent = hero['title-1'] || '';
+  document.getElementById('hero-title-2').textContent = hero['title-2'] || '';
+  document.getElementById('hero-title-3').textContent = hero['title-3'] || '';
+  document.getElementById('hero-title-4').textContent = hero['title-4'] || '';
   document.getElementById('hero-subtitle').textContent = hero.subtitle;
 
   const primaryButton = document.getElementById('hero-buy-button');
