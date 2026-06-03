@@ -32,7 +32,7 @@
     "marketing:generate": "node scripts/generate-marketing-content.js --generate",
     "marketing:render": "node scripts/generate-marketing-content.js --render",
     "marketing:all": "node scripts/generate-marketing-content.js --all",
-    "site:preview": "http-server ./site -a 127.0.0.1 -p 4173 -c-1",
+    "site:preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory ./site",
     "site:build": "node scripts/build-site.js",
     "site:validate": "node scripts/validate-site.js"
   },
