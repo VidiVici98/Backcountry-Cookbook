@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backcountry Cookbook | Trail-ready recipes, meal planning, and camp cooking</title>
+  <meta name="description" content="Backcountry Cookbook is a static, launch-ready sales platform for a practical outdoor cooking guide with digital, print, preview, and future checkout hooks.">
+  <link rel="canonical" href="https://example.com/backcountry-cookbook">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Backcountry Cookbook">
+  <meta property="og:description" content="Trail-ready recipes, dehydration guidance, campfire favorites, and meal planning in a launch-ready static sales platform.">
+  <meta property="og:url" content="https://example.com/backcountry-cookbook">
+  <meta property="og:image" content="https://example.com/backcountry-cookbook/assets/preview/book-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Backcountry Cookbook">
+  <meta name="twitter:description" content="A practical backcountry cooking guide with preview, product offers, and Stripe-ready checkout hooks.">
+  <meta name="twitter:image" content="https://example.com/backcountry-cookbook/assets/preview/book-cover.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Backcountry Cookbook",
+      "description": "Static sales platform placeholder for a backcountry cooking guide.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Backcountry Cookbook"
+      },
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/PreOrder",
+        "priceCurrency": "USD",
+        "price": "0.00",
+        "url": "https://example.com/backcountry-cookbook"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="hero" id="top">
+      <nav class="topbar" aria-label="Primary">
+        <a class="brand" href="#top">Backcountry Cookbook</a>
+        <div class="nav-links">
+          <a href="#products">Offers</a>
+          <a href="#preview">Preview</a>
+          <a href="#signup">Email</a>
+        </div>
+      </nav>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 id="hero-title"></h1>
+          <p class="hero-lede" id="hero-subtitle"></p>
+          <div class="hero-actions">
+            <button id="hero-buy-button" class="button button-primary" type="button"></button>
+            <button id="hero-preview-button" class="button button-secondary" type="button"></button>
+          </div>
+          <ul class="availability-list" id="hero-availability"></ul>
+        </div>
+        <aside class="hero-card">
+          <p class="hero-card-label">Launch-ready offer</p>
+          <div class="hero-card-statements" id="hero-highlights"></div>
+          <div class="hero-card-footer">
+            <span>Static-site friendly</span>
+            <span>Stripe-ready hooks</span>
+            <span>Reader preview ready</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section-problem-solution" id="funnel">
+        <div class="section-heading">
+          <p class="section-kicker">Sales funnel</p>
+          <h2>Position the book with a clear problem, a practical solution, and trustworthy proof.</h2>
+        </div>
+        <div class="problem-solution-grid">
+          <article class="content-card">
+            <p class="card-kicker">Problem</p>
+            <h3 id="problem-headline"></h3>
+            <ul id="problem-points" class="bullet-list"></ul>
+          </article>
+          <article class="content-card accent-card">
+            <p class="card-kicker">Solution</p>
+            <h3 id="solution-headline"></h3>
+            <p id="solution-body"></p>
+            <ul id="solution-pillars" class="pill-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="proof">
+        <div class="section-heading">
+          <p class="section-kicker">Proof / trust</p>
+          <h2 id="proof-headline"></h2>
+        </div>
+        <div id="proof-items" class="proof-grid"></div>
+      </section>
+
+      <section class="section" id="products">
+        <div class="section-heading">
+          <p class="section-kicker">Product offer</p>
+          <h2>Choose a format and keep checkout ready for later.</h2>
+          <p>Product cards are driven by <code>site/data/products.json</code> so pricing, formats, and Stripe placeholders stay easy to maintain.</p>
+        </div>
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <section class="section section-offer" id="offer">
+        <div class="section-heading">
+          <p class="section-kicker">Offer</p>
+          <h2 id="offer-headline"></h2>
+          <p id="offer-body"></p>
+        </div>
+        <div class="offer-actions" id="offer-actions"></div>
+      </section>
+
+      <section class="section" id="preview">
+        <div class="section-heading">
+          <p class="section-kicker">Reading / preview platform</p>
+          <h2>Let readers inspect sample pages before checkout goes live.</h2>
+          <p>Preview cards and reader navigation are driven by <code>site/data/preview-pages.json</code>.</p>
+        </div>
+        <div id="preview-grid" class="preview-grid"></div>
+      </section>
+
+      <section class="section" id="social-proof">
+        <div class="section-heading">
+          <p class="section-kicker">Behind the scenes</p>
+          <h2 id="social-headline"></h2>
+        </div>
+        <div id="social-grid" class="social-grid"></div>
+      </section>
+
+      <section class="section section-signup" id="signup">
+        <div class="section-heading">
+          <p class="section-kicker">Email capture placeholder</p>
+          <h2>Collect early interest without wiring up a provider yet.</h2>
+          <p>Form submissions stay local for now and surface a clear integration placeholder message.</p>
+        </div>
+        <form id="signup-form" class="signup-form">
+          <label>
+            <span>Email address</span>
+            <input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+          <button class="button button-primary" type="submit">Join the Email List</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <aside class="reader-modal" id="reader-modal" aria-hidden="true" role="dialog" aria-labelledby="reader-title">
+    <div class="reader-backdrop" data-close-reader="true"></div>
+    <div class="reader-panel">
+      <button class="reader-close" id="reader-close" type="button" aria-label="Close preview">×</button>
+      <div class="reader-toolbar">
+        <div>
+          <p class="reader-kicker" id="reader-type"></p>
+          <h3 id="reader-title"></h3>
+          <p id="reader-description"></p>
+        </div>
+        <div class="reader-nav">
+          <button class="button button-secondary" id="reader-prev" type="button">Previous</button>
+          <span id="reader-count"></span>
+          <button class="button button-secondary" id="reader-next" type="button">Next</button>
+        </div>
+      </div>
+      <div class="reader-frame">
+        <img id="reader-image" src="" alt="">
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
