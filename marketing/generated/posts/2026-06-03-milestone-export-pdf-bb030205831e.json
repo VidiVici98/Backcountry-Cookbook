@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-milestone-export-pdf-bb030205831e",
+  "status": "draft",
+  "source": "docs/export-pdf.md",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "milestone",
+  "title": "Behind the scenes: Export Pdf",
+  "caption": "Building the book from structured data lets us iterate faster while keeping page quality consistent. Drop your favorite trail tweak below.",
+  "short_caption": "Building the book from structured data lets us iterate faster while keeping page quality consistent.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Drop your favorite trail tweak below.",
+  "image_prompt_or_source": "docs/export-pdf.md",
+  "image_output": "marketing/generated/images/2026-06-03-milestone-export-pdf-bb030205831e-instagram.png",
+  "notes": "Auto-generated from changelog-note. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.262Z"
+}

@@ -138,8 +138,11 @@ function getSourceType(relPath) {
 
   if (lower.startsWith("data/recipes/") && ext === ".json" && !lower.includes("0-recipe-template")) return "recipe-json";
   if (lower.startsWith("data/covers/") && ext === ".json") return "cover-image";
+  if (
+    (lower.startsWith("reports/") || lower.startsWith("exports/") || lower.includes("/reports/") || lower.includes("/exports/")) &&
+    [".log", ".txt", ".json", ".md"].includes(ext)
+  ) return "export-log";
   if (/(^|\/)changelog/i.test(lower) || /(release|notes|summary|audit)\.(md|txt|json)$/i.test(lower)) return "changelog-note";
-  if ((lower.includes("/reports/") || lower.includes("/exports/")) && [".log", ".txt", ".json", ".md"].includes(ext)) return "export-log";
   if (imageExt.has(ext) && /(before|after)/i.test(lower)) return "before-after-asset";
   if (imageExt.has(ext) && /(screenshot|render|preview|page)/i.test(lower)) return "rendered-preview";
   if (imageExt.has(ext) && lower.startsWith("marketing/bts/")) return "bts-image";

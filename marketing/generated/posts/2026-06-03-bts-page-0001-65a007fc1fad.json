@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-bts-page-0001-65a007fc1fad",
+  "status": "draft",
+  "source": "exports/baked-art/page-0001.jpg",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "bts",
+  "title": "Behind the scenes: Page 0001",
+  "caption": "Behind the scenes: Page 0001. Save this for your next trip.",
+  "short_caption": "Behind the scenes: Page 0001.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "exports/baked-art/page-0001.jpg",
+  "image_output": "marketing/generated/images/2026-06-03-bts-page-0001-65a007fc1fad-instagram.png",
+  "notes": "Auto-generated from rendered-preview. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.265Z"
+}

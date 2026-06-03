@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-shephards-pie-4c60641909c0",
+  "status": "draft",
+  "source": "data/recipes/shephards-pie.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Shephards Pie",
+  "caption": "Behind the scenes: Shephards Pie. Tell us what you'd try first.",
+  "short_caption": "Behind the scenes: Shephards Pie.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Tell us what you'd try first.",
+  "image_prompt_or_source": "data/recipes/shephards-pie.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-shephards-pie-4c60641909c0-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.259Z"
+}

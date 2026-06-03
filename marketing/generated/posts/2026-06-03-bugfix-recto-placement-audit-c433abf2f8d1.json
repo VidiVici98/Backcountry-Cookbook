@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-bugfix-recto-placement-audit-c433abf2f8d1",
+  "status": "draft",
+  "source": "exports/recto-placement-audit.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "bugfix",
+  "title": "Behind the scenes: Recto Placement Audit",
+  "caption": "Making a print-ready cookbook means solving more than recipes. Today's work: export-log from exports/recto-placement-audit.json. Tell us what you'd try first.",
+  "short_caption": "Making a print-ready cookbook means solving more than recipes. Today's work: export-log from exports/recto-placement-audit.json.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Tell us what you'd try first.",
+  "image_prompt_or_source": "exports/recto-placement-audit.json",
+  "image_output": "marketing/generated/images/2026-06-03-bugfix-recto-placement-audit-c433abf2f8d1-instagram.png",
+  "notes": "Auto-generated from export-log. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.266Z"
+}

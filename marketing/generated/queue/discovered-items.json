@@ -1,0 +1,762 @@
+{
+  "generated_at": "2026-06-03T02:36:38.245Z",
+  "count": 84,
+  "items": [
+    {
+      "id": "58b2fcd2a823",
+      "source_path": "assets/images/back-cover.png",
+      "source_type": "cover-image",
+      "source_name": "Back Cover",
+      "extension": ".png",
+      "size_bytes": 9059405,
+      "modified_at": "2026-06-03T02:23:20.655Z"
+    },
+    {
+      "id": "ce5a41d993eb",
+      "source_path": "assets/images/front-cover.png",
+      "source_type": "cover-image",
+      "source_name": "Front Cover",
+      "extension": ".png",
+      "size_bytes": 14564101,
+      "modified_at": "2026-06-03T02:23:20.776Z"
+    },
+    {
+      "id": "2da65ba7bf04",
+      "source_path": "assets/images/weathered-page.png",
+      "source_type": "rendered-preview",
+      "source_name": "Weathered Page",
+      "extension": ".png",
+      "size_bytes": 15600093,
+      "modified_at": "2026-06-03T02:23:21.002Z"
+    },
+    {
+      "id": "3e5244c3ddc9",
+      "source_path": "data/covers/alternative-chapter.json",
+      "source_type": "cover-image",
+      "source_name": "Alternative Chapter",
+      "extension": ".json",
+      "size_bytes": 135,
+      "modified_at": "2026-06-03T02:23:21.011Z"
+    },
+    {
+      "id": "e76801e73478",
+      "source_path": "data/covers/appendix.json",
+      "source_type": "cover-image",
+      "source_name": "Appendix",
+      "extension": ".json",
+      "size_bytes": 121,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "e6a4b628befb",
+      "source_path": "data/covers/backpacking-stoves-chapter.json",
+      "source_type": "cover-image",
+      "source_name": "Backpacking Stoves Chapter",
+      "extension": ".json",
+      "size_bytes": 141,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "4f66d0c3e870",
+      "source_path": "data/covers/camp-kitchens-chapter.json",
+      "source_type": "cover-image",
+      "source_name": "Camp Kitchens Chapter",
+      "extension": ".json",
+      "size_bytes": 124,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "985264ae345c",
+      "source_path": "data/covers/campfire-chapter.json",
+      "source_type": "cover-image",
+      "source_name": "Campfire Chapter",
+      "extension": ".json",
+      "size_bytes": 129,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "7af92dc96989",
+      "source_path": "data/covers/cookbook-back.json",
+      "source_type": "cover-image",
+      "source_name": "Cookbook Back",
+      "extension": ".json",
+      "size_bytes": 128,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "ba1a2d8ccbce",
+      "source_path": "data/covers/cookbook-front.json",
+      "source_type": "cover-image",
+      "source_name": "Cookbook Front",
+      "extension": ".json",
+      "size_bytes": 130,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "0adff1df1ad7",
+      "source_path": "data/covers/foundations-chapter.json",
+      "source_type": "cover-image",
+      "source_name": "Foundations Chapter",
+      "extension": ".json",
+      "size_bytes": 126,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "2dcf00fe7e58",
+      "source_path": "data/covers/make-ahead-chapter.json",
+      "source_type": "cover-image",
+      "source_name": "Make Ahead Chapter",
+      "extension": ".json",
+      "size_bytes": 130,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "3a7f23ec4018",
+      "source_path": "data/covers/stoveless-chapter-sidebar.json",
+      "source_type": "cover-image",
+      "source_name": "Stoveless Chapter Sidebar",
+      "extension": ".json",
+      "size_bytes": 132,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "f140c7c7389e",
+      "source_path": "data/covers/water-safety-chapter-sidebar.json",
+      "source_type": "cover-image",
+      "source_name": "Water Safety Chapter Sidebar",
+      "extension": ".json",
+      "size_bytes": 122,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "22f6fc0e075c",
+      "source_path": "data/recipes/almost-instant-cheescake.json",
+      "source_type": "recipe-json",
+      "source_name": "Almost Instant Cheescake",
+      "extension": ".json",
+      "size_bytes": 3794,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "ac9001b70a9c",
+      "source_path": "data/recipes/apple-crisp.json",
+      "source_type": "recipe-json",
+      "source_name": "Apple Crisp",
+      "extension": ".json",
+      "size_bytes": 2086,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "94d86f343b8f",
+      "source_path": "data/recipes/bacon-pepper-frittata.json",
+      "source_type": "recipe-json",
+      "source_name": "Bacon Pepper Frittata",
+      "extension": ".json",
+      "size_bytes": 3955,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "cb19f28810ac",
+      "source_path": "data/recipes/bean-burrito.json",
+      "source_type": "recipe-json",
+      "source_name": "Bean Burrito",
+      "extension": ".json",
+      "size_bytes": 5516,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "20f194b16468",
+      "source_path": "data/recipes/bread-pudding.json",
+      "source_type": "recipe-json",
+      "source_name": "Bread Pudding",
+      "extension": ".json",
+      "size_bytes": 4026,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "53c9bab1a890",
+      "source_path": "data/recipes/breakfast-quesadillas.json",
+      "source_type": "recipe-json",
+      "source_name": "Breakfast Quesadillas",
+      "extension": ".json",
+      "size_bytes": 4725,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "1cc2cc03cb4f",
+      "source_path": "data/recipes/breakfast-rice.json",
+      "source_type": "recipe-json",
+      "source_name": "Breakfast Rice",
+      "extension": ".json",
+      "size_bytes": 3810,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "d1bfe6ddb3b7",
+      "source_path": "data/recipes/campfire-baked-potato.json",
+      "source_type": "recipe-json",
+      "source_name": "Campfire Baked Potato",
+      "extension": ".json",
+      "size_bytes": 4437,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "f3a4e2ac41ea",
+      "source_path": "data/recipes/campfire-calzone.json",
+      "source_type": "recipe-json",
+      "source_name": "Campfire Calzone",
+      "extension": ".json",
+      "size_bytes": 4888,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "510cb4a1f8f6",
+      "source_path": "data/recipes/campfire-donut-holes.json",
+      "source_type": "recipe-json",
+      "source_name": "Campfire Donut Holes",
+      "extension": ".json",
+      "size_bytes": 4242,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "5c2b29ecc3b0",
+      "source_path": "data/recipes/campfire-muffins.json",
+      "source_type": "recipe-json",
+      "source_name": "Campfire Muffins",
+      "extension": ".json",
+      "size_bytes": 4470,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "dd7fb3252ef3",
+      "source_path": "data/recipes/cheddar-chicken-casserole.json",
+      "source_type": "recipe-json",
+      "source_name": "Cheddar Chicken Casserole",
+      "extension": ".json",
+      "size_bytes": 5455,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "095522fefa4e",
+      "source_path": "data/recipes/cheeseburger-baozi.json",
+      "source_type": "recipe-json",
+      "source_name": "Cheeseburger Baozi",
+      "extension": ".json",
+      "size_bytes": 3938,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "409aa56006e8",
+      "source_path": "data/recipes/chia-pudding.json",
+      "source_type": "recipe-json",
+      "source_name": "Chia Pudding",
+      "extension": ".json",
+      "size_bytes": 4034,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "6884c606b40b",
+      "source_path": "data/recipes/chicken-pot-pie.json",
+      "source_type": "recipe-json",
+      "source_name": "Chicken Pot Pie",
+      "extension": ".json",
+      "size_bytes": 1938,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "9020d914a1ea",
+      "source_path": "data/recipes/chili-mac.json",
+      "source_type": "recipe-json",
+      "source_name": "Chili Mac",
+      "extension": ".json",
+      "size_bytes": 3704,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "fa11138c8688",
+      "source_path": "data/recipes/cinnamon-rolls.json",
+      "source_type": "recipe-json",
+      "source_name": "Cinnamon Rolls",
+      "extension": ".json",
+      "size_bytes": 3777,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "6f044f27121b",
+      "source_path": "data/recipes/cold-soak-smoothie.json",
+      "source_type": "recipe-json",
+      "source_name": "Cold Soak Smoothie",
+      "extension": ".json",
+      "size_bytes": 3490,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "8ba86d314531",
+      "source_path": "data/recipes/dehydrated-soup.json",
+      "source_type": "recipe-json",
+      "source_name": "Dehydrated Soup",
+      "extension": ".json",
+      "size_bytes": 4459,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "a2316f54b7a6",
+      "source_path": "data/recipes/dump-cake.json",
+      "source_type": "recipe-json",
+      "source_name": "Dump Cake",
+      "extension": ".json",
+      "size_bytes": 3914,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "0dc738426dc6",
+      "source_path": "data/recipes/dutch-babies.json",
+      "source_type": "recipe-json",
+      "source_name": "Dutch Babies",
+      "extension": ".json",
+      "size_bytes": 4100,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "281840240fe0",
+      "source_path": "data/recipes/dutch-oven-lasagna.json",
+      "source_type": "recipe-json",
+      "source_name": "Dutch Oven Lasagna",
+      "extension": ".json",
+      "size_bytes": 4166,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "282b84bed459",
+      "source_path": "data/recipes/foil-philly-cheese.json",
+      "source_type": "recipe-json",
+      "source_name": "Foil Philly Cheese",
+      "extension": ".json",
+      "size_bytes": 5005,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "0722d283229c",
+      "source_path": "data/recipes/garlic-parm-ramen.json",
+      "source_type": "recipe-json",
+      "source_name": "Garlic Parm Ramen",
+      "extension": ".json",
+      "size_bytes": 4246,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "fb9820f39ce3",
+      "source_path": "data/recipes/gorp.json",
+      "source_type": "recipe-json",
+      "source_name": "Gorp",
+      "extension": ".json",
+      "size_bytes": 3829,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "57713636ad3e",
+      "source_path": "data/recipes/jerky-noodles.json",
+      "source_type": "recipe-json",
+      "source_name": "Jerky Noodles",
+      "extension": ".json",
+      "size_bytes": 4011,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "a9fef82daa20",
+      "source_path": "data/recipes/loaded-trail-grits.json",
+      "source_type": "recipe-json",
+      "source_name": "Loaded Trail Grits",
+      "extension": ".json",
+      "size_bytes": 4036,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "49c2f31ab106",
+      "source_path": "data/recipes/maple-beef-jerky.json",
+      "source_type": "recipe-json",
+      "source_name": "Maple Beef Jerky",
+      "extension": ".json",
+      "size_bytes": 4002,
+      "modified_at": "2026-06-03T02:23:21.012Z"
+    },
+    {
+      "id": "1466cbca9a28",
+      "source_path": "data/recipes/meatloaf.json",
+      "source_type": "recipe-json",
+      "source_name": "Meatloaf",
+      "extension": ".json",
+      "size_bytes": 3072,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "fa438687b5ba",
+      "source_path": "data/recipes/mochi.json",
+      "source_type": "recipe-json",
+      "source_name": "Mochi",
+      "extension": ".json",
+      "size_bytes": 3500,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "377de0736efc",
+      "source_path": "data/recipes/oatmeal.json",
+      "source_type": "recipe-json",
+      "source_name": "Oatmeal",
+      "extension": ".json",
+      "size_bytes": 1704,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "3d63e1e91421",
+      "source_path": "data/recipes/one-pot-thanksgiving.json",
+      "source_type": "recipe-json",
+      "source_name": "One Pot Thanksgiving",
+      "extension": ".json",
+      "size_bytes": 4714,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "1646105109c3",
+      "source_path": "data/recipes/pina-colada-energy-balls.json",
+      "source_type": "recipe-json",
+      "source_name": "Pina Colada Energy Balls",
+      "extension": ".json",
+      "size_bytes": 3988,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "6b44b69f737c",
+      "source_path": "data/recipes/pizza-wraps.json",
+      "source_type": "recipe-json",
+      "source_name": "Pizza Wraps",
+      "extension": ".json",
+      "size_bytes": 4359,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "0c233ae4b999",
+      "source_path": "data/recipes/potato-chowder.json",
+      "source_type": "recipe-json",
+      "source_name": "Potato Chowder",
+      "extension": ".json",
+      "size_bytes": 3231,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "a32bfa208e45",
+      "source_path": "data/recipes/powdered-custard.json",
+      "source_type": "recipe-json",
+      "source_name": "Powdered Custard",
+      "extension": ".json",
+      "size_bytes": 1892,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "9896baa10724",
+      "source_path": "data/recipes/protein-bars.json",
+      "source_type": "recipe-json",
+      "source_name": "Protein Bars",
+      "extension": ".json",
+      "size_bytes": 4356,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "a81e6e868c16",
+      "source_path": "data/recipes/ramen-carbonara.json",
+      "source_type": "recipe-json",
+      "source_name": "Ramen Carbonara",
+      "extension": ".json",
+      "size_bytes": 3889,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "06ada7062af1",
+      "source_path": "data/recipes/ramen-pad-thai.json",
+      "source_type": "recipe-json",
+      "source_name": "Ramen Pad Thai",
+      "extension": ".json",
+      "size_bytes": 4486,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "16855d0c5895",
+      "source_path": "data/recipes/red-lentil-sloppy-joes.json",
+      "source_type": "recipe-json",
+      "source_name": "Red Lentil Sloppy Joes",
+      "extension": ".json",
+      "size_bytes": 4585,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "4c60641909c0",
+      "source_path": "data/recipes/shephards-pie.json",
+      "source_type": "recipe-json",
+      "source_name": "Shephards Pie",
+      "extension": ".json",
+      "size_bytes": 1969,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "f23e8f48e635",
+      "source_path": "data/recipes/stuffed-french-toast.json",
+      "source_type": "recipe-json",
+      "source_name": "Stuffed French Toast",
+      "extension": ".json",
+      "size_bytes": 3575,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "8c8004723cd3",
+      "source_path": "data/recipes/taco-hashbrowns.json",
+      "source_type": "recipe-json",
+      "source_name": "Taco Hashbrowns",
+      "extension": ".json",
+      "size_bytes": 3715,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "f6de86740441",
+      "source_path": "data/recipes/trail-flatbread.json",
+      "source_type": "recipe-json",
+      "source_name": "Trail Flatbread",
+      "extension": ".json",
+      "size_bytes": 2377,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "522eafbead27",
+      "source_path": "data/recipes/trail-fudge.json",
+      "source_type": "recipe-json",
+      "source_name": "Trail Fudge",
+      "extension": ".json",
+      "size_bytes": 3791,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "f5877909f96f",
+      "source_path": "data/recipes/trail-pancakes.json",
+      "source_type": "recipe-json",
+      "source_name": "Trail Pancakes",
+      "extension": ".json",
+      "size_bytes": 3907,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "6a3893580363",
+      "source_path": "data/recipes/unstuffed-peppers.json",
+      "source_type": "recipe-json",
+      "source_name": "Unstuffed Peppers",
+      "extension": ".json",
+      "size_bytes": 4279,
+      "modified_at": "2026-06-03T02:23:21.013Z"
+    },
+    {
+      "id": "fe6ec097c1b2",
+      "source_path": "docs/accessibility-render-audit.md",
+      "source_type": "changelog-note",
+      "source_name": "Accessibility Render Audit",
+      "extension": ".md",
+      "size_bytes": 11100,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "93aef9a948b0",
+      "source_path": "docs/audit-rules.md",
+      "source_type": "changelog-note",
+      "source_name": "Audit Rules",
+      "extension": ".md",
+      "size_bytes": 30971,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "16b492ca612c",
+      "source_path": "docs/book-map.md",
+      "source_type": "changelog-note",
+      "source_name": "Book Map",
+      "extension": ".md",
+      "size_bytes": 19100,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "1b7e37d59ea3",
+      "source_path": "docs/content-identifiers.md",
+      "source_type": "changelog-note",
+      "source_name": "Content Identifiers",
+      "extension": ".md",
+      "size_bytes": 4109,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "c36e44e7b60c",
+      "source_path": "docs/copyright-content-protection.md",
+      "source_type": "changelog-note",
+      "source_name": "Copyright Content Protection",
+      "extension": ".md",
+      "size_bytes": 18675,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "bb030205831e",
+      "source_path": "docs/export-pdf.md",
+      "source_type": "changelog-note",
+      "source_name": "Export Pdf",
+      "extension": ".md",
+      "size_bytes": 9966,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "bdd67a1e2bd2",
+      "source_path": "docs/full-book-audit.md",
+      "source_type": "changelog-note",
+      "source_name": "Full Book Audit",
+      "extension": ".md",
+      "size_bytes": 51494,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "d97001d89751",
+      "source_path": "docs/generated-indexes.md",
+      "source_type": "changelog-note",
+      "source_name": "Generated Indexes",
+      "extension": ".md",
+      "size_bytes": 10300,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "c696d1cea9b7",
+      "source_path": "docs/GIMP_Assistant_README.md",
+      "source_type": "changelog-note",
+      "source_name": "GIMP Assistant README",
+      "extension": ".md",
+      "size_bytes": 26739,
+      "modified_at": "2026-06-03T02:23:21.014Z"
+    },
+    {
+      "id": "64b598a0917b",
+      "source_path": "docs/id-audit.md",
+      "source_type": "changelog-note",
+      "source_name": "Id Audit",
+      "extension": ".md",
+      "size_bytes": 7910,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "6df62f07f7ea",
+      "source_path": "docs/index-candidates.md",
+      "source_type": "changelog-note",
+      "source_name": "Index Candidates",
+      "extension": ".md",
+      "size_bytes": 10209,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "c58ae86f6707",
+      "source_path": "docs/metadata-keyword-workflow.md",
+      "source_type": "changelog-note",
+      "source_name": "Metadata Keyword Workflow",
+      "extension": ".md",
+      "size_bytes": 1390,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "41904031126a",
+      "source_path": "docs/notes-render-map.md",
+      "source_type": "changelog-note",
+      "source_name": "Notes Render Map",
+      "extension": ".md",
+      "size_bytes": 24932,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "293657a0efb6",
+      "source_path": "docs/pdf-accessibility-readiness.md",
+      "source_type": "changelog-note",
+      "source_name": "Pdf Accessibility Readiness",
+      "extension": ".md",
+      "size_bytes": 25125,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "39c9e3830d51",
+      "source_path": "docs/pdf-bookmarks.md",
+      "source_type": "changelog-note",
+      "source_name": "Pdf Bookmarks",
+      "extension": ".md",
+      "size_bytes": 9363,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "52add1ba42dd",
+      "source_path": "docs/pdf-build-summary.md",
+      "source_type": "changelog-note",
+      "source_name": "Pdf Build Summary",
+      "extension": ".md",
+      "size_bytes": 2725,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "fe1aa6dd90b5",
+      "source_path": "docs/pdf-export-settings.md",
+      "source_type": "changelog-note",
+      "source_name": "Pdf Export Settings",
+      "extension": ".md",
+      "size_bytes": 8235,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "72af3db70a6c",
+      "source_path": "docs/pdf-navigation.md",
+      "source_type": "changelog-note",
+      "source_name": "Pdf Navigation",
+      "extension": ".md",
+      "size_bytes": 6102,
+      "modified_at": "2026-06-03T02:23:21.015Z"
+    },
+    {
+      "id": "3605b93c5111",
+      "source_path": "docs/pdf-page-map.md",
+      "source_type": "changelog-note",
+      "source_name": "Pdf Page Map",
+      "extension": ".md",
+      "size_bytes": 27330,
+      "modified_at": "2026-06-03T02:23:21.016Z"
+    },
+    {
+      "id": "ab7947eec6db",
+      "source_path": "docs/recto-placement-audit.md",
+      "source_type": "changelog-note",
+      "source_name": "Recto Placement Audit",
+      "extension": ".md",
+      "size_bytes": 4808,
+      "modified_at": "2026-06-03T02:23:21.016Z"
+    },
+    {
+      "id": "49d6168975fc",
+      "source_path": "docs/release-provenance-workflow.md",
+      "source_type": "changelog-note",
+      "source_name": "Release Provenance Workflow",
+      "extension": ".md",
+      "size_bytes": 17553,
+      "modified_at": "2026-06-03T02:23:21.016Z"
+    },
+    {
+      "id": "65a007fc1fad",
+      "source_path": "exports/baked-art/page-0001.jpg",
+      "source_type": "rendered-preview",
+      "source_name": "Page 0001",
+      "extension": ".jpg",
+      "size_bytes": 2466202,
+      "modified_at": "2026-06-03T02:23:21.208Z"
+    },
+    {
+      "id": "c433abf2f8d1",
+      "source_path": "exports/recto-placement-audit.json",
+      "source_type": "export-log",
+      "source_name": "Recto Placement Audit",
+      "extension": ".json",
+      "size_bytes": 15647,
+      "modified_at": "2026-06-03T02:23:21.208Z"
+    }
+  ]
+}

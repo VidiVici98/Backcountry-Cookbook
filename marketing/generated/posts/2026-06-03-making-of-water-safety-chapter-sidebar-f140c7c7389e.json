@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-making-of-water-safety-chapter-sidebar-f140c7c7389e",
+  "status": "draft",
+  "source": "data/covers/water-safety-chapter-sidebar.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "making-of",
+  "title": "Behind the scenes: Water Safety Chapter Sidebar",
+  "caption": "Behind the scenes: Water Safety Chapter Sidebar. Save this for your next trip.",
+  "short_caption": "Behind the scenes: Water Safety Chapter Sidebar.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "data/covers/water-safety-chapter-sidebar.json",
+  "image_output": "marketing/generated/images/2026-06-03-making-of-water-safety-chapter-sidebar-f140c7c7389e-instagram.png",
+  "notes": "Auto-generated from cover-image. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.251Z"
+}

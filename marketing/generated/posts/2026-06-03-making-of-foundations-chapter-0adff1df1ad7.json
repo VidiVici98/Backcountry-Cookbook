@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-making-of-foundations-chapter-0adff1df1ad7",
+  "status": "draft",
+  "source": "data/covers/foundations-chapter.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "making-of",
+  "title": "Behind the scenes: Foundations Chapter",
+  "caption": "Behind the scenes: Foundations Chapter. Share this with your camp crew.",
+  "short_caption": "Behind the scenes: Foundations Chapter.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BookDesign",
+    "#BTS"
+  ],
+  "cta": "Share this with your camp crew.",
+  "image_prompt_or_source": "data/covers/foundations-chapter.json",
+  "image_output": "marketing/generated/images/2026-06-03-making-of-foundations-chapter-0adff1df1ad7-instagram.png",
+  "notes": "Auto-generated from cover-image. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.250Z"
+}

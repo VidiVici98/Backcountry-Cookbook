@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-loaded-trail-grits-a9fef82daa20",
+  "status": "draft",
+  "source": "data/recipes/loaded-trail-grits.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Loaded Trail Grits",
+  "caption": "Behind the scenes: Loaded Trail Grits. Save this for your next trip.",
+  "short_caption": "Behind the scenes: Loaded Trail Grits.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "data/recipes/loaded-trail-grits.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-loaded-trail-grits-a9fef82daa20-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.256Z"
+}

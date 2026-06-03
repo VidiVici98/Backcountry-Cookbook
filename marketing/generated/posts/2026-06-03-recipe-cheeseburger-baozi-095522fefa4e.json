@@ -1,0 +1,28 @@
+{
+  "id": "2026-06-03-recipe-cheeseburger-baozi-095522fefa4e",
+  "status": "draft",
+  "source": "data/recipes/cheeseburger-baozi.json",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "pinterest"
+  ],
+  "content_type": "recipe",
+  "title": "Recipe Spotlight: Cheeseburger Baozi",
+  "caption": "Behind the scenes: Cheeseburger Baozi. Save this for your next trip.",
+  "short_caption": "Behind the scenes: Cheeseburger Baozi.",
+  "hashtags": [
+    "#BackcountryCookbook",
+    "#BackcountryCooking",
+    "#TrailFood",
+    "#CampCooking",
+    "#OutdoorCooking",
+    "#BackpackingRecipes",
+    "#BTS"
+  ],
+  "cta": "Save this for your next trip.",
+  "image_prompt_or_source": "data/recipes/cheeseburger-baozi.json",
+  "image_output": "marketing/generated/images/2026-06-03-recipe-cheeseburger-baozi-095522fefa4e-instagram.png",
+  "notes": "Auto-generated from recipe-json. Review and edit before posting.",
+  "created_at": "2026-06-03T02:36:38.253Z"
+}
