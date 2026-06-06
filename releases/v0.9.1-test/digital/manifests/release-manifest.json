@@ -6,21 +6,21 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-06-02T21:47:21.798Z",
+  "exportTimestamp": "2026-06-03T18:40:32.298Z",
   "sourceChecksum": {
-    "sha256": "0bec5c772a2fa684dd79b9df52c5c6dbebecb89cd94cd1dd836cbb52f7149938"
+    "sha256": "03f78e54e2698e14246e8f23380c876a8985624cf3e283b7122e156c97d02b16"
   },
   "outputChecksum": {
-    "sha256": "7c1ce90f424e8c143da0ec5727fd0af6772cfd6312f7fefd9719645aa7c5c9cd"
+    "sha256": "47b4caf90ed4db2dbb03d3b5cfaf58915ea0dd74c66bb0831f1316a9df0890eb"
   },
-  "outputFile": "backcountry-cookbook-pre-release.pdf",
-  "outputFileSizeBytes": 18460506,
+  "outputFile": "backcountry-cookbook-pre-release-226-250.pdf",
+  "outputFileSizeBytes": 18453480,
   "pageCount": 25,
-  "gitCommitHash": "19f6f2cc718a324bd60b2fdbc3c8e28ffac8ccc8",
+  "gitCommitHash": "bba9e1a30a2a08f33da976874833bccc2ccd90b5",
   "rendererVersion": "1.0.0",
   "pageRange": {
-    "startPage": 1,
-    "endPage": 25,
+    "startPage": 226,
+    "endPage": 250,
     "maxPages": null
   },
   "exportSettings": {
@@ -32,7 +32,7 @@
     "bakeDpi": 300,
     "bakeFormat": "jpeg",
     "outputDir": "exports",
-    "outputFile": "backcountry-cookbook-pre-release.pdf"
+    "outputFile": "backcountry-cookbook-pre-release-226-250.pdf"
   },
   "attributionLayersConfigured": {
     "pdfMetadata": true,
@@ -91,5 +91,5 @@
   },
   "provenanceSeed": "731b00ff695f3412",
   "validationStatus": "valid-with-warnings",
-  "lastValidated": "2026-06-03T02:30:26.809Z"
+  "lastValidated": "2026-06-03T18:40:33.316Z"
 }

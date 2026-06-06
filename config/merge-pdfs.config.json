@@ -1,7 +1,7 @@
 {
   "inputFiles": [
-   "/mnt/chromeos/removable/SD_Card/Documents/merged/book-partial-1-50-test.pdf",
-   "/mnt/chromeos/removable/SD_Card/Documents/merged/book-partial-51-100-test.pdf"
+   "exports/backcountry-cookbook-pre-release-101-150.pdf",
+   "exports/backcountry-cookbook-pre-release-151-200.pdf"
   ],
-  "outputFile": "/mnt/chromeos/removable/SD_Card/Documents/merged/cookbook-1-100-test.pdf"
+  "outputFile":  "exports/backcountry-cookbook-pre-release-101-200.pdf"
 }

@@ -68,7 +68,7 @@ Unless explicitly stated otherwise in a separate license file, no permission is 
 
 # AI / Machine Learning Restrictions
 
-No portion of this repository or its contents may be used for:
+Except as prohibited by law, no portion of this repository or its contents may be used for:
 
 * machine learning training
 * language model training

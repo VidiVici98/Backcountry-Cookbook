@@ -8,9 +8,21 @@ All third-party components remain the property of their respective copyright hol
 
 # Fonts
 
-## EB Garamond
+## EB Garamond Italic Variable
 * Copyright: The EB Garamond Project Authors
-* Source: https://github.com/georgd/EB-Garamond
+* Source: https://fonts.google.com/specimen/EB+Garamond+Italic
+* License: SIL Open Font License 1.1
+
+Used for:
+    * body text
+    * long-form readable content
+    * typography styling
+
+---
+
+## EB Garamond Variable Font Weight
+* Copyright: The EB Garamond Project Authors
+* Source: https://fonts.google.com/specimen/EB+Garamond
 * License: SIL Open Font License 1.1
 
 Used for:
@@ -32,9 +44,21 @@ Used for:
 
 ---
 
-## Double Pica
+## IM Fell Double Pica
 * Copyright: Original Font Authors
-* Source: Google Fonts or licensed distribution source
+* Source: https://fonts.google.com/specimen/IM+Fell+Double+Pica
+* License: Refer to original distribution license
+
+Used for:
+    * headings
+    * page numbering
+    * intermediate typography accents
+
+---
+
+## IM Fell Double Pica Italic
+* Copyright: Original Font Authors
+* Source: https://fonts.google.com/specimen/IM+Fell+Double+Pica+Italic
 * License: Refer to original distribution license
 
 Used for:
@@ -65,6 +89,70 @@ Used for:
     * Copyright Year Numerals
 
 ---
+
+# Icons and Graphical Assets
+Certain icons, textures, images, and graphical assets may be sourced from third-party collections or licensed asset libraries.
+
+Where applicable:
+* ownership remains with original creators
+* usage remains subject to original licenses
+* redistribution restrictions may apply
+Additional attribution information may be added as assets are finalized and audited.
+
+## Grain SVG Image For Recipe Pages
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Scale SVG Image For Recipe Pages
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Timer SVG Image For Recipe Pages
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Water Droplet SVG Image For Recipe Pages
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Amazon Icon SVG Image
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Banner Edge Frill SVG Image For Recipe Pages
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Leather Texture PNG Image
+Copyright: Original Creator
+Source: https://pngtree.com/freepng/
+License: MIT License
+
+## Parchment Paper Texture PNG Image
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## McAfee Knob Catawaba, Va Topographic Map PNG Image
+Copyright: Original Creator
+Source: https://usgs.gov/
+License: Public Domain
+
+## Weathered Page Texture SVG Image
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
+
+## Clear Tape Strip PNG Image 
+Copyright: Original Creator
+Source: https://svgrepo.com/svg/
+License: MIT License
 
 # Software Libraries and Tools
 
@@ -144,20 +232,6 @@ Used for:
 
 ---
 
-# Additional Assets
-
-Certain textures, images, icons, topo assets, and graphical resources may originate from third-party sources or licensed asset collections.
-
-Where applicable:
-
-* ownership remains with original creators
-* usage remains subject to original licenses
-* redistribution restrictions may apply
-
-Additional attribution information may be added as assets are finalized and audited.
-
----
-
 # Repository Notice
 
 The inclusion of third-party components within this repository does not grant ownership of those components to the repository owner.
@@ -174,3 +248,5 @@ This document may be expanded or revised as:
 * assets are audited
 * additional fonts/tools are incorporated
 * publishing workflows evolve
+
+- Last Revised: 06 June 2026

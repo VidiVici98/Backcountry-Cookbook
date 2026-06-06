@@ -2,7 +2,7 @@
   "type": "content",
   "title": "Reference & Quick Lookup",
   "generated": true,
-  "generatedAt": "2026-06-02",
+  "generatedAt": "2026-06-03",
   "pageMapSource": "docs/pdf-page-map.json",
   "blocks": [
     {
@@ -25,37 +25,37 @@
         [
           "Calorie Density & Meal Design",
           "Foundations of Backcountry Cooking",
-          "27"
+          "26"
         ],
         [
           "Understanding Waterborne Illnesses",
           "Water Safety",
-          "249"
+          "245"
         ],
         [
           "Water Treatment Methods",
           "Water Safety",
-          "251"
+          "252"
         ],
         [
           "Rehydration Ratios",
           "Appendix",
-          "261"
+          "263"
         ],
         [
           "Caloric Density Comparison Tables",
           "Appendix",
-          "262"
+          "264"
         ],
         [
           "Food Safety Reference",
           "Appendix",
-          "264"
+          "266"
         ],
         [
           "Measurement Conversion Tables",
           "Appendix",
-          "265"
+          "267"
         ]
       ]
     }

@@ -1409,7 +1409,7 @@ const HW_VARIATION_CONFIG = {
   // Default intensity per selector; override per-element with data-handwriting-intensity
   defaults: { '.block-quote': 'light', '.quote': 'light' },
   textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
-  bleedEnabled:   true,   // faint duplicate layer simulating ink bleed / pressure
+  bleedEnabled:   false,  // quote text must render only once across screen and PDF
   debug:          false, // set true to log processing details to console
   // Grain debug mode — set true to exaggerate SVG filter texture for visual verification.
   // Renders a test phrase panel at top of #book with both filters side-by-side.
@@ -1438,7 +1438,6 @@ function _hwWrapTextNodes(root, wordSpans) {
         const span = document.createElement('span');
         span.className = 'hw-word';
         span.textContent = token;
-        if (HW_VARIATION_CONFIG.bleedEnabled) span.dataset.word = token;
         wordSpans.push(span);
         frag.appendChild(span);
       }
@@ -1782,7 +1781,6 @@ function _hwRenderGrainDebugPhrase() {
       span.style.setProperty('--hw-noise-y', '0px');
       span.style.setProperty('--hw-grain-x', '0px');
       span.style.setProperty('--hw-grain-y', '0px');
-      if (HW_VARIATION_CONFIG.bleedEnabled) span.dataset.word = word;
       visual.appendChild(span);
       visual.appendChild(document.createTextNode(' '));
     });

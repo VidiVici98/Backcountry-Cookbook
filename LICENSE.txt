@@ -4,13 +4,15 @@ All Rights Reserved.
 
 This repository contains proprietary literary content, artwork, layouts, assets, rendering systems, and supporting source code.
 
-No part of this repository may be copied, redistributed, modified, republished, trained on, commercially exploited, or used to create derivative works without explicit written permission from the copyright holder.
+Except where prohibited by law, no part of this repository may be copied, redistributed, modified, republished, trained on, commercially exploited, or used to create derivative works without explicit written permission from the copyright holder. However, purchasers may store and access copies of the book's content on their devices for personal use.
 
 No portion of this repository may be used for:
-  - machine learning training
+  - machine learning
+  - artificial intelligence training
+  - dataset generation
+  - automated extraction,
   - dataset generation
   - embedding extraction
-  - automated scraping
   - synthetic content generation
 without explicit written permission.
 
@@ -18,6 +20,8 @@ Permitted use is limited to:
   - Authorized private development
   - Personal archival/reference purposes
   - Explicitly approved collaboration
+
+This publication may contain embedded release identification and publication provenance information used to verify edition authenticity and publication history.
 
 Third-party libraries, fonts, and dependencies remain subject to their respective licenses.
 

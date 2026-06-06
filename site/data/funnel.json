@@ -10,9 +10,8 @@
     "secondaryCtaLabel": "Read Preview",
     "primaryProductId": "digital-edition-pdf",
     "availability": [
-      "Digital / PDF delivery placeholder",
-      "Print-ready edition placeholder",
-      "Bundle and browser reader hooks ready for later integration"
+      "Digital PDF",
+      "Print Edition "
     ],
     "highlights": [
       "Designed for hikers, campers, and practical outdoor cooks",
@@ -30,21 +29,21 @@
   },
   "solution": {
     "headline": "A cookbook shaped around how people actually cook outdoors.",
-    "body": "Backcountry Cookbook brings together practical recipes, dehydration guidance, campfire ideas, stoveless options, and planning support in a format that is ready for digital delivery now and print distribution later.",
+    "body": "The Ultimate Guide to Backcountry Cooking brings together practical recipes, dehydration guidance, campfire ideas, stoveless options, and planning support in a single source.",
     "pillars": [
-      "Trail-ready recipes for different cooking setups",
-      "Dehydration and make-ahead guidance",
-      "Campfire and backpacking stove workflows",
-      "Meal planning support for real trips"
+      "Plan Better Meals",
+      "Spend Less on Food",
+      "Cook with What You Have",
+      "Build Useful Skills"
     ]
   },
   "proof": {
     "headline": "Built on a real publishing workflow, not a quick landing page mockup.",
     "items": [
-      "Structured cookbook project with JSON-driven content and repeatable rendering.",
-      "Print-ready layout work already in progress across the repository.",
-      "Practical outdoor focus covering recipes, fuel, water, and camp systems.",
-      "Sample recipe previews and behind-the-scenes assets ready for future funnel use."
+      "Stop guessing what to pack. Learn how to build meals around calories, weight, preparation time, and the realities of cooking outdoors.",
+      "A few simple ingredients can often replace expensive prepackaged meals while providing more flexibility and variety on the trail.",
+      "Recipes and techniques focus on adaptation rather than exact ingredients, making it easier to work with what's available.",
+      "Learn food dehydration, meal planning, ingredient selection, storage considerations, and other skills that continue paying off beyond a single trip."
     ]
   },
   "offer": {
