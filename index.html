@@ -6,6 +6,28 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<aside id="spread-preview-controls" aria-label="Spread preview controls">
+  <label class="spread-control-row">
+    <input type="checkbox" id="spread-preview-toggle">
+    <span>Spread Preview</span>
+  </label>
+  <label class="spread-control-row">
+    <input type="checkbox" id="spread-overlay-trim">
+    <span>Trim Area</span>
+  </label>
+  <label class="spread-control-row">
+    <input type="checkbox" id="spread-overlay-bleed">
+    <span>Bleed Area</span>
+  </label>
+  <label class="spread-control-row">
+    <input type="checkbox" id="spread-overlay-safe">
+    <span>Safe Area</span>
+  </label>
+  <label class="spread-control-row">
+    <input type="checkbox" id="spread-overlay-gutter">
+    <span>Gutter Area</span>
+  </label>
+</aside>
 <main id="book">
 <!-- COVER TEMPLATE (hidden, used for dynamic injection) -->
 <section class="page cover-template" style="padding: 0; display: none;">
@@ -45,6 +67,7 @@
   <div class="quote"></div>
 </section>
 </main>
+<main id="spread-preview-book" aria-label="Spread preview" hidden></main>
 <script src="app.js"></script>
 </body>
 </html>

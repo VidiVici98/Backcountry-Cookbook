@@ -1,6 +1,6 @@
 # PDF Build Summary
 
-Generated: 2026-06-11 14:40:57 UTC
+Generated: 2026-06-12 15:12:03 UTC
 
 ## Export
 
@@ -8,7 +8,7 @@ Generated: 2026-06-11 14:40:57 UTC
 |---|---|
 | Input PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
 | Output PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
-| File size | 23.06 MB |
+| File size | 6.35 MB |
 | Page count | — (check export log) |
 | Profile | `digital` |
 | Original preserved | `exports/backcountry-cookbook-pre-release-80-100.orig.pdf` |
@@ -44,7 +44,7 @@ See `docs/pdf-navigation.md` for the full internal-link and anchor analysis.
 |---|---|
 | Status | applied |
 | Tool | pdfcpu (pdfcpu: v0.9.1 dev) |
-| Bookmark count | 4 |
+| Bookmark count | 6 |
 | Bookmarks file | `../../../tmp/pdfcpu-bookmarks.json` |
 | Input PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
 | Output PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |

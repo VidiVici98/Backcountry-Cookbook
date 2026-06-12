@@ -2004,13 +2004,13 @@ function getRectoAlignmentSignature(items) {
 
 // Recto/verso spread model:
 // - Physical page 1 (front cover) is RIGHT/RECTO.
-// - Then pages flow in facing spreads: LEFT then RIGHT.
+// - Then pages flow in facing spreads: RIGHT then LEFT.
 // This is modeled from spread slot position, not odd/even assumptions.
 function getPhysicalSpreadSide(pageNumber) {
   if (!Number.isFinite(pageNumber) || pageNumber <= 0) return 'left';
   if (pageNumber === 1) return 'right';
   const slotInSpread = (pageNumber - 2) % 2;
-  return slotInSpread === 0 ? 'left' : 'right';
+  return slotInSpread === 0 ? 'right' : 'left';
 }
 
 function isRectoPhysicalPage(pageNumber) {
@@ -2343,6 +2343,446 @@ function setRenderStatus(state) {
     el.className = 'render-status render-status--loading';
   }
 }
+
+const DISPLAY_PAGE_TYPE_SPREAD_PLACEHOLDER = 'spreadPlaceholder';
+const spreadPreviewState = {
+  enabled: false,
+  overlays: {
+    trim: false,
+    bleed: false,
+    safe: false,
+    gutter: false
+  }
+};
+
+function createSpreadPlaceholderDescriptor(role, isTransparent) {
+  return {
+    type: DISPLAY_PAGE_TYPE_SPREAD_PLACEHOLDER,
+    role: safeString(role || 'interior-auto'),
+    transparent: Boolean(isTransparent)
+  };
+}
+
+function getSpreadSlotSideFromPage(page, displayIndex) {
+  const spreadSideToken = safeString(page?.dataset?.spreadSide || '').toLowerCase();
+  if (spreadSideToken === 'left' || spreadSideToken === 'right') return spreadSideToken;
+  const rectoVersoToken = safeString(page?.dataset?.rectoVerso || '').toLowerCase();
+  if (rectoVersoToken === 'recto') return 'right';
+  if (rectoVersoToken === 'verso') return 'left';
+  return getPhysicalSpreadSide(displayIndex);
+}
+
+function sideToRectoVerso(side) {
+  return side === 'right' ? 'recto' : 'verso';
+}
+
+function getLogicalPageNumberText(page) {
+  const footerNum = page?.querySelector?.('.page-footer-number');
+  if (footerNum) return safeString(footerNum.textContent).trim();
+  return '';
+}
+
+function inferPageType(page, displayIndex, totalCount) {
+  if (!page) return 'empty';
+  if (page.classList?.contains('recto-blank-page')) return 'intentionally-left-blank';
+  if (page.classList?.contains('front-cover-spacer-page')) return 'front-cover-spacer';
+  if (page.classList?.contains('chapter-divider-page')) return 'chapter-divider';
+  if (page.classList?.contains('toc-page')) return 'toc';
+  if (safeString(page.id).startsWith('index--')) return 'index';
+  if (safeString(page.id).startsWith('content--')) return 'content';
+  if (safeString(page.id).startsWith('recipe--') && /--p\d+$/i.test(page.id)) return 'recipe-page';
+  if (safeString(page.id).startsWith('recipe--')) return 'recipe-start';
+  if (safeString(page.id).startsWith('chapter--')) return 'chapter-start';
+  if (page.classList?.contains('cover-template')) {
+    if (displayIndex === 1) return 'front-cover';
+    if (displayIndex === totalCount) return 'back-cover';
+    return 'cover';
+  }
+  return safeString(page.dataset?.entryTitle || page.id || 'page').trim() || 'page';
+}
+
+function getExpectedRectoVerso(page, displayIndex, totalCount) {
+  if (!page) return '';
+  if (page.classList?.contains('recto-blank-page')) return 'verso';
+  if (page.classList?.contains('cover-template') && displayIndex === 1) return 'recto';
+  if (page.classList?.contains('cover-template') && displayIndex === totalCount) return 'verso';
+  const startType = classifyRectoStartPage(page);
+  if (startType && startType.type === 'recipe') return 'recto';
+  if (startType && startType.type === 'divider') return 'recto';
+  return '';
+}
+
+function createSpreadDebugOverlay(meta) {
+  const overlay = document.createElement('div');
+  overlay.className = 'spread-debug-overlay';
+  const expectedText = meta.expectedSide
+    ? meta.expectedSide
+    : 'n/a';
+  overlay.innerHTML = [
+    `<div>display index: ${meta.displayIndex}</div>`,
+    `<div>physical index: ${meta.physicalIndex}</div>`,
+    `<div>logical page number: ${meta.logicalPageNumber || 'n/a'}</div>`,
+    `<div>page type: ${meta.pageType}</div>`,
+    `<div>calculated side: ${meta.calculatedSide}</div>`,
+    `<div>expected side: ${expectedText}</div>`
+  ].join('');
+  return overlay;
+}
+
+function buildBookReferenceSignature(book) {
+  if (!book) return '';
+  const tocSignature = Array.from(book.querySelectorAll('.toc-meta'))
+    .map(node => safeString(node.textContent).trim())
+    .join('|');
+  const indexSignature = Array.from(book.querySelectorAll(':scope > section.page[id^="index--"]'))
+    .map(node => safeString(node.id))
+    .join('|');
+  return `${tocSignature}::${indexSignature}`;
+}
+
+function runSpreadAudit(logicalPages, spreadPairs, book, signatureBefore) {
+  const allPages = logicalPages || [];
+  const pageMetaMap = new Map();
+  allPages.forEach((page, idx) => {
+    const displayIndex = idx + 1;
+    const physicalIndex = Number(page.dataset.physicalPageIndex) || displayIndex;
+    const calculatedSide = sideToRectoVerso(getSpreadSlotSideFromPage(page, displayIndex));
+    const expectedSide = getExpectedRectoVerso(page, displayIndex, allPages.length);
+    pageMetaMap.set(page, { displayIndex, physicalIndex, calculatedSide, expectedSide });
+  });
+
+  const frontCover = allPages[0] || null;
+  const openingSpread = spreadPairs[0] || null;
+  const frontCoverRightHand = Boolean(openingSpread && openingSpread.rightPage === frontCover);
+
+  let blanksLeftHand = true;
+  let chapterStartsRightHand = true;
+  let recipeStartsRightHand = true;
+
+  spreadPairs.forEach(pair => {
+    const checks = [
+      { page: pair.leftPage, side: 'left' },
+      { page: pair.rightPage, side: 'right' }
+    ];
+    checks.forEach(({ page, side }) => {
+      if (!page || page.type === DISPLAY_PAGE_TYPE_SPREAD_PLACEHOLDER) return;
+      const meta = pageMetaMap.get(page);
+      if (page.classList?.contains('recto-blank-page') && side !== 'left') {
+        blanksLeftHand = false;
+      }
+      const startType = classifyRectoStartPage(page);
+      if (startType?.type === 'divider' && side !== 'right') {
+        chapterStartsRightHand = false;
+      }
+      if (startType?.type === 'recipe' && side !== 'right') {
+        recipeStartsRightHand = false;
+      }
+      if (meta?.expectedSide === 'verso' && side !== 'left') {
+        blanksLeftHand = false;
+      }
+    });
+  });
+
+  const numberingUnshifted = allPages.every((page, idx) => {
+    const expectedPhysical = getPhysicalPageIndexFromDisplayIndex(idx + 1);
+    const currentPhysical = Number(page.dataset.physicalPageIndex);
+    return currentPhysical === expectedPhysical;
+  });
+
+  const signatureAfter = buildBookReferenceSignature(book);
+  const referencesUnchanged = signatureBefore === signatureAfter;
+
+  const report = {
+    checks: {
+      frontCoverRightHand,
+      intentionallyLeftBlankPagesLeftHand: blanksLeftHand,
+      chapterStartsRightHand,
+      recipeStartsRightHand,
+      noPageNumbersShifted: numberingUnshifted,
+      tocIndexReferencesUnchanged: referencesUnchanged
+    },
+    passed: frontCoverRightHand && blanksLeftHand && chapterStartsRightHand && recipeStartsRightHand && numberingUnshifted && referencesUnchanged
+  };
+
+  console.log('[Spread Audit]', report);
+  window.__spreadAuditReport = report;
+  return report;
+}
+
+function getLogicalRenderablePages(book) {
+  if (!book) return [];
+  return Array.from(book.querySelectorAll(':scope > section.page')).filter(page => isPageVisibleForRender(page));
+}
+
+function buildSpreadPairs(logicalPages) {
+  const spreads = [];
+  if (!Array.isArray(logicalPages) || logicalPages.length === 0) return spreads;
+
+  const frontCover = logicalPages[0] || null;
+  const backCover = logicalPages.length > 1 ? logicalPages[logicalPages.length - 1] : null;
+  const interiorPages = logicalPages.length > 2
+    ? logicalPages.slice(1, logicalPages.length - 1)
+    : [];
+
+  spreads.push({
+    leftPage: createSpreadPlaceholderDescriptor('opening-leading', true),
+    rightPage: frontCover,
+    spreadIndex: spreads.length + 1
+  });
+
+  let pendingLeft = null;
+  let pendingRight = null;
+
+  const flushInteriorSpread = () => {
+    if (!pendingLeft && !pendingRight) return;
+    spreads.push({
+      leftPage: pendingLeft || createSpreadPlaceholderDescriptor('interior-auto', true),
+      rightPage: pendingRight || createSpreadPlaceholderDescriptor('interior-auto', true),
+      spreadIndex: spreads.length + 1
+    });
+    pendingLeft = null;
+    pendingRight = null;
+  };
+
+  interiorPages.forEach((page, idx) => {
+    const displayIndex = idx + 2;
+    const slotSide = getSpreadSlotSideFromPage(page, displayIndex);
+    if (slotSide === 'left') {
+      if (pendingLeft) flushInteriorSpread();
+      pendingLeft = page;
+      if (pendingLeft && pendingRight) flushInteriorSpread();
+      return;
+    }
+    if (pendingRight) flushInteriorSpread();
+    pendingRight = page;
+    if (pendingLeft && pendingRight) flushInteriorSpread();
+  });
+
+  flushInteriorSpread();
+
+  if (backCover && backCover !== frontCover) {
+    spreads.push({
+      leftPage: backCover,
+      rightPage: createSpreadPlaceholderDescriptor('closing-trailing', false),
+      spreadIndex: spreads.length + 1
+    });
+  }
+
+  return spreads;
+}
+
+function createSpreadPlaceholderNode(position, descriptor) {
+  const page = document.createElement('section');
+  page.className = 'page spread-placeholder-page';
+  page.dataset.pageType = DISPLAY_PAGE_TYPE_SPREAD_PLACEHOLDER;
+  page.dataset.spreadPlaceholder = '1';
+  page.dataset.spreadPosition = position;
+  page.dataset.spreadPlaceholderRole = safeString(descriptor?.role || 'interior-auto');
+  if (descriptor?.transparent) page.classList.add('spread-placeholder-transparent');
+  page.setAttribute('aria-label', 'Spread placeholder');
+
+  const forceMarker = document.createElement('span');
+  forceMarker.className = 'spread-placeholder-force';
+  forceMarker.setAttribute('aria-hidden', 'true');
+  forceMarker.textContent = '\u00a0';
+  page.appendChild(forceMarker);
+
+  if (!descriptor?.transparent) {
+    const label = document.createElement('p');
+    label.className = 'spread-placeholder-note';
+    label.textContent = 'Display placeholder';
+    page.appendChild(label);
+  }
+
+  return page;
+}
+
+function clonePageForSpreadPreview(sourcePage, debugMeta) {
+  if (!sourcePage) return null;
+  const clone = sourcePage.cloneNode(true);
+  clone.classList.add('spread-preview-page-clone');
+  clone.dataset.previewClone = '1';
+  if (debugMeta) {
+    clone.appendChild(createSpreadDebugOverlay(debugMeta));
+  }
+  return clone;
+}
+
+function setSpreadOverlayFlags(container) {
+  if (!container) return;
+  container.dataset.showTrim = spreadPreviewState.overlays.trim ? '1' : '0';
+  container.dataset.showBleed = spreadPreviewState.overlays.bleed ? '1' : '0';
+  container.dataset.showSafe = spreadPreviewState.overlays.safe ? '1' : '0';
+  container.dataset.showGutter = spreadPreviewState.overlays.gutter ? '1' : '0';
+}
+
+function appendSpreadSlot(slot, pageDescriptor, position, pageMetaMap, totalCount) {
+  const frame = document.createElement('div');
+  frame.className = 'spread-page-frame';
+  frame.dataset.spreadSlot = position;
+
+  if (!pageDescriptor) {
+    frame.classList.add('spread-page-frame-empty');
+    slot.appendChild(frame);
+    return null;
+  }
+
+  if (pageDescriptor.type === DISPLAY_PAGE_TYPE_SPREAD_PLACEHOLDER) {
+    const placeholder = createSpreadPlaceholderNode(position, pageDescriptor);
+    placeholder.appendChild(createSpreadDebugOverlay({
+      displayIndex: 'n/a',
+      physicalIndex: 'n/a',
+      logicalPageNumber: 'n/a',
+      pageType: DISPLAY_PAGE_TYPE_SPREAD_PLACEHOLDER,
+      calculatedSide: sideToRectoVerso(position),
+      expectedSide: ''
+    }));
+    frame.appendChild(placeholder);
+    slot.appendChild(frame);
+    return placeholder;
+  }
+
+  const meta = pageMetaMap.get(pageDescriptor) || {};
+  const debugMeta = {
+    displayIndex: meta.displayIndex || 'n/a',
+    physicalIndex: meta.physicalIndex || 'n/a',
+    logicalPageNumber: meta.logicalPageNumber || 'n/a',
+    pageType: inferPageType(pageDescriptor, meta.displayIndex || 0, totalCount),
+    calculatedSide: meta.calculatedSide || sideToRectoVerso(position),
+    expectedSide: meta.expectedSide || ''
+  };
+
+  const clone = clonePageForSpreadPreview(pageDescriptor, debugMeta);
+  if (clone) frame.appendChild(clone);
+  slot.appendChild(frame);
+  return pageDescriptor;
+}
+
+function renderSpreadPreview(book) {
+  const container = document.getElementById('spread-preview-book');
+  if (!container) return;
+
+  const logicalPages = getLogicalRenderablePages(book);
+  const referenceSignatureBefore = buildBookReferenceSignature(book);
+  const spreadPairs = buildSpreadPairs(logicalPages);
+  const pageMetaMap = new Map();
+  logicalPages.forEach((page, idx) => {
+    const displayIndex = idx + 1;
+    const physicalIndex = Number(page.dataset.physicalPageIndex) || displayIndex;
+    const calculatedSide = sideToRectoVerso(getSpreadSlotSideFromPage(page, displayIndex));
+    pageMetaMap.set(page, {
+      displayIndex,
+      physicalIndex,
+      logicalPageNumber: getLogicalPageNumberText(page),
+      calculatedSide,
+      expectedSide: getExpectedRectoVerso(page, displayIndex, logicalPages.length)
+    });
+  });
+
+  container.innerHTML = '';
+  setSpreadOverlayFlags(container);
+
+  const exposedSpreads = [];
+  spreadPairs.forEach(pair => {
+    const spreadEl = document.createElement('section');
+    spreadEl.className = 'spread-preview-item';
+    spreadEl.dataset.spreadIndex = String(pair.spreadIndex);
+
+    const leftSlot = document.createElement('div');
+    leftSlot.className = 'spread-page-slot spread-page-slot-left';
+    const rightSlot = document.createElement('div');
+    rightSlot.className = 'spread-page-slot spread-page-slot-right';
+
+    const leftPage = appendSpreadSlot(leftSlot, pair.leftPage, 'left', pageMetaMap, logicalPages.length);
+    const rightPage = appendSpreadSlot(rightSlot, pair.rightPage, 'right', pageMetaMap, logicalPages.length);
+
+    spreadEl.appendChild(leftSlot);
+    spreadEl.appendChild(rightSlot);
+    container.appendChild(spreadEl);
+
+    exposedSpreads.push({
+      leftPage,
+      rightPage,
+      spreadIndex: pair.spreadIndex
+    });
+  });
+
+  window.__spreadPreviewSpreads = exposedSpreads;
+  runSpreadAudit(logicalPages, spreadPairs, book, referenceSignatureBefore);
+}
+
+function teardownSpreadPreview() {
+  const container = document.getElementById('spread-preview-book');
+  if (!container) return;
+  container.innerHTML = '';
+  window.__spreadPreviewSpreads = [];
+}
+
+function syncSpreadPreviewMode(book) {
+  const body = document.body;
+  const container = document.getElementById('spread-preview-book');
+  if (!body) return;
+
+  if (spreadPreviewState.enabled) {
+    body.classList.add('spread-preview-enabled');
+    if (container) container.hidden = false;
+    renderSpreadPreview(book);
+    return;
+  }
+
+  body.classList.remove('spread-preview-enabled');
+  if (container) container.hidden = true;
+  teardownSpreadPreview();
+}
+
+function initSpreadPreviewControls(book) {
+  const spreadToggle = document.getElementById('spread-preview-toggle');
+  const overlayTrim = document.getElementById('spread-overlay-trim');
+  const overlayBleed = document.getElementById('spread-overlay-bleed');
+  const overlaySafe = document.getElementById('spread-overlay-safe');
+  const overlayGutter = document.getElementById('spread-overlay-gutter');
+
+  if (!spreadToggle) return;
+
+  spreadToggle.checked = spreadPreviewState.enabled;
+  if (overlayTrim) overlayTrim.checked = spreadPreviewState.overlays.trim;
+  if (overlayBleed) overlayBleed.checked = spreadPreviewState.overlays.bleed;
+  if (overlaySafe) overlaySafe.checked = spreadPreviewState.overlays.safe;
+  if (overlayGutter) overlayGutter.checked = spreadPreviewState.overlays.gutter;
+
+  spreadToggle.onchange = () => {
+    spreadPreviewState.enabled = Boolean(spreadToggle.checked);
+    syncSpreadPreviewMode(book);
+  };
+
+  if (overlayTrim) {
+    overlayTrim.onchange = () => {
+      spreadPreviewState.overlays.trim = Boolean(overlayTrim.checked);
+      if (spreadPreviewState.enabled) renderSpreadPreview(book);
+    };
+  }
+  if (overlayBleed) {
+    overlayBleed.onchange = () => {
+      spreadPreviewState.overlays.bleed = Boolean(overlayBleed.checked);
+      if (spreadPreviewState.enabled) renderSpreadPreview(book);
+    };
+  }
+  if (overlaySafe) {
+    overlaySafe.onchange = () => {
+      spreadPreviewState.overlays.safe = Boolean(overlaySafe.checked);
+      if (spreadPreviewState.enabled) renderSpreadPreview(book);
+    };
+  }
+  if (overlayGutter) {
+    overlayGutter.onchange = () => {
+      spreadPreviewState.overlays.gutter = Boolean(overlayGutter.checked);
+      if (spreadPreviewState.enabled) renderSpreadPreview(book);
+    };
+  }
+
+  syncSpreadPreviewMode(book);
+}
+
 async function initManifestRender() {
   pageVisibilityCache.clear();
   setRenderStatus('loading');
@@ -2596,6 +3036,8 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
   applyHandwrittenVariation();
   // Step 9: Apply divider PNG variation to TOC lists, recipe meta spans, and recipe steps
   applyInlineDividers();
+  // Step 10: Wire spread preview presentation mode (display-only).
+  initSpreadPreviewControls(book);
   setRenderStatus('ready');
 }
 // Build dynamic table of contents with proper pagination

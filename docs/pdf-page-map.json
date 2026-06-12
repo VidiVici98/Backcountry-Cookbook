@@ -1,7 +1,7 @@
 {
-  "generated": "2026-06-11 14:40:50 UTC",
+  "generated": "2026-06-12 15:11:58 UTC",
   "source": "http://localhost:5501",
-  "totalPages": 269,
+  "totalPages": 268,
   "entries": [
     {
       "pageNumber": 1,
@@ -137,18 +137,6 @@
     },
     {
       "pageNumber": 12,
-      "id": "page--recto-blank-1",
-      "baseId": "page--recto-blank-1",
-      "isFirstPage": true,
-      "type": "page",
-      "title": "page--recto-blank-1",
-      "chapter": "Foundations of Backcountry Cooking",
-      "file": null,
-      "inBookmarks": false,
-      "bookmarkDepth": 1
-    },
-    {
-      "pageNumber": 13,
       "id": "cover--foundations-chapter",
       "baseId": "cover--foundations-chapter",
       "isFirstPage": true,
@@ -160,7 +148,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 14,
+      "pageNumber": 13,
       "id": "content--field-philosophy",
       "baseId": "content--field-philosophy",
       "isFirstPage": true,
@@ -172,7 +160,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 15,
+      "pageNumber": 14,
       "id": "content--field-philosophy--p2",
       "baseId": "content--field-philosophy",
       "isFirstPage": false,
@@ -184,7 +172,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 16,
+      "pageNumber": 15,
       "id": "content--food-safety",
       "baseId": "content--food-safety",
       "isFirstPage": true,
@@ -196,7 +184,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 17,
+      "pageNumber": 16,
       "id": "content--food-safety--p2",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -208,7 +196,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 18,
+      "pageNumber": 17,
       "id": "content--food-safety--p3",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -220,7 +208,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 19,
+      "pageNumber": 18,
       "id": "content--food-safety--p4",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -232,7 +220,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 20,
+      "pageNumber": 19,
       "id": "content--food-safety--p5",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -244,7 +232,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 21,
+      "pageNumber": 20,
       "id": "content--food-safety--p6",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -256,7 +244,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 22,
+      "pageNumber": 21,
       "id": "content--food-safety--p7",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -268,7 +256,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 23,
+      "pageNumber": 22,
       "id": "content--food-safety--p8",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -280,7 +268,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 24,
+      "pageNumber": 23,
       "id": "content--food-safety--p9",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -292,7 +280,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 25,
+      "pageNumber": 24,
       "id": "content--food-safety--p10",
       "baseId": "content--food-safety",
       "isFirstPage": false,
@@ -304,7 +292,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 26,
+      "pageNumber": 25,
       "id": "content--calories",
       "baseId": "content--calories",
       "isFirstPage": true,
@@ -316,7 +304,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 27,
+      "pageNumber": 26,
       "id": "content--calories--p2",
       "baseId": "content--calories",
       "isFirstPage": false,
@@ -328,7 +316,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 28,
+      "pageNumber": 27,
       "id": "content--calories--p3",
       "baseId": "content--calories",
       "isFirstPage": false,
@@ -340,7 +328,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 29,
+      "pageNumber": 28,
       "id": "content--pest-prevention",
       "baseId": "content--pest-prevention",
       "isFirstPage": true,
@@ -352,7 +340,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 30,
+      "pageNumber": 29,
       "id": "content--pest-prevention--p2",
       "baseId": "content--pest-prevention",
       "isFirstPage": false,
@@ -364,7 +352,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 31,
+      "pageNumber": 30,
       "id": "content--pest-prevention--p3",
       "baseId": "content--pest-prevention",
       "isFirstPage": false,
@@ -376,7 +364,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 32,
+      "pageNumber": 31,
       "id": "content--pest-prevention--p4",
       "baseId": "content--pest-prevention",
       "isFirstPage": false,
@@ -388,7 +376,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 33,
+      "pageNumber": 32,
       "id": "content--pest-prevention--p5",
       "baseId": "content--pest-prevention",
       "isFirstPage": false,
@@ -400,7 +388,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 34,
+      "pageNumber": 33,
       "id": "content--pest-prevention--p6",
       "baseId": "content--pest-prevention",
       "isFirstPage": false,
@@ -412,7 +400,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 35,
+      "pageNumber": 34,
       "id": "content--ingredients",
       "baseId": "content--ingredients",
       "isFirstPage": true,
@@ -424,7 +412,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 36,
+      "pageNumber": 35,
       "id": "content--ingredients--p2",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -436,7 +424,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 37,
+      "pageNumber": 36,
       "id": "content--ingredients--p3",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -448,7 +436,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 38,
+      "pageNumber": 37,
       "id": "content--ingredients--p4",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -460,7 +448,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 39,
+      "pageNumber": 38,
       "id": "content--ingredients--p5",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -472,7 +460,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 40,
+      "pageNumber": 39,
       "id": "content--ingredients--p6",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -484,7 +472,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 41,
+      "pageNumber": 40,
       "id": "content--ingredients--p7",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -496,7 +484,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 42,
+      "pageNumber": 41,
       "id": "content--ingredients--p8",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -508,7 +496,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 43,
+      "pageNumber": 42,
       "id": "content--ingredients--p9",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -520,7 +508,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 44,
+      "pageNumber": 43,
       "id": "content--ingredients--p10",
       "baseId": "content--ingredients",
       "isFirstPage": false,
@@ -532,7 +520,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 45,
+      "pageNumber": 44,
       "id": "chapter--camp-kitchens",
       "baseId": "chapter--camp-kitchens",
       "isFirstPage": true,
@@ -544,7 +532,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 46,
+      "pageNumber": 45,
       "id": "cover--camp-kitchens-chapter",
       "baseId": "cover--camp-kitchens-chapter",
       "isFirstPage": true,
@@ -556,7 +544,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 47,
+      "pageNumber": 46,
       "id": "content--cook-systems",
       "baseId": "content--cook-systems",
       "isFirstPage": true,
@@ -568,7 +556,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 48,
+      "pageNumber": 47,
       "id": "content--cook-systems--p2",
       "baseId": "content--cook-systems",
       "isFirstPage": false,
@@ -580,7 +568,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 49,
+      "pageNumber": 48,
       "id": "content--cook-systems--p3",
       "baseId": "content--cook-systems",
       "isFirstPage": false,
@@ -592,7 +580,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 50,
+      "pageNumber": 49,
       "id": "content--logistics",
       "baseId": "content--logistics",
       "isFirstPage": true,
@@ -604,7 +592,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 51,
+      "pageNumber": 50,
       "id": "content--logistics--p2",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -616,7 +604,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 52,
+      "pageNumber": 51,
       "id": "content--logistics--p3",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -628,7 +616,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 53,
+      "pageNumber": 52,
       "id": "content--logistics--p4",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -640,7 +628,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 54,
+      "pageNumber": 53,
       "id": "content--logistics--p5",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -652,7 +640,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 55,
+      "pageNumber": 54,
       "id": "content--logistics--p6",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -664,7 +652,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 56,
+      "pageNumber": 55,
       "id": "content--logistics--p7",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -676,7 +664,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 57,
+      "pageNumber": 56,
       "id": "content--logistics--p8",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -688,7 +676,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 58,
+      "pageNumber": 57,
       "id": "content--logistics--p9",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -700,7 +688,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 59,
+      "pageNumber": 58,
       "id": "content--logistics--p10",
       "baseId": "content--logistics",
       "isFirstPage": false,
@@ -712,7 +700,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 60,
+      "pageNumber": 59,
       "id": "content--environment-considerations",
       "baseId": "content--environment-considerations",
       "isFirstPage": true,
@@ -724,7 +712,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 61,
+      "pageNumber": 60,
       "id": "content--environment-considerations--p2",
       "baseId": "content--environment-considerations",
       "isFirstPage": false,
@@ -736,7 +724,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 62,
+      "pageNumber": 61,
       "id": "content--environment-considerations--p3",
       "baseId": "content--environment-considerations",
       "isFirstPage": false,
@@ -748,7 +736,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 63,
+      "pageNumber": 62,
       "id": "chapter--make-ahead-meals",
       "baseId": "chapter--make-ahead-meals",
       "isFirstPage": true,
@@ -760,19 +748,19 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 64,
-      "id": "page--recto-blank-2",
-      "baseId": "page--recto-blank-2",
+      "pageNumber": 63,
+      "id": "page--recto-blank-1",
+      "baseId": "page--recto-blank-1",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-2",
+      "title": "page--recto-blank-1",
       "chapter": "Make-Ahead Meals",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 65,
+      "pageNumber": 64,
       "id": "cover--make-ahead-chapter",
       "baseId": "cover--make-ahead-chapter",
       "isFirstPage": true,
@@ -784,7 +772,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 66,
+      "pageNumber": 65,
       "id": "content--make-ahead-philosophy",
       "baseId": "content--make-ahead-philosophy",
       "isFirstPage": true,
@@ -796,7 +784,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 67,
+      "pageNumber": 66,
       "id": "content--home-dehydration",
       "baseId": "content--home-dehydration",
       "isFirstPage": true,
@@ -808,7 +796,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 68,
+      "pageNumber": 67,
       "id": "content--home-dehydration--p2",
       "baseId": "content--home-dehydration",
       "isFirstPage": false,
@@ -820,7 +808,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 69,
+      "pageNumber": 68,
       "id": "content--home-dehydration--p3",
       "baseId": "content--home-dehydration",
       "isFirstPage": false,
@@ -832,7 +820,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 70,
+      "pageNumber": 69,
       "id": "content--meal-planning",
       "baseId": "content--meal-planning",
       "isFirstPage": true,
@@ -844,7 +832,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 71,
+      "pageNumber": 70,
       "id": "content--meal-planning--p2",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -856,7 +844,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 72,
+      "pageNumber": 71,
       "id": "content--meal-planning--p3",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -868,7 +856,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 73,
+      "pageNumber": 72,
       "id": "content--meal-planning--p4",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -880,7 +868,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 74,
+      "pageNumber": 73,
       "id": "content--meal-planning--p5",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -892,7 +880,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 75,
+      "pageNumber": 74,
       "id": "content--meal-planning--p6",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -904,7 +892,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 76,
+      "pageNumber": 75,
       "id": "content--meal-planning--p7",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -916,7 +904,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 77,
+      "pageNumber": 76,
       "id": "content--meal-planning--p8",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -928,7 +916,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 78,
+      "pageNumber": 77,
       "id": "content--meal-planning--p9",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -940,7 +928,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 79,
+      "pageNumber": 78,
       "id": "content--meal-planning--p10",
       "baseId": "content--meal-planning",
       "isFirstPage": false,
@@ -952,7 +940,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 80,
+      "pageNumber": 79,
       "id": "content--fuel-water-planning",
       "baseId": "content--fuel-water-planning",
       "isFirstPage": true,
@@ -964,7 +952,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 81,
+      "pageNumber": 80,
       "id": "content--fuel-water-planning--p2",
       "baseId": "content--fuel-water-planning",
       "isFirstPage": false,
@@ -976,19 +964,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 82,
-      "id": "page--recto-blank-3",
-      "baseId": "page--recto-blank-3",
+      "pageNumber": 81,
+      "id": "page--recto-blank-2",
+      "baseId": "page--recto-blank-2",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-3",
+      "title": "page--recto-blank-2",
       "chapter": "Make-Ahead Meals",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 83,
+      "pageNumber": 82,
       "id": "recipe--dehydrated-soup",
       "baseId": "recipe--dehydrated-soup",
       "isFirstPage": true,
@@ -1000,7 +988,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 84,
+      "pageNumber": 83,
       "id": "recipe--dehydrated-soup--field-guide",
       "baseId": "recipe--dehydrated-soup--field-guide",
       "isFirstPage": true,
@@ -1012,7 +1000,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 85,
+      "pageNumber": 84,
       "id": "recipe--protein-bars",
       "baseId": "recipe--protein-bars",
       "isFirstPage": true,
@@ -1024,7 +1012,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 86,
+      "pageNumber": 85,
       "id": "recipe--protein-bars--field-guide",
       "baseId": "recipe--protein-bars--field-guide",
       "isFirstPage": true,
@@ -1036,7 +1024,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 87,
+      "pageNumber": 86,
       "id": "recipe--maple-beef-jerky",
       "baseId": "recipe--maple-beef-jerky",
       "isFirstPage": true,
@@ -1048,7 +1036,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 88,
+      "pageNumber": 87,
       "id": "recipe--maple-beef-jerky--field-guide",
       "baseId": "recipe--maple-beef-jerky--field-guide",
       "isFirstPage": true,
@@ -1060,7 +1048,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 89,
+      "pageNumber": 88,
       "id": "recipe--gorp",
       "baseId": "recipe--gorp",
       "isFirstPage": true,
@@ -1072,7 +1060,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 90,
+      "pageNumber": 89,
       "id": "recipe--gorp--field-guide",
       "baseId": "recipe--gorp--field-guide",
       "isFirstPage": true,
@@ -1084,7 +1072,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 91,
+      "pageNumber": 90,
       "id": "chapter--stoveless-cooking",
       "baseId": "chapter--stoveless-cooking",
       "isFirstPage": true,
@@ -1096,7 +1084,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 92,
+      "pageNumber": 91,
       "id": "cover--stoveless-chapter-sidebar",
       "baseId": "cover--stoveless-chapter-sidebar",
       "isFirstPage": true,
@@ -1108,7 +1096,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 93,
+      "pageNumber": 92,
       "id": "content--stoveless-weight-savings",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": true,
@@ -1120,7 +1108,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 94,
+      "pageNumber": 93,
       "id": "content--stoveless-weight-savings--p2",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": false,
@@ -1132,7 +1120,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 95,
+      "pageNumber": 94,
       "id": "content--stoveless-weight-savings--p3",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": false,
@@ -1144,7 +1132,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 96,
+      "pageNumber": 95,
       "id": "content--stoveless-weight-savings--p4",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": false,
@@ -1156,7 +1144,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 97,
+      "pageNumber": 96,
       "id": "content--stoveless-weight-savings--p5",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": false,
@@ -1168,7 +1156,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 98,
+      "pageNumber": 97,
       "id": "content--stoveless-weight-savings--p6",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": false,
@@ -1180,7 +1168,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 99,
+      "pageNumber": 98,
       "id": "content--stoveless-weight-savings--p7",
       "baseId": "content--stoveless-weight-savings",
       "isFirstPage": false,
@@ -1192,7 +1180,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 100,
+      "pageNumber": 99,
       "id": "content--stoveless-cookware",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": true,
@@ -1204,7 +1192,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 101,
+      "pageNumber": 100,
       "id": "content--stoveless-cookware--p2",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1216,7 +1204,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 102,
+      "pageNumber": 101,
       "id": "content--stoveless-cookware--p3",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1228,7 +1216,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 103,
+      "pageNumber": 102,
       "id": "content--stoveless-cookware--p4",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1240,7 +1228,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 104,
+      "pageNumber": 103,
       "id": "content--stoveless-cookware--p5",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1252,7 +1240,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 105,
+      "pageNumber": 104,
       "id": "content--stoveless-cookware--p6",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1264,7 +1252,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 106,
+      "pageNumber": 105,
       "id": "content--stoveless-cookware--p7",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1276,7 +1264,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 107,
+      "pageNumber": 106,
       "id": "content--stoveless-cookware--p8",
       "baseId": "content--stoveless-cookware",
       "isFirstPage": false,
@@ -1288,7 +1276,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 108,
+      "pageNumber": 107,
       "id": "content--stoveless-food",
       "baseId": "content--stoveless-food",
       "isFirstPage": true,
@@ -1300,7 +1288,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 109,
+      "pageNumber": 108,
       "id": "content--stoveless-food--p2",
       "baseId": "content--stoveless-food",
       "isFirstPage": false,
@@ -1312,7 +1300,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 110,
+      "pageNumber": 109,
       "id": "content--stoveless-food--p3",
       "baseId": "content--stoveless-food",
       "isFirstPage": false,
@@ -1324,7 +1312,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 111,
+      "pageNumber": 110,
       "id": "content--stoveless-food--p4",
       "baseId": "content--stoveless-food",
       "isFirstPage": false,
@@ -1336,7 +1324,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 112,
+      "pageNumber": 111,
       "id": "recipe--pina-colada-energy-balls",
       "baseId": "recipe--pina-colada-energy-balls",
       "isFirstPage": true,
@@ -1348,7 +1336,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 113,
+      "pageNumber": 112,
       "id": "recipe--pina-colada-energy-balls--field-guide",
       "baseId": "recipe--pina-colada-energy-balls--field-guide",
       "isFirstPage": true,
@@ -1360,7 +1348,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 114,
+      "pageNumber": 113,
       "id": "recipe--chia-pudding",
       "baseId": "recipe--chia-pudding",
       "isFirstPage": true,
@@ -1372,7 +1360,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 115,
+      "pageNumber": 114,
       "id": "recipe--chia-pudding--field-guide",
       "baseId": "recipe--chia-pudding--field-guide",
       "isFirstPage": true,
@@ -1384,7 +1372,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 116,
+      "pageNumber": 115,
       "id": "recipe--cold-soak-smoothie",
       "baseId": "recipe--cold-soak-smoothie",
       "isFirstPage": true,
@@ -1396,7 +1384,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 117,
+      "pageNumber": 116,
       "id": "recipe--cold-soak-smoothie--field-guide",
       "baseId": "recipe--cold-soak-smoothie--field-guide",
       "isFirstPage": true,
@@ -1408,7 +1396,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 118,
+      "pageNumber": 117,
       "id": "recipe--pizza-wraps",
       "baseId": "recipe--pizza-wraps",
       "isFirstPage": true,
@@ -1420,7 +1408,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 119,
+      "pageNumber": 118,
       "id": "recipe--pizza-wraps--field-guide",
       "baseId": "recipe--pizza-wraps--field-guide",
       "isFirstPage": true,
@@ -1432,7 +1420,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 120,
+      "pageNumber": 119,
       "id": "recipe--ramen-pad-thai",
       "baseId": "recipe--ramen-pad-thai",
       "isFirstPage": true,
@@ -1444,7 +1432,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 121,
+      "pageNumber": 120,
       "id": "recipe--ramen-pad-thai--field-guide",
       "baseId": "recipe--ramen-pad-thai--field-guide",
       "isFirstPage": true,
@@ -1456,7 +1444,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 122,
+      "pageNumber": 121,
       "id": "recipe--almost-instant-cheescake",
       "baseId": "recipe--almost-instant-cheescake",
       "isFirstPage": true,
@@ -1468,7 +1456,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 123,
+      "pageNumber": 122,
       "id": "recipe--almost-instant-cheescake--field-guide",
       "baseId": "recipe--almost-instant-cheescake--field-guide",
       "isFirstPage": true,
@@ -1480,7 +1468,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 124,
+      "pageNumber": 123,
       "id": "recipe--bean-burrito",
       "baseId": "recipe--bean-burrito",
       "isFirstPage": true,
@@ -1492,7 +1480,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 125,
+      "pageNumber": 124,
       "id": "recipe--bean-burrito--field-guide",
       "baseId": "recipe--bean-burrito--field-guide",
       "isFirstPage": true,
@@ -1504,7 +1492,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 126,
+      "pageNumber": 125,
       "id": "recipe--ramen-carbonara",
       "baseId": "recipe--ramen-carbonara",
       "isFirstPage": true,
@@ -1516,7 +1504,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 127,
+      "pageNumber": 126,
       "id": "recipe--ramen-carbonara--field-guide",
       "baseId": "recipe--ramen-carbonara--field-guide",
       "isFirstPage": true,
@@ -1528,7 +1516,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 128,
+      "pageNumber": 127,
       "id": "recipe--powdered-custard",
       "baseId": "recipe--powdered-custard",
       "isFirstPage": true,
@@ -1540,19 +1528,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 129,
-      "id": "page--recto-blank-4",
-      "baseId": "page--recto-blank-4",
+      "pageNumber": 128,
+      "id": "page--recto-blank-3",
+      "baseId": "page--recto-blank-3",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-4",
+      "title": "page--recto-blank-3",
       "chapter": "Stoveless Cooking",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 130,
+      "pageNumber": 129,
       "id": "recipe--garlic-parm-ramen",
       "baseId": "recipe--garlic-parm-ramen",
       "isFirstPage": true,
@@ -1564,7 +1552,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 131,
+      "pageNumber": 130,
       "id": "recipe--garlic-parm-ramen--field-guide",
       "baseId": "recipe--garlic-parm-ramen--field-guide",
       "isFirstPage": true,
@@ -1576,7 +1564,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 132,
+      "pageNumber": 131,
       "id": "recipe--jerky-noodles",
       "baseId": "recipe--jerky-noodles",
       "isFirstPage": true,
@@ -1588,7 +1576,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 133,
+      "pageNumber": 132,
       "id": "recipe--jerky-noodles--field-guide",
       "baseId": "recipe--jerky-noodles--field-guide",
       "isFirstPage": true,
@@ -1600,7 +1588,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 134,
+      "pageNumber": 133,
       "id": "chapter--backpacking-stoves",
       "baseId": "chapter--backpacking-stoves",
       "isFirstPage": true,
@@ -1612,7 +1600,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 135,
+      "pageNumber": 134,
       "id": "cover--backpacking-stoves-chapter",
       "baseId": "cover--backpacking-stoves-chapter",
       "isFirstPage": true,
@@ -1624,7 +1612,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 136,
+      "pageNumber": 135,
       "id": "content--backpacking-stoves",
       "baseId": "content--backpacking-stoves",
       "isFirstPage": true,
@@ -1636,7 +1624,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 137,
+      "pageNumber": 136,
       "id": "content--backpacking-stoves--p2",
       "baseId": "content--backpacking-stoves",
       "isFirstPage": false,
@@ -1648,7 +1636,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 138,
+      "pageNumber": 137,
       "id": "content--backpacking-stoves--p3",
       "baseId": "content--backpacking-stoves",
       "isFirstPage": false,
@@ -1660,7 +1648,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 139,
+      "pageNumber": 138,
       "id": "content--make-alcohol-stove",
       "baseId": "content--make-alcohol-stove",
       "isFirstPage": true,
@@ -1672,7 +1660,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 140,
+      "pageNumber": 139,
       "id": "content--make-alcohol-stove--p2",
       "baseId": "content--make-alcohol-stove",
       "isFirstPage": false,
@@ -1684,7 +1672,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 141,
+      "pageNumber": 140,
       "id": "content--make-alcohol-stove--p3",
       "baseId": "content--make-alcohol-stove",
       "isFirstPage": false,
@@ -1696,7 +1684,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 142,
+      "pageNumber": 141,
       "id": "content--boil-only",
       "baseId": "content--boil-only",
       "isFirstPage": true,
@@ -1708,7 +1696,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 143,
+      "pageNumber": 142,
       "id": "content--boil-only--p2",
       "baseId": "content--boil-only",
       "isFirstPage": false,
@@ -1720,7 +1708,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 144,
+      "pageNumber": 143,
       "id": "content--boil-only--p3",
       "baseId": "content--boil-only",
       "isFirstPage": false,
@@ -1732,7 +1720,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 145,
+      "pageNumber": 144,
       "id": "content--simmer",
       "baseId": "content--simmer",
       "isFirstPage": true,
@@ -1744,7 +1732,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 146,
+      "pageNumber": 145,
       "id": "content--simmer--p2",
       "baseId": "content--simmer",
       "isFirstPage": false,
@@ -1756,7 +1744,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 147,
+      "pageNumber": 146,
       "id": "content--simmer--p3",
       "baseId": "content--simmer",
       "isFirstPage": false,
@@ -1768,7 +1756,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 148,
+      "pageNumber": 147,
       "id": "content--pan-fry",
       "baseId": "content--pan-fry",
       "isFirstPage": true,
@@ -1780,7 +1768,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 149,
+      "pageNumber": 148,
       "id": "content--pan-fry--p2",
       "baseId": "content--pan-fry",
       "isFirstPage": false,
@@ -1792,7 +1780,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 150,
+      "pageNumber": 149,
       "id": "content--pan-fry--p3",
       "baseId": "content--pan-fry",
       "isFirstPage": false,
@@ -1804,7 +1792,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 151,
+      "pageNumber": 150,
       "id": "recipe--unstuffed-peppers",
       "baseId": "recipe--unstuffed-peppers",
       "isFirstPage": true,
@@ -1816,7 +1804,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 152,
+      "pageNumber": 151,
       "id": "recipe--unstuffed-peppers--field-guide",
       "baseId": "recipe--unstuffed-peppers--field-guide",
       "isFirstPage": true,
@@ -1828,7 +1816,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 153,
+      "pageNumber": 152,
       "id": "recipe--breakfast-quesadillas",
       "baseId": "recipe--breakfast-quesadillas",
       "isFirstPage": true,
@@ -1840,7 +1828,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 154,
+      "pageNumber": 153,
       "id": "recipe--breakfast-quesadillas--field-guide",
       "baseId": "recipe--breakfast-quesadillas--field-guide",
       "isFirstPage": true,
@@ -1852,7 +1840,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 155,
+      "pageNumber": 154,
       "id": "recipe--taco-hashbrowns",
       "baseId": "recipe--taco-hashbrowns",
       "isFirstPage": true,
@@ -1864,7 +1852,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 156,
+      "pageNumber": 155,
       "id": "recipe--taco-hashbrowns--field-guide",
       "baseId": "recipe--taco-hashbrowns--field-guide",
       "isFirstPage": true,
@@ -1876,7 +1864,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 157,
+      "pageNumber": 156,
       "id": "recipe--bacon-pepper-frittata",
       "baseId": "recipe--bacon-pepper-frittata",
       "isFirstPage": true,
@@ -1888,7 +1876,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 158,
+      "pageNumber": 157,
       "id": "recipe--bacon-pepper-frittata--field-guide",
       "baseId": "recipe--bacon-pepper-frittata--field-guide",
       "isFirstPage": true,
@@ -1900,7 +1888,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 159,
+      "pageNumber": 158,
       "id": "recipe--meatloaf",
       "baseId": "recipe--meatloaf",
       "isFirstPage": true,
@@ -1912,7 +1900,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 160,
+      "pageNumber": 159,
       "id": "recipe--meatloaf--field-guide",
       "baseId": "recipe--meatloaf--field-guide",
       "isFirstPage": true,
@@ -1924,7 +1912,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 161,
+      "pageNumber": 160,
       "id": "recipe--cheeseburger-baozi",
       "baseId": "recipe--cheeseburger-baozi",
       "isFirstPage": true,
@@ -1936,7 +1924,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 162,
+      "pageNumber": 161,
       "id": "recipe--cheeseburger-baozi--field-guide",
       "baseId": "recipe--cheeseburger-baozi--field-guide",
       "isFirstPage": true,
@@ -1948,7 +1936,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 163,
+      "pageNumber": 162,
       "id": "recipe--one-pot-thanksgiving",
       "baseId": "recipe--one-pot-thanksgiving",
       "isFirstPage": true,
@@ -1960,7 +1948,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 164,
+      "pageNumber": 163,
       "id": "recipe--one-pot-thanksgiving--field-guide",
       "baseId": "recipe--one-pot-thanksgiving--field-guide",
       "isFirstPage": true,
@@ -1972,7 +1960,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 165,
+      "pageNumber": 164,
       "id": "recipe--red-lentil-sloppy-joes",
       "baseId": "recipe--red-lentil-sloppy-joes",
       "isFirstPage": true,
@@ -1984,7 +1972,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 166,
+      "pageNumber": 165,
       "id": "recipe--red-lentil-sloppy-joes--field-guide",
       "baseId": "recipe--red-lentil-sloppy-joes--field-guide",
       "isFirstPage": true,
@@ -1996,7 +1984,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 167,
+      "pageNumber": 166,
       "id": "recipe--breakfast-rice",
       "baseId": "recipe--breakfast-rice",
       "isFirstPage": true,
@@ -2008,7 +1996,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 168,
+      "pageNumber": 167,
       "id": "recipe--breakfast-rice--field-guide",
       "baseId": "recipe--breakfast-rice--field-guide",
       "isFirstPage": true,
@@ -2020,7 +2008,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 169,
+      "pageNumber": 168,
       "id": "recipe--loaded-trail-grits",
       "baseId": "recipe--loaded-trail-grits",
       "isFirstPage": true,
@@ -2032,7 +2020,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 170,
+      "pageNumber": 169,
       "id": "recipe--loaded-trail-grits--field-guide",
       "baseId": "recipe--loaded-trail-grits--field-guide",
       "isFirstPage": true,
@@ -2044,7 +2032,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 171,
+      "pageNumber": 170,
       "id": "recipe--oatmeal",
       "baseId": "recipe--oatmeal",
       "isFirstPage": true,
@@ -2056,7 +2044,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 172,
+      "pageNumber": 171,
       "id": "recipe--oatmeal--field-guide",
       "baseId": "recipe--oatmeal--field-guide",
       "isFirstPage": true,
@@ -2068,7 +2056,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 173,
+      "pageNumber": 172,
       "id": "recipe--shephards-pie",
       "baseId": "recipe--shephards-pie",
       "isFirstPage": true,
@@ -2080,19 +2068,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 174,
-      "id": "page--recto-blank-5",
-      "baseId": "page--recto-blank-5",
+      "pageNumber": 173,
+      "id": "page--recto-blank-4",
+      "baseId": "page--recto-blank-4",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-5",
+      "title": "page--recto-blank-4",
       "chapter": "Backpacking Stoves",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 175,
+      "pageNumber": 174,
       "id": "recipe--potato-chowder",
       "baseId": "recipe--potato-chowder",
       "isFirstPage": true,
@@ -2104,7 +2092,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 176,
+      "pageNumber": 175,
       "id": "recipe--potato-chowder--field-guide",
       "baseId": "recipe--potato-chowder--field-guide",
       "isFirstPage": true,
@@ -2116,7 +2104,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 177,
+      "pageNumber": 176,
       "id": "recipe--cheddar-chicken-casserole",
       "baseId": "recipe--cheddar-chicken-casserole",
       "isFirstPage": true,
@@ -2128,7 +2116,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 178,
+      "pageNumber": 177,
       "id": "recipe--cheddar-chicken-casserole--field-guide",
       "baseId": "recipe--cheddar-chicken-casserole--field-guide",
       "isFirstPage": true,
@@ -2140,7 +2128,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 179,
+      "pageNumber": 178,
       "id": "recipe--trail-pancakes",
       "baseId": "recipe--trail-pancakes",
       "isFirstPage": true,
@@ -2152,7 +2140,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 180,
+      "pageNumber": 179,
       "id": "recipe--trail-pancakes--field-guide",
       "baseId": "recipe--trail-pancakes--field-guide",
       "isFirstPage": true,
@@ -2164,7 +2152,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 181,
+      "pageNumber": 180,
       "id": "recipe--chili-mac",
       "baseId": "recipe--chili-mac",
       "isFirstPage": true,
@@ -2176,7 +2164,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 182,
+      "pageNumber": 181,
       "id": "recipe--chili-mac--field-guide",
       "baseId": "recipe--chili-mac--field-guide",
       "isFirstPage": true,
@@ -2188,7 +2176,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 183,
+      "pageNumber": 182,
       "id": "recipe--mochi",
       "baseId": "recipe--mochi",
       "isFirstPage": true,
@@ -2200,7 +2188,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 184,
+      "pageNumber": 183,
       "id": "recipe--mochi--field-guide",
       "baseId": "recipe--mochi--field-guide",
       "isFirstPage": true,
@@ -2212,7 +2200,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 185,
+      "pageNumber": 184,
       "id": "recipe--bread-pudding",
       "baseId": "recipe--bread-pudding",
       "isFirstPage": true,
@@ -2224,7 +2212,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 186,
+      "pageNumber": 185,
       "id": "recipe--bread-pudding--field-guide",
       "baseId": "recipe--bread-pudding--field-guide",
       "isFirstPage": true,
@@ -2236,7 +2224,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 187,
+      "pageNumber": 186,
       "id": "recipe--cinnamon-rolls",
       "baseId": "recipe--cinnamon-rolls",
       "isFirstPage": true,
@@ -2248,7 +2236,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 188,
+      "pageNumber": 187,
       "id": "recipe--cinnamon-rolls--field-guide",
       "baseId": "recipe--cinnamon-rolls--field-guide",
       "isFirstPage": true,
@@ -2260,7 +2248,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 189,
+      "pageNumber": 188,
       "id": "recipe--dump-cake",
       "baseId": "recipe--dump-cake",
       "isFirstPage": true,
@@ -2272,7 +2260,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 190,
+      "pageNumber": 189,
       "id": "recipe--dump-cake--field-guide",
       "baseId": "recipe--dump-cake--field-guide",
       "isFirstPage": true,
@@ -2284,7 +2272,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 191,
+      "pageNumber": 190,
       "id": "recipe--trail-fudge",
       "baseId": "recipe--trail-fudge",
       "isFirstPage": true,
@@ -2296,7 +2284,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 192,
+      "pageNumber": 191,
       "id": "recipe--trail-fudge--field-guide",
       "baseId": "recipe--trail-fudge--field-guide",
       "isFirstPage": true,
@@ -2308,7 +2296,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 193,
+      "pageNumber": 192,
       "id": "chapter--campfire-cooking",
       "baseId": "chapter--campfire-cooking",
       "isFirstPage": true,
@@ -2320,7 +2308,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 194,
+      "pageNumber": 193,
       "id": "cover--campfire-chapter",
       "baseId": "cover--campfire-chapter",
       "isFirstPage": true,
@@ -2332,7 +2320,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 195,
+      "pageNumber": 194,
       "id": "content--fire-safety",
       "baseId": "content--fire-safety",
       "isFirstPage": true,
@@ -2344,7 +2332,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 196,
+      "pageNumber": 195,
       "id": "content--fire-safety--p2",
       "baseId": "content--fire-safety",
       "isFirstPage": false,
@@ -2356,7 +2344,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 197,
+      "pageNumber": 196,
       "id": "content--fire-safety--p3",
       "baseId": "content--fire-safety",
       "isFirstPage": false,
@@ -2368,7 +2356,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 198,
+      "pageNumber": 197,
       "id": "content--build-fire",
       "baseId": "content--build-fire",
       "isFirstPage": true,
@@ -2380,7 +2368,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 199,
+      "pageNumber": 198,
       "id": "content--build-fire--p2",
       "baseId": "content--build-fire",
       "isFirstPage": false,
@@ -2392,7 +2380,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 200,
+      "pageNumber": 199,
       "id": "content--build-fire--p3",
       "baseId": "content--build-fire",
       "isFirstPage": false,
@@ -2404,7 +2392,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 201,
+      "pageNumber": 200,
       "id": "content--build-fire--p4",
       "baseId": "content--build-fire",
       "isFirstPage": false,
@@ -2416,7 +2404,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 202,
+      "pageNumber": 201,
       "id": "content--build-fire--p5",
       "baseId": "content--build-fire",
       "isFirstPage": false,
@@ -2428,7 +2416,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 203,
+      "pageNumber": 202,
       "id": "content--coal-cooking",
       "baseId": "content--coal-cooking",
       "isFirstPage": true,
@@ -2440,7 +2428,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 204,
+      "pageNumber": 203,
       "id": "content--coal-cooking--p2",
       "baseId": "content--coal-cooking",
       "isFirstPage": false,
@@ -2452,7 +2440,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 205,
+      "pageNumber": 204,
       "id": "content--coal-cooking--p3",
       "baseId": "content--coal-cooking",
       "isFirstPage": false,
@@ -2464,7 +2452,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 206,
+      "pageNumber": 205,
       "id": "content--dutch-ovens",
       "baseId": "content--dutch-ovens",
       "isFirstPage": true,
@@ -2476,7 +2464,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 207,
+      "pageNumber": 206,
       "id": "content--dutch-ovens--p2",
       "baseId": "content--dutch-ovens",
       "isFirstPage": false,
@@ -2488,7 +2476,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 208,
+      "pageNumber": 207,
       "id": "content--dutch-ovens--p3",
       "baseId": "content--dutch-ovens",
       "isFirstPage": false,
@@ -2500,19 +2488,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 209,
-      "id": "page--recto-blank-6",
-      "baseId": "page--recto-blank-6",
+      "pageNumber": 208,
+      "id": "page--recto-blank-5",
+      "baseId": "page--recto-blank-5",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-6",
+      "title": "page--recto-blank-5",
       "chapter": "Campfire Cooking",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 210,
+      "pageNumber": 209,
       "id": "recipe--campfire-muffins",
       "baseId": "recipe--campfire-muffins",
       "isFirstPage": true,
@@ -2524,7 +2512,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 211,
+      "pageNumber": 210,
       "id": "recipe--campfire-muffins--field-guide",
       "baseId": "recipe--campfire-muffins--field-guide",
       "isFirstPage": true,
@@ -2536,7 +2524,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 212,
+      "pageNumber": 211,
       "id": "recipe--campfire-baked-potato",
       "baseId": "recipe--campfire-baked-potato",
       "isFirstPage": true,
@@ -2548,7 +2536,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 213,
+      "pageNumber": 212,
       "id": "recipe--campfire-baked-potato--field-guide",
       "baseId": "recipe--campfire-baked-potato--field-guide",
       "isFirstPage": true,
@@ -2560,7 +2548,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 214,
+      "pageNumber": 213,
       "id": "recipe--stuffed-french-toast",
       "baseId": "recipe--stuffed-french-toast",
       "isFirstPage": true,
@@ -2572,7 +2560,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 215,
+      "pageNumber": 214,
       "id": "recipe--stuffed-french-toast--field-guide",
       "baseId": "recipe--stuffed-french-toast--field-guide",
       "isFirstPage": true,
@@ -2584,7 +2572,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 216,
+      "pageNumber": 215,
       "id": "recipe--foil-philly-cheese",
       "baseId": "recipe--foil-philly-cheese",
       "isFirstPage": true,
@@ -2596,7 +2584,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 217,
+      "pageNumber": 216,
       "id": "recipe--foil-philly-cheese--field-guide",
       "baseId": "recipe--foil-philly-cheese--field-guide",
       "isFirstPage": true,
@@ -2608,7 +2596,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 218,
+      "pageNumber": 217,
       "id": "recipe--dutch-babies",
       "baseId": "recipe--dutch-babies",
       "isFirstPage": true,
@@ -2620,7 +2608,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 219,
+      "pageNumber": 218,
       "id": "recipe--dutch-babies--field-guide",
       "baseId": "recipe--dutch-babies--field-guide",
       "isFirstPage": true,
@@ -2632,7 +2620,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 220,
+      "pageNumber": 219,
       "id": "recipe--campfire-donut-holes",
       "baseId": "recipe--campfire-donut-holes",
       "isFirstPage": true,
@@ -2644,7 +2632,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 221,
+      "pageNumber": 220,
       "id": "recipe--campfire-donut-holes--field-guide",
       "baseId": "recipe--campfire-donut-holes--field-guide",
       "isFirstPage": true,
@@ -2656,7 +2644,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 222,
+      "pageNumber": 221,
       "id": "recipe--apple-crisp",
       "baseId": "recipe--apple-crisp",
       "isFirstPage": true,
@@ -2668,19 +2656,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 223,
-      "id": "page--recto-blank-7",
-      "baseId": "page--recto-blank-7",
+      "pageNumber": 222,
+      "id": "page--recto-blank-6",
+      "baseId": "page--recto-blank-6",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-7",
+      "title": "page--recto-blank-6",
       "chapter": "Campfire Cooking",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 224,
+      "pageNumber": 223,
       "id": "recipe--dutch-oven-lasagna",
       "baseId": "recipe--dutch-oven-lasagna",
       "isFirstPage": true,
@@ -2692,7 +2680,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 225,
+      "pageNumber": 224,
       "id": "recipe--dutch-oven-lasagna--field-guide",
       "baseId": "recipe--dutch-oven-lasagna--field-guide",
       "isFirstPage": true,
@@ -2704,7 +2692,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 226,
+      "pageNumber": 225,
       "id": "recipe--trail-flatbread",
       "baseId": "recipe--trail-flatbread",
       "isFirstPage": true,
@@ -2716,19 +2704,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 227,
-      "id": "page--recto-blank-8",
-      "baseId": "page--recto-blank-8",
+      "pageNumber": 226,
+      "id": "page--recto-blank-7",
+      "baseId": "page--recto-blank-7",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-8",
+      "title": "page--recto-blank-7",
       "chapter": "Campfire Cooking",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 228,
+      "pageNumber": 227,
       "id": "recipe--campfire-calzone",
       "baseId": "recipe--campfire-calzone",
       "isFirstPage": true,
@@ -2740,7 +2728,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 229,
+      "pageNumber": 228,
       "id": "recipe--campfire-calzone--field-guide",
       "baseId": "recipe--campfire-calzone--field-guide",
       "isFirstPage": true,
@@ -2752,7 +2740,7 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 230,
+      "pageNumber": 229,
       "id": "recipe--chicken-pot-pie",
       "baseId": "recipe--chicken-pot-pie",
       "isFirstPage": true,
@@ -2764,7 +2752,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 231,
+      "pageNumber": 230,
       "id": "chapter--advanced-alternative-cooking-methods",
       "baseId": "chapter--advanced-alternative-cooking-methods",
       "isFirstPage": true,
@@ -2776,19 +2764,19 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 232,
-      "id": "page--recto-blank-9",
-      "baseId": "page--recto-blank-9",
+      "pageNumber": 231,
+      "id": "page--recto-blank-8",
+      "baseId": "page--recto-blank-8",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-9",
+      "title": "page--recto-blank-8",
       "chapter": "Advanced & Alternative Cooking Methods",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 233,
+      "pageNumber": 232,
       "id": "cover--alternative-chapter",
       "baseId": "cover--alternative-chapter",
       "isFirstPage": true,
@@ -2800,7 +2788,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 234,
+      "pageNumber": 233,
       "id": "content--smoking-drying",
       "baseId": "content--smoking-drying",
       "isFirstPage": true,
@@ -2812,7 +2800,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 235,
+      "pageNumber": 234,
       "id": "content--smoking-drying--p2",
       "baseId": "content--smoking-drying",
       "isFirstPage": false,
@@ -2824,7 +2812,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 236,
+      "pageNumber": 235,
       "id": "content--solar",
       "baseId": "content--solar",
       "isFirstPage": true,
@@ -2836,7 +2824,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 237,
+      "pageNumber": 236,
       "id": "content--solar--p2",
       "baseId": "content--solar",
       "isFirstPage": false,
@@ -2848,7 +2836,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 238,
+      "pageNumber": 237,
       "id": "content--dehydration",
       "baseId": "content--dehydration",
       "isFirstPage": true,
@@ -2860,7 +2848,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 239,
+      "pageNumber": 238,
       "id": "content--dehydration--p2",
       "baseId": "content--dehydration",
       "isFirstPage": false,
@@ -2872,7 +2860,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 240,
+      "pageNumber": 239,
       "id": "content--sprouts",
       "baseId": "content--sprouts",
       "isFirstPage": true,
@@ -2884,7 +2872,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 241,
+      "pageNumber": 240,
       "id": "content--sprouts--p2",
       "baseId": "content--sprouts",
       "isFirstPage": false,
@@ -2896,7 +2884,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 242,
+      "pageNumber": 241,
       "id": "chapter--water-safety",
       "baseId": "chapter--water-safety",
       "isFirstPage": true,
@@ -2908,19 +2896,19 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 243,
-      "id": "page--recto-blank-10",
-      "baseId": "page--recto-blank-10",
+      "pageNumber": 242,
+      "id": "page--recto-blank-9",
+      "baseId": "page--recto-blank-9",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-10",
+      "title": "page--recto-blank-9",
       "chapter": "Water Safety",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 244,
+      "pageNumber": 243,
       "id": "cover--water-safety-chapter-sidebar",
       "baseId": "cover--water-safety-chapter-sidebar",
       "isFirstPage": true,
@@ -2932,7 +2920,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 245,
+      "pageNumber": 244,
       "id": "content--water-illness",
       "baseId": "content--water-illness",
       "isFirstPage": true,
@@ -2944,7 +2932,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 246,
+      "pageNumber": 245,
       "id": "content--water-illness--p2",
       "baseId": "content--water-illness",
       "isFirstPage": false,
@@ -2956,7 +2944,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 247,
+      "pageNumber": 246,
       "id": "content--water-illness--p3",
       "baseId": "content--water-illness",
       "isFirstPage": false,
@@ -2968,7 +2956,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 248,
+      "pageNumber": 247,
       "id": "content--water-illness--p4",
       "baseId": "content--water-illness",
       "isFirstPage": false,
@@ -2980,7 +2968,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 249,
+      "pageNumber": 248,
       "id": "content--water-illness--p5",
       "baseId": "content--water-illness",
       "isFirstPage": false,
@@ -2992,7 +2980,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 250,
+      "pageNumber": 249,
       "id": "content--water-illness--p6",
       "baseId": "content--water-illness",
       "isFirstPage": false,
@@ -3004,7 +2992,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 251,
+      "pageNumber": 250,
       "id": "content--water-illness--p7",
       "baseId": "content--water-illness",
       "isFirstPage": false,
@@ -3016,7 +3004,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 252,
+      "pageNumber": 251,
       "id": "content--water-treatment",
       "baseId": "content--water-treatment",
       "isFirstPage": true,
@@ -3028,7 +3016,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 253,
+      "pageNumber": 252,
       "id": "content--water-treatment--p2",
       "baseId": "content--water-treatment",
       "isFirstPage": false,
@@ -3040,7 +3028,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 254,
+      "pageNumber": 253,
       "id": "content--water-treatment--p3",
       "baseId": "content--water-treatment",
       "isFirstPage": false,
@@ -3052,7 +3040,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 255,
+      "pageNumber": 254,
       "id": "content--field-hygiene",
       "baseId": "content--field-hygiene",
       "isFirstPage": true,
@@ -3064,7 +3052,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 256,
+      "pageNumber": 255,
       "id": "content--field-hygiene--p2",
       "baseId": "content--field-hygiene",
       "isFirstPage": false,
@@ -3076,7 +3064,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 257,
+      "pageNumber": 256,
       "id": "chapter--appendix",
       "baseId": "chapter--appendix",
       "isFirstPage": true,
@@ -3088,19 +3076,19 @@
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 258,
-      "id": "page--recto-blank-11",
-      "baseId": "page--recto-blank-11",
+      "pageNumber": 257,
+      "id": "page--recto-blank-10",
+      "baseId": "page--recto-blank-10",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-11",
+      "title": "page--recto-blank-10",
       "chapter": "Appendix",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 259,
+      "pageNumber": 258,
       "id": "cover--appendix",
       "baseId": "cover--appendix",
       "isFirstPage": true,
@@ -3112,7 +3100,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 260,
+      "pageNumber": 259,
       "id": "content--recipe-index",
       "baseId": "content--recipe-index",
       "isFirstPage": true,
@@ -3124,7 +3112,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 261,
+      "pageNumber": 260,
       "id": "content--recipe-index--p2",
       "baseId": "content--recipe-index",
       "isFirstPage": false,
@@ -3136,7 +3124,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 262,
+      "pageNumber": 261,
       "id": "content--diy-index",
       "baseId": "content--diy-index",
       "isFirstPage": true,
@@ -3148,7 +3136,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 263,
+      "pageNumber": 262,
       "id": "content--rehydration-ratios",
       "baseId": "content--rehydration-ratios",
       "isFirstPage": true,
@@ -3160,7 +3148,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 264,
+      "pageNumber": 263,
       "id": "content--caloric-density",
       "baseId": "content--caloric-density",
       "isFirstPage": true,
@@ -3172,7 +3160,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 265,
+      "pageNumber": 264,
       "id": "content--caloric-density--p2",
       "baseId": "content--caloric-density",
       "isFirstPage": false,
@@ -3184,7 +3172,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 266,
+      "pageNumber": 265,
       "id": "content--food-safety-reference",
       "baseId": "content--food-safety-reference",
       "isFirstPage": true,
@@ -3196,7 +3184,7 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 267,
+      "pageNumber": 266,
       "id": "content--measurement-conversions",
       "baseId": "content--measurement-conversions",
       "isFirstPage": true,
@@ -3208,19 +3196,19 @@
       "bookmarkDepth": 2
     },
     {
-      "pageNumber": 268,
-      "id": "page--recto-blank-12",
-      "baseId": "page--recto-blank-12",
+      "pageNumber": 267,
+      "id": "page--recto-blank-11",
+      "baseId": "page--recto-blank-11",
       "isFirstPage": true,
       "type": "page",
-      "title": "page--recto-blank-12",
+      "title": "page--recto-blank-11",
       "chapter": "Appendix",
       "file": null,
       "inBookmarks": false,
       "bookmarkDepth": 1
     },
     {
-      "pageNumber": 269,
+      "pageNumber": 268,
       "id": "cover--cookbook-back",
       "baseId": "cover--cookbook-back",
       "isFirstPage": true,

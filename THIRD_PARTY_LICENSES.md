@@ -127,28 +127,28 @@ Additional attribution information may be updated as assets are audited.
 
 ## Grain SVG Image For Recipe Pages
 * Copyright: Respective creator per asset page
-* Source: https://svgrepo.com/svg/ (verify specific asset URL)
-* License: CC0 1.0 Universal (verify at asset page)
+* Source: https://www.svgrepo.com/svg/494047/food
+* License: CC0 1.0 Universal
 
 ## Scale SVG Image For Recipe Pages
 * Copyright: Respective creator per asset page
-* Source: https://svgrepo.com/svg/ (verify specific asset URL)
-* License: CC0 1.0 Universal (verify at asset page)
+* Source: https://www.svgrepo.com/svg/124322/food-scale-tool
+* License: CC0 1.0 Universal
 
 ## Timer SVG Image For Recipe Pages
 * Copyright: Respective creator per asset page
-* Source: https://svgrepo.com/svg/ (verify specific asset URL)
-* License: CC0 1.0 Universal (verify at asset page)
+* Source: https://www.svgrepo.com/svg/479702/stopwatch
+* License: PD License
 
 ## Water Droplet SVG Image For Recipe Pages
 * Copyright: Respective creator per asset page
-* Source: https://svgrepo.com/svg/ (verify specific asset URL)
-* License: CC0 1.0 Universal (verify at asset page)
+* Source: https://www.svgrepo.com/svg/521619/drop
+* License: CC Attribution License
 
 ## Amazon Icon SVG Image
 * Copyright: Amazon.com, Inc. (trademark)
-* Source: https://svgrepo.com/svg/ (verify specific asset URL)
-* License: CC0 1.0 Universal (verify at asset page)
+* Source: https://www.svgrepo.com/svg/135834/amazon
+* License: CC0 1.0 Universal
 * Note: Amazon is a registered trademark. Logo usage is subject to Amazon's brand guidelines regardless of SVG file license.
 
 ## Banner Edge Frill SVG Image For Recipe Pages

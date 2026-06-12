@@ -105,6 +105,13 @@ const REQUIRED_STABLE_CHECKS = cfg("PDF_REQUIRED_STABLE_CHECKS", "requiredStable
 const MAX_PAGES = cfg("PDF_MAX_PAGES", "maxPages", null, (v) => (v === "null" || v === "" ? null : Number(v)));
 const START_PAGE = cfg("PDF_START_PAGE", "startPage", 1, Number);
 const END_PAGE = cfg("PDF_END_PAGE", "endPage", null, (v) => (v === "null" || v === "" ? null : Number(v)));
+const PAGE_RANGE_MODE = cfg("PDF_PAGE_RANGE_MODE", "pageRangeMode", "logical-number", String);
+const EXPORT_SOURCE = cfg("PDF_EXPORT_SOURCE", "exportSource", "spread-preview", String);
+const STRICT_SPREAD_SOURCE = cfg("PDF_STRICT_SPREAD_SOURCE", "strictSpreadSource", true, (v) => v !== "false" && v !== "0");
+const EXPORT_ROOT_SELECTOR = normalizeExportSource(EXPORT_SOURCE) === "spread-preview"
+  ? "#export-spread-book"
+  : "#book";
+const EXPORT_PAGE_SELECTOR = `${EXPORT_ROOT_SELECTOR} > section.page`;
 const DELETE_CHUNKS = cfg("PDF_DELETE_CHUNKS", "deleteChunks", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE = cfg("PDF_OPTIMIZE", "optimize", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE_QUALITY = cfg("PDF_OPTIMIZE_QUALITY", "optimizeQuality", 85, Number);
@@ -287,7 +294,7 @@ async function waitForStablePageCount(page) {
 
   for (let i = 0; i < MAX_STABILIZE_CHECKS; i += 1) {
     const count = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("section.page")).filter(
+      Array.from(document.querySelectorAll(window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page")).filter(
         (p) => getComputedStyle(p).display !== "none"
       ).length
     );
@@ -304,10 +311,112 @@ async function waitForStablePageCount(page) {
   }
 
   return await page.evaluate(() =>
-    Array.from(document.querySelectorAll("section.page")).filter(
+    Array.from(document.querySelectorAll(window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page")).filter(
       (p) => getComputedStyle(p).display !== "none"
     ).length
   );
+}
+
+async function prepareExportSource(page) {
+  const source = normalizeExportSource(EXPORT_SOURCE);
+  return await page.evaluate(({ source }) => {
+    window.__EXPORT_PAGE_SELECTOR__ = "#book > section.page";
+
+    const spreadToggle = document.getElementById("spread-preview-toggle");
+    if (source === "spread-preview" && spreadToggle && !spreadToggle.checked) {
+      spreadToggle.checked = true;
+      spreadToggle.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    let styleEl = document.getElementById("export-source-style");
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = "export-source-style";
+      document.head.appendChild(styleEl);
+    }
+
+    if (source !== "spread-preview") {
+      styleEl.textContent = "";
+      const pageCount = Array.from(document.querySelectorAll("#book > section.page")).filter(
+        (p) => getComputedStyle(p).display !== "none"
+      ).length;
+      return { sourceUsed: "book-dom", pageCount };
+    }
+
+    const spreads = Array.isArray(window.__spreadPreviewSpreads) ? window.__spreadPreviewSpreads : [];
+    if (spreads.length === 0) {
+      // Spread preview data not ready yet. Do not hide #book or we will export 0 pages.
+      styleEl.textContent = "";
+      const pageCount = Array.from(document.querySelectorAll("#book > section.page")).filter(
+        (p) => getComputedStyle(p).display !== "none"
+      ).length;
+      return { sourceUsed: "book-dom-fallback", pageCount, reason: "spread-data-unavailable" };
+    }
+
+    const book = document.getElementById("book");
+    if (!book) {
+      throw new Error("Could not locate #book export root.");
+    }
+
+    const cloneExportPage = (node) => {
+      if (!(node instanceof Element)) return null;
+      const clone = node.cloneNode(true);
+      clone.classList.remove("spread-preview-page-clone");
+      clone.querySelectorAll(".spread-debug-overlay").forEach((n) => n.remove());
+      return clone;
+    };
+
+    const buildPlaceholder = (node) => {
+      const clone = cloneExportPage(node) || document.createElement("section");
+      clone.classList.add("page", "spread-placeholder-page", "export-force-page");
+      clone.dataset.pageType = "spreadPlaceholder";
+      return clone;
+    };
+
+    const buildContentPage = (node) => {
+      const clone = cloneExportPage(node);
+      if (!clone) return null;
+      clone.classList.add("page");
+      return clone;
+    };
+
+    const exportPages = [];
+    spreads.forEach((spread) => {
+      [spread.leftPage, spread.rightPage].forEach((slotPage) => {
+        if (!slotPage) return;
+        if (slotPage.dataset?.pageType === "spreadPlaceholder") {
+          const placeholder = buildPlaceholder(slotPage);
+          exportPages.push(placeholder);
+          return;
+        }
+        const pageEl = buildContentPage(slotPage);
+        if (pageEl) exportPages.push(pageEl);
+      });
+    });
+
+    book.innerHTML = "";
+    exportPages.forEach((pageEl) => book.appendChild(pageEl));
+    window.__EXPORT_PAGE_SELECTOR__ = "#book > section.page";
+
+    styleEl.textContent = `
+      #book { display: none !important; }
+      #book { display: block !important; }
+      #spread-preview-book { display: none !important; }
+      #spread-preview-controls { display: none !important; }
+      @media print {
+        #book { display: none !important; }
+        #book { display: block !important; }
+        #spread-preview-book { display: none !important; }
+        #spread-preview-controls { display: none !important; }
+      }
+    `;
+    const pageCount = Array.from(document.querySelectorAll("#book > section.page")).filter(
+      (p) => getComputedStyle(p).display !== "none"
+    ).length;
+    const firstPage = document.querySelector("#book > section.page");
+    const firstType = firstPage?.dataset?.pageType || "(none)";
+    return { sourceUsed: "spread-preview", pageCount, firstType };
+  }, { source });
 }
 
 async function loadRenderablePage(page, url) {
@@ -317,12 +426,36 @@ async function loadRenderablePage(page, url) {
   });
   await page.emulateMedia({ media: "print" });
   await waitForPageAssets(page);
+  // First stabilize the logical book render so spread preview data has time to initialize.
+  await page.evaluate(() => { window.__EXPORT_PAGE_SELECTOR__ = "#book > section.page"; });
+  const baseCount = await waitForStablePageCount(page);
+  if (!baseCount) return 0;
+
+  let prep = await prepareExportSource(page);
+  if (prep && prep.sourceUsed === "spread-preview") {
+    console.log(`Spread export first page type: ${prep.firstType || "unknown"}`);
+  }
+  if (normalizeExportSource(EXPORT_SOURCE) === "spread-preview" && (!prep || prep.sourceUsed !== "spread-preview")) {
+    // Spread data can lag initial load; retry briefly before falling back.
+    for (let i = 0; i < 80; i += 1) {
+      await page.waitForTimeout(250);
+      prep = await prepareExportSource(page);
+      if (prep && prep.sourceUsed === "spread-preview") break;
+    }
+    if ((!prep || prep.sourceUsed !== "spread-preview") && STRICT_SPREAD_SOURCE) {
+      throw new Error(
+        "Spread-preview export source was requested but did not initialize in time. " +
+        "Refusing to fall back to #book because strictSpreadSource=true."
+      );
+    }
+  }
   return await waitForStablePageCount(page);
 }
 
 async function getVisiblePageSize(page) {
   return await page.evaluate(() => {
-    const firstVisiblePage = Array.from(document.querySelectorAll("section.page")).find(
+    const selector = window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page";
+    const firstVisiblePage = Array.from(document.querySelectorAll(selector)).find(
       (p) => getComputedStyle(p).display !== "none"
     );
     if (!firstVisiblePage) return null;
@@ -334,16 +467,145 @@ async function getVisiblePageSize(page) {
   });
 }
 
-async function markVisiblePages(page) {
-  return await page.evaluate(() => {
-    const visiblePages = Array.from(document.querySelectorAll("section.page")).filter(
+function normalizeExportSource(source) {
+  const token = String(source || "").trim().toLowerCase();
+  if (token === "book-dom") return "book-dom";
+  return "spread-preview";
+}
+
+async function markVisiblePages(page, source = EXPORT_SOURCE) {
+  const normalizedSource = normalizeExportSource(source);
+  return await page.evaluate(({ normalizedSource }) => {
+    const selector = window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page";
+    const allPages = Array.from(document.querySelectorAll(selector));
+    allPages.forEach((p) => p.removeAttribute("data-export-visible-index"));
+
+    const visiblePages = allPages.filter(
       (p) => getComputedStyle(p).display !== "none"
     );
+
     visiblePages.forEach((p, i) => {
       p.setAttribute("data-export-visible-index", String(i + 1));
     });
-    return visiblePages.length;
+
+    return { count: visiblePages.length, sourceUsed: normalizedSource === "spread-preview" ? "spread-preview" : "book-dom" };
+  }, { normalizedSource });
+}
+
+function normalizeRangeMode(mode) {
+  const token = String(mode || "").trim().toLowerCase();
+  if (token === "visible-index" || token === "visible") return "visible-index";
+  if (token === "physical-index" || token === "physical") return "physical-index";
+  return "logical-number";
+}
+
+async function collectPageIndexMap(page, source = EXPORT_SOURCE) {
+  await markVisiblePages(page, source);
+  return await page.evaluate(() => {
+    const selector = (window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page") + "[data-export-visible-index]";
+    const visiblePages = Array.from(document.querySelectorAll(selector))
+      .sort((a, b) => {
+        const ai = Number(a.getAttribute("data-export-visible-index")) || 0;
+        const bi = Number(b.getAttribute("data-export-visible-index")) || 0;
+        return ai - bi;
+      });
+    return visiblePages.map((el, i) => {
+      const logicalText = (el.querySelector(".page-footer-number")?.textContent || "").trim();
+      const logicalNumber = /^\d+$/.test(logicalText) ? Number(logicalText) : null;
+      const physicalText = (el.dataset.physicalPageIndex || "").trim();
+      const physicalIndex = /^\d+$/.test(physicalText) ? Number(physicalText) : null;
+      const pageType = el.classList.contains("recto-blank-page")
+        ? "intentionally-left-blank"
+        : (el.classList.contains("cover-template")
+          ? (i === 0 ? "front-cover" : "cover")
+          : (el.dataset.entryTitle || el.id || "page")).trim();
+      return {
+        visibleIndex: Number(el.getAttribute("data-export-visible-index")) || (i + 1),
+        logicalNumber,
+        logicalText,
+        physicalIndex,
+        rectoVerso: (el.dataset.rectoVerso || "").trim(),
+        spreadSide: (el.dataset.spreadSide || "").trim(),
+        pageType,
+        id: el.id || ""
+      };
+    });
   });
+}
+
+function resolveRangeByMode(pageMap, requestedStart, requestedEnd, mode) {
+  const normalizedMode = normalizeRangeMode(mode);
+  const totalPages = pageMap.length;
+  const startVal = Math.max(1, Number(requestedStart) || 1);
+  const endVal = Number.isFinite(Number(requestedEnd)) && Number(requestedEnd) > 0
+    ? Number(requestedEnd)
+    : totalPages;
+
+  if (normalizedMode === "visible-index") {
+    return {
+      mode: normalizedMode,
+      start: Math.max(1, startVal),
+      end: Math.min(endVal, totalPages),
+    };
+  }
+
+  const key = normalizedMode === "physical-index" ? "physicalIndex" : "logicalNumber";
+  const startMatch = pageMap.find((row) => row[key] === startVal);
+  const endMatches = pageMap.filter((row) => row[key] === endVal);
+  const endMatch = endMatches.length ? endMatches[endMatches.length - 1] : null;
+
+  if (!startMatch || !endMatch) {
+    const sample = pageMap
+      .filter((row) => row[key] !== null)
+      .slice(0, 20)
+      .map((row) => `${row.visibleIndex}:${row[key]}`)
+      .join(", ");
+    throw new Error(
+      `Could not resolve export page range in mode "${normalizedMode}". ` +
+      `Requested ${startVal}-${endVal}; ${startMatch ? "" : `start ${startVal} not found; `}` +
+      `${endMatch ? "" : `end ${endVal} not found; `}` +
+      `available sample (${key}): ${sample}`
+    );
+  }
+
+  const resolvedStart = Math.min(startMatch.visibleIndex, endMatch.visibleIndex);
+  const resolvedEnd = Math.max(startMatch.visibleIndex, endMatch.visibleIndex);
+  return {
+    mode: normalizedMode,
+    start: Math.max(1, resolvedStart),
+    end: Math.min(totalPages, resolvedEnd),
+  };
+}
+
+function logResolvedRange(pageMap, requestedStart, requestedEnd, resolvedRange) {
+  const inRange = pageMap.filter(
+    (row) => row.visibleIndex >= resolvedRange.start && row.visibleIndex <= resolvedRange.end
+  );
+  const blankPages = inRange.filter((row) => row.pageType === "intentionally-left-blank");
+  const sampleStart = inRange.slice(0, 5).map((row) => {
+    return `v${row.visibleIndex} p${row.physicalIndex ?? "?"} l${row.logicalText || "-"} ${row.rectoVerso || ""} ${row.pageType}`;
+  }).join(" | ");
+  const sampleEnd = inRange.slice(-5).map((row) => {
+    return `v${row.visibleIndex} p${row.physicalIndex ?? "?"} l${row.logicalText || "-"} ${row.rectoVerso || ""} ${row.pageType}`;
+  }).join(" | ");
+
+  console.log(`Page range mode: ${resolvedRange.mode}`);
+  console.log(`Requested range: ${requestedStart}-${requestedEnd ?? "(end)"}`);
+  console.log(`Resolved visible range: ${resolvedRange.start}-${resolvedRange.end}`);
+  console.log(`Range sample start: ${sampleStart}`);
+  console.log(`Range sample end: ${sampleEnd}`);
+  if (blankPages.length > 0) {
+    console.log(`Intentionally-left-blank pages in range: ${blankPages.map((row) => `v${row.visibleIndex}/p${row.physicalIndex}/l${row.logicalText || "-"}`).join(", ")}`);
+  }
+
+  const allBlankPages = pageMap
+    .filter((row) => row.pageType === "intentionally-left-blank")
+    .map((row) => `v${row.visibleIndex}/p${row.physicalIndex ?? "?"}/l${row.logicalText || "-"}/${row.rectoVerso || "?"}`);
+  if (allBlankPages.length > 0) {
+    console.log(`All intentionally-left-blank pages in export source: ${allBlankPages.join(", ")}`);
+  } else {
+    console.warn("No intentionally-left-blank pages found in current export source ordering.");
+  }
 }
 
 async function suppressTextInk(page, start, end) {
@@ -355,7 +617,8 @@ async function suppressTextInk(page, start, end) {
       ["-webkit-text-stroke-color", "transparent"],
     ];
 
-    const pages = Array.from(document.querySelectorAll("section.page[data-export-visible-index]"))
+    const selector = (window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page") + "[data-export-visible-index]";
+    const pages = Array.from(document.querySelectorAll(selector))
       .filter((el) => {
         const idx = Number(el.getAttribute("data-export-visible-index"));
         return idx >= start && idx <= end;
@@ -411,11 +674,12 @@ function buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir) {
 }
 
 async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bakeQuality) {
-  await markVisiblePages(page);
+  await markVisiblePages(page, EXPORT_SOURCE);
   await suppressTextInk(page, start, end);
   try {
+    const selectorBase = EXPORT_PAGE_SELECTOR;
     for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
-      const selector = `section.page[data-export-visible-index="${pageNumber}"]`;
+      const selector = `${selectorBase}[data-export-visible-index="${pageNumber}"]`;
       const target = page.locator(selector).first();
       const count = await target.count();
       if (count === 0) {
@@ -496,7 +760,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
           await page.emulateMedia({ media: "print" });
           await waitForPageAssets(page);
           await waitForStablePageCount(page);
-          await markVisiblePages(page);
+          await markVisiblePages(page, EXPORT_SOURCE);
           await suppressTextInk(page, start, end);
 
           const refreshed = page.locator(selector).first();
@@ -573,11 +837,9 @@ function bakedPlateMimeType(bakeFormat) {
 // relative to their containing page element. Used to detect layout drift between
 // Pass A geometry and Pass B geometry after art suppression.
 async function measureAnchorOffsets(page, start, end) {
-  return await page.evaluate(({ start, end }) => {
+  return await page.evaluate(({ start, end, pageSelector }) => {
     const results = [];
-    const visiblePages = Array.from(
-      document.querySelectorAll("section.page[data-export-visible-index]")
-    ).filter((el) => {
+    const visiblePages = Array.from(document.querySelectorAll(`${pageSelector}[data-export-visible-index]`)).filter((el) => {
       const idx = Number(el.getAttribute("data-export-visible-index"));
       return idx >= start && idx <= end;
     });
@@ -604,7 +866,7 @@ async function measureAnchorOffsets(page, start, end) {
       }
     }
     return results;
-  }, { start, end });
+  }, { start, end, pageSelector: EXPORT_PAGE_SELECTOR });
 }
 
 // Compare two sets of anchor offsets and return entries that drifted beyond
@@ -627,7 +889,7 @@ function compareAnchorOffsets(before, after, threshold = 1.0) {
 }
 
 async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
-  await markVisiblePages(page);
+  await markVisiblePages(page, EXPORT_SOURCE);
   const mime = bakedPlateMimeType(bakeFormat);
   const plateDataUris = {};
   for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
@@ -706,7 +968,8 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
     }
     styleEl.textContent = styleText;
 
-    const visiblePages = Array.from(document.querySelectorAll("section.page[data-export-visible-index]"));
+    const selector = (window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page") + "[data-export-visible-index]";
+    const visiblePages = Array.from(document.querySelectorAll(selector));
     visiblePages.forEach((pageEl) => {
       const idx = Number(pageEl.getAttribute("data-export-visible-index"));
       if (idx >= start && idx <= end) {
@@ -741,7 +1004,7 @@ async function verifyBakedPlatesBeforePdf(page, start, end, bakeDebug) {
   const issues = await page.evaluate(({ start, end, bakeDebug }) => {
     const problems = [];
     const markedPages = Array.from(
-      document.querySelectorAll("section.page[data-export-visible-index][data-baked-art-applied='1']")
+      document.querySelectorAll((window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page") + "[data-export-visible-index][data-baked-art-applied='1']")
     );
 
     for (let idx = start; idx <= end; idx += 1) {
@@ -1254,8 +1517,18 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
     throw new Error("No printable pages were rendered.");
   }
 
-const computedEnd = END_PAGE ? Math.min(END_PAGE, totalPages) : totalPages;
-const computedStart = Math.max(1, START_PAGE);
+  const markResult = await markVisiblePages(page, EXPORT_SOURCE);
+  const pageMap = await collectPageIndexMap(page, EXPORT_SOURCE);
+  if (!Array.isArray(pageMap) || pageMap.length === 0) {
+    throw new Error("Could not build visible page map for export range resolution.");
+  }
+
+  const resolvedRange = resolveRangeByMode(pageMap, START_PAGE, END_PAGE, PAGE_RANGE_MODE);
+  console.log(`Export source mode: ${markResult.sourceUsed} (configured: ${normalizeExportSource(EXPORT_SOURCE)})`);
+  logResolvedRange(pageMap, START_PAGE, END_PAGE, resolvedRange);
+
+const computedEnd = Math.min(resolvedRange.end, totalPages);
+const computedStart = Math.max(1, resolvedRange.start);
 
 const exportPages = MAX_PAGES
   ? Math.min(computedEnd, MAX_PAGES)
@@ -1411,7 +1684,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
 
         // Measure key layout anchor positions before art suppression so we can
         // detect any geometry shift caused by the suppression CSS.
-        await markVisiblePages(page);
+        await markVisiblePages(page, EXPORT_SOURCE);
         const anchorsBefore = await measureAnchorOffsets(page, start, end);
 
         await applyBakedPlatesForChunk(page, start, end, BAKE_FORMAT, BAKE_DIR);
@@ -1455,6 +1728,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         bakePage = null;
         totalBakePages = 0;
         const fallbackPageCount = await loadRenderablePage(page, effectiveUrl);
+        await markVisiblePages(page, EXPORT_SOURCE);
         if (fallbackPageCount < start) {
           actualLastPage = start - 1;
           break;
