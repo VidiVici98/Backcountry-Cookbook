@@ -1,9 +1,9 @@
 {
   "url": "http://localhost:5500",
   "outputDir": "exports",
-  "outputFile": "backcountry-cookbook-pre-release-251-260.pdf",
+  "outputFile": "backcountry-cookbook-pre-release-80-100.pdf",
   "chunkSize": 5,
-  "startPage": 1,
+  "startPage": 80,
   "endPage": 100,
   "maxPages": null,
   "maxStabilizeChecks": 120,

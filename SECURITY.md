@@ -28,6 +28,10 @@ Contact:
 * Bryan G. Hickman
 * [instructorhickman@gmail.com](mailto:instructorhickman@gmail.com)
 
+We aim to acknowledge receipt of vulnerability reports within **7 business days**
+and to provide a substantive response or remediation plan within **30 days**.
+Response times may vary for issues originating in third-party dependencies.
+
 ---
 
 ## Repository Scope

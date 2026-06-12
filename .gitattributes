@@ -1,0 +1,62 @@
+# Default behavior: normalize line endings to LF on checkin
+* text=auto
+
+# Force LF for web and script files
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Treat binary assets as binary (no line ending normalization)
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.svg text eol=lf
+
+# -------------------------------------------------------
+# git archive export-ignore
+# Files and directories excluded when `git archive` is used
+# to create a source distribution or snapshot archive.
+# Prevents leaking dev tooling, unpublished assets, and
+# sensitive config into any repository archive download.
+# -------------------------------------------------------
+
+# Build outputs and distribution artifacts
+exports/                  export-ignore
+releases/                 export-ignore
+
+# Dev scripts and automation tooling
+scripts/                  export-ignore
+tools/                    export-ignore
+
+# Sensitive and environment-specific configuration
+config/                   export-ignore
+
+# Marketing materials (unpublished)
+marketing/                export-ignore
+
+# Site build output
+site/                     export-ignore
+
+# Internal documentation
+docs/                     export-ignore
+
+# Node dependencies
+node_modules/             export-ignore
+
+# Dev/CI metadata
+.github/                  export-ignore
+
+# Python artifacts
+__pycache__/              export-ignore
+*.py                      export-ignore
+requirements.txt          export-ignore

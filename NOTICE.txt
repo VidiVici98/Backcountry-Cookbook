@@ -7,12 +7,33 @@ Certain components, libraries, fonts, and tools included in or used by this proj
 
 This project may utilize technologies including, but not limited to:
 
-Node.js
-Playwright
-Chromium
-Ghostscript
-pdf-lib
-pdfcpu
+Node.js (version per system installation; MIT License)
+  https://nodejs.org/
+
+Playwright v1.60.0 (Apache License 2.0)
+  https://playwright.dev/
+
+Chromium (version bundled with Playwright; multiple open-source licenses)
+  https://www.chromium.org/
+
+Ghostscript (version per system installation; AGPL v3 / Commercial License)
+  https://ghostscript.com/
+  NOTE: Ghostscript is licensed under the GNU Affero General Public License v3.
+  Use of Ghostscript in pipeline scripts that are distributed may impose AGPL
+  source-disclosure obligations. A commercial license from Artifex Software is
+  required if AGPL terms are incompatible with the intended distribution model.
+
+pdf-lib v1.17.1 (MIT License)
+  https://pdf-lib.js.org/
+
+pdfcpu (version per system installation; Apache License 2.0)
+  https://pdfcpu.io/
+
+sharp v0.33.5 (Apache License 2.0)
+  https://sharp.pixelplumbing.com/
+
+http-server v14.1.1 (MIT License)
+  https://github.com/http-party/http-server
 
 Additional fonts, textures, images, icons, and other assets may remain the property of their respective copyright holders and are used under applicable licenses or permissions.
 

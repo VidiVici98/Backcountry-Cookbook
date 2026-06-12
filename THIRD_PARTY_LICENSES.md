@@ -8,6 +8,28 @@ All third-party components remain the property of their respective copyright hol
 
 # Fonts
 
+## Cinzel Variable Font
+* Copyright: 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+* Source: https://fonts.google.com/specimen/Cinzel
+* License: SIL Open Font License 1.1
+
+Used for:
+    * chapter headings
+    * decorative display typography
+
+---
+
+## Cormorant Garamond
+* Copyright: 2015 The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)
+* Source: https://fonts.google.com/specimen/Cormorant+Garamond
+* License: SIL Open Font License 1.1
+
+Used for:
+    * body text accents
+    * typographic styling
+
+---
+
 ## EB Garamond Italic Variable
 * Copyright: The EB Garamond Project Authors
 * Source: https://fonts.google.com/specimen/EB+Garamond+Italic
@@ -45,9 +67,9 @@ Used for:
 ---
 
 ## IM Fell Double Pica
-* Copyright: Original Font Authors
+* Copyright: Igino Marini (iginomarini.com)
 * Source: https://fonts.google.com/specimen/IM+Fell+Double+Pica
-* License: Refer to original distribution license
+* License: SIL Open Font License 1.1
 
 Used for:
     * headings
@@ -57,9 +79,9 @@ Used for:
 ---
 
 ## IM Fell Double Pica Italic
-* Copyright: Original Font Authors
+* Copyright: Igino Marini (iginomarini.com)
 * Source: https://fonts.google.com/specimen/IM+Fell+Double+Pica+Italic
-* License: Refer to original distribution license
+* License: SIL Open Font License 1.1
 
 Used for:
     * headings
@@ -97,62 +119,67 @@ Where applicable:
 * ownership remains with original creators
 * usage remains subject to original licenses
 * redistribution restrictions may apply
-Additional attribution information may be added as assets are finalized and audited.
+
+**IMPORTANT — SVGRepo License Note:**
+SVGRepo distributes assets under multiple licenses: Creative Commons Zero (CC0), Creative Commons Attribution 4.0 (CC BY 4.0), and the SVGRepo platform license. SVGRepo does NOT use the MIT License. Each asset entry below reflects the license type as listed on its individual SVGRepo asset page. CC BY 4.0 assets require attribution; CC0 assets do not. Verify each asset's license at its specific SVGRepo URL before redistribution.
+
+Additional attribution information may be updated as assets are audited.
 
 ## Grain SVG Image For Recipe Pages
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
 ## Scale SVG Image For Recipe Pages
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
 ## Timer SVG Image For Recipe Pages
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
 ## Water Droplet SVG Image For Recipe Pages
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
 ## Amazon Icon SVG Image
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Amazon.com, Inc. (trademark)
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
+* Note: Amazon is a registered trademark. Logo usage is subject to Amazon's brand guidelines regardless of SVG file license.
 
 ## Banner Edge Frill SVG Image For Recipe Pages
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
 ## Leather Texture PNG Image
-Copyright: Original Creator
-Source: https://pngtree.com/freepng/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://pngtree.com/freepng/
+* License: pngtree.com Free License (see https://pngtree.com/legal#license — NOT MIT; personal and commercial use permitted under pngtree terms; redistribution of the raw asset file is prohibited)
 
 ## Parchment Paper Texture PNG Image
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
-## McAfee Knob Catawaba, Va Topographic Map PNG Image
-Copyright: Original Creator
-Source: https://usgs.gov/
-License: Public Domain
+## McAfee Knob Catawba, VA Topographic Map PNG Image
+* Copyright: U.S. Geological Survey (Federal Government work)
+* Source: https://www.usgs.gov/
+* License: Public Domain (U.S. Government work, 17 U.S.C. § 105)
 
 ## Weathered Page Texture SVG Image
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
-## Clear Tape Strip PNG Image 
-Copyright: Original Creator
-Source: https://svgrepo.com/svg/
-License: MIT License
+## Clear Tape Strip PNG Image
+* Copyright: Respective creator per asset page
+* Source: https://svgrepo.com/svg/ (verify specific asset URL)
+* License: CC0 1.0 Universal (verify at asset page)
 
 # Software Libraries and Tools
 

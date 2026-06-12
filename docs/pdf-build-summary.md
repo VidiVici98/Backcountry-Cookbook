@@ -1,25 +1,25 @@
 # PDF Build Summary
 
-Generated: 2026-06-03 19:38:37 UTC
+Generated: 2026-06-11 14:40:57 UTC
 
 ## Export
 
 | Field | Value |
 |---|---|
-| Input PDF | `exports/backcountry-cookbook-pre-release-1-100.bookmarks.pdf` |
-| Output PDF | `exports/backcountry-cookbook-pre-release-1-100.metadata.pdf` |
-| File size | 79.97 MB |
+| Input PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
+| Output PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
+| File size | 23.06 MB |
 | Page count | — (check export log) |
-| Profile | _none (base metadata)_ |
-| Original preserved | No (output path differs from input) |
+| Profile | `digital` |
+| Original preserved | `exports/backcountry-cookbook-pre-release-80-100.orig.pdf` |
 
 ## Metadata Written (verified by read-back)
 
 | Field | Value |
 |---|---|
-| `title` | Ultimate Guide To Backcountry Cooking |
+| `title` | Ultimate Guide To Backcountry Cooking - Digital PDF Edition |
 | `author` | Bryan G. Hickman |
-| `subject` | Backpacking recipes, trail cooking methods, and backcountry food planning. |
+| `subject` | Digital PDF edition of the Ultimate Guide To Backcountry Cooking with trail recipes and backcountry cooking references. |
 | `keywords` | home dehydration backcountry cooking backpacking cookbook backpacking meals trail meals campfire cooking outdoor cooking hiking recipes ultralight backpacking food dehydrated meals cold soak recipes stoveless backpacking meals camp cooking one pot camping meals backpacking food thru hiking meals camping cookbook trail recipes fuel efficient cooking dutch oven camping survival cooking hiking meal prep lightweight camping food |
 | `creator` | Custom Typesetting & Rendering Engine |
 | `producer` | pdf-lib (https://github.com/Hopding/pdf-lib) |
@@ -40,13 +40,16 @@ See `docs/pdf-navigation.md` for the full internal-link and anchor analysis.
 
 ## PDF Bookmarks / Outline Navigation
 
-**Not implemented in this release.**
+| Field | Value |
+|---|---|
+| Status | applied |
+| Tool | pdfcpu (pdfcpu: v0.9.1 dev) |
+| Bookmark count | 4 |
+| Bookmarks file | `../../../tmp/pdfcpu-bookmarks.json` |
+| Input PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
+| Output PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
 
-- pdf-lib does not support writing PDF outline trees.
-- Ghostscript is not installed on this system.
-- pdfcpu is not installed on this system.
 
-Bookmarks require a post-processing tool with outline support. See `docs/pdf-navigation.md` for the recommended path.
 
 ## Manual Checks Required Before Release
 

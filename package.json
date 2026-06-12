@@ -41,8 +41,5 @@
     "pdf-lib": "^1.17.1",
     "playwright": "^1.59.1",
     "sharp": "^0.33.5"
-  },
-  "dependencies": {
-    "chromium": "^3.2171.3008"
   }
 }

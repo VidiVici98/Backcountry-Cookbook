@@ -82,6 +82,18 @@ without explicit prior written permission from the copyright holder.
 
 ---
 
+# Governing Law
+
+This copyright notice and all rights asserted herein shall be governed by and
+construed in accordance with the laws of the Commonwealth of Virginia, United
+States, without regard to conflict of law provisions.
+
+Unauthorized reproduction or commercial exploitation of this work may be subject
+to civil and criminal penalties under 17 U.S.C. § 101 et seq. (U.S. Copyright
+Act), including statutory damages of up to $150,000 per willful infringement.
+
+---
+
 # Third-Party Components
 
 Certain fonts, libraries, tools, textures, images, and software dependencies used by this project may remain the property of their respective owners and are subject to their own licenses and terms.

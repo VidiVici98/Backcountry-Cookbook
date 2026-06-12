@@ -6,21 +6,21 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-06-03T18:40:32.298Z",
+  "exportTimestamp": "2026-06-11T14:41:08.505Z",
   "sourceChecksum": {
-    "sha256": "03f78e54e2698e14246e8f23380c876a8985624cf3e283b7122e156c97d02b16"
+    "sha256": "a61ab9b30399a63b9ab284077aeda142a5e5b3164d26d3bf8cbefdea35a13c41"
   },
   "outputChecksum": {
-    "sha256": "47b4caf90ed4db2dbb03d3b5cfaf58915ea0dd74c66bb0831f1316a9df0890eb"
+    "sha256": "70ffd2eb1a89458940a290b06648fc3e67b3af82559d4d30dfabc20d37003f64"
   },
-  "outputFile": "backcountry-cookbook-pre-release-226-250.pdf",
-  "outputFileSizeBytes": 18453480,
-  "pageCount": 25,
-  "gitCommitHash": "bba9e1a30a2a08f33da976874833bccc2ccd90b5",
+  "outputFile": "backcountry-cookbook-pre-release-80-100.pdf",
+  "outputFileSizeBytes": 24200743,
+  "pageCount": 21,
+  "gitCommitHash": "ceca3c71a4f72951c9a2ba3e1398ee9def084e33",
   "rendererVersion": "1.0.0",
   "pageRange": {
-    "startPage": 226,
-    "endPage": 250,
+    "startPage": 80,
+    "endPage": 100,
     "maxPages": null
   },
   "exportSettings": {
@@ -32,7 +32,7 @@
     "bakeDpi": 300,
     "bakeFormat": "jpeg",
     "outputDir": "exports",
-    "outputFile": "backcountry-cookbook-pre-release-226-250.pdf"
+    "outputFile": "backcountry-cookbook-pre-release-80-100.pdf"
   },
   "attributionLayersConfigured": {
     "pdfMetadata": true,
@@ -85,11 +85,11 @@
     "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved."
   },
   "pipelineToolVersions": {
-    "node": "v20.19.5",
+    "node": "v20.19.2",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.59.1"
   },
   "provenanceSeed": "731b00ff695f3412",
   "validationStatus": "valid-with-warnings",
-  "lastValidated": "2026-06-03T18:40:33.316Z"
+  "lastValidated": "2026-06-11T14:41:12.487Z"
 }
