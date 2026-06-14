@@ -1,6 +1,6 @@
 # PDF Page Map
 
-Generated: 2026-06-12 15:11:58 UTC  
+Generated: 2026-06-14 22:01:33 UTC  
 Source: http://localhost:5501  
 Total rendered pages: 268  
 Bookmark entries: 53

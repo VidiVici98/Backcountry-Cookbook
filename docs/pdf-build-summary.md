@@ -1,17 +1,17 @@
 # PDF Build Summary
 
-Generated: 2026-06-12 15:12:03 UTC
+Generated: 2026-06-14 22:01:44 UTC
 
 ## Export
 
 | Field | Value |
 |---|---|
-| Input PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
-| Output PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
-| File size | 6.35 MB |
+| Input PDF | `exports/backcountry-cookbook-page-turn-2-20.pdf` |
+| Output PDF | `exports/backcountry-cookbook-page-turn-2-20.pdf` |
+| File size | 40.47 MB |
 | Page count | — (check export log) |
 | Profile | `digital` |
-| Original preserved | `exports/backcountry-cookbook-pre-release-80-100.orig.pdf` |
+| Original preserved | `exports/backcountry-cookbook-page-turn-2-20.orig.pdf` |
 
 ## Metadata Written (verified by read-back)
 
@@ -40,16 +40,13 @@ See `docs/pdf-navigation.md` for the full internal-link and anchor analysis.
 
 ## PDF Bookmarks / Outline Navigation
 
-| Field | Value |
-|---|---|
-| Status | applied |
-| Tool | pdfcpu (pdfcpu: v0.9.1 dev) |
-| Bookmark count | 6 |
-| Bookmarks file | `../../../tmp/pdfcpu-bookmarks.json` |
-| Input PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
-| Output PDF | `exports/backcountry-cookbook-pre-release-80-100.pdf` |
+**Not implemented in this release.**
 
+- pdf-lib does not support writing PDF outline trees.
+- Ghostscript is not installed on this system.
+- pdfcpu is not installed on this system.
 
+Bookmarks require a post-processing tool with outline support. See `docs/pdf-navigation.md` for the recommended path.
 
 ## Manual Checks Required Before Release
 

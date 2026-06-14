@@ -1,0 +1,23 @@
+{
+  "width": 2560,
+  "height": 1440,
+  "fps": 90,
+  "frames": 120,
+  "slices": 120,
+  "background": "transparent",
+  "showVignette": "false",
+  "transparent": "true",
+  "page": {
+    "width": 840,
+    "height": 1180,
+    "gutter": 20,
+    "y": 150,
+    "radius": 12
+  },
+  "images": {
+    "currentLeft": "input/current-left.png",
+    "turningFront": "input/turning-front.png",
+    "turningBack": "input/turning-back.png",
+    "revealedRight": "input/revealed-right.png"
+  }
+}

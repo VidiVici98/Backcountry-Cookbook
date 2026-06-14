@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cookbook Page Turn Renderer</title>
+  <style>
+    body {
+      margin: 0;
+      background: transparent;
+      color: #ddd;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+
+    #wrap {
+      width: min(96vw, 1280px);
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: transparent;
+      border-radius: 8px;
+    }
+
+    #controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #2b2b2b;
+      color: #eee;
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 1.5rem;
+    }
+
+    button:hover {
+      background: #3a3a3a;
+    }
+
+    input[type="range"] {
+      width: 280px;
+    }
+
+    #status {
+      font-size: 14px;
+      opacity: .85;
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="stage"></canvas>
+
+    <div id="controls">
+      <button id="play">Play</button>
+      <button id="pause">Pause</button>
+      <button id="export">Export PNG Frames</button>
+      <label>
+        Progress
+        <input id="scrub" type="range" min="0" max="1000" value="0">
+      </label>
+      <span id="status">Loading...</span>
+    </div>
+  </div>
+
+  <script src="render.js"></script>
+</body>
+</html>
