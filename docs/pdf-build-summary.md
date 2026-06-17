@@ -1,6 +1,6 @@
 # PDF Build Summary
 
-Generated: 2026-06-14 22:01:44 UTC
+Generated: 2026-06-16 10:44:52 UTC
 
 ## Export
 
@@ -8,7 +8,7 @@ Generated: 2026-06-14 22:01:44 UTC
 |---|---|
 | Input PDF | `exports/backcountry-cookbook-page-turn-2-20.pdf` |
 | Output PDF | `exports/backcountry-cookbook-page-turn-2-20.pdf` |
-| File size | 40.47 MB |
+| File size | 13.65 MB |
 | Page count | — (check export log) |
 | Profile | `digital` |
 | Original preserved | `exports/backcountry-cookbook-page-turn-2-20.orig.pdf` |
