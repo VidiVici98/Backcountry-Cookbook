@@ -57,3 +57,7 @@ releases/**/*.orig.pdf
 !assets/images/*.webp
 !assets/images/*.svg
 !assets/icons/*.svg
+
+marketing/page-turn/frames/*.png
+marketing/page-turn/frames-2/*.png
+marketing/page-turn/input/*.png

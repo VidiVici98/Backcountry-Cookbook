@@ -152,7 +152,6 @@ function reduceVisibleSheets(allSheets, maxVisibleSheets, endLeft) {
   if (reduced.length === 0) reduced.push({ ...allSheets[allSheets.length - 1] });
 
   reduced.sort((a, b) => a.front - b.front);
-  reduced[reduced.length - 1].back = endLeft;
 
   return reduced;
 }
@@ -970,14 +969,9 @@ const offsetY =
     ctx.restore();
   }
 
-  function drawSheet(sheet, sheetIndex) {
+  function drawSheet(sheet, sheetIndex, pass = "both") {
     const localProgress = sheetProgress(sheetIndex);
-    const sheetCenter = sheetCount <= 1 ? 0 : sheetIndex / (sheetCount - 1);
-    const middleFade = multiEnabled ? 1 - Math.sin(sheetCenter * Math.PI) * 0.45 : 1;
-    const progressFade = Math.sin(localProgress * Math.PI);
-    const sheetOpacity = multiEnabled
-      ? clamp(0.42 + progressFade * 0.58, 0, 1) * middleFade
-      : 1;
+    const sheetOpacity = 1;
 
     const srcFront = getPageImage(sheet.front);
     const srcBack = getPageImage(sheet.back);
@@ -989,6 +983,12 @@ const offsetY =
       const p0 = pageBoundary(u0, localProgress, sheetIndex);
       const p1 = pageBoundary(u1, localProgress, sheetIndex);
       const useBack = p1.theta > Math.PI * backFaceThreshold;
+
+      // A page can have right/front-facing strips and left/back-facing
+      // strips in the same frame. They need opposite stack orders.
+      if (pass === "front" && useBack) continue;
+      if (pass === "back" && !useBack) continue;
+
       const img = useBack ? srcBack : srcFront;
       const activeSliceW = img.width / slices;
       const rawSx = useBack ? (slices - i - 1) * activeSliceW : i * activeSliceW;
@@ -1042,7 +1042,6 @@ const offsetY =
       ctx.restore();
     }
 
-    drawSheetEdgeLines(localProgress, sheetIndex);
   }
 
   function drawDogEar() {
@@ -1115,8 +1114,38 @@ const offsetY =
     ctx.restore();
   }
 
+  /*
+    Forward page cascade draw order:
+    - earlier sheets draw first
+    - later sheets draw last/on top
+    - delayed later sheets are not drawn before they actually start
+  */
+
+  /*
+    Correct multi-flip painter order:
+
+    FRONT / RIGHT:
+      Earlier sheets are above later sheets on the right stack.
+      Draw later sheets first, then earlier sheets over them.
+
+    BACK / LEFT:
+      Later sheets land on top of earlier sheets on the left stack.
+      Draw earlier sheets first, then later sheets over them.
+  */
+
+  // Right/front-facing strips: deepest sheet first.
   for (let s = sheetCount - 1; s >= 0; s--) {
-    drawSheet(sheets[s], s);
+    drawSheet(sheets[s], s, "front");
+  }
+
+  // Left/back-facing strips: earliest landed page first.
+  for (let s = 0; s < sheetCount; s++) {
+    drawSheet(sheets[s], s, "back");
+  }
+
+  // Cosmetic page-edge lines belong over both passes.
+  for (let s = 0; s < sheetCount; s++) {
+    drawSheetEdgeLines(sheetProgress(s), s);
   }
 
   drawDogEar();
