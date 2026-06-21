@@ -163,12 +163,10 @@ code {
   justify-content: center;
   color: hsl(35, 40%, 20%);
 }
-
 .hero-title-line {
   display: block;
   line-height: 1.05;
 }
-
 .hero-title-line-small {
   font-size: 1.25rem;
   letter-spacing: 0.18em;
@@ -177,12 +175,10 @@ code {
   font-family: "Fredericka";
   text-align: center;
 }
-
 .hero-title-line-main {
   font-size: 1em;
   white-space: nowrap;
 }
-
 .hero-lede,
 .section-heading > p,
 #offer-body,
@@ -196,7 +192,6 @@ li {
   color: var(--muted);
   line-height: 1.65;
 }
-
 .hero-actions,
 .offer-actions,
 .reader-nav,
@@ -205,11 +200,9 @@ li {
   flex-wrap: wrap;
   gap: 0.9rem;
 }
-
 .hero-actions {
   margin: 1.75rem 0;
 }
-
 .button {
   appearance: none;
   border: none;
@@ -219,24 +212,20 @@ li {
   cursor: pointer;
   transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
-
 .button:hover,
 .button:focus-visible {
   transform: translateY(-1px);
 }
-
 .button-primary {
   background: linear-gradient(135deg, var(--accent), #dd8749);
   color: #fff;
   box-shadow: 0 12px 24px rgba(197, 100, 44, 0.28);
 }
-
 .button-secondary {
   background: rgba(255, 255, 255, 0.78);
   color: var(--surface-dark);
   border: 1px solid rgba(24, 52, 45, 0.12);
 }
-
 .availability-list,
 .bullet-list,
 .pill-list,
@@ -245,21 +234,18 @@ li {
   padding: 0;
   margin: 0;
 }
-
 .availability-list,
 .product-card ul,
 .bullet-list {
   display: grid;
   gap: 0.7rem;
 }
-
 .availability-list li,
 .bullet-list li,
 .product-card ul li {
   position: relative;
   padding-left: 1.3rem;
 }
-
 .availability-list li::before,
 .bullet-list li::before,
 .product-card ul li::before {
@@ -272,33 +258,28 @@ li {
   border-radius: 50%;
   background: var(--accent);
 }
-
 .hero-card {
   padding: 1.5rem;
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, rgba(24, 52, 45, 0.96), rgba(17, 38, 32, 0.92));
   color: #f6f1e8;
 }
-
 .hero-card-statements {
   display: grid;
   gap: 0.85rem;
 }
-
 .hero-card-statements > div,
 .offer-actions > div {
   padding: 1rem;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.08);
 }
-
 .hero-card-footer {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 1.25rem;
 }
-
 .hero-card-footer span,
 .pill-list li,
 .product-meta span,
@@ -311,16 +292,20 @@ li {
   background: rgba(255, 255, 255, 0.12);
   font-size: 0.85rem;
 }
-
 .section {
   padding-top: 1rem;
 }
-
 .section-heading {
   margin-bottom: 1.25rem;
   max-width: 60rem;
+  font-family: "Fredericka";
 }
-
+.section-heading h2 {
+  font-size: 2.25rem;
+  color: transparent;
+  text-shadow: 1px 1px 1px #33333370,
+               1px 1px 2px hsla(35, 40%, 20%, 0.85);
+}
 .problem-solution-grid,
 .proof-grid,
 .product-grid,
@@ -329,11 +314,9 @@ li {
   display: grid;
   gap: 1rem;
 }
-
 .problem-solution-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
 .content-card,
 .section-offer,
 .section-signup {
@@ -342,36 +325,29 @@ li {
   background: var(--surface);
   backdrop-filter: blur(8px);
 }
-
 .accent-card {
   background: linear-gradient(180deg, rgba(255, 249, 241, 0.98), rgba(244, 236, 224, 0.96));
 }
-
 .pill-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-top: 1.25rem;
 }
-
 .pill-list li {
   background: var(--accent-soft);
   color: var(--accent-dark);
   text-align: center;
 }
-
 .proof-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-
 .proof-grid .content-card {
   min-height: 100%;
 }
-
 .product-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-
 .product-card,
 .preview-card,
 .social-card {
@@ -382,12 +358,10 @@ li {
   border-radius: var(--radius-md);
   background: var(--surface-strong);
 }
-
 .product-card.featured {
   background: linear-gradient(180deg, rgba(255, 244, 231, 0.98), rgba(255, 250, 243, 1));
   border-color: rgba(197, 100, 44, 0.25);
 }
-
 .product-header,
 .product-meta,
 .preview-meta {
@@ -397,24 +371,22 @@ li {
   justify-content: space-between;
   align-items: center;
 }
-
 .product-price {
   font-size: 1.65rem;
   font-weight: 800;
   color: var(--surface-dark);
 }
-
 .product-card .button,
 .preview-card .button,
 .offer-actions .button {
   width: fit-content;
 }
-
-.preview-grid,
+.preview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .social-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-
 .preview-card img,
 .social-card img {
   aspect-ratio: 4 / 3;
@@ -423,40 +395,31 @@ li {
   border: 1px solid rgba(24, 52, 45, 0.08);
   background: #ebe1cf;
 }
-
 .preview-card button {
   margin-top: auto;
 }
-
 .section-offer {
   background: linear-gradient(135deg, rgba(24, 52, 45, 0.97), rgba(28, 72, 60, 0.92));
   color: #f8f3eb;
 }
-
-.section-offer .section-heading > p,
 .section-offer li,
 .section-offer .button-secondary {
   color: rgba(248, 243, 235, 0.88);
 }
-
 .offer-actions {
   margin-top: 1.2rem;
 }
-
 .offer-actions > div {
   background: rgba(255, 255, 255, 0.1);
 }
-
 .signup-form {
   align-items: end;
 }
-
 .signup-form label {
   display: grid;
   gap: 0.45rem;
   flex: 1 1 18rem;
 }
-
 .signup-form input {
   width: 100%;
   padding: 0.9rem 1rem;
@@ -464,7 +427,6 @@ li {
   border: 1px solid rgba(24, 52, 45, 0.16);
   background: rgba(255, 255, 255, 0.84);
 }
-
 .reader-modal {
   position: fixed;
   inset: 0;
@@ -476,18 +438,15 @@ li {
   transition: opacity 180ms ease;
   z-index: 30;
 }
-
 .reader-modal[data-open="true"] {
   opacity: 1;
   pointer-events: auto;
 }
-
 .reader-backdrop {
   position: absolute;
   inset: 0;
   background: rgba(16, 22, 20, 0.72);
 }
-
 .reader-panel {
   position: relative;
   width: min(960px, 100%);
@@ -497,21 +456,18 @@ li {
   border-radius: var(--radius-lg);
   background: rgba(251, 247, 240, 0.98);
 }
-
 .reader-toolbar {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   align-items: start;
 }
-
 .reader-frame {
   margin-top: 1rem;
   padding: 1rem;
   border-radius: var(--radius-md);
   background: #efe4d0;
 }
-
 .reader-frame img {
   width: 100%;
   border-radius: var(--radius-sm);
@@ -519,7 +475,6 @@ li {
   max-height: 68vh;
   margin: 0 auto;
 }
-
 .reader-close {
   position: absolute;
   top: 0.8rem;
@@ -533,7 +488,6 @@ li {
   font-size: 1.4rem;
   cursor: pointer;
 }
-
 .toast {
   position: fixed;
   right: 1rem;
@@ -550,12 +504,10 @@ li {
   transition: opacity 180ms ease, transform 180ms ease;
   z-index: 40;
 }
-
 .toast[data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
 }
-
 @media (max-width: 960px) {
   .hero-grid,
   .problem-solution-grid,
@@ -565,24 +517,20 @@ li {
   .proof-grid {
     grid-template-columns: 1fr;
   }
-
   .reader-toolbar {
     flex-direction: column;
   }
 }
-
 @media (max-width: 640px) {
   .hero,
   .section {
     width: min(100vw - 1rem, 1120px);
   }
-
   .topbar,
   .nav-links {
     flex-direction: column;
     align-items: flex-start;
   }
-
   .hero-copy,
   .hero-card,
   .content-card,
@@ -594,7 +542,6 @@ li {
   .reader-panel {
     border-radius: 22px;
   }
-
   .button,
   .signup-form button {
     width: 100%;
