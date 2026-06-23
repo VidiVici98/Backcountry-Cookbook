@@ -1,0 +1,103 @@
+{
+  "enabled": true,
+
+  "shot": {
+    "page": 52,
+    "mode": "recipe-focus"
+  },
+
+  "debug": false,
+
+  "defaults": {
+    "liftZ": 60,
+    "scale": 1.025,
+    "rotateX": -3,
+    "rotateY": 2,
+    "shadow": true,
+    "durationFrames": 45,
+    "settleFrames": 20,
+    "staggerFrames": 6,
+    "easing": "easeOutCubic"
+  },
+
+  "excludeSelectors": [
+    ".page-number",
+    ".page-footer",
+    ".page-header",
+    ".paper-texture",
+    ".topo-map",
+    ".topographic-bg",
+    ".page-background",
+    "[data-page-chrome]",
+    "[data-no-float]"
+  ],
+
+  "groups": [
+    {
+      "id": "hero",
+      "mode": "joined",
+      "selectors": [
+        ".recipe-title",
+        ".recipe-hero-image",
+        ".recipe-summary",
+        ".recipe-tags"
+      ],
+      "preset": "heroLift",
+      "startFrame": 20
+    },
+    {
+      "id": "ingredients",
+      "mode": "independent",
+      "selectors": [
+        ".ingredients li"
+      ],
+      "preset": "listPop",
+      "startFrame": 55,
+      "staggerFrames": 4
+    },
+    {
+      "id": "meta",
+      "mode": "joined",
+      "selectors": [
+        ".recipe-meta",
+        ".recipe-yield",
+        ".recipe-time",
+        ".recipe-calories"
+      ],
+      "preset": "badgeLift",
+      "startFrame": 85
+    }
+  ],
+
+  "presets": {
+    "heroLift": {
+      "liftZ": 90,
+      "scale": 1.04,
+      "rotateX": -4,
+      "rotateY": 1.5,
+      "shadowBlur": 28,
+      "shadowOpacity": 0.28
+    },
+    "badgeLift": {
+      "liftZ": 50,
+      "scale": 1.06,
+      "rotateX": -2,
+      "shadowBlur": 18,
+      "shadowOpacity": 0.22
+    },
+    "listPop": {
+      "liftZ": 35,
+      "scale": 1.015,
+      "rotateX": -1,
+      "shadowBlur": 12,
+      "shadowOpacity": 0.18
+    },
+    "tableRise": {
+      "liftZ": 70,
+      "scale": 1.02,
+      "rotateX": -5,
+      "shadowBlur": 24,
+      "shadowOpacity": 0.24
+    }
+  }
+}
