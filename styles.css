@@ -280,17 +280,30 @@ body.spread-preview-enabled #spread-preview-book {
   overflow: hidden;
   clip-path: inset(0);
   contain: layout paint;
-  background-image: url(assets/images/weathered-page.png);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
-  filter: saturate(1.5) contrast(.75) sepia(20%);
   break-after: page;
   break-inside: avoid;
   page-break-after: always;
   page-break-inside: avoid;
 }
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url(assets/images/weathered-page.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: saturate(1.5) contrast(.75) sepia(20%);
+  z-index: -2;
+  pointer-events: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+#pest-prevention--list-1 li {
+  padding-top: 18px;
+}
+
 #content--copyright .page-footer-section::before,
 #content--copyright .page-footer-section::after,
 #content--copyright .page-footer-section,

@@ -5,12 +5,12 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "This book is not just a collection of trail recipes. It is a practical field guide for building meals that work under real backcountry constraints: limited fuel, limited water, changing weather, pack weight, food fatigue, and tired end-of-day decision-making."
+      "text": "This book is not just a collection of trail recipes; its a practical field guide for building meals that work under real backcountry constraints and a deeper look at how food systems actually work in the field. It is built around the tradeoffs that matter most to backpackers: calories, fuel, water, appetite, time, cleanup, and morale."
     },
     {
       "type": "section",
       "heading": "Why This Book Exists",
-      "content": "Most backpacking food advice falls into two traps: it is either too vague to be useful, or too rigid to survive real conditions. A meal that works perfectly at home can fail on trail if it takes **too much fuel**, uses **too much water**, packs poorly, creates a cleanup problem, or simply stops sounding good after a few hard miles.",
+      "content": "Most backpacking food advice falls into two traps: it is either too vague to be useful, or too rigid to survive real conditions. A meal that works perfectly at home can fail on trail if it takes **too much fuel**, uses **too much water**, packs poorly, creates a cleanup problem, or simply stops sounding good after a few hard miles. This book exists to help people avoid those failures by giving them a deeper understanding of how backcountry food actually works, and the tools to make meals that work for their own route, gear, appetite, and tolerance for cleanup.",
       "id": "preface--why-this-book-exists"
     },
     {

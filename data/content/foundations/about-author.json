@@ -6,7 +6,7 @@
   "blocks": [
   {
     "type": "intro",
-    "text": "Bryan G. Hickman is a self-taught outdoorsman, long-distance hiker, researcher, and practical educator with a systems-based approach to backcountry food. His work focuses less on making camp cooking fancy and more on making it reliable, adaptable, and useful when conditions are imperfect."
+    "text": "When I first took to the trail in 2015, I had no idea I would go from boring tuna mac to writing this book, but here we are. I dont pretend to be a culinary master, but after thousands of miles and countless meals, I have learned a thing or two about cooking outdoors."
   },
   {
     "type": "image",
@@ -18,17 +18,17 @@
   {
     "type": "section",
     "heading": "Background",
-    "content": "Bryan grew up around woods, fields, tools, and practical problem-solving. His outdoor experience includes years of hiking across Virginia and the Appalachian region, from shorter trail efforts to multi-day and extended routes where food, water, weather, gear, and morale all had to be managed outside the comfort of a kitchen."
+    "content": "I grew up in southern Virginia on a farm, where I spent a great deal of my free time in the woods honing my bushcraft skills. After I graduated, I took to the trail, first with the new Virginia Capital Trail and a section hike of the Appalachian Trail, then with a thru-hike of the Pinhoti Trail.an Trail. Along the way, I have learned a lot about what works and what doesn’t when it comes to backcountry food."
   },
   {
     "type": "section",
     "heading": "How the Book Started",
-    "content": "This project began as a small piece of practical outdoor education and slowly grew into something much larger. What started as a handful of trail meal ideas became a deeper look at how backcountry food actually works: how it packs, how it cooks, how it rehydrates, how much fuel and water it takes, and whether people will still want to eat it after a long day."
+    "content": "This project began as a small piece of practical outdoor education and slowly grew into something much larger. What started as a handful of trail meal ideas became a deeper look at how backcountry food actually works: how it packs, how it cooks, how it rehydrates, how much fuel and water it takes, and whether people will still want to eat it after a long day. In fact - Every part of this publication was done myself, from creating the javascript and CSS render engine that built the foundation of the book, to writing the content, to testing the recipes, to crafting the design language, to designing the layout, to building the website. It has been a labor of love and a huge learning experience. While some may say that this project should have long come to an end, I think it is fair to say that the end result was worth the effort."
   },
   {
     "type": "section",
     "heading": "The Approach",
-    "content": "Bryan’s approach combines field experience, obsessive research, and a willingness to look at food as a system. A recipe is not just a list of ingredients; it is a combination of **calories, texture, water, fuel, time, cleanup, safety, morale, and judgment**. This book is built around those tradeoffs."
+    "content": "I try to combine field experience, obsessive research, and a willingness to look at food as a system. A recipe is not just a list of ingredients; it is a combination of **calories, texture, water, fuel, time, cleanup, safety, morale, and judgment**. This book is built around those tradeoffs."
   },
   {
     "type": "section",
@@ -39,11 +39,6 @@
     "type": "callout",
     "variant": "note",
     "text": "The goal is not to make every reader cook the same way. The goal is to give readers enough understanding to adapt meals to their own route, gear, appetite, budget, weather, and tolerance for cleanup."
-  },
-  {
-    "type": "section",
-    "heading": "Why It Matters",
-    "content": "Backcountry food is not just about taste. It affects **energy, comfort, safety, decision-making, and morale**. A meal that works well can make a hard day easier. A meal that fails can waste **fuel, water, time, and patience**. This book exists to make those failures less likely."
   }
 ]
 }

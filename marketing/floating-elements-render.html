@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Floating Elements Renderer</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      font-family: Georgia, serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    main#book {
+      margin: 0;
+      padding: 0;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    .page {
+      width: 816px;
+      height: 1056px;
+      margin: 0;
+      padding: 0;
+      background: white;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    @page { size: letter; margin: 0; }
+    .floating-element-active {
+      will-change: transform;
+      position: relative;
+      z-index: 10;
+    }
+    .floating-element-debug {
+      outline: 2px solid #00aa00;
+    }
+  </style>
+</head>
+<body>
+  <main id="book">
+    <!-- Pages rendered here -->
+  </main>
+
+  <!-- Load main cookbook JavaScript -->
+  <script src="app.js" defer></script>
+  
+  <!-- Load floating elements -->
+  <script src="marketing/page-turn/floating-elements.js" defer></script>
+  <script src="marketing/page-turn/floating-elements.config.js" defer></script>
+
+  <!-- Render trigger and export interface -->
+  <script defer>
+    window.__FLOATING_EXPORT_READY__ = false;
+    let currentTargetPage = null;
+    let pageMap = new Map();
+
+    async function initRenderer() {
+      try {
+        console.log('Floating renderer starting...');
+        
+        // Wait for app.js to load
+        let attempts = 0;
+        while (typeof window.initManifestRender === 'undefined' && attempts < 50) {
+          await new Promise(r => setTimeout(r, 100));
+          attempts++;
+        }
+
+        if (typeof window.initManifestRender !== 'undefined') {
+          console.log('Triggering book render...');
+          await window.initManifestRender();
+          await new Promise(r => setTimeout(r, 500)); // Let rendering settle
+        } else {
+console.log('typeof initManifestRender:', typeof window.initManifestRender); console.log('typeof renderBook:', typeof window.renderBook); console.log('typeof buildBook:', typeof window.buildBook); console.log('book exists:', !!document.querySelector('#book')); console.log('pages before render:', document.querySelectorAll('.page').length);        }
+
+        // Wait for pages to appear
+        let pageAttempts = 0;
+        while (document.querySelectorAll('.page').length === 0 && pageAttempts < 200) {
+          await new Promise(r => setTimeout(r, 50));
+          pageAttempts++;
+        }
+
+        const pages = document.querySelectorAll('.page');
+        console.log(`Found ${pages.length} pages`);
+
+        if (pages.length === 0) {
+          throw new Error('No pages rendered');
+        }
+
+        // Build page map (index recipe pages by order)
+        let recipeCount = 0;
+        pages.forEach((p) => {
+          if (p.classList.contains('recipe')) {
+            pageMap.set(recipeCount, p);
+            p.setAttribute('data-recipe-index', recipeCount);
+            recipeCount++;
+          }
+        });
+
+        console.log(`Indexed ${recipeCount} recipe pages`);
+
+        if (pageMap.size === 0) {
+          console.log('No recipe pages found, using all pages');
+          let idx = 0;
+          pages.forEach((p) => {
+            pageMap.set(idx, p);
+            idx++;
+          });
+        }
+
+        // Export API
+        window.floatingExport = {
+          renderFrame(frameNum, pageNum) {
+            let targetPage = pageMap.get(0);
+            if (pageNum !== undefined && pageMap.has(pageNum)) {
+              targetPage = pageMap.get(pageNum);
+            }
+
+            if (!targetPage) {
+              console.error(`Page ${pageNum} not found`);
+              return { error: true };
+            }
+
+            // Apply animations if available
+            if (typeof window.floatingElements !== 'undefined') {
+              try {
+                window.floatingElements.applyFloatingElements({
+                  frame: frameNum,
+                  page: pageNum,
+                  root: targetPage
+                });
+              } catch (e) {
+                console.log('Floating: ' + e.message);
+              }
+            }
+
+            currentTargetPage = targetPage;
+            return { ready: true };
+          },
+
+          getTargetPage() {
+            return currentTargetPage;
+          }
+        };
+
+        console.log('Floating Elements Renderer Ready');
+        window.__FLOATING_EXPORT_READY__ = true;
+
+      } catch (err) {
+        console.error('Init failed: ' + err.message);
+        window.__FLOATING_EXPORT_ERROR__ = err.message;
+      }
+    }
+console.log('book innerHTML length:', document.querySelector('#book')?.innerHTML?.length || 0); console.log('pages after render:', document.querySelectorAll('.page').length);
+    // Start initialization after a short delay
+    setTimeout(initRenderer, 1500);
+  </script>
+</body>
+</html>

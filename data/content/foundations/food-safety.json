@@ -6,12 +6,13 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Food safety matters more outdoors because the normal kitchen controls are weaker: limited handwashing, no sink, changing temperatures, shared utensils, dirty surfaces, wildlife pressure, and harder cleanup. The goal is simple: keep germs off food, **keep raw foods away from ready-to-eat foods**, **cook risky foods hot enough**, and **keep perishable foods out of the danger zone**."
+      "text": "Food safety matters just as much outdoors as in the kitchen, if not more. All it takes is one undercooked burger, one contaminated water source, or one dirty hand to keep you digging cat holes the rest of your trip.",
+      "id": "food-safety--intro"
     },
     {
       "type": "section",
       "heading": "The Four Rules That Matter Most",
-      "content": "Most food safety problems come back to four controls: clean, separate, cook, and chill. Outdoors, these are harder because you may not have running water, refrigeration, counters, or separate prep tools. **Plan the system before the meal starts**, not after raw food is already open.",
+      "content": "Most food safety problems stem from failure to follow four simple rules of thumb:",
       "id": "food-safety--the-four-rules-that-matter-most"
     },
     {
@@ -31,7 +32,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Wash or sanitize hands before food prep, before eating, after bathroom use, after handling raw meat, and after touching trash, pets, soil, or dirty gear."
+              "text": "Wash or sanitize hands before food prep, before eating, after bathroom use, after handling raw meat, and after touching trash, pets, soil, or dirty gear. Pretty much, when in doubt, wash your hands again. This also applies to cookware, utensils, and food-prep surfaces."
             }
           ],
           "id": "food-safety--subsection-1"
@@ -49,7 +50,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Keep raw meat and eggs away from ready-to-eat foods. Use separate utensils, cutting surfaces, and storage for raw items. Wash everything that touches raw food before it touches anything else."
+              "text": "Keep raw food away from cooked and ready-to-eat foods. Use separate utensils, cutting surfaces, and storage for raw items. Wash everything that touches raw food before it touches anything else. Cross contamination also goes for allergens, so be careful with foods that will be eaten by people with allergies."
             }
           ],
           "id": "food-safety--subsection-2"
@@ -79,13 +80,13 @@
             {
               "type": "image",
               "src": "assets/images/perishables.png",
-              "alt": "Cooler with raw meat stored below ready-to-eat foods",
+              "alt": "Bag of chicken and container of salad greens stored separately.",
               "height": "150px",
               "width": ""
             },
             {
               "type": "paragraph",
-              "text": "Keep perishable foods cold before cooking and do not let cooked leftovers sit around camp."
+              "text": "Keep perishable foods cold or hot. Cold food should be **≤40°F / 4°C** and hot food should be **≥140°F / 60°C**. If food has been in the danger zone for more than **2 hours**, throw it out. If the weather is **above 90°F / 32°C**, the limit drops to **1 hour**."
             }
           ],
           "id": "food-safety--subsection-4"

@@ -1,0 +1,161 @@
+/**
+ * Floating Elements CSS
+ * 
+ * Styles for 3D perspective, transforms, and debug visualization.
+ * Imported in page-turn renderer to support floating element animations.
+ * 
+ * REQUIREMENTS:
+ * - Transform origin should be centered on elements
+ * - Perspective is applied to animate container (usually .page)
+ * - Z-index management prevents layering issues
+ * - Debug outlines are non-destructive
+ */
+
+/* ============================================================================
+   PERSPECTIVE & CONTAINER SETUP
+   ============================================================================ */
+
+/* Apply perspective to page containers so child elements can have 3D transforms */
+.page {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  /* Prevent scrollbars during animation */
+  overflow: visible;
+}
+
+/* Content area where floating animations occur */
+.page > * {
+  transform-style: preserve-3d;
+}
+
+/* ============================================================================
+   FLOATING ELEMENT STYLES
+   ============================================================================ */
+
+/* Base class added by floating-elements.js during animation */
+.floating-element-active {
+  /* Will-change hints for animation performance */
+  will-change: transform, box-shadow;
+  /* Ensure elements can render above siblings */
+  position: relative;
+  z-index: 10;
+  /* Smooth visual appearance during 3D transforms */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Transition for easing during animations (optional, use JS-driven for determinism) */
+.floating-element-active {
+  /* Disabled by default - animations are frame-driven for video export */
+  /* Uncomment for interactive smoothing if not exporting */
+  /* transition: transform 0.05s linear, box-shadow 0.05s linear; */
+}
+
+/* ============================================================================
+   DEBUG VISUALIZATION
+   ============================================================================ */
+
+/* Debug mode: outline selected floating elements */
+.floating-element-debug {
+  outline: 2px solid rgba(0, 255, 100, 0.6);
+  outline-offset: 2px;
+}
+
+/* Additional debug styling for clarity */
+.floating-element-debug::before {
+  content: attr(data-float-group);
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 10px;
+  color: rgba(0, 255, 100, 0.8);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 4px;
+  border-radius: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   SHADOW STYLES
+   ============================================================================ */
+
+/* Shadow enhancement for floating effect */
+.floating-element-active {
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+}
+
+/* Alternative shadow approach using box-shadow (applied inline by JS) */
+.floating-element-active[style*="box-shadow"] {
+  /* box-shadow is set inline by floating-elements.js */
+}
+
+/* ============================================================================
+   ANIMATION-SPECIFIC OVERRIDES
+   ============================================================================ */
+
+/* Hero elements: ensure they don't break layout during lift */
+.floating-element-active.recipe-title,
+.floating-element-active.recipe-hero-image {
+  position: relative;
+}
+
+/* List items: prevent orphaning during independent animation */
+.floating-element-active li {
+  margin-bottom: 8px;
+}
+
+/* Callouts: maintain visual integrity while lifting */
+.floating-element-active.callout {
+  position: relative;
+}
+
+/* ============================================================================
+   RESPONSIVE & PRINT SAFETY
+   ============================================================================ */
+
+/* Ensure print layouts aren't affected by floating transforms */
+@media print {
+  .floating-element-active {
+    transform: none !important;
+    box-shadow: none !important;
+    will-change: auto;
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY
+   ============================================================================ */
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  .floating-element-debug {
+    outline: 3px solid #0f0;
+    outline-offset: 3px;
+  }
+}
+
+/* Respect motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floating-element-active {
+    will-change: auto;
+    /* Note: floating elements are frame-driven animations,
+       not CSS transitions, so prefers-reduced-motion is
+       best handled in JavaScript config */
+  }
+}
+
+/* ============================================================================
+   PERFORMANCE HINTS
+   ============================================================================ */
+
+/* GPU acceleration for smooth 3D transforms */
+.floating-element-active {
+  transform: translateZ(0);  /* Promotes to GPU layer */
+}
+
+/* Container optimization */
+.page {
+  /* Prevents repainting during child transforms */
+  contain: layout style paint;
+}

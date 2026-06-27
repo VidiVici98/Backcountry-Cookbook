@@ -6,17 +6,17 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-06-16T10:44:57.485Z",
+  "exportTimestamp": "2026-06-21T19:56:55.066Z",
   "sourceChecksum": {
-    "sha256": "64cdbc29025f263f8717338e96ca6e1ef90aca85d3a6bafc7d4d7300e90cf634"
+    "sha256": "e3abd4fd66ea9e56ba483604b6899f31c40a6f7f932ed12636c314213c391462"
   },
   "outputChecksum": {
-    "sha256": "2c6132db2cfdd23fd994b54d6ba1ccde63d66d3010e5c2af1237061ae08d4de6"
+    "sha256": "93baee21b8202c1210bce929fc8dbc441d09c4b881ebc17ffe46e6f3b9e34685"
   },
   "outputFile": "backcountry-cookbook-page-turn-2-20.pdf",
-  "outputFileSizeBytes": 14330242,
+  "outputFileSizeBytes": 124372146,
   "pageCount": 22,
-  "gitCommitHash": "57c5987c90d6082fce3e538ce13be0279566d17f",
+  "gitCommitHash": "9137ddae9e7b864a0c95699bb09ae8ce0ba45fa3",
   "rendererVersion": "1.0.0",
   "pageRange": {
     "startPage": 241,
@@ -91,5 +91,5 @@
   },
   "provenanceSeed": "731b00ff695f3412",
   "validationStatus": "valid-with-warnings",
-  "lastValidated": "2026-06-16T10:44:59.696Z"
+  "lastValidated": "2026-06-21T19:56:58.796Z"
 }
