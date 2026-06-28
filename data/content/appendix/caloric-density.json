@@ -68,22 +68,14 @@
           "Rice, couscous, potatoes, soups, ramen"
         ],
         [
-          "Peanut butter",
-          "2 tbsp / 32 g",
-          "+180–200 kcal",
-          "Oats, wraps, sauces, bars"
-        ],
-        [
-          "Cheddar cheese",
-          "30 g",
-          "+120–130 kcal",
-          "Wraps, potatoes, rice, ramen"
-        ],
-        [
           "Milk powder",
-          "30 g",
           "+110–150 kcal",
           "Oats, pudding, drinks, desserts"
+        ],
+        [
+          "Carnation Essentials",
+          "kcal",
+          ""
         ],
         [
           "Sugar / honey",
@@ -92,20 +84,12 @@
           "Oats, drinks, desserts, quick energy"
         ],
         [
-          "Trail mix",
-          "50 g",
-          "+225–300 kcal",
-          "Breakfasts, snacks, dessert bowls"
-        ],
-        [
           "Crushed chips",
-          "1 oz / 28 g",
           "+140–160 kcal",
           "Wraps, potatoes, bowls"
         ],
         [
           "Chocolate",
-          "1 oz / 28 g",
           "+140–155 kcal",
           "Desserts, trail mix, morale food"
         ]
@@ -113,88 +97,552 @@
       "id": "caloric-density--table-2"
     },
     {
+      "type": "section",
+      "heading": "Cheeses",
+      "content": "",
+      "id": "caloric-density--cheeses"
+    },
+    {
       "type": "table",
       "headers": [
-        "Food",
-        "Calories / 100 g",
-        "Calories / oz",
-        "Use"
+        "Type",
+        "Calories / Ounce",
+        "Notes"
       ],
       "rows": [
         [
-          "Olive oil",
-          "884 kcal",
-          "251 kcal/oz",
-          "Pure calorie boost"
+          "Cheddar",
+          "120–130 kcal",
+          "Shelf-stable (days–weeks)"
         ],
         [
-          "Peanut butter",
-          "588–650 kcal",
-          "167–184 kcal/oz",
-          "Dense fat + protein"
+          "Havarti",
+          "100-110 kcal",
+          ""
         ],
         [
-          "Trail mix",
-          "450–600 kcal",
-          "128–170 kcal/oz",
-          "High-density snack system"
+          "Mozzarella",
+          "90-100 kcal",
+          "Highly perishable"
         ],
         [
-          "Cheddar cheese",
-          "400–430 kcal",
-          "113–122 kcal/oz",
-          "Fat + protein"
+          "Swiss",
+          "110-120 kcal",
+          "Trail-stable (2–5 days)"
+        ],
+        [
+          "Parmesan",
+          "120-130 kcal",
+          "Shelf-stable (days–weeks)"
+        ],
+
+        [
+          "Provolone",
+          "kcal",
+          "Trail-stable (2–5 days)"
+        ],
+        [
+          "Gouda",
+          "100-110 kcal",
+          "Shelf-stable (days–weeks)"
+        ],
+        [
+          "Colby Jack",
+          "100-110 kcal",
+          "Trail-stable (2–5 days)"
+        ],
+        [
+          "Monterey Jack",
+          "110-120 kcal",
+          "Trail-stable (2–5 days)"
+        ],
+        [
+          "Pepper Jack",
+          "100-110 kcal",
+          "Trail-stable (2–5 days)"
+        ],
+        [
+          "Cream Cheese",
+          "100-110 kcal",
+          "Highly perishable"
+        ]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Meats",
+      "content": "",
+      "id": "caloric-density--meats"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Calories / Ounce",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Pepperoni",
+          "140-150 kcal",
+          ""
+        ],
+        [
+          "Summer Sausage",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Salami",
+          "80-120 kcal",
+          ""
+        ],
+        [
+          "Beef Jerky",
+          "120-130 kcal",
+          ""
+        ],
+        [
+          "Turkey Jerky",
+          "70-100 kcal",
+          ""
+        ],
+        [
+          "Tuna (pouch)",
+          "30-40 kcal",
+          ""
+        ],
+        [
+          "Salmon (pouch)",
+          "25-30 kcal",
+          ""
+        ],
+        [
+          "Chicken (pouch)",
+          "25-30 kcal",
+          ""
+        ],
+        [
+          "Powdered Eggs",
+          "190-200 kcal",
+          ""
+        ],
+        [
+          "Chorizo",
+          "130-140 kcal",
+          ""
+        ],
+        [
+          "Pastrami",
+          "kcal",
+          ""
+        ],
+        [
+          "Bacon Bits",
+          "kcal",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Nuts",
+      "content": "",
+      "id": "caloric-density--nuts"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Calories / Ounce",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Peanuts",
+          "160-165 kcal",
+          ""
+        ],
+        [
+          "Peanut Butter",
+          "kcal",
+          ""
+        ],
+        [
+          "Cashews",
+          "150-160 kcal",
+          ""
+        ],
+        [
+          "Cashew Butter",
+          "kcal",
+          ""
+        ],
+        [
+          "Almonds",
+          "160-170 kcal",
+          ""
+        ],
+        [
+          "Almond Butter",
+          "kcal",
+          ""
+        ],
+        [
+          "Pistachios",
+          "150-160 kcal",
+          ""
+        ],
+        [
+          "Macadamias",
+          "200-210 kcal",
+          ""
+        ],
+        [
+          "Peacans",
+          "190-200 kcal",
+          ""
+        ],
+        [
+          "Walnuts",
+          "180-190 kcal",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Dehydrated Staples",
+      "content": "",
+      "id": "caloric-density--dehydrated-staples"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Calories / Ounce",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Potato Flakes",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Stuffing Mix",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Rice",
+          "100-110 kcal",
+          ""
+        ],
+        [
+          "Couscous",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Macaroni Pasta",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Instant Ramen",
+          "110-130 kcal",
+          ""
+        ],
+        [
+          "Instant Oatmeal",
+          "kcal",
+          ""
+        ],
+        [
+          "Steel Cut Oats",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Cream of Wheat",
+          "105-115 kcal",
+          ""
+        ],
+        [
+          "Cornbread Mix",
+          "kcal",
+          "110-120"
+        ],
+        [
+          "Pancake Mix",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Instant Pudding Mix",
+          "100-110 kcal",
+          ""
+        ],
+        [
+          "Instant Jello Mix",
+          "90-100 kcal",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Candy & Snacks",
+      "content": "",
+      "id": "caloric-density--candy-and-snacks"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Calories / Ounce",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Trail Mix",
+          "140-160 kcal",
+          ""
+        ],
+        [
+          "Potato Chips",
+          "160-170 kcal",
+          ""
+        ],
+        [
+          "Corn Chips",
+          "140-150 kcal",
+          ""
         ],
         [
           "Chocolate",
-          "500–550 kcal",
-          "142–156 kcal/oz",
-          "Dense morale calories"
+          "150-160 kcal",
+          ""
         ],
         [
-          "Instant oats",
-          "370–390 kcal",
-          "105–111 kcal/oz",
-          "Breakfast base"
+          "Snickers",
+          "140-150 kcal",
+          ""
         ],
         [
-          "Couscous, dry",
-          "360–380 kcal",
-          "102–108 kcal/oz",
-          "Fast soak/cook starch"
+          "Twix",
+          "140-150 kcal",
+          ""
         ],
         [
-          "Instant rice, dry",
-          "350–370 kcal",
-          "99–105 kcal/oz",
-          "Meal base"
+          "M&M's",
+          "140-150kcal",
+          ""
         ],
         [
-          "Instant potato flakes",
-          "350–370 kcal",
-          "99–105 kcal/oz",
-          "Fast thickener/base"
+          "Reese's Pieces",
+          "135-145 kcal",
+          ""
         ],
         [
-          "Flour tortillas",
-          "280–330 kcal",
-          "79–94 kcal/oz",
-          "Wrap base"
+          "Skittles",
+          "115-125 kcal",
+          ""
         ],
         [
-          "Jerky",
-          "250–350 kcal",
-          "71–99 kcal/oz",
-          "Protein-heavy, lower calorie density"
+          "Gummy Bears",
+          "90-100 kcal",
+          ""
         ],
         [
-          "Dried fruit",
-          "250–350 kcal",
-          "71–99 kcal/oz",
-          "Carb/sugar boost"
+          "Pretzles",
+          "110-115 kcal",
+          ""
+        ],
+        [
+          "Club Crackers",
+          "70-80 kcal",
+          ""
+        ],
+        [
+          "Wheat Thins",
+          "130-140 kcal",
+          ""
+        ],
+        [
+          "Saltine Crackers",
+          "120-130 kcal",
+          ""
+        ],
+        [
+          "Goldfish Crackers",
+          "130-140 kcal",
+          ""
+        ],
+        [
+          "",
+          "kcal",
+          ""
         ]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Breads",
+      "content": "",
+      "id": "caloric-density--breads"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Calories / Ounce",
+        "Notes"
       ],
-      "id": "caloric-density--table-3"
+      "rows": [
+        [
+          "White Bread",
+          "80-90 kcal",
+          ""
+        ],
+        [
+          "Whole Wheat Bread",
+          "70-80 kcal",
+          ""
+        ],
+        [
+          "Flour Tortillas",
+          "90-100 kcal",
+          ""
+        ],
+        [
+          "Plain Bagels",
+          "80-90 kcal",
+          ""
+        ],
+        [
+          "Blueberry Bagles",
+          "70-90 kcal",
+          ""
+        ],
+        [
+          "Everything Bagels",
+          "80-90 kcal",
+          ""
+        ],
+        [
+          "Hard Tack Bread",
+          "70-80 kcal",
+          ""
+        ],
+        [
+          "Potato Bread",
+          "70-80 kcal",
+          ""
+        ],
+        [
+          "Pita Bread",
+          "80-90 kcal",
+          ""
+        ],
+        [
+          "Brioche Bread",
+          "90-100 kcal",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "section",
+      "heading": "Fruits & Vegetables",
+      "content": "",
+      "id": "caloric-density--fruits-and-vegetables"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Calories / Ounce",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Apple Slices (dried)",
+          "80-90 kcal",
+          ""
+        ],
+        [
+          "Raisins",
+          "80-90 kcal",
+          ""
+        ],
+        [
+          "Bannana Chips",
+          "150-160 kcal",
+          ""
+        ],
+        [
+          "Pineapple Rings (dried)",
+          "70-80 kcal",
+          ""
+        ],
+        [
+          "Raspberries (freeze-dried)",
+          "110-120 kcal",
+          ""
+        ],
+        [
+          "Blackberries (freeze-dried)",
+          "130-140 kcal",
+          ""
+        ],
+        [
+          "Corn (dried)",
+          "30-40 kcal",
+          ""
+        ],
+        [
+          "Tomato Paste",
+          "20-30 kcal",
+          ""
+        ],
+        [
+          "Carrots (fresh)",
+          "10-15 kcal",
+          ""
+        ],
+        [
+          "Lentils (dried)",
+          "90-100 kcal",
+          ""
+        ],
+        [
+          "Kidney Beans (dried)",
+          "140-150 kcal",
+          ""
+        ],
+        [
+          "Pinto Beans",
+          "100-110 kcal",
+          ""
+        ],
+        [
+          "Spinach (fresh)",
+          "5-10 kcal",
+          ""
+        ],
+        [
+          "Lettuce (fresh)",
+          "5-10 kcal",
+          ""
+        ],
+        [
+          "Bell Peppers (dried)",
+          "70-80 kcal",
+          ""
+        ]
+      ]
     },
     {
       "type": "callout",
