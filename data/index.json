@@ -526,6 +526,11 @@
   },
   {
     "type": "content",
+    "file": "data/content/appendix/altitude-adjustments.json",
+    "title": "Altitude Adjustments Table"
+  },
+  {
+    "type": "content",
     "file": "data/content/appendix/measurement-conversions.json",
     "title": "Measurement Conversion Tables"
   },

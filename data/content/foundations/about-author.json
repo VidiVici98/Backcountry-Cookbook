@@ -18,27 +18,7 @@
   {
     "type": "section",
     "heading": "Background",
-    "content": "I grew up in southern Virginia on a farm, where I spent a great deal of my free time in the woods honing my bushcraft skills. After I graduated, I took to the trail, first with the new Virginia Capital Trail and a section hike of the Appalachian Trail, then with a thru-hike of the Pinhoti Trail.an Trail. Along the way, I have learned a lot about what works and what doesn’t when it comes to backcountry food."
-  },
-  {
-    "type": "section",
-    "heading": "How the Book Started",
-    "content": "This project began as a small piece of practical outdoor education and slowly grew into something much larger. What started as a handful of trail meal ideas became a deeper look at how backcountry food actually works: how it packs, how it cooks, how it rehydrates, how much fuel and water it takes, and whether people will still want to eat it after a long day. In fact - Every part of this publication was done myself, from creating the javascript and CSS render engine that built the foundation of the book, to writing the content, to testing the recipes, to crafting the design language, to designing the layout, to building the website. It has been a labor of love and a huge learning experience. While some may say that this project should have long come to an end, I think it is fair to say that the end result was worth the effort."
-  },
-  {
-    "type": "section",
-    "heading": "The Approach",
-    "content": "I try to combine field experience, obsessive research, and a willingness to look at food as a system. A recipe is not just a list of ingredients; it is a combination of **calories, texture, water, fuel, time, cleanup, safety, morale, and judgment**. This book is built around those tradeoffs."
-  },
-  {
-    "type": "section",
-    "heading": "Who This Book Is For",
-    "content": "This book is for hikers, backpackers, campers, and self-reliant cooks who want more than generic trail meal ideas. It is meant to help beginners build confidence while still giving experienced readers useful references, techniques, comparisons, and ways to improve their own food systems."
-  },
-  {
-    "type": "callout",
-    "variant": "note",
-    "text": "The goal is not to make every reader cook the same way. The goal is to give readers enough understanding to adapt meals to their own route, gear, appetite, budget, weather, and tolerance for cleanup."
+    "content": "I grew up in southern Virginia on a farm, where I spent a great deal of my free time in the woods honing my bushcraft skills. After I graduated, I took to the trail, first with the new Virginia Capital Trail and a section hike of the Appalachian Trail, then with a thru-hike of the Pinhoti Trail. Along the way, I have learned a lot about what works and what doesn’t when it comes to backcountry food, so much that I felt compelled to write this book."
   }
 ]
 }

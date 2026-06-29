@@ -1,0 +1,58 @@
+{
+  "type": "content",
+  "title": "Altitude Adjustment Table",
+  "id": "measurement-conversions",
+  "section": "Appendix",
+  "blocks": [
+    {
+      "type": "intro",
+      "text": ""
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Elevation",
+        "Water Boils At",
+        "Cooking Adjustment"
+      ],
+      "rows": [
+        [
+          "Sea Level",
+          "212°F (100°C)",
+          "Standard recipe times"
+        ],
+        [
+          "2,000 ft",
+          "208°F (98°C)",
+          "Usually no adjustment"
+        ],
+        [
+          "5,000 ft",
+          "203°F (95°C)",
+          "Add 2–5 minutes"
+        ],
+        [
+          "7,500 ft",
+          "198°F (92°C)",
+          "Add 5–10 minutes"
+        ],
+        [
+          "10,000 ft",
+          "194°F (90°C)",
+          "Add 10–15 minutes"
+        ],
+        [
+          "12,000 ft",
+          "190°F (88°C)",
+          "Increase cook & soak time"
+        ]
+    ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "text": "Higher elevations lower the boiling point of water, causing foods to cook and rehydrate more slowly. Increase simmer or soak times as needed, especially for rice, pasta, beans, and other dehydrated ingredients.",
+      "id": "caloric-density--callout-note-1"
+    }
+  ]
+}

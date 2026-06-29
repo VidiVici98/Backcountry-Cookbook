@@ -185,62 +185,62 @@
         [
           "Pepperoni",
           "140-150 kcal",
-          ""
+          "Shelf-stable, high fat"
         ],
         [
           "Summer Sausage",
           "110-120 kcal",
-          ""
+          "Good for short trips"
         ],
         [
           "Salami",
-          "80-120 kcal",
-          ""
+          "110-130 kcal",
+          "Rich flavor, high fat"
         ],
         [
           "Beef Jerky",
           "120-130 kcal",
-          ""
+          "Lean, high protein"
         ],
         [
           "Turkey Jerky",
           "70-100 kcal",
-          ""
+          "Leanest option"
         ],
         [
           "Tuna (pouch)",
           "30-40 kcal",
-          ""
+          "Lean protein, ready-to-eat"
         ],
         [
           "Salmon (pouch)",
           "25-30 kcal",
-          ""
+          "Rich in omega-3s"
         ],
         [
           "Chicken (pouch)",
           "25-30 kcal",
-          ""
+          "Versatile, lean protein"
         ],
         [
           "Powdered Eggs",
           "190-200 kcal",
-          ""
+          "Lightweight breakfast staple"
         ],
         [
           "Chorizo",
           "130-140 kcal",
-          ""
+          "Spicy, high fat"
         ],
         [
           "Pastrami",
-          "kcal",
-          ""
+          "40-50 kcal",
+          "Best kept chilled"
         ],
         [
           "Bacon Bits",
-          "kcal",
-          ""
+          "150-160 kcal",
+          "Great meal topping"
         ]
       ]
     },
@@ -261,52 +261,52 @@
         [
           "Peanuts",
           "160-165 kcal",
-          ""
+          "Budget-friendly, high protein"
         ],
         [
           "Peanut Butter",
           "kcal",
-          ""
+          "Excellent calorie booster"
         ],
         [
           "Cashews",
           "150-160 kcal",
-          ""
+          "Creamy, lower fat"
         ],
         [
           "Cashew Butter",
           "kcal",
-          ""
+          "Smooth, great for sauces"
         ],
         [
           "Almonds",
           "160-170 kcal",
-          ""
+          "Balanced protein & crunch"
         ],
         [
           "Almond Butter",
           "kcal",
-          ""
+          "Versatile spread"
         ],
         [
           "Pistachios",
           "150-160 kcal",
-          ""
+          "High protein, shell-free preferred"
         ],
         [
           "Macadamias",
           "200-210 kcal",
-          ""
+          "Highest calorie density"
         ],
         [
-          "Peacans",
+          "Pecans",
           "190-200 kcal",
-          ""
+          "Very high fat & calories"
         ],
         [
           "Walnuts",
           "180-190 kcal",
-          ""
+          "Rich in omega-3 fats"
         ]
       ]
     },
@@ -327,67 +327,67 @@
         [
           "Potato Flakes",
           "110-120 kcal",
-          ""
+          "Fast rehydration"
         ],
         [
           "Stuffing Mix",
           "110-120 kcal",
-          ""
+          "Savory side dish"
         ],
         [
           "Rice",
           "100-110 kcal",
-          ""
+          "Versatile meal base"
         ],
         [
           "Couscous",
           "110-120 kcal",
-          ""
+          "Quickest cooking grain"
         ],
         [
           "Macaroni Pasta",
           "110-120 kcal",
-          ""
+          "Hearty meal base"
         ],
         [
           "Instant Ramen",
           "110-130 kcal",
-          ""
+          "Budget-friendly favorite; High Sodium"
         ],
         [
           "Instant Oatmeal",
           "kcal",
-          ""
+          "Quick breakfast"
         ],
         [
           "Steel Cut Oats",
           "110-120 kcal",
-          ""
+          "Longer cook time"
         ],
         [
           "Cream of Wheat",
           "105-115 kcal",
-          ""
+          "Smooth hot cereal"
         ],
         [
           "Cornbread Mix",
-          "kcal",
-          "110-120"
+          "110-120 kcal",
+          "Camp baking"
         ],
         [
           "Pancake Mix",
           "110-120 kcal",
-          ""
+          "Camp breakfasts"
         ],
         [
           "Instant Pudding Mix",
           "100-110 kcal",
-          ""
+          "No-cook dessert"
         ],
         [
           "Instant Jello Mix",
           "90-100 kcal",
-          ""
+          "Lightweight dessert"
         ]
       ]
     },
@@ -408,82 +408,77 @@
         [
           "Trail Mix",
           "140-160 kcal",
-          ""
+          "Balanced trail snack"
         ],
         [
           "Potato Chips",
           "160-170 kcal",
-          ""
+          "High calorie density"
         ],
         [
           "Corn Chips",
           "140-150 kcal",
-          ""
+          "Great with chili"
         ],
         [
           "Chocolate",
           "150-160 kcal",
-          ""
+          "Melts fast in warm weather"
         ],
         [
           "Snickers",
           "140-150 kcal",
-          ""
+          "Backpacker favorite"
         ],
         [
           "Twix",
           "140-150 kcal",
-          ""
+          "Sweet energy boost"
         ],
         [
           "M&M's",
-          "140-150kcal",
-          ""
+          "140-150 kcal",
+          "Melting resistant"
         ],
         [
           "Reese's Pieces",
           "135-145 kcal",
-          ""
+          "Peanut butter flavor"
         ],
         [
           "Skittles",
           "115-125 kcal",
-          ""
+          "Fast carbs"
         ],
         [
           "Gummy Bears",
           "90-100 kcal",
-          ""
+          "Quick sugars"
         ],
         [
-          "Pretzles",
+          "Pretzels",
           "110-115 kcal",
-          ""
+          "Salty, low fat"
         ],
         [
           "Club Crackers",
           "70-80 kcal",
-          ""
+          "Pairs with cheese"
         ],
         [
           "Wheat Thins",
           "130-140 kcal",
-          ""
+          "Great with spreads"
         ],
         [
           "Saltine Crackers",
           "120-130 kcal",
-          ""
+          "Mild, versatile"
         ],
         [
           "Goldfish Crackers",
           "130-140 kcal",
-          ""
-        ],
-        [
-          "",
-          "kcal",
-          ""
+          "Kid-friendly snack"
         ]
       ]
     },
@@ -504,52 +499,52 @@
         [
           "White Bread",
           "80-90 kcal",
-          ""
+          "Soft, compresses easily"
         ],
         [
           "Whole Wheat Bread",
           "70-80 kcal",
-          ""
+          "More fiber"
         ],
         [
           "Flour Tortillas",
           "90-100 kcal",
-          ""
+          "Best trail choice"
         ],
         [
           "Plain Bagels",
           "80-90 kcal",
-          ""
+          "Dense, filling"
         ],
         [
           "Blueberry Bagles",
           "70-90 kcal",
-          ""
+          "Sweet breakfast option"
         ],
         [
           "Everything Bagels",
           "80-90 kcal",
-          ""
+          "Savory flavor"
         ],
         [
-          "Hard Tack Bread",
+          "Hardtack Bread",
           "70-80 kcal",
-          ""
+          "Extremely shelf-stable; may chip teeth"
         ],
         [
           "Potato Bread",
           "70-80 kcal",
-          ""
+          "Soft texture"
         ],
         [
           "Pita Bread",
           "80-90 kcal",
-          ""
+          "Great for wraps"
         ],
         [
           "Brioche Bread",
           "90-100 kcal",
-          ""
+          "Rich, buttery"
         ]
       ]
     },
@@ -570,77 +565,77 @@
         [
           "Apple Slices (dried)",
           "80-90 kcal",
-          ""
+          "Lightweight snack"
         ],
         [
           "Raisins",
           "80-90 kcal",
-          ""
+          "Fast energy carbs"
         ],
         [
           "Bannana Chips",
           "150-160 kcal",
-          ""
+          "High calorie dried fruit"
         ],
         [
           "Pineapple Rings (dried)",
           "70-80 kcal",
-          ""
+          "Tart sweet snack"
         ],
         [
           "Raspberries (freeze-dried)",
           "110-120 kcal",
-          ""
+          "Rehydrates well"
         ],
         [
           "Blackberries (freeze-dried)",
           "130-140 kcal",
-          ""
+          "High fiber fruit"
         ],
         [
           "Corn (dried)",
           "30-40 kcal",
-          ""
+          "Soup / chili ingredient"
         ],
         [
           "Tomato Paste",
           "20-30 kcal",
-          ""
+          "Flavor base, low weight"
         ],
         [
           "Carrots (fresh)",
           "10-15 kcal",
-          ""
+          "Short-term stable root vegetable"
         ],
         [
           "Lentils (dried)",
           "90-100 kcal",
-          ""
+          "Fast-cooking protein"
         ],
         [
           "Kidney Beans (dried)",
           "140-150 kcal",
-          ""
+          "Long cook time"
         ],
         [
           "Pinto Beans",
           "100-110 kcal",
-          ""
+          "Moderate cook time"
         ],
         [
           "Spinach (fresh)",
           "5-10 kcal",
-          ""
+          "Wilts quickly"
         ],
         [
           "Lettuce (fresh)",
           "5-10 kcal",
-          ""
+          "Not trail durable"
         ],
         [
           "Bell Peppers (dried)",
           "70-80 kcal",
-          ""
+          "Rehydrates well"
         ]
       ]
     },
