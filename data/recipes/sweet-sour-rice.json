@@ -1,0 +1,107 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../assets/images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tags": [
+      ""
+    ],
+    "title": "Sweet and Sour Rice"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "",
+        "",
+        ""
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "pound",
+          "item": "Ground Chicken or Pork"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": "Bell Pepper"
+        },
+        {
+          "quantity": 1,
+          "unit": "",
+          "item": "Small Onion (diced)"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Pineapple Chunks"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Vinegar"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Soy Sauce"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Brown Sugar"
+        },
+        {
+          "quantity": 1,
+          "unit": "teaspoon",
+          "item": "Ginger Powder"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounces",
+          "item": "Water (at camp)"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "rotation": 0,
+    "marginLeft": "",
+    "marginRight": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "blocks": []
+  }
+}

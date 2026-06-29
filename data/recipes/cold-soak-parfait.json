@@ -1,0 +1,111 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../assets/images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tags": [
+      "Cold-Soak",
+      "One-Pot"
+    ],
+    "title": "Cold-Soak Parfait"
+  },
+  "meta": {
+    "calories": 600,
+    "packedWeight": "",
+    "cookingTime": "~20-40 minutes"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Soak Jar or Bag"
+      ],
+      "ingredients": [
+        {
+          "quantity": 0.5,
+          "unit": "cups",
+          "item": "Quick Oats"
+        },
+        {
+          "quantity": 1,
+          "unit": "packet",
+          "item": "Vanilla Carnation Essentials"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Freeze-Dried Yogurt Powder"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Vanilla Pudding Mix"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Granola"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Freeze-Dried Strawberries"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Freeze-Dried Blueberries"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Freeze-Dried Raspberries"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Dehydrated Bannana Chips (Slightly Crushed)"
+        },
+        {
+          "quantity": 6,
+          "unit": "ounces",
+          "item": "Cold Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Add all ingredients except the granola to your cold-soak jar.",
+        "Pour in 6-8 ounces of cold water and stir well",
+        "Let sit 20–40 minutes, stirring once halfway through.",
+        "Sprinkle the granola or almonds on top just before eating for crunch."
+      ],
+      "note": "Add a few drops of lemon juice if available - trust me."
+    }
+  },
+  "quote": "Overnight soaking gives the creamiest texture if you don't mind preparing breakfast the night before.",
+  "variation": {
+    "title": "Cheesecake Parfait",
+    "rotation": 0,
+    "marginLeft": "",
+    "marginRight": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "Crushed Graham Crackers",
+          "quantity": 2,
+          "unit": "tablespoons"
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "blocks": []
+  }
+}

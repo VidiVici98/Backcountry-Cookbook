@@ -1,0 +1,105 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../assets/images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tags": [
+      ""
+    ],
+    "title": "Cold Soak Pasta Salad"
+  },
+  "meta": {
+    "calories": 500,
+    "packedWeight": "",
+    "cookingTime": "~60 minutes"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Soak Jar"
+      ],
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Instant Pasta"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Dehydrated Carrots"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Dehydrated Bell Peppers"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Dehydrated Peas"
+        },
+        {
+          "quantity": 2,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Bacon Bits"
+        },
+        {
+          "quantity": 2,
+          "unit": "packets",
+          "item": "Mayonnaise"
+        },
+        {
+          "quantity": 1,
+          "unit": "tablespoon",
+          "item": "Olive Oil"
+        },
+        {
+          "quantity": 8,
+          "unit": "ounces",
+          "item": "Cold Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "rotation": 0,
+    "marginLeft": "",
+    "marginRight": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "blocks": []
+  }
+}

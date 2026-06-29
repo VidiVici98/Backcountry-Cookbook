@@ -1,0 +1,100 @@
+{
+  "type": "recipe",
+  "hero": {
+    "image": {
+      "src": "../assets/images/blank-placeholder.webp",
+      "alt": ""
+    },
+    "tags": [
+      "Advanced"
+    ],
+    "title": "Fried Cheese Sticks"
+  },
+  "meta": {
+    "calories": 1000,
+    "packedWeight": "",
+    "cookingTime": "~5 minutes"
+  },
+  "content": {
+    "left": {
+      "cookingImplements": [
+        "Pot or Skillet"
+      ],
+      "ingredients": [
+        {
+          "quantity": 4,
+          "unit": "ounces",
+          "item": "Cheddar Cheese"
+        },
+        {
+          "quantity": 0.25,
+          "unit": "cup",
+          "item": "Flour"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Powdered Eggs"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "cups",
+          "item": "Itallian Bread Crumbs"
+        },
+        {
+          "quantity": 2,
+          "unit": "Packets",
+          "item": "Parmesan Cheese"
+        },
+        {
+          "quantity": 2,
+          "unit": "tablespoons",
+          "item": "Powdered Eggs"
+        },
+        {
+          "quantity": 1,
+          "unit": "cup",
+          "item": "Vegetable Oil"
+        },
+        {
+          "quantity": 1,
+          "unit": "ounce",
+          "item": "Water"
+        }
+      ]
+    },
+    "right": {
+      "steps": [
+        "Mix powdered eggs with water.",
+        "Dip slices or cubes of cheese in the egg mixture, then roll in the remaining dry ingredients",
+        "Heat about 1/2 inch of oil in a skillet over medium heat.",
+        "Fry 20–30 seconds per side until golden brown."
+      ],
+      "note": ""
+    }
+  },
+  "quote": "",
+  "variation": {
+    "title": "",
+    "rotation": 0,
+    "marginLeft": "",
+    "marginRight": "",
+    "changes": {
+      "ingredients": [
+        {
+          "action": "add",
+          "item": "",
+          "quantity": 0.25,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        ""
+      ]
+    },
+    "note": ""
+  },
+  "continuation": {
+    "blocks": []
+  }
+}
