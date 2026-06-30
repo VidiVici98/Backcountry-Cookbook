@@ -5,98 +5,6 @@
   "section": "Appendix",
   "blocks": [
     {
-      "type": "table",
-      "headers": [
-        "Question",
-        "Formula",
-        "Example"
-      ],
-      "rows": [
-        [
-          "Calories per gram",
-          "calories ÷ grams",
-          "250 kcal ÷ 60 g = 4.17 kcal/g"
-        ],
-        [
-          "Calories per ounce",
-          "calories per gram × 28.35",
-          "4.17 × 28.35 = 118 kcal/oz"
-        ],
-        [
-          "Calories per 100 g",
-          "calories per gram × 100",
-          "4.17 × 100 = 417 kcal/100 g"
-        ],
-        [
-          "Grams needed for calories",
-          "target calories ÷ kcal/g",
-          "600 ÷ 4.17 = 144 g"
-        ],
-        [
-          "Total meal calories",
-          "sum of ingredient calories",
-          "base + fat + protein + toppings"
-        ]
-      ],
-      "id": "caloric-density--table-1"
-    },
-    {
-      "type": "callout",
-      "variant": "tip",
-      "text": "For backpacking food, kcal/g is often the fastest number: **4 kcal/g is decent**, **5+ kcal/g is strong**, and **6+ kcal/g is very dense**.",
-      "id": "caloric-density--callout-tip-1"
-    },
-    {
-      "type": "section",
-      "heading": "Quick Calorie Boosts",
-      "content": "",
-      "id": "caloric-density--quick-calorie-boosts"
-    },
-    {
-      "type": "table",
-      "headers": [
-        "Add-In",
-        "Amount",
-        "Calories Added",
-        "Best Use"
-      ],
-      "rows": [
-        [
-          "Olive oil",
-          "1 tbsp / 15 ml",
-          "+120 kcal",
-          "Rice, couscous, potatoes, soups, ramen"
-        ],
-        [
-          "Milk powder",
-          "+110–150 kcal",
-          "Oats, pudding, drinks, desserts"
-        ],
-        [
-          "Carnation Essentials",
-          "kcal",
-          ""
-        ],
-        [
-          "Sugar / honey",
-          "1 tbsp",
-          "+45–65 kcal",
-          "Oats, drinks, desserts, quick energy"
-        ],
-        [
-          "Crushed chips",
-          "+140–160 kcal",
-          "Wraps, potatoes, bowls"
-        ],
-        [
-          "Chocolate",
-          "+140–155 kcal",
-          "Desserts, trail mix, morale food"
-        ]
-      ],
-      "id": "caloric-density--table-2"
-    },
-    {
       "type": "section",
       "heading": "Cheeses",
       "content": "",
@@ -104,6 +12,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--cheeses-table",
       "headers": [
         "Type",
         "Calories / Ounce",
@@ -176,6 +85,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--meats-table",
       "headers": [
         "Type",
         "Calories / Ounce",
@@ -252,6 +162,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--nuts-table",
       "headers": [
         "Type",
         "Calories / Ounce",
@@ -318,6 +229,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--dehydrated-staples-table",
       "headers": [
         "Type",
         "Calories / Ounce",
@@ -399,6 +311,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--candy-and-snacks-table",
       "headers": [
         "Type",
         "Calories / Ounce",
@@ -490,6 +403,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--breads-table",
       "headers": [
         "Type",
         "Calories / Ounce",
@@ -556,6 +470,7 @@
     },
     {
       "type": "table",
+      "id": "caloric-density--fruits-and-vegetables-table",
       "headers": [
         "Type",
         "Calories / Ounce",

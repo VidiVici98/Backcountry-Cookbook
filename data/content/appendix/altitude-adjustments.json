@@ -5,8 +5,18 @@
   "section": "Appendix",
   "blocks": [
     {
-      "type": "intro",
-      "text": ""
+      "type": "paragraph",
+      "text": "At higher elevations, water boils at lower temperatures due to reduced atmospheric pressure. This does not prevent cooking, but it does reduce the maximum heat available in boiling water. As a result, foods take longer to fully cook and rehydrate compared to sea-level conditions.",
+      "marginBottom": "16px"
+    },
+    {
+      "type": "paragraph",
+      "text": "This effect is most noticeable with dehydrated and starch-based foods such as rice, pasta, oats, and beans. These foods rely on sustained heat and water absorption, both of which are impacted by lower boiling temperatures. Quick snacks and fats are largely unaffected since they do not depend on boiling for preparation.",
+      "marginBottom": "16px"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the table below as a practical adjustment guide for estimating additional cook and soak times based on elevation. Treat the listed values as starting points, and adjust further based on texture, water availability, and stove efficiency in real-world conditions."
     },
     {
       "type": "table",

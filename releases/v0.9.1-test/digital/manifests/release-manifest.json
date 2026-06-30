@@ -6,33 +6,33 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-06-21T19:56:55.066Z",
+  "exportTimestamp": "2026-06-30T01:23:17.040Z",
   "sourceChecksum": {
-    "sha256": "e3abd4fd66ea9e56ba483604b6899f31c40a6f7f932ed12636c314213c391462"
+    "sha256": "816a743406a3445c9e4763791fb8238796b355e97f1045c892fec978deef0a9c"
   },
   "outputChecksum": {
-    "sha256": "93baee21b8202c1210bce929fc8dbc441d09c4b881ebc17ffe46e6f3b9e34685"
+    "sha256": "988a28bd9fa314152efbd4a041d6d18a9020745269b4a74d0d1d75916daf9ea6"
   },
-  "outputFile": "backcountry-cookbook-page-turn-2-20.pdf",
-  "outputFileSizeBytes": 124372146,
-  "pageCount": 22,
-  "gitCommitHash": "9137ddae9e7b864a0c95699bb09ae8ce0ba45fa3",
+  "outputFile": "backcountry-cookbook-1-10.pdf",
+  "outputFileSizeBytes": 15609810,
+  "pageCount": 10,
+  "gitCommitHash": "89933c273f62a3cf7f0d62e979651f66ae0088a7",
   "rendererVersion": "1.0.0",
   "pageRange": {
-    "startPage": 241,
-    "endPage": 268,
+    "startPage": 1,
+    "endPage": 10,
     "maxPages": null
   },
   "exportSettings": {
     "url": "http://localhost:5500",
     "chunkSize": 5,
     "optimize": true,
-    "optimizeQuality": 98,
-    "bakedArt": false,
+    "optimizeQuality": 99,
+    "bakedArt": true,
     "bakeDpi": 300,
     "bakeFormat": "jpeg",
     "outputDir": "exports",
-    "outputFile": "backcountry-cookbook-page-turn-2-20.pdf"
+    "outputFile": "backcountry-cookbook-1-10.pdf"
   },
   "attributionLayersConfigured": {
     "pdfMetadata": true,
@@ -91,5 +91,5 @@
   },
   "provenanceSeed": "731b00ff695f3412",
   "validationStatus": "valid-with-warnings",
-  "lastValidated": "2026-06-21T19:56:58.796Z"
+  "lastValidated": "2026-06-30T01:23:20.328Z"
 }
