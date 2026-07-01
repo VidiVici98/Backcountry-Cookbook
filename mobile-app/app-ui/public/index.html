@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a1410">
+  <title>Backcountry Cookbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Sidebar TOC -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="sidebar-header">
+        <h2>Table of Contents</h2>
+        <button id="close-toc" class="close-btn">×</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav"></nav>
+    </aside>
+
+    <!-- Header -->
+    <header class="book-header">
+      <button id="toggle-toc" class="toc-toggle">☰</button>
+      <h1 id="current-page-title" class="page-title-header"></h1>
+    </header>
+
+    <!-- Main content -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Bottom nav -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" data-view="read">
+        <span class="icon">📖</span>
+        <span class="label">Read</span>
+      </button>
+      <button class="nav-tab" data-view="browse">
+        <span class="icon">🗂️</span>
+        <span class="label">Browse</span>
+      </button>
+      <button class="nav-tab" data-view="recipes">
+        <span class="icon">🍳</span>
+        <span class="label">Recipes</span>
+      </button>
+      <button class="nav-tab" data-view="search">
+        <span class="icon">🔍</span>
+        <span class="label">Search</span>
+      </button>
+      <button class="nav-tab" data-view="planner">
+        <span class="icon">📋</span>
+        <span class="label">Plan</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

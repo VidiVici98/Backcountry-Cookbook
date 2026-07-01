@@ -1,63 +1,67 @@
 # Index Candidates Report
 
-Generated: 2026-06-30 16:13:37 UTC  
-Page map: loaded (generated 2026-06-30 16:13:33 UTC, 272 pages)
+Generated: 2026-07-01 16:09:24 UTC  
+Page map: loaded (generated 2026-07-01 16:09:21 UTC, 280 pages)
 
 ---
 
 ## Recipes
 
-47 recipes found. All included in `data/indexes/recipe-index.json`.
+51 recipes found. All included in `data/indexes/recipe-index.json`.
 
 | Title | Chapter | Page | Base ID |
 |---|---|---|---|
-| Almost Instant Cheesecake | Stoveless Cooking | 121 | `recipe--almost-instant-cheescake` |
-| Bacon Bell Pepper Frittata | Backpacking Stoves | 156 | `recipe--bacon-pepper-frittata` |
-| Bean Burrito | Stoveless Cooking | 123 | `recipe--bean-burrito` |
-| Breakfast Quesadillas | Backpacking Stoves | 152 | `recipe--breakfast-quesadillas` |
-| Breakfast Rice | Backpacking Stoves | 166 | `recipe--breakfast-rice` |
-| Campfire Baked Muffins | Campfire Cooking | 209 | `recipe--campfire-muffins` |
-| Campfire Baked Potato | Campfire Cooking | 211 | `recipe--campfire-baked-potato` |
-| Campfire Calzone | Campfire Cooking | 227 | `recipe--campfire-calzone` |
-| Campfire Donut Holes | Campfire Cooking | 219 | `recipe--campfire-donut-holes` |
-| Campsite Dump Cake | Backpacking Stoves | 188 | `recipe--dump-cake` |
-| Cheddar Chicken Casserole | Backpacking Stoves | 176 | `recipe--cheddar-chicken-casserole` |
-| Cheeseburger Baozi | Backpacking Stoves | 160 | `recipe--cheeseburger-baozi` |
-| Cheesy Taco Hashbrowns | Backpacking Stoves | 154 | `recipe--taco-hashbrowns` |
-| Chia Pudding | Stoveless Cooking | 113 | `recipe--chia-pudding` |
-| Chicken Pot Pie | Campfire Cooking | 229 | `recipe--chicken-pot-pie` |
-| Cinnamon Rolls | Backpacking Stoves | 186 | `recipe--cinnamon-rolls` |
-| Classic Chili Mac | Backpacking Stoves | 180 | `recipe--chili-mac` |
-| Cold Soak Smoothie | Stoveless Cooking | 115 | `recipe--cold-soak-smoothie` |
+| Almost Instant Cheesecake | Stoveless Cooking | 123 | `recipe--almost-instant-cheescake` |
+| Bacon Bell Pepper Frittata | Backpacking Stoves | 162 | `recipe--bacon-pepper-frittata` |
+| Bean Burrito | Stoveless Cooking | 127 | `recipe--bean-burrito` |
+| Breakfast Quesadillas | Backpacking Stoves | 158 | `recipe--breakfast-quesadillas` |
+| Breakfast Rice | Backpacking Stoves | 172 | `recipe--breakfast-rice` |
+| Campfire Baked Muffins | Campfire Cooking | 215 | `recipe--campfire-muffins` |
+| Campfire Baked Potato | Campfire Cooking | 217 | `recipe--campfire-baked-potato` |
+| Campfire Calzone | Campfire Cooking | 233 | `recipe--campfire-calzone` |
+| Campfire Donut Holes | Campfire Cooking | 225 | `recipe--campfire-donut-holes` |
+| Campsite Dump Cake | Backpacking Stoves | 194 | `recipe--dump-cake` |
+| Cheddar Chicken Casserole | Backpacking Stoves | 182 | `recipe--cheddar-chicken-casserole` |
+| Cheeseburger Baozi | Backpacking Stoves | 166 | `recipe--cheeseburger-baozi` |
+| Cheesy Taco Hashbrowns | Backpacking Stoves | 160 | `recipe--taco-hashbrowns` |
+| Chia Pudding | Stoveless Cooking | 115 | `recipe--chia-pudding` |
+| Chicken Pot Pie | Campfire Cooking | 237 | `recipe--chicken-pot-pie` |
+| Cinnamon Rolls | Backpacking Stoves | 192 | `recipe--cinnamon-rolls` |
+| Classic Chili Mac | Backpacking Stoves | 186 | `recipe--chili-mac` |
+| Cold-Soak Parfait | Stoveless Cooking | 125 | `recipe--cold-soak-parfait` |
+| Cold-Soak Pasta Salad | Stoveless Cooking | 135 | `recipe--cold-soak-pasta-salad` |
+| Cold-Soak Smoothie | Stoveless Cooking | 117 | `recipe--cold-soak-smoothie` |
 | Dehydrated Soup | Make-Ahead Meals | 82 | `recipe--dehydrated-soup` |
-| DIY Trail Mix | Make-Ahead Meals | 88 | `recipe--gorp` |
-| Dutch Baby Pancakes | Campfire Cooking | 217 | `recipe--dutch-babies` |
-| Dutch Oven Lasagna | Campfire Cooking | 223 | `recipe--dutch-oven-lasagna` |
-| Foil Philly Cheese | Campfire Cooking | 215 | `recipe--foil-philly-cheese` |
-| Garlic Parmesan Ramen | Stoveless Cooking | 129 | `recipe--garlic-parm-ramen` |
-| Hearty Potato Chowder | Backpacking Stoves | 174 | `recipe--potato-chowder` |
-| Instant Custard | Stoveless Cooking | 127 | `recipe--powdered-custard` |
-| Jerky Noodles | Stoveless Cooking | 131 | `recipe--jerky-noodles` |
-| Loaded Trail Grits | Backpacking Stoves | 168 | `recipe--loaded-trail-grits` |
+| DIY Trail Mix | Make-Ahead Meals | 90 | `recipe--gorp` |
+| Dutch Baby Pancakes | Campfire Cooking | 223 | `recipe--dutch-babies` |
+| Dutch Oven Lasagna | Campfire Cooking | 229 | `recipe--dutch-oven-lasagna` |
+| Foil Philly Cheese | Campfire Cooking | 221 | `recipe--foil-philly-cheese` |
+| Fried Cheese Sticks | Campfire Cooking | 235 | `recipe--fried-cheese-sticks` |
+| Garlic Parmesan Ramen | Stoveless Cooking | 133 | `recipe--garlic-parm-ramen` |
+| Hearty Potato Chowder | Backpacking Stoves | 180 | `recipe--potato-chowder` |
+| Instant Custard | Stoveless Cooking | 131 | `recipe--powdered-custard` |
+| Jerky Noodles | Stoveless Cooking | 137 | `recipe--jerky-noodles` |
+| Loaded Trail Grits | Backpacking Stoves | 174 | `recipe--loaded-trail-grits` |
 | Maple Beef Jerky | Make-Ahead Meals | 86 | `recipe--maple-beef-jerky` |
-| Meatloaf | Backpacking Stoves | 158 | `recipe--meatloaf` |
-| Mochi | Backpacking Stoves | 182 | `recipe--mochi` |
-| One-Pot Thanksgiving | Backpacking Stoves | 162 | `recipe--one-pot-thanksgiving` |
-| Pina Colada Energy Balls | Stoveless Cooking | 111 | `recipe--pina-colada-energy-balls` |
-| Pizza Wraps | Stoveless Cooking | 117 | `recipe--pizza-wraps` |
+| Meatloaf | Backpacking Stoves | 164 | `recipe--meatloaf` |
+| Mochi | Backpacking Stoves | 188 | `recipe--mochi` |
+| One-Pot Thanksgiving | Backpacking Stoves | 168 | `recipe--one-pot-thanksgiving` |
+| Pina Colada Energy Balls | Stoveless Cooking | 113 | `recipe--pina-colada-energy-balls` |
+| Pizza Wraps | Stoveless Cooking | 119 | `recipe--pizza-wraps` |
 | Protein Bars | Make-Ahead Meals | 84 | `recipe--protein-bars` |
-| Ramen Carbonara | Stoveless Cooking | 125 | `recipe--ramen-carbonara` |
-| Ramen Pad Thai | Stoveless Cooking | 119 | `recipe--ramen-pad-thai` |
-| Red Lentil Sloppy Joes | Backpacking Stoves | 164 | `recipe--red-lentil-sloppy-joes` |
-| Simple Apple Crisp | Campfire Cooking | 221 | `recipe--apple-crisp` |
-| Simple Shepherd's Pie | Backpacking Stoves | 172 | `recipe--shephards-pie` |
-| Steamed Bread Pudding | Backpacking Stoves | 184 | `recipe--bread-pudding` |
-| Stuffed French Toast | Campfire Cooking | 213 | `recipe--stuffed-french-toast` |
-| Trail Flatbread | Campfire Cooking | 225 | `recipe--trail-flatbread` |
-| Trail Fudge | Backpacking Stoves | 190 | `recipe--trail-fudge` |
-| Trail Oatmeal | Backpacking Stoves | 170 | `recipe--oatmeal` |
-| Trail Pancakes | Backpacking Stoves | 178 | `recipe--trail-pancakes` |
-| Unstuffed Peppers | Backpacking Stoves | 150 | `recipe--unstuffed-peppers` |
+| Ramen Carbonara | Stoveless Cooking | 129 | `recipe--ramen-carbonara` |
+| Ramen Pad Thai | Stoveless Cooking | 121 | `recipe--ramen-pad-thai` |
+| Red Lentil Sloppy Joes | Backpacking Stoves | 170 | `recipe--red-lentil-sloppy-joes` |
+| Simple Apple Crisp | Campfire Cooking | 227 | `recipe--apple-crisp` |
+| Simple Shepherd's Pie | Backpacking Stoves | 178 | `recipe--shephards-pie` |
+| Steamed Bread Pudding | Backpacking Stoves | 190 | `recipe--bread-pudding` |
+| Stuffed French Toast | Campfire Cooking | 219 | `recipe--stuffed-french-toast` |
+| Sweet and Sour Rice | Make-Ahead Meals | 88 | `recipe--sweet-sour-rice` |
+| Trail Flatbread | Campfire Cooking | 231 | `recipe--trail-flatbread` |
+| Trail Fudge | Backpacking Stoves | 196 | `recipe--trail-fudge` |
+| Trail Oatmeal | Backpacking Stoves | 176 | `recipe--oatmeal` |
+| Trail Pancakes | Backpacking Stoves | 184 | `recipe--trail-pancakes` |
+| Unstuffed Peppers | Backpacking Stoves | 156 | `recipe--unstuffed-peppers` |
 
 ---
 
@@ -68,10 +72,10 @@ Page map: loaded (generated 2026-06-30 16:13:33 UTC, 272 pages)
 | Title | Chapter | Page | File |
 |---|---|---|---|
 | Home Dehydration | Make-Ahead Meals | 66 | `data/content/make-ahead/home-dehydration.json` |
-| DIY Alcohol Stove | Backpacking Stoves | 138 | `data/content/backpacking-stoves/make-alcohol-stove.json` |
-| Smoking & Drying | Advanced & Alternative Cooking Methods | 233 | `data/content/alternative-cooking/smoking-drying.json` |
-| Field Dehydration | Advanced & Alternative Cooking Methods | 237 | `data/content/alternative-cooking/dehydration.json` |
-| Sprouts on the trail | Advanced & Alternative Cooking Methods | 239 | `data/content/alternative-cooking/sprouts.json` |
+| DIY Alcohol Stove | Backpacking Stoves | 144 | `data/content/backpacking-stoves/make-alcohol-stove.json` |
+| Smoking & Drying | Advanced & Alternative Cooking Methods | 241 | `data/content/alternative-cooking/smoking-drying.json` |
+| Field Dehydration | Advanced & Alternative Cooking Methods | 245 | `data/content/alternative-cooking/dehydration.json` |
+| Sprouts on the trail | Advanced & Alternative Cooking Methods | 247 | `data/content/alternative-cooking/sprouts.json` |
 
 ---
 
@@ -83,12 +87,12 @@ Page map: loaded (generated 2026-06-30 16:13:33 UTC, 272 pages)
 |---|---|---|---|
 | Safe Food Preparation & Handling | Foundations of Backcountry Cooking | 13 | `data/content/foundations/food-safety.json` |
 | Calorie Density & Meal Design | Foundations of Backcountry Cooking | 24 | `data/content/foundations/calories.json` |
-| Understanding Waterborne Illnesses | Water Safety | 244 | `data/content/water/water-illness.json` |
-| Water Treatment Methods | Water Safety | 251 | `data/content/water/water-treatment.json` |
-| Rehydration Ratios | Appendix | 262 | `data/content/appendix/rehydration-ratios.json` |
-| Caloric Density Comparison Tables | Appendix | 263 | `data/content/appendix/caloric-density.json` |
-| Food Safety Reference | Appendix | 268 | `data/content/appendix/food-safety-reference.json` |
-| Measurement Conversion Tables | Appendix | 270 | `data/content/appendix/measurement-conversions.json` |
+| Understanding Waterborne Illnesses | Water Safety | 252 | `data/content/water/water-illness.json` |
+| Water Treatment Methods | Water Safety | 259 | `data/content/water/water-treatment.json` |
+| Rehydration Ratios | Appendix | 270 | `data/content/appendix/rehydration-ratios.json` |
+| Caloric Density Comparison Tables | Appendix | 271 | `data/content/appendix/caloric-density.json` |
+| Food Safety Reference | Appendix | 276 | `data/content/appendix/food-safety-reference.json` |
+| Measurement Conversion Tables | Appendix | 278 | `data/content/appendix/measurement-conversions.json` |
 
 ---
 

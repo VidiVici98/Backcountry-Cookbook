@@ -4,6 +4,8 @@
   "description": "Print-first backcountry cookbook publishing system",
   "private": true,
   "scripts": {
+    "mobile:start": "node mobile-app/app-server/server.js",
+    "mobile:dev": "node mobile-app/app-server/server.js",
     "export": "node scripts/export-pipeline.js",
     "audit": "node scripts/audit-repo.js",
     "process:recipe-images": "node scripts/process-recipe-images.js",

@@ -2,7 +2,7 @@
   "type": "content",
   "title": "Recipe Index",
   "generated": true,
-  "generatedAt": "2026-06-30",
+  "generatedAt": "2026-07-01",
   "pageMapSource": "docs/pdf-page-map.json",
   "blocks": [
     {
@@ -20,92 +20,102 @@
         [
           "Almost Instant Cheesecake",
           "Stoveless Cooking",
-          "121"
+          "123"
         ],
         [
           "Bacon Bell Pepper Frittata",
           "Backpacking Stoves",
-          "156"
+          "162"
         ],
         [
           "Bean Burrito",
           "Stoveless Cooking",
-          "123"
+          "127"
         ],
         [
           "Breakfast Quesadillas",
           "Backpacking Stoves",
-          "152"
+          "158"
         ],
         [
           "Breakfast Rice",
           "Backpacking Stoves",
-          "166"
+          "172"
         ],
         [
           "Campfire Baked Muffins",
           "Campfire Cooking",
-          "209"
+          "215"
         ],
         [
           "Campfire Baked Potato",
           "Campfire Cooking",
-          "211"
+          "217"
         ],
         [
           "Campfire Calzone",
           "Campfire Cooking",
-          "227"
+          "233"
         ],
         [
           "Campfire Donut Holes",
           "Campfire Cooking",
-          "219"
+          "225"
         ],
         [
           "Campsite Dump Cake",
           "Backpacking Stoves",
-          "188"
+          "194"
         ],
         [
           "Cheddar Chicken Casserole",
           "Backpacking Stoves",
-          "176"
+          "182"
         ],
         [
           "Cheeseburger Baozi",
           "Backpacking Stoves",
-          "160"
+          "166"
         ],
         [
           "Cheesy Taco Hashbrowns",
           "Backpacking Stoves",
-          "154"
+          "160"
         ],
         [
           "Chia Pudding",
           "Stoveless Cooking",
-          "113"
+          "115"
         ],
         [
           "Chicken Pot Pie",
           "Campfire Cooking",
-          "229"
+          "237"
         ],
         [
           "Cinnamon Rolls",
           "Backpacking Stoves",
-          "186"
+          "192"
         ],
         [
           "Classic Chili Mac",
           "Backpacking Stoves",
-          "180"
+          "186"
         ],
         [
-          "Cold Soak Smoothie",
+          "Cold-Soak Parfait",
           "Stoveless Cooking",
-          "115"
+          "125"
+        ],
+        [
+          "Cold-Soak Pasta Salad",
+          "Stoveless Cooking",
+          "135"
+        ],
+        [
+          "Cold-Soak Smoothie",
+          "Stoveless Cooking",
+          "117"
         ],
         [
           "Dehydrated Soup",
@@ -115,47 +125,52 @@
         [
           "DIY Trail Mix",
           "Make-Ahead Meals",
-          "88"
+          "90"
         ],
         [
           "Dutch Baby Pancakes",
           "Campfire Cooking",
-          "217"
+          "223"
         ],
         [
           "Dutch Oven Lasagna",
           "Campfire Cooking",
-          "223"
+          "229"
         ],
         [
           "Foil Philly Cheese",
           "Campfire Cooking",
-          "215"
+          "221"
+        ],
+        [
+          "Fried Cheese Sticks",
+          "Campfire Cooking",
+          "235"
         ],
         [
           "Garlic Parmesan Ramen",
           "Stoveless Cooking",
-          "129"
+          "133"
         ],
         [
           "Hearty Potato Chowder",
           "Backpacking Stoves",
-          "174"
+          "180"
         ],
         [
           "Instant Custard",
           "Stoveless Cooking",
-          "127"
+          "131"
         ],
         [
           "Jerky Noodles",
           "Stoveless Cooking",
-          "131"
+          "137"
         ],
         [
           "Loaded Trail Grits",
           "Backpacking Stoves",
-          "168"
+          "174"
         ],
         [
           "Maple Beef Jerky",
@@ -165,27 +180,27 @@
         [
           "Meatloaf",
           "Backpacking Stoves",
-          "158"
+          "164"
         ],
         [
           "Mochi",
           "Backpacking Stoves",
-          "182"
+          "188"
         ],
         [
           "One-Pot Thanksgiving",
           "Backpacking Stoves",
-          "162"
+          "168"
         ],
         [
           "Pina Colada Energy Balls",
           "Stoveless Cooking",
-          "111"
+          "113"
         ],
         [
           "Pizza Wraps",
           "Stoveless Cooking",
-          "117"
+          "119"
         ],
         [
           "Protein Bars",
@@ -195,62 +210,67 @@
         [
           "Ramen Carbonara",
           "Stoveless Cooking",
-          "125"
+          "129"
         ],
         [
           "Ramen Pad Thai",
           "Stoveless Cooking",
-          "119"
+          "121"
         ],
         [
           "Red Lentil Sloppy Joes",
           "Backpacking Stoves",
-          "164"
+          "170"
         ],
         [
           "Simple Apple Crisp",
           "Campfire Cooking",
-          "221"
+          "227"
         ],
         [
           "Simple Shepherd's Pie",
           "Backpacking Stoves",
-          "172"
+          "178"
         ],
         [
           "Steamed Bread Pudding",
           "Backpacking Stoves",
-          "184"
+          "190"
         ],
         [
           "Stuffed French Toast",
           "Campfire Cooking",
-          "213"
+          "219"
+        ],
+        [
+          "Sweet and Sour Rice",
+          "Make-Ahead Meals",
+          "88"
         ],
         [
           "Trail Flatbread",
           "Campfire Cooking",
-          "225"
+          "231"
         ],
         [
           "Trail Fudge",
           "Backpacking Stoves",
-          "190"
+          "196"
         ],
         [
           "Trail Oatmeal",
           "Backpacking Stoves",
-          "170"
+          "176"
         ],
         [
           "Trail Pancakes",
           "Backpacking Stoves",
-          "178"
+          "184"
         ],
         [
           "Unstuffed Peppers",
           "Backpacking Stoves",
-          "150"
+          "156"
         ]
       ]
     }

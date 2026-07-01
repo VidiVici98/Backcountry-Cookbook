@@ -304,6 +304,19 @@ async function runValidationChecks({
   const exportConfig = loadJSON(EXPORT_CONFIG_FILE, "export config");
   const metadataConfig = loadJSON(METADATA_CONFIG_FILE, "PDF metadata config");
 
+  // Resolve active export profile and apply profile-specific build settings
+  const exportProfile = cli.profile || exportConfig.profile || "digital";
+  const profileBuildSettings = ((metadataConfig.buildProfiles || {})[exportProfile] || {});
+  if (Object.keys(profileBuildSettings).length > 0) {
+    log("PROFILE", `Using export profile "${exportProfile}" with build settings: ${JSON.stringify(profileBuildSettings)}`);
+    metadataConfig.build = {
+      ...(metadataConfig.build || {}),
+      ...profileBuildSettings,
+    };
+  } else if (exportProfile !== "digital") {
+    log("PROFILE", `Export profile "${exportProfile}" requested but not found in buildProfiles; using default build settings.`);
+  }
+
   const optimizeEnabledByDefault = exportConfig.optimize !== false;
   const bakedEnabledByDefault = exportConfig.bakedArt === true;
   const optimizeEnabled = !(cli.fast || cli.noOptimize) && optimizeEnabledByDefault;

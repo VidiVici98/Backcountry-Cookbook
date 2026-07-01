@@ -2,7 +2,7 @@
   "type": "content",
   "title": "Reference & Quick Lookup",
   "generated": true,
-  "generatedAt": "2026-06-30",
+  "generatedAt": "2026-07-01",
   "pageMapSource": "docs/pdf-page-map.json",
   "blocks": [
     {
@@ -30,32 +30,32 @@
         [
           "Understanding Waterborne Illnesses",
           "Water Safety",
-          "244"
+          "252"
         ],
         [
           "Water Treatment Methods",
           "Water Safety",
-          "251"
+          "259"
         ],
         [
           "Rehydration Ratios",
           "Appendix",
-          "262"
+          "270"
         ],
         [
           "Caloric Density Comparison Tables",
           "Appendix",
-          "263"
+          "271"
         ],
         [
           "Food Safety Reference",
           "Appendix",
-          "268"
+          "276"
         ],
         [
           "Measurement Conversion Tables",
           "Appendix",
-          "270"
+          "278"
         ]
       ]
     }

@@ -111,5 +111,17 @@
         "preserveOriginalExport": false,
         "applyBookmarks": false,
         "includeRecipeBookmarks": false
+    },
+"buildProfiles": {
+        "print": {
+                "applyMetadata": false,
+                "applyBookmarks": false,
+                "description": "Amazon KDP print export: no metadata, no bookmarks, no invisible layers"
+        },
+        "digital": {
+                "applyMetadata": true,
+                "applyBookmarks": true,
+                "description": "Digital PDF with full metadata and bookmarks"
+        }
     }
 }

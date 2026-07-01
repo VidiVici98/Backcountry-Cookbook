@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backcountry Cookbook App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header/Navigation -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">🏕️ Backcountry Cookbook</h1>
+        <nav class="main-nav">
+          <button class="nav-btn active" data-view="home">Home</button>
+          <button class="nav-btn" data-view="recipes">Recipes</button>
+          <button class="nav-btn" data-view="search">Search</button>
+          <button class="nav-btn" data-view="meal-planner">Meal Planner</button>
+          <button class="nav-btn" data-view="stats">Stats</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Home View -->
+      <section id="home-view" class="view active">
+        <div class="home-hero">
+          <div class="hero-content">
+            <h2>Welcome to the Backcountry Cookbook App</h2>
+            <p>Explore delicious recipes, plan your backcountry meals, and master the art of outdoor cooking.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" data-view="recipes">Browse Recipes</button>
+              <button class="btn btn-secondary" data-view="search">Search</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="home-features">
+          <div class="feature-card">
+            <h3>📖 Recipe Browser</h3>
+            <p>Browse all recipes with tags, calories, and cooking times.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🔍 Smart Search</h3>
+            <p>Search by ingredients, recipe name, tags, and more.</p>
+          </div>
+          <div class="feature-card">
+            <h3>📋 Meal Planner</h3>
+            <p>Plan your meals for multi-day trips (coming soon).</p>
+          </div>
+          <div class="feature-card">
+            <h3>📊 Nutrition Info</h3>
+            <p>Track calories, weight, and nutritional details.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Recipes View -->
+      <section id="recipes-view" class="view">
+        <div class="recipes-header">
+          <h2>Recipes</h2>
+          <div class="recipes-controls">
+            <select id="tag-filter" class="form-control">
+              <option value="">All Tags</option>
+            </select>
+            <select id="sort-control" class="form-control">
+              <option value="title">Sort by Title</option>
+              <option value="calories">Sort by Calories</option>
+            </select>
+          </div>
+        </div>
+        <div id="recipes-list" class="recipes-list">
+          <div class="loading">Loading recipes...</div>
+        </div>
+      </section>
+
+      <!-- Search View -->
+      <section id="search-view" class="view">
+        <div class="search-header">
+          <h2>Search</h2>
+          <div class="search-box">
+            <input 
+              id="search-input" 
+              type="text" 
+              class="form-control" 
+              placeholder="Search recipes, ingredients, tags..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+        <div id="search-results" class="search-results">
+          <p class="placeholder">Start typing to search...</p>
+        </div>
+      </section>
+
+      <!-- Recipe Detail View -->
+      <section id="recipe-detail-view" class="view">
+        <button class="btn-back">← Back to Recipes</button>
+        <div id="recipe-detail-content" class="recipe-detail">
+          <div class="loading">Loading recipe...</div>
+        </div>
+      </section>
+
+      <!-- Meal Planner View -->
+      <section id="meal-planner-view" class="view">
+        <div class="meal-planner-container">
+          <h2>Meal Planner</h2>
+          <div class="meal-planner-form">
+            <div class="form-group">
+              <label for="trip-days">Trip Duration (days)</label>
+              <input id="trip-days" type="number" min="1" max="30" value="3" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="people-count">Number of People</label>
+              <input id="people-count" type="number" min="1" max="20" value="2" class="form-control">
+            </div>
+            <button id="generate-plan-btn" class="btn btn-primary">Generate Plan (Beta)</button>
+          </div>
+          <div id="meal-plan-results" class="meal-plan-results">
+            <p class="placeholder">Set your preferences and generate a meal plan</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats View -->
+      <section id="stats-view" class="view">
+        <h2>Cookbook Statistics</h2>
+        <div id="stats-content" class="stats-grid">
+          <div class="loading">Loading statistics...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Recipe Detail Modal (kept for reference, using view system instead) -->
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
