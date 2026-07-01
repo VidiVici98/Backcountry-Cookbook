@@ -90,5 +90,57 @@
       ]
     },
     "note": "Creates a **vegetarian, aromatic variation** with warming spices that **pair well with potatoes and mashed texture."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Shepherd's pie combines two distinct layers—a savory meat and vegetable base, topped with creamy potato—in a single pot. The challenge is **timing rehydration of two different components** so they cook evenly while maintaining distinct textures and layers in the final dish."
+      },
+      {
+        "type": "section",
+        "heading": "Two-Stage Cooking & Rehydration",
+        "content": "Meat and vegetables need cooking time before potatoes are added. Adding potatoes too early creates mush; too late means the base isn't tender enough. The meat also needs time to re-hydrate and absorb flavors."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Start with meat and vegetables together—they rehydrate at similar rates",
+          "Simmer 5–7 minutes until fully tender",
+          "Add seasoning to develop depth before potatoes go in",
+          "Potatoes added last means they stay fluffy, not overcooked"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Texture Contrast & Layering Effect",
+        "content": "The dish relies on two distinct textures: savory filling below, creamy potatoes on top. Improper stirring or timing creates a uniform mush instead of two layers."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Don't over-stir after potatoes are added—maintain layer distinction",
+          "Mix potatoes thoroughly themselves, but gently fold into base",
+          "Meat layer should be distinctly visible and textured",
+          "Rest after cooking to set the two-layer structure"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Liquid Management & Final Consistency",
+        "content": "The meat layer should be savory and rich, not brothy. Potatoes thicken the top layer. Balancing these means precise water measurement and controlled reduction."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Less water = thicker final dish",
+          "Allow some evaporation during meat cooking",
+          "Potatoes absorb remaining liquid as they hydrate",
+          "Rest uncovered briefly before serving for structure"
+        ]
+      }
+    ]
   }
-}

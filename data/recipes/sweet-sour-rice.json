@@ -2,108 +2,164 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
+      "src": "../assets/images/sweet-sour.png",
       "alt": "Illustration of sweet and sour rice with pineapple and meat."
     },
     "tags": [
-      "One-Pot"
+      "Make-Ahead",
+      "Dehydration"
     ],
-    "title": "Sweet and Sour Rice"
+    "title": "Dehydrated Sweet and Sour Meal Prep"
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "10–12 oz",
-    "cookingTime": "~15–20 min"
+    "packedWeight": "6–8 oz (dehydrated)",
+    "cookingTime": "~4–8 hours (dehydration time)"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "Large Pot or Skillet",
-        "Mixing spoon"
+        "Dehydrator (or oven)",
+        "Cutting board & knife",
+        "Mesh trays"
       ],
       "ingredients": [
         {
-          "quantity": 1,
-          "unit": "pound",
-          "item": "Ground Chicken or Pork"
+          "quantity": 1.5,
+          "unit": "pounds",
+          "item": "Ground Chicken or Pork (cooked)"
+        },
+        {
+          "quantity": 2,
+          "unit": "medium",
+          "item": "Bell Peppers (fresh)"
         },
         {
           "quantity": 1,
-          "unit": "",
-          "item": "Bell Pepper"
-        },
-        {
-          "quantity": 1,
-          "unit": "",
-          "item": "Small Onion (diced)"
+          "unit": "medium",
+          "item": "Onion (fresh)"
         },
         {
           "quantity": 1,
           "unit": "cup",
-          "item": "Pineapple Chunks"
+          "item": "Fresh Pineapple Chunks"
         },
         {
           "quantity": 2,
           "unit": "tablespoons",
-          "item": "Vinegar"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Soy Sauce"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Brown Sugar"
+          "item": "Brown Sugar (to pack)"
         },
         {
           "quantity": 1,
           "unit": "teaspoon",
-          "item": "Ginger Powder"
+          "item": "Ginger Powder (to pack)"
         },
         {
-          "quantity": 8,
-          "unit": "ounces",
-          "item": "Water (at camp)"
+          "quantity": 2,
+          "unit": "packets",
+          "item": "Soy Sauce Powder or Seasoning Mix (to pack)"
         }
       ]
     },
     "right": {
       "steps": [
-        "Heat oil in a large pot or skillet over medium-high heat and **brown the ground meat thoroughly**, breaking it into small pieces as it cooks.",
-        "Add diced onion and bell pepper, **stir and cook for 2–3 minutes** until slightly softened.",
-        "Add pineapple chunks, vinegar, soy sauce, brown sugar, and ginger powder—**stir well** to combine.",
-        "Cook over medium heat for **5–10 minutes**, stirring occasionally, until flavors meld and sauce thickens slightly. Serve hot."
+        "**Brown ground meat thoroughly** in a skillet, breaking it into small pieces. Drain excess fat and spread on a mesh tray. **Dehydrate at 160°F for 4–6 hours** until completely dry and brittle.",
+        "**Dice bell peppers and onion** into small, uniform pieces (¼-inch). Spread on separate mesh trays and **dehydrate at 135°F for 4–6 hours** until crisp. Stir occasionally.",
+        "**Slice fresh pineapple** into thin pieces (⅛-inch). Spread on mesh tray and **dehydrate at 135°F for 6–8 hours** until leathery and no moisture remains.",
+        "**Combine all dehydrated pieces** in an airtight container. Store soy sauce, brown sugar, and ginger in separate small packets or bags to pack with the meal."
       ],
-      "note": "**Browning meat first ensures proper cooking** and develops flavor. The **vinegar-sugar balance creates the sweet-sour taste**—adjust to preference. **Ginger masks gamey flavors** in meat."
+      "note": "**Cook meat first** before dehydrating for food safety. **All vegetables must be completely dry**—any moisture causes spoilage. **Store in cool, dry place** for up to 3 months. **Pineapple is the most moisture-heavy**—check frequently."
     }
   },
-  "quote": "Pineapple and ginger transform basic ground meat into something that tastes like restaurant food, not trail rations.",
+  "quote": "Dehydrate once at home, rehydrate and cook anywhere—this meal transforms trail cooking from guesswork into restaurant-quality results.",
   "variation": {
-    "title": "Vegetable Sweet and Sour",
+    "title": "At-Camp Cooking",
     "changes": {
       "ingredients": [
         {
-          "action": "substitute",
-          "item": "Ground Meat → Dehydrated Mixed Vegetables or Tofu Crumbles"
+          "action": "add",
+          "item": "water (for rehydration)",
+          "quantity": 12,
+          "unit": "ounces"
         },
         {
           "action": "add",
-          "item": "cashews or peanuts",
-          "quantity": 0.25,
+          "item": "oil or butter",
+          "quantity": 1,
+          "unit": "tablespoon"
+        },
+        {
+          "action": "add",
+          "item": "white or brown rice",
+          "quantity": 1,
           "unit": "cup"
         }
       ],
       "steps": [
-        "Rehydrate vegetables first, or use tofu crumbles as-is.",
-        "Follow the base recipe, substituting the meat with rehydrated vegetables.",
-        "Add nuts at the end for **crunch and protein**."
+        "Heat oil in a pot and add rehydrated dehydrated meat, peppers, and onions. Stir for 2 minutes.",
+        "Add pineapple, soy seasoning, brown sugar, and ginger powder. Stir well.",
+        "Cook for 5–10 minutes, stirring occasionally, until sauce thickens.",
+        "Serve over rice or eat as-is."
       ]
     },
-    "note": "Creates a **vegetarian-friendly version** while maintaining the sweet-sour flavor profile. Nuts add **texture and prevent sogginess**."
+    "note": "At camp, simply rehydrate and warm the pre-made ingredients. **No fresh ingredients needed**—everything is shelf-stable and travel-ready."
   },
   "continuation": {
-    "blocks": []
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Dehydrating prepared meals at home turns fresh food into shelf-stable trail ingredients. The key is **proper moisture removal, uniform sizing, and careful storage.** Done right, a single dehydration session can yield weeks of meals."
+      },
+      {
+        "type": "section",
+        "heading": "Moisture Removal (The Foundation)",
+        "content": "Moisture is what causes spoilage and mold. **Complete dehydration is non-negotiable** for food safety on longer trips."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Check textures frequently near the end of drying",
+          "Meat should be brittle, not chewy",
+          "Vegetables should snap when bent",
+          "Pineapple should be completely stiff, no moisture when squeezed"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Temperature & Timing Strategy",
+        "content": "Different ingredients have different optimal drying temperatures. Meat needs higher heat for safety, while vegetables stay crisp at lower temps."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "**Meat: 160–170°F** for food safety (4–6 hrs)",
+          "**Vegetables: 135°F** to preserve color and texture (4–6 hrs)",
+          "**Fruit: 135°F** to prevent crystallization (6–8 hrs)",
+          "**Separate trays prevent flavor transfer**"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Storage & Shelf Life",
+        "content": "Proper storage extends shelf life dramatically. Airtight containers with oxygen absorbers are ideal for backcountry meals."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Store in airtight containers away from light",
+          "Cool, dry place extends shelf life 2–3 months",
+          "Warm, humid environments shorten to weeks",
+          "Vacuum sealing removes oxygen and prevents spoilage"
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "text": "**Test for doneness by feel, not appearance.** Bend a piece—if it breaks or cracks, it's dry enough. If it bends without snapping, it still has moisture."
+      }
+    ]
   }
 }

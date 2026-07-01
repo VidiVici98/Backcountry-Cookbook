@@ -86,5 +86,57 @@
       ]
     },
     "note": "Creates a **rich, indulgent dessert** variation. Works equally well at any temperature."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Powdered custard is built on **whisking and hydration chemistry**. Powdered milk, eggs, and pudding mix don't automatically create custard—they need vigorous whisking to incorporate air and dissolve completely. Resting time allows thickening agents to activate and flavors to develop without any heat."
+      },
+      {
+        "type": "section",
+        "heading": "Whisking & Air Incorporation",
+        "content": "Vigorous whisking serves two purposes: it breaks up powders into fine particles and incorporates air to create a light, creamy texture. Insufficient whisking leaves gritty, separated custard."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Whisk water and egg first to fully combine",
+          "Add powders gradually while whisking constantly",
+          "Hard shake for 30 seconds (or vigorous hand whisking) is minimum",
+          "Air incorporation creates creaminess, not settling"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Powder Dissolution & Emulsion",
+        "content": "Powdered milk and pudding mix must fully dissolve to create a smooth emulsion. Incomplete dissolution creates grit and prevents proper thickening. Temperature and whisking intensity both affect this."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Powders dissolve faster when mixed gradually",
+          "Cooler water requires more vigorous whisking",
+          "Stir once more after resting to ensure full dissolution",
+          "Lumps mean insufficient initial mixing"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Thickening & Set Time",
+        "content": "Pudding mix contains starch that thickens as it hydrates. Resting time allows this process to complete without heat. The custard firms as starch absorbs water."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Initial 5–10 minute rest activates thickening",
+          "Longer rest creates firmer final texture",
+          "Stir before serving to ensure even consistency",
+          "Won't thicken further after serving—time it right"
+        ]
+      }
+    ]
   }
-}

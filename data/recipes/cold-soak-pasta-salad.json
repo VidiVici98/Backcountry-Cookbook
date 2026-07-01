@@ -104,6 +104,57 @@
     "note": "Adds **protein and creates a more substantial meal**—tuna dissolves slightly into the dressing."
   },
   "continuation": {
-    "blocks": []
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Cold-soak pasta salad is a **no-cook, no-fire efficiency machine**. Instant pasta rehydrates entirely in cold water, while vegetables soften to just-right tenderness. The trick is **understanding water absorption rates** and knowing when to add the binding elements (oil and mayo) for proper emulsion."
+      },
+      {
+        "type": "section",
+        "heading": "Pasta Hydration & Water Balance",
+        "content": "Instant pasta is designed to absorb water completely without cooking. Too little water leaves pasta hard; too much creates a soupy salad. Frequent shaking distributes water evenly."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use a wide-mouth jar for easy shaking",
+          "Cover all ingredients with cold water initially",
+          "Shake every 10–15 minutes for even hydration",
+          "Pasta should absorb most water by end of soak"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Vegetable Rehydration Without Heat",
+        "content": "Dehydrated vegetables soften through cold-soaking. Unlike hot cooking, cold water softens gradually—timing determines whether vegetables are perfectly tender or still slightly crunchy."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Rehydration takes longer than hot cooking (45–60 min)",
+          "Frequent shaking accelerates vegetable softening",
+          "Check tenderness at 45 minutes—continue if needed",
+          "Slightly undercooked is better than mushy"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Oil & Mayo Emulsion",
+        "content": "Adding fat once pasta is hydrated creates the binding and richness. Too early causes separation; too late means uneven distribution. Vigorous shaking after adding binds everything together."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Add mayo and oil after pasta reaches hydration",
+          "Seal jar tightly and shake vigorously for 30 seconds",
+          "Continue shaking occasionally to maintain emulsion",
+          "Let salad rest before serving for flavors to meld"
+        ]
+      }
+    ]
+  }
   }
 }

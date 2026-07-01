@@ -81,7 +81,52 @@
     "blocks": [
       {
         "type": "intro",
-        "text": "Oatmeal is one of the most reliable trail foods, but texture, fuel use, and how filling it is all come down to **water ratio, type of oats, and what you add to it.**"
+        "text": "Oatmeal is one of the most reliable trail foods, but texture, fuel use, and how filling it is all come down to **water ratio, type of oats, and what you add to it.** Success requires understanding how oats absorb liquid and how different additions affect both flavor and satiety."
+      },
+      {
+        "type": "section",
+        "heading": "Water Ratio & Texture Control",
+        "content": "The amount of water determines whether oatmeal is creamy, thick, or porridge-like. Quick oats absorb water rapidly—starting with less and adding more prevents over-soaking."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "**Start with 2:1 water-to-oats ratio** and adjust from there",
+          "Less water = thicker, chewier oatmeal",
+          "More water = creamier, looser consistency",
+          "Oats absorb water as they cook—don't add all water upfront"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Management & Absorption",
+        "content": "Quick oats cook in 3-5 minutes. Too much heat causes burning or scorching; too little means incomplete hydration. Consistent, moderate heat produces the best results."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Bring water to boil, then add oats",
+          "Reduce heat to low immediately",
+          "Stir occasionally to prevent sticking",
+          "Watch for thick, creamy consistency—don't overcook"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Sweeteners & Fats for Satiety",
+        "content": "Sugar provides quick energy, while fats (like peanut butter) create lasting fullness. Balancing these makes oatmeal both immediately energizing and long-lasting."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Brown sugar adds molasses depth",
+          "Peanut butter melts better when **added while hot**",
+          "Cinnamon enhances perceived sweetness without extra calories",
+          "Fat + carbs = better satiety on long days"
+        ]
       },
       {
         "type": "callout",

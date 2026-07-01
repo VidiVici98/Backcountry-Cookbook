@@ -83,5 +83,57 @@
       ]
     },
     "note": "**Watch heat closely**—sugar **caramelizes quickly** and can burn if left unattended."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Trail flatbread succeeds through **dough hydration and heat distribution**. Unlike bread that rises, flatbread relies on thin, even dough that cooks completely through direct heat. The pan acts as both heat source and browning surface, requiring moderate, consistent temperatures to avoid burning the bottom before the top cooks."
+      },
+      {
+        "type": "section",
+        "heading": "Dough Hydration & Elasticity",
+        "content": "Water and oil create a soft, workable dough that stretches evenly when flattened. Too dry and dough tears; too wet and it's sticky and won't hold shape."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Mix water and oil together for even distribution",
+          "Dough should be soft but not sticky",
+          "Brief kneading develops elasticity for stretching",
+          "Flattening evenly prevents thick and thin spots"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Pan Heat & Even Cooking",
+        "content": "Flatbread cooks entirely by direct contact with the pan. Too-hot spot scorches the bottom; cooler spots cook slowly. Flipping ensures both sides brown evenly without burning."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use moderate heat—too hot burns the bottom while top cooks",
+          "Oil the pan lightly for browning without greasing",
+          "Listen for gentle sizzle when dough hits pan",
+          "Flip once when bottom shows light browning"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Thickness, Browning & Doneness",
+        "content": "Thinner flatbread cooks more evenly and browns more predictably. Thickness determines cooking time and the balance between crispy edges and tender center."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Thinner dough (¼ inch) cooks faster and more evenly",
+          "Thicker dough (½ inch+) requires lower heat and longer time",
+          "Golden brown on both sides = cooked through",
+          "Don't rush—rushing means burned outside, raw inside"
+        ]
+      }
+    ]
   }
-}

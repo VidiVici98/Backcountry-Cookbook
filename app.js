@@ -2013,7 +2013,12 @@ function getPhysicalPageIndexFromDisplayIndex(displayPageIndex) {
 function isRectoStartEntry(entry) {
   const type = safeString(entry?.type || '');
   if (!type) return false;
-  return type === 'recipe' || type === 'cover' || type === 'chapter-cover' || type.includes('divider');
+  return type === 'cover' || type === 'chapter-cover' || type.includes('divider');
+}
+function isVersoStartEntry(entry) {
+  const type = safeString(entry?.type || '');
+  if (!type) return false;
+  return type === 'recipe';
 }
 function estimateTocPageCount(pageStructure, renderedContent) {
   const entryToPageMap = {};
@@ -2114,6 +2119,7 @@ function insertRectoBlankPages(baseContent, pageStructure, tocPageCount) {
     const itemDisplayPages = countDisplayPages(item.pages);
     const itemPhysicalStartPage = getPhysicalPageIndexFromDisplayIndex(displayPageNum);
     const needsRectoCorrection = isRectoStartEntry(item.entry) && itemDisplayPages > 0 && !isRectoPhysicalPage(itemPhysicalStartPage);
+    const needsVersoCorrection = isVersoStartEntry(item.entry) && itemDisplayPages > 0 && isRectoPhysicalPage(itemPhysicalStartPage);
 
     const isFirstCover = displayPageNum === 1 && (item.entry?.type === 'cover' || item.entry?.type === 'chapter-cover');
 
@@ -2136,6 +2142,15 @@ function insertRectoBlankPages(baseContent, pageStructure, tocPageCount) {
       blankCount += 1;
       output.push({
         entry: { type: 'recto-blank', title: `Recto Blank ${blankCount}` },
+        pages: [createRectoBlankPage()]
+      });
+      displayPageNum += 1;
+    }
+
+    if (needsVersoCorrection) {
+      blankCount += 1;
+      output.push({
+        entry: { type: 'verso-blank', title: `Verso Blank ${blankCount}` },
         pages: [createRectoBlankPage()]
       });
       displayPageNum += 1;

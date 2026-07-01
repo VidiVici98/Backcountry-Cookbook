@@ -98,6 +98,57 @@
     "note": "Creates a **dessert-like breakfast** with familiar cheesecake flavors. Graham crackers add **texture and nostalgia.**"
   },
   "continuation": {
-    "blocks": []
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Cold-soak parfaits rely on **no heat and precise hydration timing**. Freeze-dried fruit, powders, and grains rehydrate as they absorb water, creating a creamy texture. Layering for texture contrast means strategically adding crunchy elements at the end to maintain structure instead of sogginess."
+      },
+      {
+        "type": "section",
+        "heading": "Hydration Timing & Texture Development",
+        "content": "Each ingredient hydrates at a different rate. Oats become creamy, powders dissolve, and fruit softens—layering all at once means some components are perfect while others are over-hydrated."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Combine all dry ingredients first",
+          "Add water and stir to initiate hydration",
+          "Stir halfway through soaking for even distribution",
+          "Longer soaking (overnight) creates creamier texture"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Powder Dissolution & Emulsion",
+        "content": "Powdered milk, pudding mix, and yogurt powder don't dissolve without agitation. Insufficient stirring leaves lumps; over-stirring can create an overly thick or broken texture."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Stir powders in initially to break up clumps",
+          "Second stir at midpoint ensures full dissolution",
+          "Rest time allows flavors to meld",
+          "Don't over-mix at the end—aim for smooth, not whipped"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Texture Contrast & Crunch Preservation",
+        "content": "Adding granola or nuts at serving time keeps them crunchy instead of becoming soggy. Layering strategy affects both texture and appearance."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Add crunchy elements only at the very end",
+          "Layer them on top for visual appeal",
+          "Keep granola separate until ready to eat",
+          "Avoid stirring after crunch is added"
+        ]
+      }
+    ]
+  }
   }
 }

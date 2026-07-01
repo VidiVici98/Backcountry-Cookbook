@@ -766,6 +766,7 @@ body.spread-preview-enabled #spread-preview-book {
   z-index: 100;
   margin-top: 2px;
   margin-left: -25px;
+  padding-left: 25px;
   padding-right: 10px;
   font-size: 10.5pt;
   line-height: 1.15;
@@ -1215,9 +1216,9 @@ body.spread-preview-enabled #spread-preview-book {
   overflow: hidden;
   letter-spacing: -0.05em;
   --hw-streak-spacing: 3.5px; 
-  --hw-streak-alpha:   0.22;
+  --hw-streak-alpha:   0.35;
   --hw-cross-spacing:  6.5px; 
-  --hw-cross-alpha:    0.13; 
+  --hw-cross-alpha:    0.25; 
 }
 .block-quote .hw-visual,
 .quote .hw-visual {
@@ -1240,7 +1241,7 @@ body.spread-preview-enabled #spread-preview-book {
       var(--hw-gradient-angle, 128deg),
       var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))   0%,
       var(--hw-ink-mid-c,   hsla(24, 7%, 28%, 0.92))  35%,
-      var(--hw-ink-light-c, hsla(30, 5%, 60%, 0.80))  62%,
+      var(--hw-ink-light-c, hsla(30, 5%, 60%, 0.88))  62%,
       var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))  100%);
   background-size:
     var(--hw-texture-tile, 256px) var(--hw-texture-tile, 256px), 

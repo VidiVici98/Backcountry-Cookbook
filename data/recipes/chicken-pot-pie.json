@@ -72,5 +72,58 @@
       ]
     },
     "note": "Transforms the dish into a **more filling, structured meal** with minimal extra effort."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Chicken pot pie works by combining rehydrated vegetables, protein, and controlled liquid reduction. The key is **balanced moisture**—enough for the vegetables to rehydrate and the filling to become creamy, but not so much that it remains soupy. Heat distribution must be even to avoid scorched bottoms."
+      },
+      {
+        "type": "section",
+        "heading": "Vegetable Rehydration & Timing",
+        "content": "Dried vegetables need time to soften in simmering liquid. Different vegetables rehydrate at different rates, so staggered cooking prevents mushy pieces and tough pieces from existing together."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Start harder vegetables first (corn before peas)",
+          "Simmer until vegetables are just tender, not soft",
+          "Maintain steady heat—don't let it boil vigorously",
+          "Overcooking vegetables creates mush instead of stew"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Moisture Balance & Reduction",
+        "content": "Liquid must be absorbed or reduced to create a creamy stew instead of soup. Too much water makes it soupy; too little means vegetables won't soften."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Calculate water carefully—slightly less = thicker final dish",
+          "Uncovered cooking allows gradual reduction",
+          "Protein adds some thickness as it rehydrates",
+          "Cover if needed to speed vegetable cooking, uncover to reduce"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Combining & Final Texture",
+        "content": "Adding protein near the end prevents it from overheating and becoming tough. Final simmering binds flavors without breaking down vegetables."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Add protein when vegetables are nearly tender",
+          "Stir gently to combine without breaking vegetables",
+          "Simmer briefly to heat protein through",
+          "Remove from heat before liquid reduces too much"
+        ]
+      }
+    ]
   }
 }

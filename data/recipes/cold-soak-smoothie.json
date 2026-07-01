@@ -86,32 +86,52 @@
   "continuation": {
     "blocks": [
       {
-        "type": "list",
-        "heading": "Tips",
-        "variant": "compact",
-        "items": [
-          "Not All Protein Powder Is Created Equally",
-          "Whey Protein - ",
-          "Peanut Butter Powder - ",
-          "Powdered Milk - ",
-          "Fortified Meal Replacement Mixes - "
-        ]
+        "type": "intro",
+        "text": "Cold-soak smoothies are a **no-heat, no-fire meal** that becomes more nutritious with the right protein powder choice. The key is selecting powders that hydrate smoothly without clumping and understanding how different proteins affect texture and flavor."
+      },
+      {
+        "type": "section",
+        "heading": "Protein Powder Selection",
+        "content": "Not all protein powders work equally in cold water. Some clump, some separate, and some taste better than others. The best choice depends on your priorities: speed, texture, or nutritional profile."
       },
       {
         "type": "list",
-        "heading": "Tricks",
         "variant": "compact",
         "items": [
-          "**Two Vanilla Carnation Essentials + Two Instant Espresso Packets + 700ml Cool Water** = Instant Breakfast on the Go."
+          "**Whey Protein**: Mixes best in cold water, quick hydration, slightly powdery finish",
+          "**Peanut Butter Powder**: Dissolves well, adds richness and fat for satiety, slightly thicker texture",
+          "**Powdered Milk**: Traditional choice, smooth texture, less concentrated protein",
+          "**Fortified Meal Replacement Mixes**: Complete nutrition, faster hydration, often contain fiber"
         ]
       },
       {
+        "type": "section",
+        "heading": "Flavor Layering & Mix Combinations",
+        "content": "Combining multiple powders and drink mixes creates more complex, satisfying flavors. The classic combination demonstrates how chemistry and timing enhance taste."
+      },
+      {
         "type": "list",
-        "heading": "Field Notes",
         "variant": "compact",
         "items": [
-          "While mixes like these are certainly versatile in the kitchen, its also a good idea to keep a few other assorted drink mixes on hand like Liquid IV, Kool-Aid, or coffee. If you ever need to chemically purify drinking water, these drink mixes can help mask the chlorine after-taste.",
-          "**Strenuous activity** will increase your body's demand for protein and adding a **fortified drink mix** can help bridge the gap."
+          "**Two Vanilla Carnation Essentials + Two Instant Espresso Packets + 700ml Cool Water** = Instant morning coffee smoothie",
+          "Vanilla masks bitter espresso flavors",
+          "Carnation adds fat for body and mouthfeel",
+          "Mix vigorously to prevent espresso powder clumping"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Water Purification & Field Notes",
+        "content": "On long trips, smooth drink mixes serve dual purposes: nutrition and practical survival. Chemical water purification can leave chlorine taste—beverage mixes mask this while adding calories."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "**After chemical water purification**, strong-flavored mixes like Kool-Aid mask chlorine aftertaste",
+          "**Liquid IV and electrolyte mixes** provide sodium balance during **strenuous activity**",
+          "**Extra protein powders** bridge energy gaps on demanding days",
+          "Carry 2-3 flavor options to prevent flavor fatigue"
         ]
       }
     ]

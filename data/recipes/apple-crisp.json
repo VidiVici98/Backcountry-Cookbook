@@ -78,5 +78,58 @@
       ]
     },
     "note": "Adds *texture contrast*, mimicking a traditional crisp topping."
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Apple crisp relies on precise rehydration timing and heat distribution. Dehydrated fruit must soften without becoming mushy, while the oat topping needs to absorb liquid without dissolving into mush. Success comes from **balancing moisture, heat, and timing.**"
+      },
+      {
+        "type": "section",
+        "heading": "Rehydration & Texture Control",
+        "content": "Dried apples require water and time to soften. Too little water leaves them tough; too much creates a sauce. The goal is fruit that holds shape while being fully tender."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Start apples cooking before oats",
+          "Monitor texture as they cook—don't overcook to mush",
+          "Partially rehydrated fruit maintains structure better",
+          "Water quantity determines final consistency"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Heat Distribution & Layer Cooking",
+        "content": "Apples cook from the bottom up. Uneven heat creates some soft fruit and some tough pieces. Gentle simmering prevents scorching."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use low, steady heat to cook evenly",
+          "Stir occasionally to redistribute fruit",
+          "High heat can scorch the bottom and leave tops tough",
+          "Watch for gentle bubbling, not rolling boil"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Oats & Thickening",
+        "content": "Oats absorb liquid and create body. Add them after apples have started softening—too early and they become soup, too late and they won't thicken properly."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Add oats when apples are partially soft",
+          "Stir constantly to prevent lumping",
+          "Cook until thickened but still creamy",
+          "Let rest after cooking to set the final texture"
+        ]
+      }
+    ]
   }
 }

@@ -98,5 +98,57 @@
   },
   "continuation": {
     "blocks": []
+  },
+  "continuation": {
+    "blocks": [
+      {
+        "type": "intro",
+        "text": "Fried cheese sticks are a race against temperature. The exterior must crisp and brown while the interior reaches melting point—but not beyond, or the cheese leaks out. Success requires **precise oil temperature, quick frying, and strategic breading** to contain the melting cheese inside a golden armor."
+      },
+      {
+        "type": "section",
+        "heading": "Oil Temperature Control",
+        "content": "Oil temperature is the single most critical variable. Too cold produces greasy, sodden cheese sticks; too hot burns the breading before cheese softens. The sweet spot is medium heat with careful monitoring."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Start with medium heat, not medium-high",
+          "Test oil temperature with a small breadcrumb—it should sizzle immediately",
+          "Too hot = burned exterior, cold cheese interior",
+          "Too cold = greasy, thick breading without crispness"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Breading & Coating Protection",
+        "content": "Proper breading creates a seal that contains melting cheese and keeps the exterior crispy. Thin, even coating works better than thick, lumpy breading."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Use egg mixture as adhesive—don't overcoat",
+          "Roll in breadcrumbs immediately after egg",
+          "Press coating gently so it adheres",
+          "Double-breading creates extra protection but needs careful timing"
+        ]
+      },
+      {
+        "type": "section",
+        "heading": "Timing & the Cheese Melt Window",
+        "content": "Cheese needs exactly enough time to melt without the breading overcooking. Watch for the moment the exterior turns golden—that's your cue to flip or remove."
+      },
+      {
+        "type": "list",
+        "variant": "compact",
+        "items": [
+          "Keep cheese cold or partially frozen before frying",
+          "Fry 20–30 seconds per side—not longer",
+          "Golden brown exterior = perfectly melted interior",
+          "Remove immediately when done—residual heat continues cooking"
+        ]
+      }
+    ]
   }
-}
