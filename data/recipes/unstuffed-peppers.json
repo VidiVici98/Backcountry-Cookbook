@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/unstuffed-peppers.png",
-      "alt": ""
+      "alt": "Illustration of a one-pot unstuffed peppers mixture with rice, chorizo, and cheese."
     },
     "title": "Unstuffed Peppers",
     "tags": [
@@ -74,21 +74,26 @@
   },
   "quote": "All the comfort of stuffed peppers without the extra prep, this is a strong one-pot dinner for big mileage days.",
   "variation": {
-    "title": "",
+    "title": "Spicy Black Bean Peppers",
     "changes": {
       "ingredients": [
         {
+          "action": "substitute",
+          "item": "Chorizo → Dehydrated Black Beans"
+        },
+        {
           "action": "add",
-          "item": "",
+          "item": "jalapeño powder or hot sauce powder",
           "quantity": 0.25,
-          "unit": ""
+          "unit": "teaspoon"
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe, substituting black beans for chorizo.",
+        "Add heat with jalapeño powder for a spicier version."
       ]
     },
-    "note": ""
+    "note": "Creates a **vegetarian, heat-forward variation** that still delivers **savory satisfaction**. Black beans add fiber and plant protein."
   },
   "continuation": {
     "blocks": [

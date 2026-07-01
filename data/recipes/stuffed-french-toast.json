@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/french-toast.png",
-      "alt": ""
+      "alt": "Sketch of thick-cut stuffed french toast sandwiched with custard filling."
     },
     "title": "Stuffed French Toast",
     "tags": [
@@ -13,7 +13,7 @@
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
+    "packedWeight": "7–9 oz",
     "cookingTime": "~30min"
   },
   "content": {
@@ -64,10 +64,10 @@
         "**Flip when the first side browns** and then continue to fry until **fully cooked.**",
         "Sandwich cheesecake pudding mixture between two slices of french toast and top with fruit syrup."
       ],
-      "note": ""
+      "note": "**Soaking time is critical**—too short and bread stays dry, too long and it falls apart. **Keep heat moderate** to cook bread through without burning the exterior. The **filling softens when heated**, so don't overstir."
     }
   },
-  "quote": "",
+  "quote": "A fancy camp breakfast that tastes like dessert—worth the extra effort on a special morning.",
   "variation": {
     "title": "Fried Breakfast Sandwich",
     "changes": {
@@ -81,7 +81,7 @@
         "Scramble powdered eggs, cheddar cheese and bacon bits and add between two slices of french toast for a hearty morning sandwich."
       ]
     },
-    "note": ""
+    "note": "Creates a **savory, protein-packed breakfast** instead of the sweet version. Takes about the same time and effort but skips the pudding prep step."
   },
   "continuation": {
     "blocks": [

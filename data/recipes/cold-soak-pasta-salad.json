@@ -3,16 +3,17 @@
   "hero": {
     "image": {
       "src": "../assets/images/blank-placeholder.webp",
-      "alt": ""
+      "alt": "Illustration of a jar with cold soaked pasta salad."
     },
     "tags": [
-      ""
+      "No-Cook",
+      "Make-Ahead"
     ],
     "title": "Cold Soak Pasta Salad"
   },
   "meta": {
     "calories": 500,
-    "packedWeight": "",
+    "packedWeight": "12–14 oz",
     "cookingTime": "~60 minutes"
   },
   "content": {
@@ -70,34 +71,37 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Combine all dry ingredients and dehydrated vegetables in a **wide-mouth jar** or container.",
+        "Pour in cold water to **cover everything**, then seal and shake well.",
+        "Let **soak for 45–60 minutes**, shaking occasionally, until pasta softens and vegetables rehydrate.",
+        "Add mayo and oil, **shake to combine**, and serve cold or at ambient temperature."
       ],
-      "note": ""
+      "note": "**Cold soaking requires no heat**—perfect for hot days or stoves-free meals. **Shake frequently** to ensure even hydration and prevent settling."
     }
   },
-  "quote": "",
+  "quote": "No fire needed—just cold water, time, and patience turns this into a complete meal.",
   "variation": {
-    "title": "",
-    "rotation": 0,
-    "marginLeft": "",
-    "marginRight": "",
+    "title": "Tuna Cold Soak Pasta",
     "changes": {
       "ingredients": [
         {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "item": "canned tuna (drained)",
+          "quantity": 3,
+          "unit": "ounces"
+        },
+        {
+          "action": "add",
+          "item": "lemon powder or dried lemon juice",
+          "quantity": 0.5,
+          "unit": "teaspoon"
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe, adding drained tuna and lemon powder when mixing oil and mayo."
       ]
     },
-    "note": ""
+    "note": "Adds **protein and creates a more substantial meal**—tuna dissolves slightly into the dressing."
   },
   "continuation": {
     "blocks": []

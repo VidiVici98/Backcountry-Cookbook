@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/grits.png",
-      "alt": ""
+      "alt": "Illustration of a creamy bowl of loaded grits with cheese and toppings."
     },
     "title": "Loaded Trail Grits",
     "tags": [
@@ -12,7 +12,7 @@
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
+    "packedWeight": "6–8 oz",
     "cookingTime": "~10min"
   },
   "content": {
@@ -41,13 +41,14 @@
     "right": {
       "steps": [
         "Bring water to a **brief boil**, then **stir in grits slowly** to reduce clumping and reduce heat to low.",
-        "**Reduce heat** and cook, **stirring occasionally**, until thickened.",
-        "Stir in cheese, bacon, and any dehydrated vegetables."
+        "**Reduce heat** and cook, **stirring occasionally**, until thickened (3–5 minutes).",
+        "Stir in cheese, bacon bits, and any dehydrated vegetables.",
+        "Serve hot, seasoning to taste."
       ],
-      "note": ""
+      "note": "**Constant stirring prevents lumping**—add grits slowly to boiling water for smoothness. **Thickness adjusts by cooking time**—shorter for looser, longer for stiffer."
     }
   },
-  "quote": "",
+  "quote": "Cheesy, savory, and satisfying—grits are an underrated backcountry staple that cooks fast and fills you up.",
   "variation": {
     "title": "Grits & Gravy Bowl",
     "changes": {

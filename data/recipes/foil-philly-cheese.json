@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/foil-philly.png",
-      "alt": ""
+      "alt": "Sketch of a foil wrapped philly cheese sandwich being prepared over coals."
     },
     "title": "Foil Philly Cheese",
     "tags": [
@@ -13,7 +13,7 @@
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
+    "packedWeight": "10–12 oz",
     "cookingTime": "~60min"
   },
   "content": {
@@ -66,26 +66,33 @@
         "**Open carefully**, add cheese, reseal briefly to melt.",
         "Eat from foil or load into bread or a tortilla."
       ],
-      "note": ""
+      "note": "**Double-wrapping prevents holes** and keeps contents moist. **Timing depends on coal temperature**—test one corner carefully to avoid steam burns."
     }
   },
-  "quote": "",
+  "quote": "A hearty sandwich cooked in foil over coals—simple, impressive, and worth every coal-bed minute.",
   "variation": {
-    "title": "",
+    "title": "Italian Beef Philly",
     "changes": {
       "ingredients": [
         {
           "action": "add",
-          "item": "",
+          "item": "dried oregano",
+          "quantity": 0.5,
+          "unit": "teaspoon"
+        },
+        {
+          "action": "add",
+          "item": "garlic powder",
           "quantity": 0.25,
-          "unit": ""
+          "unit": "teaspoon"
         }
       ],
       "steps": [
-        ""
+        "Add oregano and garlic powder to the foil packet before sealing.",
+        "Follow the base recipe as normal."
       ]
     },
-    "note": ""
+    "note": "Creates an **Italian-style flavor profile** with minimal additional weight."
   },
   "continuation": {
     "blocks": [

@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/shephards-pie.png",
-      "alt": ""
+      "alt": "Sketch of a hearty shepherd's pie with layers of meat and potato topping."
     },
     "title": "Simple Shepherd's Pie",
     "tags": [
@@ -66,20 +66,29 @@
   },
   "quote": "A one-pot shepherd's pie is rich, savory, and ideal when you need a filling camp dinner.",
   "variation": {
-    "title": "",
+    "title": "Curried Lentil Shepherd's Pie",
     "changes": {
       "ingredients": [
         {
+          "action": "substitute",
+          "item": "Dehydrated Ground Meat → Dehydrated Lentils"
+        },
+        {
+          "action": "substitute",
+          "item": "Italian Seasoning → Curry Powder"
+        },
+        {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "item": "coconut milk powder",
+          "quantity": 1,
+          "unit": "tablespoon"
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe, substituting lentils for meat and curry powder for Italian seasoning.",
+        "Add coconut milk powder with the spices for creaminess."
       ]
     },
-    "note": ""
+    "note": "Creates a **vegetarian, aromatic variation** with warming spices that **pair well with potatoes and mashed texture."
   }
 }

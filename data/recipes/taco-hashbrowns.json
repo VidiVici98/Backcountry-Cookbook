@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/hashbrowns.png",
-      "alt": ""
+      "alt": "Illustration of crispy hashbrowns with melted cheese and taco seasoning."
     },
     "title": "Cheesy Taco Hashbrowns",
     "tags": [
@@ -59,10 +59,10 @@
         "**Drain excess water** and fry with a splash of oil until faint browning.",
         "Stir in cubed cheddar cheese, taco seasoning and bacon bits and continue frying until hashbrowns are fully browned and cheese is melted."
       ],
-      "note": ""
+      "note": "**Drain completely** after soaking or they'll steam and stay pale instead of crisping. **Higher heat gets crispier results**—just avoid burning. **Add cheese late** so it melts without separating."
     }
   },
-  "quote": "",
+  "quote": "Taco-spiced hashbrowns turn a basic side into a stand-alone breakfast that's filling and fun.",
   "variation": {
     "title": "Hashbrown Shepherd’s Skillet",
     "changes": {
@@ -85,7 +85,8 @@
         "Add hashbrowns on top and allow to absorb moisture.",
         "Let sit briefly to thicken into a dense, layered meal."
       ]
-    }
+    },
+    "note": "Creates a **hearty one-pot meal** that combines two recipes into one. The beef **provides umami depth** while hashbrowns **bind everything together.**"
   },
   "continuation": {
     "blocks": [

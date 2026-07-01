@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/fried-cheese-sticks.png",
-      "alt": ""
+      "alt": "Illustration of golden fried cheese sticks with a dipping sauce."
     },
     "tags": [
       "Advanced"
@@ -12,7 +12,7 @@
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
+    "packedWeight": "8–10 oz",
     "cookingTime": "~5 minutes"
   },
   "content": {
@@ -70,29 +70,31 @@
         "Heat about 1/2 inch of oil in a skillet over medium heat.",
         "Fry 20–30 seconds per side until golden brown."
       ],
-      "note": ""
+      "note": "**Oil temperature is critical**—too cold and they get greasy; too hot and the outside burns before cheese melts. **Keep cheese cold before frying** to prevent excessive melting."
     }
   },
-  "quote": "",
+  "quote": "Hot, melted, and crispy on the outside—fried cheese is advanced for a reason, but totally worth it.",
   "variation": {
-    "title": "",
-    "rotation": 0,
-    "marginLeft": "",
-    "marginRight": "",
+    "title": "Marinara Cheese Sticks",
     "changes": {
       "ingredients": [
         {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "item": "powdered marinara or tomato sauce",
+          "quantity": 2,
+          "unit": "tablespoons"
+        },
+        {
+          "action": "substitute",
+          "item": "Italian Bread Crumbs → Mixed with marinara powder"
         }
       ],
       "steps": [
-        ""
+        "Mix the powdered marinara into the bread crumb mixture.",
+        "Follow the base recipe as normal, creating a flavored crust."
       ]
     },
-    "note": ""
+    "note": "Adds **Italian flavor** to the coating without needing fresh tomato sauce. Pairs well as a snack or appetizer."
   },
   "continuation": {
     "blocks": []

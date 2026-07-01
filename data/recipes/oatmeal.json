@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/oatmeal.png",
-      "alt": ""
+      "alt": "Illustration of a warm bowl of loaded oatmeal with peanut butter and cinnamon."
     },
     "title": "Loaded Oatmeal",
     "tags": [
@@ -46,31 +46,36 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Add oatmeal to **boiling water** (about 2 cups) and **stir continuously** for 1–2 minutes.",
+        "Reduce heat to low and **simmer**, stirring occasionally, until thickened (2–3 minutes).",
+        "Stir in brown sugar, peanut butter, and cinnamon until **fully combined and smooth**.",
+        "Let **rest briefly** if needed, then serve warm."
       ],
-      "note": ""
+      "note": "**Constant stirring prevents clumping.** **Less water creates a thicker oatmeal**, more water makes it porridge. Peanut butter melts better if **added while hot**."
     }
   },
-  "quote": "",
+  "quote": "A warm, filling breakfast that's reliable, adaptable, and actually tastes good in the backcountry.",
   "variation": {
-    "title": "",
+    "title": "Maple Berry Oatmeal",
     "changes": {
       "ingredients": [
         {
+          "action": "substitute",
+          "item": "Brown Sugar → Maple Powder"
+        },
+        {
           "action": "add",
-          "item": "",
+          "item": "dried berries (blueberry or cranberry)",
           "quantity": 0.25,
-          "unit": ""
+          "unit": "cup"
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe, adding dried berries after stirring in maple powder.",
+        "Berries will soften slightly and infuse the oatmeal with flavor."
       ]
     },
-    "note": ""
+    "note": "Maple adds **depth and natural sweetness** while berries provide **tartness and nutrients**. Berry juice colors the oatmeal slightly."
   },
   "continuation": {
     "blocks": [

@@ -2,8 +2,8 @@
   "type": "recipe",
   "hero": {
     "image": {
-      "src": "../assets/images/blank-placeholder.webp",
-      "alt": ""
+      "src": "../assets/images/parfait.png",
+      "alt": "Illustration of a layered cold-soak parfait with granola and freeze-dried berries."
     },
     "tags": [
       "Cold-Soak",
@@ -13,8 +13,8 @@
   },
   "meta": {
     "calories": 600,
-    "packedWeight": "",
-    "cookingTime": "~20-40 minutes"
+    "packedWeight": "4–6 oz",
+    "cookingTime": "~30 minutes"
   },
   "content": {
     "left": {
@@ -48,19 +48,9 @@
           "item": "Granola"
         },
         {
-          "quantity": 2,
+          "quantity": 6,
           "unit": "tablespoons",
           "item": "Freeze-Dried Strawberries"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Freeze-Dried Blueberries"
-        },
-        {
-          "quantity": 2,
-          "unit": "tablespoons",
-          "item": "Freeze-Dried Raspberries"
         },
         {
           "quantity": 2,
@@ -87,11 +77,12 @@
   "quote": "Overnight soaking gives the creamiest texture if you don't mind preparing breakfast the night before.",
   "variation": {
     "title": "Cheesecake Parfait",
-    "rotation": 0,
-    "marginLeft": "",
-    "marginRight": "",
     "changes": {
       "ingredients": [
+        {
+          "action": "substitute",
+          "item": "Vanilla Pudding Mix → Cheesecake Pudding Mix"
+        },
         {
           "action": "add",
           "item": "Crushed Graham Crackers",
@@ -100,10 +91,11 @@
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe using cheesecake pudding mix instead of vanilla.",
+        "Layer graham crackers on top with the granola for a classic cheesecake crust effect."
       ]
     },
-    "note": ""
+    "note": "Creates a **dessert-like breakfast** with familiar cheesecake flavors. Graham crackers add **texture and nostalgia.**"
   },
   "continuation": {
     "blocks": []

@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/dutch-baby.png",
-      "alt": ""
+      "alt": "Illustration of a puffy dutch baby pancake in a cast iron skillet."
     },
     "title": "Dutch Baby Pancakes",
     "tags": [
@@ -50,7 +50,7 @@
       "note": "Works best with **steady, moderate heat. Avoid stirring**—structure forms as it cooks. Top with sugar, fruit, or syrup if available."
     }
   },
-  "quote": "",
+  "quote": "One of the simplest ways to turn camp ingredients into something that feels like a real breakfast, not trail food.",
   "variation": {
     "title": "Fried Banana Dutch Baby",
     "changes": {

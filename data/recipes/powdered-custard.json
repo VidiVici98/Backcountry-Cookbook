@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/instant-custard.png",
-      "alt": ""
+      "alt": "Illustration of creamy custard in a bowl with nutmeg dusted on top."
     },
     "title": "Powdered Custard",
     "tags": [
@@ -66,20 +66,25 @@
   },
   "quote": "This sweet custard-style dessert comes together fast and satisfies without firing up a stove.",
   "variation": {
-    "title": "",
+    "title": "Chocolate Custard",
     "changes": {
       "ingredients": [
         {
+          "action": "substitute",
+          "item": "Vanilla Pudding Mix → Chocolate Pudding Mix"
+        },
+        {
           "action": "add",
-          "item": "",
-          "quantity": 0.25,
-          "unit": ""
+          "item": "cocoa powder",
+          "quantity": 0.5,
+          "unit": "teaspoon"
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe using chocolate pudding mix instead of vanilla.",
+        "Optional: add a small pinch of cocoa powder for deeper chocolate flavor."
       ]
     },
-    "note": ""
+    "note": "Creates a **rich, indulgent dessert** variation. Works equally well at any temperature."
   }
 }

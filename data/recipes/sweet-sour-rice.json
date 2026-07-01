@@ -3,24 +3,23 @@
   "hero": {
     "image": {
       "src": "../assets/images/blank-placeholder.webp",
-      "alt": ""
+      "alt": "Illustration of sweet and sour rice with pineapple and meat."
     },
     "tags": [
-      ""
+      "One-Pot"
     ],
     "title": "Sweet and Sour Rice"
   },
   "meta": {
     "calories": 1000,
-    "packedWeight": "",
-    "cookingTime": "~"
+    "packedWeight": "10–12 oz",
+    "cookingTime": "~15–20 min"
   },
   "content": {
     "left": {
       "cookingImplements": [
-        "",
-        "",
-        ""
+        "Large Pot or Skillet",
+        "Mixing spoon"
       ],
       "ingredients": [
         {
@@ -72,34 +71,37 @@
     },
     "right": {
       "steps": [
-        "",
-        "",
-        "",
-        ""
+        "Heat oil in a large pot or skillet over medium-high heat and **brown the ground meat thoroughly**, breaking it into small pieces as it cooks.",
+        "Add diced onion and bell pepper, **stir and cook for 2–3 minutes** until slightly softened.",
+        "Add pineapple chunks, vinegar, soy sauce, brown sugar, and ginger powder—**stir well** to combine.",
+        "Cook over medium heat for **5–10 minutes**, stirring occasionally, until flavors meld and sauce thickens slightly. Serve hot."
       ],
-      "note": ""
+      "note": "**Browning meat first ensures proper cooking** and develops flavor. The **vinegar-sugar balance creates the sweet-sour taste**—adjust to preference. **Ginger masks gamey flavors** in meat."
     }
   },
-  "quote": "",
+  "quote": "Pineapple and ginger transform basic ground meat into something that tastes like restaurant food, not trail rations.",
   "variation": {
-    "title": "",
-    "rotation": 0,
-    "marginLeft": "",
-    "marginRight": "",
+    "title": "Vegetable Sweet and Sour",
     "changes": {
       "ingredients": [
         {
+          "action": "substitute",
+          "item": "Ground Meat → Dehydrated Mixed Vegetables or Tofu Crumbles"
+        },
+        {
           "action": "add",
-          "item": "",
+          "item": "cashews or peanuts",
           "quantity": 0.25,
-          "unit": ""
+          "unit": "cup"
         }
       ],
       "steps": [
-        ""
+        "Rehydrate vegetables first, or use tofu crumbles as-is.",
+        "Follow the base recipe, substituting the meat with rehydrated vegetables.",
+        "Add nuts at the end for **crunch and protein**."
       ]
     },
-    "note": ""
+    "note": "Creates a **vegetarian-friendly version** while maintaining the sweet-sour flavor profile. Nuts add **texture and prevent sogginess**."
   },
   "continuation": {
     "blocks": []

@@ -3,7 +3,7 @@
   "hero": {
     "image": {
       "src": "../assets/images/potato-chowder.png",
-      "alt": ""
+      "alt": "Illustration of a creamy potato chowder with bacon and cheese in a bowl."
     },
     "title": "Hearty Potato Chowder",
     "tags": [
@@ -66,16 +66,23 @@
       "ingredients": [
         {
           "action": "add",
-          "item": "ailk",
+          "item": "powdered milk",
           "quantity": 0.25,
           "unit": "cup"
+        },
+        {
+          "action": "add",
+          "item": "water",
+          "quantity": 2,
+          "unit": "ounces"
         }
       ],
       "steps": [
-        ""
+        "Follow the base recipe, whisking in powdered milk with the instant potatoes.",
+        "Add extra water to create a thinner, soup-like consistency."
       ]
     },
-    "note": ""
+    "note": "Makes a **creamier, brothier version** that's lighter but still satisfying. Perfect on warmer days or for refueling mid-hike."
   },
   "continuation": {
     "blocks": [
