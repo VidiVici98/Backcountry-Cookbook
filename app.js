@@ -1,3 +1,7 @@
+window.__DOC = {
+  files: {}
+};
+window.__BLOCK_INDEX = {};
 // -----------------------------
 // LOADERS
 // -----------------------------
@@ -12,10 +16,15 @@ async function loadManifest() {
   }
 }
 async function loadJSON(path) {
+  window.__CURRENT_FILE__ = path;
   try {
     const res = await fetch(path);
     if (!res.ok) throw new Error(`Failed: ${path}`);
-    return await res.json();
+    const data = await res.json();
+    // register into document graph
+    window.__DOC.files[path] = data;
+    indexBlocks(data, path);
+    return data;
   } catch (e) {
     console.error(e);
     return null;
@@ -24,6 +33,29 @@ async function loadJSON(path) {
 // -----------------------------
 // SAFE HELPERS
 // -----------------------------
+function indexBlocks(json, filePath) {
+  function walk(node, path = []) {
+    if (!node || typeof node !== "object") return;
+    // If it's a block
+    if (node.id) {
+      window.__BLOCK_INDEX[node.id] = {
+        ref: node,
+        file: filePath,
+        path
+      };
+      // Attach path directly to block for getBlockPath() to use
+      node.__path = path;
+    }
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => walk(item, [...path, i]));
+    } else {
+      for (const key in node) {
+        walk(node[key], [...path, key]);
+      }
+    }
+  }
+  walk(json);
+}
 function safeString(v) {
   if (v === null || v === undefined) return '';
   if (typeof v === 'object') return '';
@@ -592,6 +624,9 @@ break;
 default:
 console.warn(`Unknown block type: ${block.type}`);
 return null;
+}
+if (el && block.id) {
+  el.setAttribute("data-block-id", block.id);
 }
 return applyBlockLayout(el, block);
 }
@@ -3247,4 +3282,270 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initManifestRender);
 } else {
   initManifestRender();
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-block-id]");
+  if (!el) return;
+  const id = el.dataset.blockId;
+  const entry = window.__BLOCK_INDEX[id];
+  if (!entry) {
+    console.warn("Clicked block not in index:", id);
+    return;
+  }
+  startInlineEditor(el, id);
+});
+function startInlineEditor(el, id) {
+  let committed = false;
+  const entry = window.__BLOCK_INDEX[id];
+  if (!entry) return;
+
+  const block = entry.ref;
+  let originalValue = "";
+  let isJSON = false;
+
+  switch (block.type) {
+    case "intro":
+    case "paragraph":
+    case "callout":
+    case "quote":
+      originalValue = block.text ?? "";
+      break;
+    case "section":
+      originalValue = block.content ?? "";
+      break;
+    case "subsection":
+      originalValue = block.title ?? "";
+      break;
+    case "list":
+      originalValue = block.heading ?? "";
+      break;
+    case "checklist":
+      originalValue = JSON.stringify(block.items ?? [], null, 2);
+      isJSON = true;
+      break;
+    case "table":
+      const tableData = {
+        headers: block.headers ?? [],
+        rows: block.rows ?? []
+      };
+      originalValue = JSON.stringify(tableData, null, 2);
+      isJSON = true;
+      break;
+    case "image":
+      const imageData = {
+        alt: block.alt ?? "",
+        caption: block.caption ?? ""
+      };
+      originalValue = JSON.stringify(imageData, null, 2);
+      isJSON = true;
+      break;
+    case "spacer":
+      originalValue = block.height ?? "16px";
+      break;
+    default:
+      console.warn("Inline editor doesn't support:", block.type);
+      return;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = originalValue;
+  textarea.className = "block-inline-editor";
+  const minHeight = isJSON ? "200px" : "80px";
+  textarea.style.cssText = `width: 100%; min-height: ${minHeight}; padding: 8px; font: ${isJSON ? 'monospace' : 'inherit'}; border: 2px solid #d4a574; border-radius: 4px; background-color: #fefdf8; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); font-size: ${isJSON ? '12px' : 'inherit'};`;
+
+  el.style.display = "none";
+  el.after(textarea);
+
+  const statusEl = document.createElement("div");
+  statusEl.style.cssText = "font-size: 12px; color: #666; margin-top: 4px; min-height: 16px;";
+  const hint = isJSON ? "Edit JSON data (Ctrl+Enter to save, Esc to cancel)" : "Editing... (Ctrl+Enter to save, Esc to cancel)";
+  statusEl.textContent = hint;
+  textarea.after(statusEl);
+
+  textarea.focus();
+  textarea.select();
+
+  function cleanup() {
+    textarea.remove();
+    statusEl.remove();
+    el.style.display = "";
+  }
+
+  async function commit() {
+    if (committed) return;
+    committed = true;
+
+    let newValue = textarea.value;
+    
+    // Validate JSON if needed
+    if (isJSON) {
+      try {
+        JSON.parse(newValue);
+      } catch (e) {
+        statusEl.textContent = "Error: Invalid JSON - " + e.message;
+        statusEl.style.color = "#c53030";
+        textarea.disabled = false;
+        committed = false;
+        return;
+      }
+    }
+    
+    if (newValue === originalValue) {
+      statusEl.textContent = "No changes";
+      setTimeout(cleanup, 1000);
+      return;
+    }
+
+    statusEl.textContent = "Saving...";
+    textarea.disabled = true;
+
+    try {
+      await saveBlock(id, newValue, isJSON);
+      statusEl.textContent = "Saved successfully!";
+      setTimeout(cleanup, 1500);
+    } catch (error) {
+      statusEl.textContent = "Error: " + error.message;
+      statusEl.style.color = "#c53030";
+      textarea.disabled = false;
+      committed = false;
+    }
+  }
+
+  textarea.addEventListener("blur", () => {
+    setTimeout(() => commit(), 0);
+  });
+
+  textarea.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.ctrlKey) {
+      e.preventDefault();
+      commit();
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      cleanup();
+    }
+  });
+}
+// ========================================
+// BLOCK MUTATION HELPERS
+// ========================================
+
+function applyBlockValue(block, value, isJSON = false) {
+  if (isJSON) {
+    try {
+      const parsed = JSON.parse(value);
+      switch (block.type) {
+        case "checklist":
+          if (Array.isArray(parsed)) {
+            block.items = parsed;
+          }
+          break;
+        case "table":
+          if (parsed.headers) block.headers = parsed.headers;
+          if (parsed.rows) block.rows = parsed.rows;
+          break;
+        case "image":
+          if (parsed.alt !== undefined) block.alt = parsed.alt;
+          if (parsed.caption !== undefined) block.caption = parsed.caption;
+          break;
+      }
+    } catch (e) {
+      console.error("Failed to parse JSON:", e);
+    }
+  } else {
+    switch (block.type) {
+      case "intro":
+      case "paragraph":
+      case "callout":
+      case "quote":
+        block.text = value;
+        break;
+      case "section":
+        block.content = value;
+        break;
+      case "subsection":
+        block.title = value;
+        break;
+      case "list":
+        block.heading = value;
+        break;
+      case "spacer":
+        block.height = value;
+        break;
+    }
+  }
+}
+function getBlockPath(block) {
+  return block.__path || null;
+}
+async function saveBlock(id, value, isJSON = false) {
+  const entry = window.__BLOCK_INDEX[id];
+  if (!entry) {
+    throw new Error("Block not found in index");
+  }
+
+  const block = entry.ref;
+  const blockPath = getBlockPath(block);
+
+  if (!blockPath) {
+    throw new Error("Cannot determine block path - unable to save");
+  }
+
+  // 1. apply local mutation immediately
+  applyBlockValue(block, value, isJSON);
+
+  // 2. build patch
+  let patchValue = value;
+  if (isJSON) {
+    patchValue = JSON.parse(value);
+  }
+  
+  const patch = {
+    file: entry.file,
+    blockId: id,
+    type: block.type,
+    path: blockPath,
+    value: patchValue,
+    isJSON: isJSON
+  };
+
+  // 3. send to backend
+  try {
+    const response = await fetch("/api/commit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch)
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || `HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log("Commit successful:", result);
+
+  } catch (error) {
+    console.error("Commit failed:", error);
+    throw error;
+  }
+
+  // 4. mark file as dirty
+  const file = window.__DOC.files[entry.file];
+  if (file) file.__dirty = true;
+
+  // 5. re-render only this block
+  rerenderBlock(id);
+}
+function rerenderBlock(id) {
+  const entry = window.__BLOCK_INDEX[id];
+  if (!entry) return;
+
+  const oldEl = document.querySelector(`[data-block-id="${id}"]`);
+  if (!oldEl) return;
+
+  const newEl = renderBlock(entry.ref);
+  if (!newEl) return;
+
+  oldEl.replaceWith(newEl);
 }

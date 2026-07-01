@@ -6,7 +6,7 @@
         "publisher": "Bryan G. Hickman",
         "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
         "edition": "Pre-Release",
-        "version": "0.9.5",
+        "version": "0.9.8",
         "language": "en-US"
         },
 "pdf": {
@@ -105,11 +105,11 @@
                 }
             },
 "build": {
-        "metadataDate": "2026-05-14T03:00:00Z",
-        "applyMetadata": true,
-        "verifyAfterWrite": true,
-        "preserveOriginalExport": true,
-        "applyBookmarks": true,
+        "metadataDate": "2026-06-30T12:30:00Z",
+        "applyMetadata": false,
+        "verifyAfterWrite": false,
+        "preserveOriginalExport": false,
+        "applyBookmarks": false,
         "includeRecipeBookmarks": false
     }
 }

@@ -132,6 +132,11 @@
   },
   {
     "type": "recipe",
+    "file": "data/recipes/sweet-sour-rice.json",
+    "title": "Sweet and Sour Rice"
+  },
+  {
+    "type": "recipe",
     "file": "data/recipes/gorp.json",
     "title": "DIY Trail Mix"
   },
@@ -172,7 +177,7 @@
   {
     "type": "recipe",
     "file": "data/recipes/cold-soak-smoothie.json",
-    "title": "Cold Soak Smoothie"
+    "title": "Cold-Soak Smoothie"
   },
   {
     "type": "recipe",
@@ -188,6 +193,10 @@
     "type": "recipe",
     "file": "data/recipes/almost-instant-cheescake.json",
     "title": "Almost Instant Cheesecake"
+  },  {
+    "type": "recipe",
+    "file": "data/recipes/cold-soak-parfait.json",
+    "title": "Cold-Soak Parfait"
   },
   {
     "type": "recipe",
@@ -208,6 +217,11 @@
     "type": "recipe",
     "file": "data/recipes/garlic-parm-ramen.json",
     "title": "Garlic Parmesan Ramen"
+  },
+  {
+    "type": "recipe",
+    "file": "data/recipes/cold-soak-pasta-salad.json",
+    "title": "Cold-Soak Pasta Salad"
   },
   {
     "type": "recipe",
@@ -431,6 +445,10 @@
     "type": "recipe",
     "file": "data/recipes/campfire-calzone.json",
     "title": "Campfire Calzone"
+  },  {
+    "type": "recipe",
+    "file": "data/recipes/fried-cheese-sticks.json",
+    "title": "Fried Cheese Sticks"
   },
   {
     "type": "recipe",

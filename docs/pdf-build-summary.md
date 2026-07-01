@@ -1,17 +1,17 @@
 # PDF Build Summary
 
-Generated: 2026-06-30 01:23:10 UTC
+Generated: 2026-06-30 16:13:40 UTC
 
 ## Export
 
 | Field | Value |
 |---|---|
-| Input PDF | `exports/backcountry-cookbook-1-10.pdf` |
-| Output PDF | `exports/backcountry-cookbook-1-10.pdf` |
-| File size | 14.87 MB |
+| Input PDF | `exports/backcountry-cookbook-1-5.pdf` |
+| Output PDF | `exports/backcountry-cookbook-1-5.pdf` |
+| File size | 7.64 MB |
 | Page count | — (check export log) |
 | Profile | `digital` |
-| Original preserved | `exports/backcountry-cookbook-1-10.orig.pdf` |
+| Original preserved | `exports/backcountry-cookbook-1-5.orig.pdf` |
 
 ## Metadata Written (verified by read-back)
 
