@@ -3059,10 +3059,6 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
     }
     mainContentNum += 1;
   });
-  const rectoReport = buildRectoVerificationReport(book);
-  window.__rectoParityReport = rectoReport;
-  window.__rectoReportReady = true;
-  logRectoVerificationReport(rectoReport);
   // Step 6: Calibrate variation card header zones to match the PNG header band.
   // background-size: 100% 100% means the band (23.1% of image height) is always
   // 23.1% of the card's rendered height. A fixed pixel value only works at one
