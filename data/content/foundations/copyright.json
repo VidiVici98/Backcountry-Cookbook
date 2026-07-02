@@ -169,34 +169,12 @@
         },
         {
           "type": "grid",
-          "columns": 2,
+          "columns": 1,
           "id": "copyright-footer-grid-2",
           "marginBottom": "4px",
           "marginTop": "4px",
           "items": [
-            {
-              "type": "subsection",
-              "title": "",
-              "id": "website-subsection",
-              "content": [
-                {
-                  "type": "image",
-                  "id": "amazon-icon",
-                  "src": "assets/images/amazon-icon.svg",
-                  "alt": "Icon of Amazon's Smiling Arrow and Amazon Wordmark",
-                  "height": "60px",
-                  "width": "60px",
-                  "marginBottom": "4px"
-                },
-                {
-                  "type": "paragraph",
-                  "id": "amazon-paragraph",
-                  "text": "<!--Amazon Author Page URL-->",
-                  "align": "center",
-                  "marginTop": "0"
-                }
-              ]
-            },
+           
             {
               "type": "subsection",
               "title": "",
