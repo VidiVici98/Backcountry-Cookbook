@@ -93,6 +93,130 @@ function cfg(envKey, configKey, defaultValue, transform) {
   return defaultValue;
 }
 
+const CSS_PIXELS_PER_INCH = 96;
+
+function toFinitePositiveNumber(value, label) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) {
+    throw new Error(`${label} must be a positive number. Received: ${value}`);
+  }
+  return n;
+}
+
+function readInchSizeConfig(configValue, fallback, label) {
+  if (!configValue || typeof configValue !== "object") {
+    return { width: fallback.width, height: fallback.height };
+  }
+  const width = configValue.width ?? fallback.width;
+  const height = configValue.height ?? fallback.height;
+  return {
+    width: toFinitePositiveNumber(width, `${label}.width`),
+    height: toFinitePositiveNumber(height, `${label}.height`),
+  };
+}
+
+function readBleedConfig(configValue) {
+  if (!configValue || typeof configValue !== "object") {
+    return { top: 0, right: 0, bottom: 0, left: 0 };
+  }
+
+  const all = configValue.all;
+  const x = configValue.x;
+  const y = configValue.y;
+
+  const left = configValue.left ?? x ?? all ?? 0;
+  const right = configValue.right ?? x ?? all ?? 0;
+  const top = configValue.top ?? y ?? all ?? 0;
+  const bottom = configValue.bottom ?? y ?? all ?? 0;
+
+  const normalize = (raw, key) => {
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 0) {
+      throw new Error(`trimBleedIn.${key} must be a non-negative number. Received: ${raw}`);
+    }
+    return n;
+  };
+
+  return {
+    top: normalize(top, "top"),
+    right: normalize(right, "right"),
+    bottom: normalize(bottom, "bottom"),
+    left: normalize(left, "left"),
+  };
+}
+
+function buildTrimScalePlan(layoutSizeIn, trimSizeIn, trimBleedIn, targetDpi) {
+  const fitScale = Math.min(
+    trimSizeIn.width / layoutSizeIn.width,
+    trimSizeIn.height / layoutSizeIn.height
+  );
+
+  // Fill model: scale up until trim is fully covered, then crop overflow evenly.
+  const trimScale = Math.max(
+    trimSizeIn.width / layoutSizeIn.width,
+    trimSizeIn.height / layoutSizeIn.height
+  );
+
+  const scaledContentIn = {
+    width: layoutSizeIn.width * trimScale,
+    height: layoutSizeIn.height * trimScale,
+  };
+
+  const padWithinTrimIn = {
+    x: (trimSizeIn.width - scaledContentIn.width) / 2,
+    y: (trimSizeIn.height - scaledContentIn.height) / 2,
+  };
+
+  // Negative pad means intentional center-crop overflow in fill mode.
+  // Chromium PDF margins must be non-negative, so split crop from printable pad.
+  const cropWithinTrimIn = {
+    x: Math.max(0, -padWithinTrimIn.x),
+    y: Math.max(0, -padWithinTrimIn.y),
+  };
+
+  const printablePadWithinTrimIn = {
+    x: Math.max(0, padWithinTrimIn.x),
+    y: Math.max(0, padWithinTrimIn.y),
+  };
+
+  const paperSizeIn = {
+    width: trimSizeIn.width + trimBleedIn.left + trimBleedIn.right,
+    height: trimSizeIn.height + trimBleedIn.top + trimBleedIn.bottom,
+  };
+
+  const contentOffsetIn = {
+    x: trimBleedIn.left + padWithinTrimIn.x,
+    y: trimBleedIn.top + padWithinTrimIn.y,
+  };
+
+  const contentMarginsIn = {
+    top: trimBleedIn.top + printablePadWithinTrimIn.y,
+    right: trimBleedIn.right + printablePadWithinTrimIn.x,
+    bottom: trimBleedIn.bottom + printablePadWithinTrimIn.y,
+    left: trimBleedIn.left + printablePadWithinTrimIn.x,
+  };
+
+  return {
+    fitScale,
+    trimScale,
+    printScaleFromFit: fitScale > 0 ? trimScale / fitScale : 1,
+    paperSizeIn,
+    scaledContentIn,
+    cropWithinTrimIn,
+    contentOffsetIn,
+    contentMarginsIn,
+    targetDpi,
+    platePixelSize: {
+      width: Math.max(1, Math.round(scaledContentIn.width * targetDpi)),
+      height: Math.max(1, Math.round(scaledContentIn.height * targetDpi)),
+    },
+    trimPixelSize: {
+      width: Math.max(1, Math.round(trimSizeIn.width * targetDpi)),
+      height: Math.max(1, Math.round(trimSizeIn.height * targetDpi)),
+    },
+  };
+}
+
 const PDF_URL = cfg("PDF_URL", "url", "http://localhost:5500");
 const rawOutputDir = cfg("PDF_OUTPUT_DIR", "outputDir", "exports");
 const OUTPUT_DIR = path.isAbsolute(rawOutputDir)
@@ -108,10 +232,6 @@ const END_PAGE = cfg("PDF_END_PAGE", "endPage", null, (v) => (v === "null" || v 
 const PAGE_RANGE_MODE = cfg("PDF_PAGE_RANGE_MODE", "pageRangeMode", "logical-number", String);
 const EXPORT_SOURCE = cfg("PDF_EXPORT_SOURCE", "exportSource", "spread-preview", String);
 const STRICT_SPREAD_SOURCE = cfg("PDF_STRICT_SPREAD_SOURCE", "strictSpreadSource", true, (v) => v !== "false" && v !== "0");
-const EXPORT_ROOT_SELECTOR = normalizeExportSource(EXPORT_SOURCE) === "spread-preview"
-  ? "#export-spread-book"
-  : "#book";
-const EXPORT_PAGE_SELECTOR = `${EXPORT_ROOT_SELECTOR} > section.page`;
 const DELETE_CHUNKS = cfg("PDF_DELETE_CHUNKS", "deleteChunks", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE = cfg("PDF_OPTIMIZE", "optimize", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE_QUALITY = cfg("PDF_OPTIMIZE_QUALITY", "optimizeQuality", 85, Number);
@@ -125,8 +245,34 @@ const VERBOSE = cfg("PDF_VERBOSE", "verbose", VERBOSE_TERMINAL, (v) => v !== "fa
 const PROGRESS_UPDATE_MS = Math.max(250, cfg("PDF_PROGRESS_UPDATE_MS", "progressUpdateMs", 1000, Number));
 const BAKED_ART = cliOptions.bakedArt ?? cfg("BAKED_ART", "bakedArt", false, (v) => v !== "false" && v !== "0");
 const BAKE_DPI = cliOptions.bakeDpi ?? cfg("BAKE_DPI", "bakeDpi", 300, Number);
+const LAYOUT_SIZE_IN = readInchSizeConfig(fileConfig.layoutSizeIn, { width: 8.5, height: 11 }, "layoutSizeIn");
+const TRIM_SIZE_IN = readInchSizeConfig(fileConfig.trimSizeIn, LAYOUT_SIZE_IN, "trimSizeIn");
+const TRIM_BLEED_IN = readBleedConfig(fileConfig.trimBleedIn);
+const LAYOUT_ASPECT = LAYOUT_SIZE_IN.width > 0 ? (LAYOUT_SIZE_IN.height / LAYOUT_SIZE_IN.width) : 0;
+const TRIM_ASPECT = TRIM_SIZE_IN.width > 0 ? (TRIM_SIZE_IN.height / TRIM_SIZE_IN.width) : 0;
+const EFFECTIVE_LAYOUT_SIZE_IN = Math.abs(LAYOUT_ASPECT - TRIM_ASPECT) > 0.000001
+  ? {
+      width: LAYOUT_SIZE_IN.width,
+      height: LAYOUT_SIZE_IN.width * TRIM_ASPECT,
+    }
+  : LAYOUT_SIZE_IN;
+const DEFAULT_APPLY_TRIM_SCALING =
+  Math.abs(TRIM_SIZE_IN.width - LAYOUT_SIZE_IN.width) > 0.000001 ||
+  Math.abs(TRIM_SIZE_IN.height - LAYOUT_SIZE_IN.height) > 0.000001 ||
+  TRIM_BLEED_IN.top > 0 ||
+  TRIM_BLEED_IN.right > 0 ||
+  TRIM_BLEED_IN.bottom > 0 ||
+  TRIM_BLEED_IN.left > 0;
+const APPLY_TRIM_SCALING = cfg(
+  "PDF_APPLY_TRIM_SCALING",
+  "applyTrimScaling",
+  DEFAULT_APPLY_TRIM_SCALING,
+  (v) => v !== "false" && v !== "0"
+);
+const TRIM_SCALE_PLAN = buildTrimScalePlan(EFFECTIVE_LAYOUT_SIZE_IN, TRIM_SIZE_IN, TRIM_BLEED_IN, BAKE_DPI);
 const BAKE_FORMAT_RAW = (cliOptions.bakeFormat ?? cfg("BAKE_FORMAT", "bakeFormat", "png", String)).toLowerCase();
 const BAKE_FORMAT = BAKE_FORMAT_RAW === "jpg" ? "jpeg" : BAKE_FORMAT_RAW;
+const BAKE_ALLOW_FALLBACK = cfg("BAKE_ALLOW_FALLBACK", "bakeAllowFallback", false, (v) => v !== "false" && v !== "0");
 // Default quality 94: high-fidelity, print-appropriate JPEG with minimal visible degradation.
 // Configurable via --bake-quality=<1-100> or config bakeQuality. Only used in JPEG mode.
 const BAKE_QUALITY = cliOptions.bakeQuality ?? cfg("BAKE_QUALITY", "bakeQuality", 94, Number);
@@ -134,14 +280,21 @@ const rawBakeDir = cliOptions.bakeDir ?? cfg("BAKE_DIR", "bakeDir", path.join(OU
 const BAKE_DIR = path.isAbsolute(rawBakeDir)
   ? rawBakeDir
   : path.join(process.cwd(), rawBakeDir);
-const BAKE_SCALE = BAKE_DPI / 96;
-const BAKE_CAPTURE_SCALE = Math.min(BAKE_SCALE, 2.5);
-const EXPORT_VIEWPORT_WIDTH = 1200;
-const EXPORT_VIEWPORT_HEIGHT = 1600;
+const EXPORT_VIEWPORT_WIDTH = 816;
+const EXPORT_VIEWPORT_HEIGHT = 1056;
 const BAKED_ART_STYLE_ID = "export-baked-art-style";
 // Enable with bakeDebug:true in config or BAKE_DEBUG=1 env var to outline baked plates and
 // add page-index labels during Pass B. Visible in the final PDF — for debugging only.
 const BAKE_DEBUG = cfg("BAKE_DEBUG", "bakeDebug", false, (v) => v !== "false" && v !== "0");
+// Legacy compatibility toggle. When true, Pass A forces typography tokens to values
+// equivalent to a 1200px viewport. Leave disabled by default so Pass A and Pass B
+// resolve the same CSS metrics and pagination.
+const BAKE_FORCE_1200_METRICS = cfg(
+  "BAKE_FORCE_1200_METRICS",
+  "bakeForce1200Metrics",
+  false,
+  (v) => v !== "false" && v !== "0"
+);
 
 if (BAKED_ART) {
   if (!Number.isFinite(BAKE_DPI) || BAKE_DPI <= 0) {
@@ -165,6 +318,10 @@ if (BAKED_ART) {
 function gsImageArgs(quality) {
   return [
     `-dJPEGQ=${quality}`,
+    // Explicitly enable downsampling; resolution/type flags alone are ignored by Ghostscript.
+    "-dDownsampleColorImages=true",
+    "-dDownsampleGrayImages=true",
+    "-dDownsampleMonoImages=true",
     "-dColorImageDownsampleType=/Bicubic",
     "-dColorImageResolution=150",
     "-dGrayImageDownsampleType=/Bicubic",
@@ -473,6 +630,54 @@ function normalizeExportSource(source) {
   return "spread-preview";
 }
 
+async function injectExportTrimStyle(page) {
+  if (!DEFAULT_APPLY_TRIM_SCALING) return;
+
+  // Compute the page height (in CSS px) that matches the trim aspect ratio at
+  // the design width (816 px). This makes Chromium's internal fit-to-paper
+  // calculation use equal X and Y scales, eliminating the white side bars that
+  // appear when the 8.5×11 layout aspect ratio is fit into the 6×7.7 trim.
+  //
+  //   trimAspectHeightPx = 816 × (7.7 / 6) = 1047.2 px
+  //   scaleX = (6 in × 96 px/in) / 816 px = 0.7059
+  //   scaleY = (7.7 in × 96 px/in) / 1047.2 px = 0.7059  ← equal → fill ✓
+  const trimAspectHeightPx = EXPORT_VIEWPORT_WIDTH * (EFFECTIVE_LAYOUT_SIZE_IN.height / EFFECTIVE_LAYOUT_SIZE_IN.width);
+
+  await page.evaluate(({ styleId, widthPx, heightPx, pageWidthIn, pageHeightIn }) => {
+    let styleEl = document.getElementById(styleId);
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = styleId;
+      document.head.appendChild(styleEl);
+    }
+    // Override @page size so Chromium measures content against trim-aspect
+    // dimensions using exact physical trim inches. The later @page rule wins
+    // over the one in styles.css and avoids an extra px->pt conversion mismatch.
+    // Override .page height so element box matches the @page canvas exactly.
+    styleEl.textContent = [
+      `@page { size: ${pageWidthIn}in ${pageHeightIn}in; margin: 0; }`,
+      `section.page {`,
+      `  width: ${widthPx}px !important;`,
+      `  height: ${heightPx}px !important;`,
+      `  max-height: ${heightPx}px !important;`,
+      `  overflow: hidden !important;`,
+      `}`,
+    ].join("\n");
+  }, {
+    styleId: "export-trim-height-style",
+    widthPx: EXPORT_VIEWPORT_WIDTH,
+    heightPx: trimAspectHeightPx,
+    pageWidthIn: TRIM_SCALE_PLAN.paperSizeIn.width,
+    pageHeightIn: TRIM_SCALE_PLAN.paperSizeIn.height,
+  });
+}
+
+function withExportModeQuery(url) {
+  const parsed = new URL(url);
+  parsed.searchParams.set("export", "true");
+  return parsed.toString();
+}
+
 async function markVisiblePages(page, source = EXPORT_SOURCE) {
   const normalizedSource = normalizeExportSource(source);
   return await page.evaluate(({ normalizedSource }) => {
@@ -677,7 +882,7 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
   await markVisiblePages(page, EXPORT_SOURCE);
   await suppressTextInk(page, start, end);
   try {
-    const selectorBase = EXPORT_PAGE_SELECTOR;
+    const selectorBase = await page.evaluate(() => window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page");
     for (let pageNumber = start; pageNumber <= end; pageNumber += 1) {
       const selector = `${selectorBase}[data-export-visible-index="${pageNumber}"]`;
       const target = page.locator(selector).first();
@@ -689,6 +894,9 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         );
       }
 
+      await target.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(50);
+
       const clipRect = await target.boundingBox();
       if (!clipRect || clipRect.width <= 0 || clipRect.height <= 0) {
         throw new Error(
@@ -697,19 +905,22 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         );
       }
 
-      // Clamp to the element's own CSS layout dimensions. boundingBox() can
-      // return a rect inflated by overflow content that escapes the page
-      // boundary (e.g. transformed children that are visually clipped but
-      // still contribute to the paint surface). Using offsetWidth/offsetHeight
-      // gives the strict CSS box, matching the intended 816×1056 plate size.
+      // Clamp to the element's own CSS layout dimensions using floating-point
+      // border-box values. offsetWidth/offsetHeight are integer-rounded and can
+      // truncate fractional trim-adjusted heights, leaving a thin bottom seam.
       const cssSize = await target.evaluate((el) => ({
-        width: el.offsetWidth,
-        height: el.offsetHeight,
+        width: el.getBoundingClientRect().width,
+        height: el.getBoundingClientRect().height,
       }));
-      const clampedWidth  = Math.min(clipRect.width,  cssSize.width);
-      const clampedHeight = Math.min(clipRect.height, cssSize.height);
+      const clampedWidth = cssSize.width;
+      const clampedHeight = cssSize.height;
 
       const outputFile = buildBakedPlateOutputPath(pageNumber, bakeFormat, bakeDir);
+
+      const clipLeft = Math.floor(Math.max(0, clipRect.x));
+      const clipTop = Math.floor(Math.max(0, clipRect.y));
+      const clipRight = Math.ceil(Math.max(clipRect.x, clipRect.x + clampedWidth));
+      const clipBottom = Math.ceil(Math.max(clipRect.y, clipRect.y + clampedHeight));
 
       // omitBackground: true forces Playwright to composite the capture onto an
       // opaque white background before encoding. This is critical for JPEG mode:
@@ -721,10 +932,10 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
         type: bakeFormat,
         omitBackground: true,
         clip: {
-          x: Math.max(0, clipRect.x),
-          y: Math.max(0, clipRect.y),
-          width: Math.max(1, Math.floor(clampedWidth)),
-          height: Math.max(1, Math.floor(clampedHeight)),
+          x: clipLeft,
+          y: clipTop,
+          width: Math.max(1, clipRight - clipLeft),
+          height: Math.max(1, clipBottom - clipTop),
         },
       };
       if (bakeFormat === "jpeg") {
@@ -764,21 +975,28 @@ async function bakeArtPlatesForChunk(page, start, end, bakeFormat, bakeDir, bake
           await suppressTextInk(page, start, end);
 
           const refreshed = page.locator(selector).first();
+          await refreshed.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(50);
           const refreshedRect = await refreshed.boundingBox();
           if (!refreshedRect || refreshedRect.width <= 0 || refreshedRect.height <= 0) {
             throw new Error(`Could not recover capture bounds for page ${pageNumber} after reload.`);
           }
 
           const refreshedCssSize = await refreshed.evaluate((el) => ({
-            width: el.offsetWidth,
-            height: el.offsetHeight,
+            width: el.getBoundingClientRect().width,
+            height: el.getBoundingClientRect().height,
           }));
 
+          const refreshedLeft = Math.floor(Math.max(0, refreshedRect.x));
+          const refreshedTop = Math.floor(Math.max(0, refreshedRect.y));
+          const refreshedRight = Math.ceil(Math.max(refreshedRect.x, refreshedRect.x + refreshedCssSize.width));
+          const refreshedBottom = Math.ceil(Math.max(refreshedRect.y, refreshedRect.y + refreshedCssSize.height));
+
           screenshotOptions.clip = {
-            x: Math.max(0, refreshedRect.x),
-            y: Math.max(0, refreshedRect.y),
-            width: Math.max(1, Math.floor(Math.min(refreshedRect.width,  refreshedCssSize.width))),
-            height: Math.max(1, Math.floor(Math.min(refreshedRect.height, refreshedCssSize.height))),
+            x: refreshedLeft,
+            y: refreshedTop,
+            width: Math.max(1, refreshedRight - refreshedLeft),
+            height: Math.max(1, refreshedBottom - refreshedTop),
           };
           await page.screenshot(screenshotOptions);
           captured = true;
@@ -837,7 +1055,8 @@ function bakedPlateMimeType(bakeFormat) {
 // relative to their containing page element. Used to detect layout drift between
 // Pass A geometry and Pass B geometry after art suppression.
 async function measureAnchorOffsets(page, start, end) {
-  return await page.evaluate(({ start, end, pageSelector }) => {
+  return await page.evaluate(({ start, end }) => {
+    const pageSelector = window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page";
     const results = [];
     const visiblePages = Array.from(document.querySelectorAll(`${pageSelector}[data-export-visible-index]`)).filter((el) => {
       const idx = Number(el.getAttribute("data-export-visible-index"));
@@ -866,7 +1085,7 @@ async function measureAnchorOffsets(page, start, end) {
       }
     }
     return results;
-  }, { start, end, pageSelector: EXPORT_PAGE_SELECTOR });
+  }, { start, end });
 }
 
 // Compare two sets of anchor offsets and return entries that drifted beyond
@@ -921,10 +1140,11 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
     const styleText = `
       section.page[data-baked-art-applied="1"] {
         --baked-plate-image: none;
+        --baked-plate-overscan: 2px;
         background-color: #ffffff !important;
         background-image: var(--baked-plate-image) !important;
-        background-size: 100% 100% !important;
-        background-position: center !important;
+        background-size: calc(100% + var(--baked-plate-overscan)) calc(100% + var(--baked-plate-overscan)) !important;
+        background-position: calc(-0.5 * var(--baked-plate-overscan)) calc(-0.5 * var(--baked-plate-overscan)) !important;
         background-repeat: no-repeat !important;
         filter: none !important;
         box-shadow: none !important;
@@ -982,8 +1202,8 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
         // renders the plate — the PDF engine does not reliably resolve CSS custom properties
         // from inline styles when computing background-image during page.pdf().
         pageEl.style.setProperty("background-image", `url("${plateData}")`, "important");
-        pageEl.style.setProperty("background-size", "100% 100%", "important");
-        pageEl.style.setProperty("background-position", "center", "important");
+        pageEl.style.setProperty("background-size", "calc(100% + 2px) calc(100% + 2px)", "important");
+        pageEl.style.setProperty("background-position", "-1px -1px", "important");
         pageEl.style.setProperty("background-repeat", "no-repeat", "important");
         pageEl.style.setProperty("print-color-adjust", "exact");
         pageEl.style.setProperty("-webkit-print-color-adjust", "exact");
@@ -991,10 +1211,18 @@ async function applyBakedPlatesForChunk(page, start, end, bakeFormat, bakeDir) {
       } else {
         pageEl.removeAttribute("data-baked-art-applied");
         pageEl.style.removeProperty("--baked-plate-image");
+        pageEl.style.removeProperty("--baked-plate-overscan");
         pageEl.style.removeProperty("background-image");
+        pageEl.style.removeProperty("background-size");
+        pageEl.style.removeProperty("background-position");
       }
     });
-  }, { start, end, plateDataUris, styleId: BAKED_ART_STYLE_ID });
+  }, {
+    start,
+    end,
+    plateDataUris,
+    styleId: BAKED_ART_STYLE_ID,
+  });
 }
 
 // Verify that all expected baked plate elements are present and have a non-empty
@@ -1463,14 +1691,17 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
     // Give the server a moment to bind its port before navigating
     await new Promise((resolve) => setTimeout(resolve, 1500));
     console.log(`Started own HTTP server on port ${EXPORT_SERVER_PORT}`);
+    console.log("Waiting 30 seconds for the server and page render to settle before export...");
+    await new Promise((resolve) => setTimeout(resolve, 30000));
   }
   const partFiles = [];
   let actualLastPage = 0;
   const exportStartedAt = Date.now();
+  const effectiveExportUrl = withExportModeQuery(effectiveUrl);
 
   try {
   setCurrentStep("launching browser");
-  console.log(`Opening: ${effectiveUrl}`);
+  console.log(`Opening: ${effectiveExportUrl}`);
 
   const launchOptions = {
     headless: true,
@@ -1512,10 +1743,11 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
   });
 
   setCurrentStep("loading renderable pages");
-  const totalPages = await loadRenderablePage(page, effectiveUrl);
+  const totalPages = await loadRenderablePage(page, effectiveExportUrl);
   if (!totalPages) {
     throw new Error("No printable pages were rendered.");
   }
+  await injectExportTrimStyle(page);
 
   const markResult = await markVisiblePages(page, EXPORT_SOURCE);
   const pageMap = await collectPageIndexMap(page, EXPORT_SOURCE);
@@ -1536,6 +1768,8 @@ const exportPages = MAX_PAGES
 
 console.log(`Rendered pages (visible): ${totalPages}`);
 console.log(`Exporting pages ${computedStart}–${exportPages} in chunks of ${CHUNK_SIZE}...`);
+
+let bakeCaptureScale = 1;
 if (BAKED_ART) {
   setDashboardMode("Baked-Art Pass A/B");
   setCurrentStep("configuring baked-art capture context");
@@ -1543,22 +1777,28 @@ if (BAKED_ART) {
   if (!firstPageSize || !firstPageSize.width || !firstPageSize.height) {
     throw new Error("Could not determine rendered page size for baked-art mode.");
   }
-  const effectiveTargetWidth = Math.round(firstPageSize.width * BAKE_CAPTURE_SCALE);
-  const effectiveTargetHeight = Math.round(firstPageSize.height * BAKE_CAPTURE_SCALE);
+const effectiveTargetWidth = TRIM_SCALE_PLAN.trimPixelSize.width;
+const effectiveTargetHeight = TRIM_SCALE_PLAN.trimPixelSize.height;
+  bakeCaptureScale = Math.max(
+    effectiveTargetWidth / firstPageSize.width,
+    effectiveTargetHeight / firstPageSize.height
+  );
   fs.mkdirSync(BAKE_DIR, { recursive: true });
   const qualityNote = BAKE_FORMAT === "jpeg" ? `, quality=${BAKE_QUALITY}` : "";
   console.log(`Baked-art mode enabled:`);
   console.log(`  Format:              ${BAKE_FORMAT}${qualityNote}`);
   console.log(`  DPI:                 ${BAKE_DPI}`);
-  console.log(`  Capture scale:       ${BAKE_CAPTURE_SCALE.toFixed(4)}${BAKE_CAPTURE_SCALE !== BAKE_SCALE ? ` (capped from ${BAKE_SCALE.toFixed(4)} for stability)` : ""}`);
-  console.log(`  CSS page size:       ${Math.round(firstPageSize.width)}×${Math.round(firstPageSize.height)}px`);
-  console.log(`  Expected plate size: ${effectiveTargetWidth}×${effectiveTargetHeight}px`);
+  console.log(`  Capture scale:       ${bakeCaptureScale.toFixed(6)} (derived from trim crop + DPI target)`);
+  console.log(`  CSS page size:       ${firstPageSize.width.toFixed(3)}×${firstPageSize.height.toFixed(3)}px`);
+  console.log(`  Target trim pixels:  ${TRIM_SCALE_PLAN.trimPixelSize.width}×${TRIM_SCALE_PLAN.trimPixelSize.height}px`);
+  console.log(`  Baked plate pixels:  ${effectiveTargetWidth}×${effectiveTargetHeight}px`);
   console.log(`  Bake dir:            ${BAKE_DIR}`);
   console.log(`  Plates:              opaque RGB (alpha composited before encode — no smask)`);
 }
 
 let bakePage = null;
 let totalBakePages = 0;
+let passBPageCount = totalPages;
 let bakedArtEnabled = BAKED_ART;
 
 if (bakedArtEnabled) {
@@ -1576,11 +1816,37 @@ if (bakedArtEnabled) {
     throw new Error("[baked-art] Could not determine page size for bake context viewport.");
   }
   const bakeViewW = Math.round(bakePageSize.width);
-  const bakeViewH = Math.round(bakePageSize.height);
+  const bakeViewH = Math.ceil(bakePageSize.height);
   bakeContext = await browser.newContext({
     viewport: { width: bakeViewW, height: bakeViewH },
-    deviceScaleFactor: BAKE_CAPTURE_SCALE,
+    deviceScaleFactor: bakeCaptureScale,
   });
+  // Optional legacy override for teams that explicitly want bake plates to use
+  // 1200px-derived typography metrics. Disabled by default because forcing
+  // different CSS metrics in Pass A can change pagination versus Pass B.
+  if (BAKE_FORCE_1200_METRICS) {
+    await bakeContext.route(/\/styles\.css(\?.*)?$/, async (route) => {
+      const response = await route.fetch();
+      const css = await response.text();
+      const override = [
+        "",
+        "/* bake-context metrics override: force fluid type scale to 1200px-viewport values */",
+        ":root {",
+        "  --base-size: 17px;",
+        "  --step--1:   15.2px;",
+        "  --step-1:    20.8px;",
+        "  --step-2:    27.6px;",
+        "  --step-3:    36.4px;",
+        "}",
+      ].join("\n");
+      await route.fulfill({
+        status: 200,
+        headers: { "content-type": "text/css; charset=utf-8" },
+        body: css + override,
+      });
+    });
+    console.log("  [baked-art] Legacy 1200px metrics override: enabled for Pass A capture.");
+  }
   bakePage = await bakeContext.newPage();
   bakePage.on("console", (msg) => {
     const msgType = msg.type();
@@ -1593,7 +1859,8 @@ if (bakedArtEnabled) {
     console.log(`  Bake viewport:       ${bakeViewW}\u00d7${bakeViewH} CSS px (page-matched \u2014 bounds DPR raster surface to one page at a time)`);
     console.log(`Loading baked-art capture page (one load shared across all chunks)...`);
   }
-  totalBakePages = await loadRenderablePage(bakePage, effectiveUrl);
+  totalBakePages = await loadRenderablePage(bakePage, effectiveExportUrl);
+  await injectExportTrimStyle(bakePage);
   if (VERBOSE) {
     console.log(`  [baked-art] Bake page loaded: ${totalBakePages} pages`);
   }
@@ -1665,7 +1932,7 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
   setDashboardMode("Baked-Art Pass B");
         setDashboardOperation(`Applying baked plates (${start}-${end})`);
         console.log(`Baked-art Pass B (pages ${start}-${end}): applying plates, suppressing original art layers, keeping live text...`);
-        const passBPages = await loadRenderablePage(page, effectiveUrl);
+        const passBPages = passBPageCount;
         if (VERBOSE) {
           console.log(`  [baked-art] Pass B page count: ${passBPages}`);
         }
@@ -1717,6 +1984,12 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
       } catch (bakeErr) {
         const message = bakeErr && bakeErr.message ? bakeErr.message : String(bakeErr);
         console.warn(`[baked-art] ${message}`);
+        if (!BAKE_ALLOW_FALLBACK) {
+          throw new Error(
+            `[baked-art] Baked capture failed and fallback is disabled (bakeAllowFallback=false). ` +
+            `Aborting export to avoid generating non-baked output. Root error: ${message}`
+          );
+        }
         console.warn("[baked-art] Falling back to non-baked export mode for remaining chunks.");
         bakedArtEnabled = false;
         setDashboardMode("Fallback Export");
@@ -1727,7 +2000,9 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
         }
         bakePage = null;
         totalBakePages = 0;
-        const fallbackPageCount = await loadRenderablePage(page, effectiveUrl);
+        const fallbackPageCount = await loadRenderablePage(page, effectiveExportUrl);
+        await injectExportTrimStyle(page);
+        passBPageCount = fallbackPageCount;
         await markVisiblePages(page, EXPORT_SOURCE);
         if (fallbackPageCount < start) {
           actualLastPage = start - 1;
@@ -1745,6 +2020,13 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
           path: partFile,
           printBackground: true,
           preferCSSPageSize: true,
+          scale: APPLY_TRIM_SCALING ? TRIM_SCALE_PLAN.printScaleFromFit : 1,
+          margin: {
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+          },
           pageRanges: `${start}-${end}`,
           timeout: 0,
         });

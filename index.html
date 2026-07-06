@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <title>Backcountry Cookbook</title>
+  <script>
+    (function detectExportMode() {
+      const params = new URLSearchParams(window.location.search);
+      const isExportMode =
+        params.get("export") === "true" ||
+        window.location.port === "5501" ||
+        window.location.port === "5500" ||
+        window.matchMedia("print").matches;
+      window.__EXPORT_MODE__ = isExportMode;
+      document.documentElement.setAttribute("data-export-mode", isExportMode ? "true" : "false");
+    }());
+  </script>
   <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="marketing/page-turn/floating-elements.css">
+  <script>
+    if (!window.__EXPORT_MODE__) {
+      document.write('<link rel="stylesheet" href="marketing/page-turn/floating-elements.css">');
+    }
+  </script>
 </head>
 <body>
 <aside id="spread-preview-controls" aria-label="Spread preview controls">
@@ -70,7 +86,16 @@
 </main>
 <main id="spread-preview-book" aria-label="Spread preview" hidden></main>
 <script src="app.js"></script>
-<script src="marketing/page-turn/floating-elements.js"></script>
-  <script src="marketing/page-turn/floating-elements.config.js"></script>
+<script>
+  if (!window.__EXPORT_MODE__) {
+    const floatingElementsScript = document.createElement("script");
+    floatingElementsScript.src = "marketing/page-turn/floating-elements.js";
+    document.body.appendChild(floatingElementsScript);
+
+    const floatingElementsConfigScript = document.createElement("script");
+    floatingElementsConfigScript.src = "marketing/page-turn/floating-elements.config.js";
+    document.body.appendChild(floatingElementsConfigScript);
+  }
+</script>
 </body>
 </html>
