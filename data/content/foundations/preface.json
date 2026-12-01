@@ -5,37 +5,17 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "This book is not just a collection of trail recipes; its a practical field guide for building meals that work under real backcountry constraints and a deeper look at how food systems actually work in the field. It is built around the tradeoffs that matter most to backpackers: calories, fuel, water, appetite, time, cleanup, and morale."
+      "text": "I didn't initially set out to write an exhaustive guide to outdoor cooking, but here we are. To be honest, I tended to overlook the importance of backcountry culinary skills for many years, but when I started to take on serious thru-hiking, I quickly found that the way you select, store, and prepare your food is the single most important system. When planning long hikes, we are often most limited by the amount of food we can carry in our packs (along with any water needed for preparation). By making strategic decisions about the foods we bring out to the field and how we prepare our meals, we can maximize our endurance more effeiciently than just blindly packing convient foods."
     },
     {
       "type": "section",
       "heading": "Why This Book Exists",
-      "content": "Most backpacking food advice falls into two traps: it is either too vague to be useful, or too rigid to survive real conditions. A meal that works perfectly at home can fail on trail if it takes **too much fuel**, uses **too much water**, packs poorly, creates a cleanup problem, or simply stops sounding good after a few hard miles. This book exists to help people avoid those failures by giving them a deeper understanding of how backcountry food actually works, and the tools to make meals that work for their own route, gear, appetite, and tolerance for cleanup.",
+      "content": "This book is the result of a runaway, snowballing project that was originally only supposed to be a brief article. Over the years it went from a single blog post about a titanium spork, to a collection of articles on ultralight cookware, and combined with an ever-growing collection of unique backcountry recipes into what it is today - The Ultimate Guide to Backcountry Cooking.",
       "id": "preface--why-this-book-exists"
     },
     {
       "type": "section",
-      "heading": "The Real Backcountry Variables",
-      "content": "Backcountry cooking is not controlled kitchen cooking. Your stove may run too hot, your water may be scarce, your fuel may be limited, your appetite may be low, and your patience may be gone. This book focuses on **the variables that actually change outcomes in the field**.",
-      "id": "preface--the-real-backcountry-variables"
-    },
-    {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "section",
-          "heading": "Field Constraints",
-          "content": "Fuel, water, weather, cookware, pack volume, cleanup, spoilage risk, and time.",
-          "id": "preface--field-constraints"
-        },
-        {
-          "type": "section",
-          "heading": "Food Constraints",
-          "content": "Calories, texture, appetite, rehydration, salt balance, fat content, and food fatigue.",
-          "id": "preface--food-constraints"
-        }
-      ]
+      "content": "The more I learned about cooking outdoors, the more I realized the value of an extra ten percent effort. A great example is using a windscreen around your alcohol stoves. Alcohol stoves can be notoriously frustrating to light, even when the air is relatively still. But add a windscreen and they can be pretty reliable. While not every tip may apply to you, my goal with this book is to provide a comprehensive resourse for people who want eat well outdoors."
     }
   ]
 }

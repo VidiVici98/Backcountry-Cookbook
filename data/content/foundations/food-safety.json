@@ -5,17 +5,6 @@
   "section": "Foundations",
   "blocks": [
     {
-      "type": "intro",
-      "text": "Food safety matters just as much outdoors as in the kitchen, if not more. All it takes is one undercooked burger, one contaminated water source, or one dirty hand to keep you digging cat holes the rest of your trip.",
-      "id": "food-safety--intro"
-    },
-    {
-      "type": "section",
-      "heading": "The Four Rules That Matter Most",
-      "content": "Most food safety problems stem from failure to follow four simple rules of thumb:",
-      "id": "food-safety--the-four-rules-that-matter-most"
-    },
-    {
       "type": "grid",
       "columns": 2,
       "items": [

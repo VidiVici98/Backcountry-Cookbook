@@ -167,16 +167,6 @@
               "Add starch to help bind oils",
               "Avoid overusing high-fat cheeses"
             ]
-          },
-          {
-            "type": "list",
-            "heading": "No Melt",
-            "variant": "compact",
-            "items": [
-              "Use smaller pieces or thinner layers",
-              "**Cover and let sit** to trap heat",
-              "Allow more time instead of increasing heat"
-            ]
           }
         ]
       }

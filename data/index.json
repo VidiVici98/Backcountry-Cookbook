@@ -97,11 +97,6 @@
   },
   {
     "type": "content",
-    "file": "data/content/make-ahead/make-ahead-philosophy.json",
-    "title": "Make-Ahead Philosophy"
-  },
-  {
-    "type": "content",
     "file": "data/content/make-ahead/home-dehydration.json",
     "title": "Home Dehydration"
   },
@@ -217,11 +212,6 @@
     "type": "recipe",
     "file": "data/recipes/garlic-parm-ramen.json",
     "title": "Garlic Parmesan Ramen"
-  },
-  {
-    "type": "recipe",
-    "file": "data/recipes/cold-soak-pasta-salad.json",
-    "title": "Cold-Soak Pasta Salad"
   },
   {
     "type": "recipe",

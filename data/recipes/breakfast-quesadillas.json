@@ -88,10 +88,6 @@
   "continuation": {
     "blocks": [
       {
-        "type": "intro",
-        "text": "Breakfast quesadillas rely on **controlled heat and fat** to create a **crisp exterior** while warming the filling inside. Without proper management, tortillas burn before the interior heats, or stay **soft and greasy** instead of crisp."
-      },
-      {
         "type": "section",
         "heading": "Crisping vs Burning",
         "content": "The goal is a lightly crisped tortilla, not a charred surface. This requires moderate heat and patience rather than high flame."

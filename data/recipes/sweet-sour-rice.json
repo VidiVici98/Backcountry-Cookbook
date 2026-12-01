@@ -72,38 +72,6 @@
     }
   },
   "quote": "Dehydrate once at home, rehydrate and cook anywhere—this meal transforms trail cooking from guesswork into restaurant-quality results.",
-  "variation": {
-    "title": "At-Camp Cooking",
-    "changes": {
-      "ingredients": [
-        {
-          "action": "add",
-          "item": "water (for rehydration)",
-          "quantity": 12,
-          "unit": "ounces"
-        },
-        {
-          "action": "add",
-          "item": "oil or butter",
-          "quantity": 1,
-          "unit": "tablespoon"
-        },
-        {
-          "action": "add",
-          "item": "white or brown rice",
-          "quantity": 1,
-          "unit": "cup"
-        }
-      ],
-      "steps": [
-        "Heat oil in a pot and add rehydrated dehydrated meat, peppers, and onions. Stir for 2 minutes.",
-        "Add pineapple, soy seasoning, brown sugar, and ginger powder. Stir well.",
-        "Cook for 5–10 minutes, stirring occasionally, until sauce thickens.",
-        "Serve over rice or eat as-is."
-      ]
-    },
-    "note": "At camp, simply rehydrate and warm the pre-made ingredients. **No fresh ingredients needed**—everything is shelf-stable and travel-ready."
-  },
   "continuation": {
     "blocks": [
       {

@@ -565,30 +565,6 @@
       "text": "Single spices give more control, but blends are usually better on trail. A small amount of taco seasoning, curry powder, Italian seasoning, or bouillon can turn plain rice, ramen, or potatoes into a complete flavor profile without carrying five separate packets."
     },
     {
-      "type": "grid",
-      "columns": 2,
-      "items": [
-        {
-          "type": "section",
-          "heading": "Single Spices",
-          "content": "Best when you want control or already know the meal needs one specific correction.",
-          "id": "ingredients--single-spices"
-        },
-        {
-          "type": "section",
-          "heading": "Blends",
-          "content": "Best when you want fast flavor with fewer packets and less thinking.",
-          "id": "ingredients--blends"
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "heading": "Moisture and Clumping",
-      "content": "Dry spices fail when moisture gets in. Salt, sugar, bouillon, and fine powders clump fastest. Keep packets sealed until use, avoid opening them in rain, and do not store them loose near wet cookware.",
-      "id": "ingredients--moisture-and-clumping"
-    },
-    {
       "type": "callout",
       "variant": "tip",
       "text": "For multi-day trips, **pack duplicate small packets** instead of one large one. If one leaks or clumps, the rest stay usable.",
