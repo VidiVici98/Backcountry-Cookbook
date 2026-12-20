@@ -2,14 +2,14 @@
 
 **Backcountry Cookbook — Digital and Print Editions**
 **Effective Date:** June 2026
-**Copyright © 2026 Bryan G. Hickman. All Rights Reserved.**
+**Copyright © 2026 Bryan G. Peraino Hickman. All Rights Reserved.**
 
 ---
 
 ## 1. Agreement
 
 This End-User License Agreement ("Agreement") is a legal agreement between you
-("Purchaser" or "You") and Bryan G. Hickman ("Author") governing your use of the
+("Purchaser" or "You") and Bryan G. Peraino Hickman ("Author") governing your use of the
 Backcountry Cookbook publication in digital (PDF) or print form (the
 "Publication"). By purchasing, downloading, receiving, or reading the
 Publication, you agree to be bound by this Agreement.
@@ -71,7 +71,7 @@ may be subject to additional legal remedies.
 
 The Publication and all content therein, including but not limited to text,
 recipes, photographs, illustrations, layouts, and design, are and remain the
-exclusive property of Bryan G. Hickman and are protected by United States
+exclusive property of Bryan G. Peraino Hickman and are protected by United States
 copyright law (17 U.S.C. § 101 et seq.) and applicable international copyright
 treaties. This Agreement does not convey any ownership rights.
 
@@ -144,5 +144,5 @@ provisions will continue in full force and effect.
 
 For licensing inquiries, permissions, or questions about this Agreement:
 
-Bryan G. Hickman
+Bryan G. Peraino Hickman
 instructorhickman@gmail.com

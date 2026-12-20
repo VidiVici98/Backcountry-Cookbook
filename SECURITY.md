@@ -25,7 +25,7 @@ before remediation has been evaluated.
 
 Contact:
 
-* Bryan G. Hickman
+* Bryan G. Peraino Hickman
 * [instructorhickman@gmail.com](mailto:instructorhickman@gmail.com)
 
 We aim to acknowledge receipt of vulnerability reports within **7 business days**

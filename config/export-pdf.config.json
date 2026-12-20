@@ -3,7 +3,7 @@
   "renderMode": "kdp",
   "url": "http://localhost:5500",
   "outputDir": "exports",
-  "outputFile": "backcountry-cookbook-kdp-manuscript-test.pdf",
+  "outputFile": "Backcountry-Cookbook-First-Edition-KDP.pdf",
   "chunkSize": 10,
   "exportSource": "spread-preview",
   "strictSpreadSource": true,

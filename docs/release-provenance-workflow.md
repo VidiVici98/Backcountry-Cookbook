@@ -116,7 +116,7 @@ The shared core module. Not a runnable script — it is `require()`d by all othe
 
 **Release ID format:**
 ```
-UGBC-2026-0.9.1-digital-b0001
+UGBC-2026-1.0.0-digital-b0001
 │    │    │     │       └─ build number (zero-padded)
 │    │    │     └─ export profile
 │    │    └─ semantic version
@@ -162,11 +162,11 @@ Embeds invisible attribution text into every page of the PDF using `pdf-lib`.
 
 **Per-page content embedded:**
 ```
-Release: UGBC-2026-0.9.1-digital-b0001
-Provenance: aa7e85c67eff6ab6
-Build: 0001  Profile: digital  Channel: pre-release
-Owner: Bryan G. Hickman
-Copyright © 2026 Bryan G. Hickman. All rights reserved.
+Release: UGBC-2026-1.0.0-digital-b0001
+Provenance: 3d5d1979bbe69091
+Build: 0001  Profile: digital  Channel: First Edition
+Owner: Bryan G. Peraino Hickman
+Copyright © 2026 Bryan G. Peraino Hickman. All rights reserved.
 Ultimate Guide To Backcountry Cooking
 ```
 
@@ -336,7 +336,7 @@ npm run release:validate -- --profile=digital
 
 ```
 releases/
-  v0.9.1/
+  v1.0.0/
     digital/
       manifests/
         release-manifest.json    ← machine-readable provenance record

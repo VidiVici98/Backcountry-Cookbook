@@ -1,5 +1,5 @@
 Backcountry Cookbook Project
-Copyright © 2026 Bryan G. Hickman
+Copyright © 2026 Bryan G. Peraino Hickman
 All Rights Reserved.
 
 This repository contains proprietary literary content, artwork, layouts, assets, rendering systems, and supporting source code.

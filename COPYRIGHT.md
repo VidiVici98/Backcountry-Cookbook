@@ -1,7 +1,7 @@
 # Copyright Notice
 
 Backcountry Cookbook Project
-Copyright © 2026 Bryan G. Hickman
+Copyright © 2026 Bryan G. Peraino Hickman
 All Rights Reserved.
 
 ---
@@ -148,5 +148,5 @@ Unauthorized commercial redistribution, publication, or reproduction of reposito
 
 # Contact
 
-Bryan G. Hickman
+Bryan G. Peraino Hickman
 [instructorhickman@gmail.com](mailto:instructorhickman@gmail.com)

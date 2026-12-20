@@ -23,7 +23,7 @@ to code, text, recipes, data, designs, configurations, documentation, or other
 content — you agree to the following terms:**
 
 1. **Assignment of Rights.** You irrevocably assign, transfer, and convey to
-   Bryan G. Hickman all right, title, and interest in and to your contribution,
+   Bryan G. Peraino Hickman all right, title, and interest in and to your contribution,
    including all copyrights, patent rights, trade secret rights, and any other
    intellectual property rights, throughout the world, in perpetuity.
 
@@ -68,5 +68,5 @@ Do not include AI-generated content in contributions.
 
 To request collaboration access or discuss contribution terms:
 
-Bryan G. Hickman
+Bryan G. Peraino Hickman
 instructorhickman@gmail.com

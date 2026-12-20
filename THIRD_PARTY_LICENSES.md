@@ -176,11 +176,6 @@ Additional attribution information may be updated as assets are audited.
 * Source: https://svgrepo.com/svg/ (verify specific asset URL)
 * License: CC0 1.0 Universal (verify at asset page)
 
-## Clear Tape Strip PNG Image
-* Copyright: Respective creator per asset page
-* Source: https://svgrepo.com/svg/ (verify specific asset URL)
-* License: CC0 1.0 Universal (verify at asset page)
-
 # Software Libraries and Tools
 
 ## Node.js

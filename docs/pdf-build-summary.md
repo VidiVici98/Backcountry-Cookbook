@@ -18,7 +18,7 @@ Generated: 2026-06-30 16:13:40 UTC
 | Field | Value |
 |---|---|
 | `title` | Ultimate Guide To Backcountry Cooking - Digital PDF Edition |
-| `author` | Bryan G. Hickman |
+| `author` | Bryan G. Peraino Hickman |
 | `subject` | Digital PDF edition of the Ultimate Guide To Backcountry Cooking with trail recipes and backcountry cooking references. |
 | `keywords` | home dehydration backcountry cooking backpacking cookbook backpacking meals trail meals campfire cooking outdoor cooking hiking recipes ultralight backpacking food dehydrated meals cold soak recipes stoveless backpacking meals camp cooking one pot camping meals backpacking food thru hiking meals camping cookbook trail recipes fuel efficient cooking dutch oven camping survival cooking hiking meal prep lightweight camping food |
 | `creator` | Custom Typesetting & Rendering Engine |

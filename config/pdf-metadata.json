@@ -2,16 +2,16 @@
 "book": {
         "title": "Ultimate Guide To Backcountry Cooking",
         "subtitle": "Trail-Ready Recipes & Campfire Favorites",
-        "author": "Bryan G. Hickman",
-        "publisher": "Bryan G. Hickman",
-        "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
-        "edition": "Pre-Release",
-        "version": "0.9.8",
+        "author": "Bryan G. Peraino Hickman",
+        "publisher": "",
+        "copyright": "Copyright © 2026 Bryan G. Peraino Hickman. All rights reserved.",
+        "edition": "First Edition",
+        "version": "1.0.0",
         "language": "en-US"
         },
 "pdf": {
         "title": "Ultimate Guide To Backcountry Cooking",
-        "author": "Bryan G. Hickman",
+        "author": "Bryan G. Peraino Hickman",
         "subject": "Backpacking recipes, trail cooking methods, and backcountry food planning.",
         "keywords": [
                       "home dehydration",
@@ -105,7 +105,7 @@
                 }
             },
 "build": {
-        "metadataDate": "2026-06-30T12:30:00Z",
+        "metadataDate": "2026-12-20T5:30:00Z",
         "applyMetadata": false,
         "verifyAfterWrite": false,
         "preserveOriginalExport": false,

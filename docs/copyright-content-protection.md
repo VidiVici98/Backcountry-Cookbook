@@ -39,7 +39,7 @@ Every PDF contains a structured metadata dictionary (the PDF Info dictionary) st
 | Field | Content |
 |---|---|
 | `Title` | Book title + edition label |
-| `Author` | Bryan G. Hickman |
+| `Author` | Bryan G. Peraino Hickman |
 | `Subject` | Edition description |
 | `Keywords` | Trail cooking, backpacking, camping recipes, etc. |
 | `Creator` | Custom Typesetting & Rendering Engine |
@@ -89,11 +89,11 @@ After export, this script opens the PDF with `pdf-lib` and draws zero-opacity te
 
 **Content embedded per page:**
 ```
-Release: UGBC-2026-0.9.1-digital-b0001
-Provenance: aa7e85c67eff6ab6
-Build: 0001  Profile: digital  Channel: pre-release
-Owner: Bryan G. Hickman
-Copyright © 2026 Bryan G. Hickman. All rights reserved.
+Release: UGBC-2026-1.0.0-digital-b0001
+Provenance: 3d5d1979bbe69091
+Build: 0001  Profile: digital  Channel: First Edition
+Owner: Bryan G. Peraino Hickman
+Copyright © 2026 Bryan G. Peraino Hickman. All rights reserved.
 Ultimate Guide To Backcountry Cooking
 ```
 
@@ -189,11 +189,11 @@ abc123...  book.pdf
 
 ```bash
 # Verify from the releases directory:
-sha256sum -c releases/v0.9.1/digital/checksums/book.sha256
+sha256sum -c releases/v1.0.0/digital/checksums/book.sha256
 
 # Or manually compute and compare:
 sha256sum exports/book.pdf
-cat releases/v0.9.1/digital/checksums/book.sha256
+cat releases/v1.0.0/digital/checksums/book.sha256
 ```
 
 ---
@@ -216,8 +216,8 @@ For the strongest ownership record:
 
 ```bash
 # After completing the full release workflow:
-git add releases/v0.9.1/
-git commit -m "Release: UGBC-2026-0.9.1-digital-b0001"
+git add releases/v1.0.0/
+git commit -m "Release: UGBC-2026-1.0.0-digital-b0001"
 git push
 ```
 
@@ -280,7 +280,7 @@ Expected output when all layers are complete:
   [PASS] Release ID consistent
   [PASS] Export profile consistent
   [PASS] Attribution embedded (2026-05-19T...)
-  [PASS] PDF author metadata present ("Bryan G. Hickman")
+  [PASS] PDF author metadata present ("Bryan G. Peraino Hickman")
   [PASS] PDF title metadata present
 
   Status:  VALID
@@ -293,8 +293,8 @@ Expected output when all layers are complete:
 pdftotext -f 1 -l 3 exports/book.pdf - | grep -i "ugbc\|provenance\|bryan"
 
 # If attribution is present, you'll see lines like:
-# Release: UGBC-2026-0.9.1-digital-b0001
-# Owner: Bryan G. Hickman
+# Release: UGBC-2026-1.0.0-digital-b0001
+# Owner: Bryan G. Peraino Hickman
 ```
 
 ### Verifying Manifest Integrity
@@ -302,7 +302,7 @@ pdftotext -f 1 -l 3 exports/book.pdf - | grep -i "ugbc\|provenance\|bryan"
 ```bash
 # Check SHA-256 of the PDF against the manifest:
 sha256sum exports/book.pdf
-cat releases/v0.9.1/digital/checksums/book.sha256
+cat releases/v1.0.0/digital/checksums/book.sha256
 
 # They should match (second field = filename, first = hash)
 ```
@@ -425,9 +425,9 @@ Similarly, increment `manifestSchemaVersion` if the manifest JSON structure chan
 The provenance seed is a 16-character hex string computed as the first 16 hex characters of `SHA-256(releaseId)`.
 
 ```
-releaseId = "UGBC-2026-0.9.1-digital-b0001"
-SHA-256(releaseId) = "aa7e85c67eff6ab6..."
-provenanceSeed = "aa7e85c67eff6ab6"
+releaseId = "UGBC-2026-1.0.0-digital-b0001"
+SHA-256(releaseId) = "3d5d1979bbe69091..."
+provenanceSeed = "3d5d1979bbe69091"
 ```
 
 **Properties:**
@@ -461,7 +461,7 @@ scripts/
   release-status.js
 
 releases/
-  v0.9.1/
+  v1.0.0/
     digital/
       manifests/
         release-manifest.json   ← commit to git

@@ -5,13 +5,13 @@
   "attributionStrategyVersion": "1.0",
 
   "projectCode": "UGBC",
-  "currentVersion": "0.9.8-test",
-  "releaseChannel": "pre-release",
+  "currentVersion": "1.0.0",
+  "releaseChannel": "First Edition",
   "buildCounter": 1,
 
   "attribution": {
-    "ownerName": "Bryan G. Hickman",
-    "ownershipStatement": "Copyright © 2026 Bryan G. Hickman. All rights reserved.",
+    "ownerName": "Bryan G. Peraino Hickman",
+    "ownershipStatement": "Copyright © 2026 Bryan G. Peraino Hickman. All rights reserved.",
     "projectName": "Ultimate Guide To Backcountry Cooking"
   },
 
