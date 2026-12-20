@@ -45,7 +45,7 @@
     "sharp": "^0.33.5"
   },
   "dependencies": {
-    "chromium": "^3.0.3",
+    "chromium": "^3.2171.3008",
     "express": "^4.18.2"
   }
 }
