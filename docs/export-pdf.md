@@ -52,6 +52,7 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
   "url": "http://localhost:5500",
   "outputDir": "exports",
   "outputFile": "book.pdf",
+  "renderMode": "standard",
   "chunkSize": 10,
   "maxPages": null,
   "maxStabilizeChecks": 120,
@@ -77,6 +78,7 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
 | `url`                  | `PDF_URL`                       | `http://localhost:5500` | URL of the running book server to capture                                              |
 | `outputDir`            | `PDF_OUTPUT_DIR`                | `exports`        | Directory where the final PDF (and temporary chunks) are written                                |
 | `outputFile`           | `PDF_OUTPUT_FILE`               | `book.pdf`       | Filename for the final merged PDF                                                               |
+| `renderMode`           | `PDF_RENDER_MODE`               | `standard`       | `standard` keeps decorative page backgrounds; `kdp` suppresses CSS image-backed artwork, contour overlays, and page-number halos while retaining foreground images |
 | `chunkSize`            | `PDF_CHUNK_SIZE`                | `10`             | Number of pages per sequential Chromium chunk. Smaller values use less memory; larger values are faster |
 | `maxPages`             | `PDF_MAX_PAGES`                 | *(all pages)*    | Cap the export at the first N pages. Useful for proofing. When set, `outputFile` defaults to `book-pages-1-N.pdf` |
 | `maxStabilizeChecks`   | `PDF_MAX_STABILIZE_CHECKS`      | `120`            | Maximum number of polling attempts when waiting for the page count to stabilize                 |
@@ -113,6 +115,11 @@ until the final PDF passes its page-count check, then removed when
 ```bash
 npm run export -- --profile=print
 ```
+
+The render appearance is configured separately from the release profile in
+`config/export-pdf.config.json`. Set `renderMode` to `kdp` for a clean manuscript,
+or `standard` to retain the decorative page backgrounds. The equivalent
+environment override for a direct PDF export is `PDF_RENDER_MODE=kdp`.
 
 ### Override exported pages for a proof run
 

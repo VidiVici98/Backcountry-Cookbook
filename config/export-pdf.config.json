@@ -1,5 +1,6 @@
 {
   "profile": "print",
+  "renderMode": "kdp",
   "url": "http://localhost:5500",
   "outputDir": "exports",
   "outputFile": "backcountry-cookbook-kdp-manuscript-test.pdf",

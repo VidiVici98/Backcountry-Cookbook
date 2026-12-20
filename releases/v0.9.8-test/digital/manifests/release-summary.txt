@@ -7,7 +7,7 @@
   Profile:              digital
   Channel:              pre-release
   Build:                0001
-  Generated:            2026-12-20T08:59:38.379Z
+  Generated:            2026-12-20T10:12:28.106Z
   Manifest schema:      1.0
 
 ──────────────────────────────────────────────────────────────
@@ -15,10 +15,10 @@
 ──────────────────────────────────────────────────────────────
 
   Output file:          backcountry-cookbook-kdp-manuscript-test.pdf
-  File size:            30.13 MB
-  Page count:           262
-  SHA-256:              f9ed2c66747fdfdb2ff67d7979965c39412def42b6e86258cabbbc06516f6292
-  Source SHA-256:       c6bb53429d5979c9706461f5ec1989e0e6d4bd3d1bd4d20b7839c2fff9f37375
+  File size:            36.88 MB
+  Page count:           260
+  SHA-256:              a5f7459417edf903c5635cba9770252346222959f2e99a801bbeb11abe4c484d
+  Source SHA-256:       30b78d4e3d441b30e0221dc0f4b57935af20fc153863b76f855db21195ecfeab
 
 ──────────────────────────────────────────────────────────────
   ATTRIBUTION
@@ -40,6 +40,6 @@
 ──────────────────────────────────────────────────────────────
 
   Status:               failed
-  Last checked:         2026-12-20T08:59:39.480Z
+  Last checked:         2026-12-20T10:12:29.211Z
 
 ══════════════════════════════════════════════════════════════

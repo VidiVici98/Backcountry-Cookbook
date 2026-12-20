@@ -231,6 +231,10 @@ const START_PAGE = cfg("PDF_START_PAGE", "startPage", 1, Number);
 const END_PAGE = cfg("PDF_END_PAGE", "endPage", null, (v) => (v === "null" || v === "" ? null : Number(v)));
 const PAGE_RANGE_MODE = cfg("PDF_PAGE_RANGE_MODE", "pageRangeMode", "logical-number", String);
 const EXPORT_SOURCE = cfg("PDF_EXPORT_SOURCE", "exportSource", "spread-preview", String);
+const EXPORT_RENDER_MODE = cfg("PDF_RENDER_MODE", "renderMode", "standard", (v) => String(v).trim().toLowerCase());
+if (!["standard", "kdp"].includes(EXPORT_RENDER_MODE)) {
+  throw new Error(`Unsupported PDF renderMode "${EXPORT_RENDER_MODE}". Use "standard" or "kdp".`);
+}
 const STRICT_SPREAD_SOURCE = cfg("PDF_STRICT_SPREAD_SOURCE", "strictSpreadSource", true, (v) => v !== "false" && v !== "0");
 const DELETE_CHUNKS = cfg("PDF_DELETE_CHUNKS", "deleteChunks", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE = cfg("PDF_OPTIMIZE", "optimize", true, (v) => v !== "false" && v !== "0");
@@ -540,6 +544,11 @@ async function loadRenderablePage(page, url) {
     waitUntil: "domcontentloaded",
     timeout: 180000,
   });
+  if (EXPORT_RENDER_MODE === "kdp") {
+    await page.evaluate(() => {
+      document.documentElement.dataset.exportRenderMode = "kdp";
+    });
+  }
   await page.emulateMedia({ media: "print" });
   await waitForPageAssets(page);
   // First stabilize the logical book render so spread preview data has time to initialize.
@@ -564,6 +573,55 @@ async function loadRenderablePage(page, url) {
         "Refusing to fall back to #book because strictSpreadSource=true."
       );
     }
+  }
+  const removedVariationTapes = await page.evaluate(() => {
+    const selector = window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page";
+    let removed = 0;
+    document.querySelectorAll(selector).forEach((pageEl) => {
+      pageEl.querySelectorAll(".variation-tape").forEach((tape) => {
+        tape.remove();
+        removed += 1;
+      });
+    });
+    return removed;
+  });
+  if (removedVariationTapes > 0) {
+    console.log(`[export] Removed ${removedVariationTapes} variation tape image(s).`);
+  }
+
+  if (EXPORT_RENDER_MODE === "kdp") {
+    const suppressed = await page.evaluate(() => {
+      const selector = window.__EXPORT_PAGE_SELECTOR__ || "#book > section.page";
+      const pages = Array.from(document.querySelectorAll(selector));
+
+      let backgroundImages = 0;
+      let pseudoBackgroundImages = 0;
+      pages.forEach((pageEl) => {
+        const elements = [pageEl, ...pageEl.querySelectorAll("*")];
+        elements.forEach((el) => {
+          const keepVariationCard = el.matches(".variation-section");
+          if (!keepVariationCard && getComputedStyle(el).backgroundImage.includes("url(")) {
+            el.style.setProperty("background-image", "none", "important");
+            backgroundImages += 1;
+          }
+          ["before", "after"].forEach((pseudo) => {
+            const keepVariationTitleIcon =
+              pseudo === "before" && el.matches(".variation-section-title");
+            if (keepVariationTitleIcon) return;
+            if (getComputedStyle(el, `::${pseudo}`).backgroundImage.includes("url(")) {
+              el.setAttribute(`data-kdp-hide-background-${pseudo}`, "true");
+              pseudoBackgroundImages += 1;
+            }
+          });
+        });
+      });
+
+      return { backgroundImages, pseudoBackgroundImages };
+    });
+    console.log(
+      `[kdp] Suppressed ${suppressed.backgroundImages} background image(s) and ` +
+      `${suppressed.pseudoBackgroundImages} pseudo-element background image(s).`
+    );
   }
   return await waitForStablePageCount(page);
 }

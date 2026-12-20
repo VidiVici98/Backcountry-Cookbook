@@ -6,21 +6,21 @@
   "buildNumber": "0001",
   "exportProfile": "digital",
   "releaseChannel": "pre-release",
-  "exportTimestamp": "2026-12-20T08:59:38.379Z",
+  "exportTimestamp": "2026-12-20T10:12:28.106Z",
   "sourceChecksum": {
-    "sha256": "c6bb53429d5979c9706461f5ec1989e0e6d4bd3d1bd4d20b7839c2fff9f37375"
+    "sha256": "30b78d4e3d441b30e0221dc0f4b57935af20fc153863b76f855db21195ecfeab"
   },
   "outputChecksum": {
-    "sha256": "f9ed2c66747fdfdb2ff67d7979965c39412def42b6e86258cabbbc06516f6292"
+    "sha256": "a5f7459417edf903c5635cba9770252346222959f2e99a801bbeb11abe4c484d"
   },
   "outputFile": "backcountry-cookbook-kdp-manuscript-test.pdf",
-  "outputFileSizeBytes": 31593323,
-  "pageCount": 262,
-  "gitCommitHash": "d7a6cd266b6c394f4a6a48377f3d4a775be1ba4b",
+  "outputFileSizeBytes": 38667429,
+  "pageCount": 260,
+  "gitCommitHash": "32e80726cd390079ccd37792e1858eae9a6098fa",
   "rendererVersion": "1.0.0",
   "pageRange": {
     "startPage": 3,
-    "endPage": 264,
+    "endPage": 262,
     "maxPages": null
   },
   "exportSettings": {
@@ -106,5 +106,5 @@
   },
   "provenanceSeed": "50cef0ce2ca48861",
   "validationStatus": "failed",
-  "lastValidated": "2026-12-20T08:59:39.480Z"
+  "lastValidated": "2026-12-20T10:12:29.211Z"
 }

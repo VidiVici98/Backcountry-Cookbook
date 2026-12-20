@@ -2518,6 +2518,20 @@ filter:
 .page.recipe.recipe-compact-4 .variation-section {
   --vc-bottom-safe: 8px;
 }
+
+html[data-export-render-mode="kdp"] [data-kdp-hide-background-before]::before,
+html[data-export-render-mode="kdp"] [data-kdp-hide-background-after]::after {
+  background-image: none !important;
+}
+html[data-export-render-mode="kdp"] .page.has-topo-edge::before,
+html[data-export-render-mode="kdp"] .page-number::before,
+html[data-export-render-mode="kdp"] .callout-frame::after, 
+                                    .callout-tip::after, 
+                                    .callout-warning::after  {
+  content: none !important;
+  display: none !important;
+}
+
 /* ============================================================
    11. PRINT / PDF OVERRIDES
    ============================================================ */
