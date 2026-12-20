@@ -1,0 +1,110 @@
+{
+  "manifestSchemaVersion": "1.0",
+  "attributionStrategyVersion": "1.0",
+  "releaseId": "UGBC-2026-0.9.8-test-digital-b0001",
+  "semanticVersion": "0.9.8-test",
+  "buildNumber": "0001",
+  "exportProfile": "digital",
+  "releaseChannel": "pre-release",
+  "exportTimestamp": "2026-12-20T08:59:38.379Z",
+  "sourceChecksum": {
+    "sha256": "c6bb53429d5979c9706461f5ec1989e0e6d4bd3d1bd4d20b7839c2fff9f37375"
+  },
+  "outputChecksum": {
+    "sha256": "f9ed2c66747fdfdb2ff67d7979965c39412def42b6e86258cabbbc06516f6292"
+  },
+  "outputFile": "backcountry-cookbook-kdp-manuscript-test.pdf",
+  "outputFileSizeBytes": 31593323,
+  "pageCount": 262,
+  "gitCommitHash": "d7a6cd266b6c394f4a6a48377f3d4a775be1ba4b",
+  "rendererVersion": "1.0.0",
+  "pageRange": {
+    "startPage": 3,
+    "endPage": 264,
+    "maxPages": null
+  },
+  "exportSettings": {
+    "url": "http://localhost:5500",
+    "chunkSize": 10,
+    "optimize": true,
+    "optimizeQuality": 99,
+    "bakedArt": true,
+    "bakeDpi": 300,
+    "bakeFormat": "jpeg",
+    "layoutSizeIn": {
+      "width": 8.5,
+      "height": 11
+    },
+    "trimSizeIn": {
+      "width": 6,
+      "height": 7.7
+    },
+    "trimBleedIn": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "applyTrimScaling": false,
+    "outputDir": "exports",
+    "outputFile": "backcountry-cookbook-kdp-manuscript-test.pdf"
+  },
+  "attributionLayersConfigured": {
+    "pdfMetadata": true,
+    "invisibleText": true,
+    "manifest": true,
+    "checksums": true
+  },
+  "attributionEmbeddedAt": null,
+  "effectiveMetadata": {
+    "title": "Ultimate Guide To Backcountry Cooking - Digital PDF Edition",
+    "author": "Bryan G. Hickman",
+    "subject": "Digital PDF edition of the Ultimate Guide To Backcountry Cooking with trail recipes and backcountry cooking references.",
+    "keywords": [
+      "home dehydration",
+      "backcountry cooking",
+      "backpacking cookbook",
+      "backpacking meals",
+      "trail meals",
+      "campfire cooking",
+      "outdoor cooking",
+      "hiking recipes",
+      "ultralight backpacking food",
+      "dehydrated meals",
+      "cold soak recipes",
+      "stoveless backpacking meals",
+      "camp cooking",
+      "one pot camping meals",
+      "backpacking food",
+      "thru hiking meals",
+      "camping cookbook",
+      "trail recipes",
+      "fuel efficient cooking",
+      "dutch oven camping",
+      "survival cooking",
+      "hiking meal prep",
+      "lightweight camping food"
+    ],
+    "creator": "Custom Typesetting & Rendering Engine",
+    "producer": "Playwright / Chromium PDF Export Pipeline; Merged and Processed with pdfcpu",
+    "language": "en-US",
+    "displayTitle": true
+  },
+  "metadataSnapshot": {
+    "projectCode": "UGBC",
+    "version": "0.9.8-test",
+    "profile": "digital",
+    "channel": "pre-release",
+    "ownerName": "Bryan G. Hickman",
+    "projectName": "Ultimate Guide To Backcountry Cooking",
+    "copyright": "Copyright © 2026 Bryan G. Hickman. All rights reserved."
+  },
+  "pipelineToolVersions": {
+    "node": "v24.24.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.59.1"
+  },
+  "provenanceSeed": "50cef0ce2ca48861",
+  "validationStatus": "failed",
+  "lastValidated": "2026-12-20T08:59:39.480Z"
+}

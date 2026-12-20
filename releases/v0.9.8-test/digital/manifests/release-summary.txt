@@ -1,0 +1,45 @@
+══════════════════════════════════════════════════════════════
+  BACKCOUNTRY COOKBOOK — RELEASE SUMMARY
+══════════════════════════════════════════════════════════════
+
+  Release ID:           UGBC-2026-0.9.8-test-digital-b0001
+  Version:              0.9.8-test
+  Profile:              digital
+  Channel:              pre-release
+  Build:                0001
+  Generated:            2026-12-20T08:59:38.379Z
+  Manifest schema:      1.0
+
+──────────────────────────────────────────────────────────────
+  ARTIFACT
+──────────────────────────────────────────────────────────────
+
+  Output file:          backcountry-cookbook-kdp-manuscript-test.pdf
+  File size:            30.13 MB
+  Page count:           262
+  SHA-256:              f9ed2c66747fdfdb2ff67d7979965c39412def42b6e86258cabbbc06516f6292
+  Source SHA-256:       c6bb53429d5979c9706461f5ec1989e0e6d4bd3d1bd4d20b7839c2fff9f37375
+
+──────────────────────────────────────────────────────────────
+  ATTRIBUTION
+──────────────────────────────────────────────────────────────
+
+  Owner:                Bryan G. Hickman
+  Copyright:            Copyright © 2026 Bryan G. Hickman. All rights reserved.
+  Provenance:           50cef0ce2ca48861
+  Embedded at:          (not yet embedded)
+
+  Attribution layers:
+    pdfMetadata: enabled
+    invisibleText: enabled
+    manifest: enabled
+    checksums: enabled
+
+──────────────────────────────────────────────────────────────
+  VALIDATION
+──────────────────────────────────────────────────────────────
+
+  Status:               failed
+  Last checked:         2026-12-20T08:59:39.480Z
+
+══════════════════════════════════════════════════════════════

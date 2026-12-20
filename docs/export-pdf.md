@@ -12,7 +12,7 @@ npm run export
 
 Canonical full publishing pipeline (safe defaults):
 
-- export PDF render/chunk/merge/optimize
+- export all rendered pages in sequential chunks, then merge and optimize once
 - page map generation
 - index generation
 - metadata embedding
@@ -52,7 +52,7 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
   "url": "http://localhost:5500",
   "outputDir": "exports",
   "outputFile": "book.pdf",
-  "chunkSize": 5,
+  "chunkSize": 10,
   "maxPages": null,
   "maxStabilizeChecks": 120,
   "stabilizeIntervalMs": 2000,
@@ -77,13 +77,13 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
 | `url`                  | `PDF_URL`                       | `http://localhost:5500` | URL of the running book server to capture                                              |
 | `outputDir`            | `PDF_OUTPUT_DIR`                | `exports`        | Directory where the final PDF (and temporary chunks) are written                                |
 | `outputFile`           | `PDF_OUTPUT_FILE`               | `book.pdf`       | Filename for the final merged PDF                                                               |
-| `chunkSize`            | `PDF_CHUNK_SIZE`                | `5`              | Number of pages per Chromium export chunk. Smaller values use less memory; larger values are faster |
+| `chunkSize`            | `PDF_CHUNK_SIZE`                | `10`             | Number of pages per sequential Chromium chunk. Smaller values use less memory; larger values are faster |
 | `maxPages`             | `PDF_MAX_PAGES`                 | *(all pages)*    | Cap the export at the first N pages. Useful for proofing. When set, `outputFile` defaults to `book-pages-1-N.pdf` |
 | `maxStabilizeChecks`   | `PDF_MAX_STABILIZE_CHECKS`      | `120`            | Maximum number of polling attempts when waiting for the page count to stabilize                 |
 | `stabilizeIntervalMs`  | `PDF_STABILIZE_INTERVAL_MS`     | `2000`           | Milliseconds between each page-count stability check                                            |
 | `requiredStableChecks` | `PDF_REQUIRED_STABLE_CHECKS`    | `4`              | Consecutive identical page counts required before export begins                                 |
 | `deleteChunks`         | `PDF_DELETE_CHUNKS`             | `true`           | Delete intermediate chunk PDFs after merging. Set to `false` to keep them for debugging         |
-| `optimize`             | `PDF_OPTIMIZE`                  | `true`           | Run Ghostscript PDF optimization after merging. Requires Ghostscript to be installed            |
+| `optimize`             | `PDF_OPTIMIZE`                  | `true`           | Merge and optimize chunks with Ghostscript in one pass. Requires Ghostscript to be installed    |
 | `optimizeQuality`      | `PDF_OPTIMIZE_QUALITY`          | `85`             | JPEG compression quality (1–100) used during optimization. Lower values produce smaller files   |
 | `bakedArt`             | `BAKED_ART`                     | `false`          | Enable two-pass baked-art mode (opaque baked plate + live text in final PDF)                    |
 | `bakeDpi`              | `BAKE_DPI`                      | `300`            | Raster bake DPI used to capture each page art plate                                              |
@@ -100,6 +100,13 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
 ```bash
 npm run export
 ```
+
+The configured page range defaults to the full rendered book (`startPage: 1`,
+`endPage: null`). The exporter determines the total page count at runtime,
+creates numbered chunks of `chunkSize` pages, and merges them automatically;
+no per-chunk config edits or manual PDF merge are needed. Chunks are retained
+until the final PDF passes its page-count check, then removed when
+`deleteChunks` is enabled.
 
 ### Profile-specific release export
 
@@ -219,14 +226,43 @@ After the workflow completes, go to the **Summary** tab of the workflow run and 
 
 ## Requirements
 
-| Tool                                 | Required for         | Installation                                      |
-|--------------------------------------|----------------------|---------------------------------------------------|
-| Node.js ≥ 18                         | All exports          | [nodejs.org](https://nodejs.org)                  |
-| Playwright (Chromium)                | All exports          | `npx playwright install chromium`                 |
-| An HTTP server on `PDF_URL`          | All exports          | `npx http-server . -p 5500` or Live Server in VS Code |
-| Ghostscript (`gs`)                   | PDF optimization     | `brew install ghostscript` / `apt install ghostscript` / [ghostscript.com](https://www.ghostscript.com) |
+### Fresh machine setup
+
+Install the locked Node.js dependencies (including `pdf-lib`, Playwright, and
+`http-server`) and Playwright's Chromium browser:
+
+```bash
+npm ci
+npx playwright install chromium
+```
+
+On Linux, if Playwright reports missing system libraries, install Chromium's
+OS-level dependencies as well:
+
+```bash
+npx playwright install --with-deps chromium
+```
+
+Then run the full pipeline:
+
+```bash
+npm run export
+```
+
+The pipeline starts its own HTTP server when `startOwnServer` is enabled in
+`config/export-pdf.config.json`. If disabled, start a server at `PDF_URL`
+yourself.
+
+| Tool | Required for | Installation |
+|------|--------------|--------------|
+| Node.js ≥ 18 and npm | All exports | [nodejs.org](https://nodejs.org) |
+| npm packages (`pdf-lib`, Playwright, `http-server`) | PDF rendering, merging, metadata, and the pipeline's local server | `npm ci` |
+| Playwright Chromium | All exports | `npx playwright install chromium` |
+| Ghostscript (`gs`) | PDF optimization (enabled by default) | `brew install ghostscript` / `sudo apt-get install ghostscript` / [ghostscript.com](https://www.ghostscript.com) |
+| pdfcpu CLI | PDF bookmarks when enabled (used by the default digital profile) | Install a platform binary from the [pdfcpu releases](https://github.com/pdfcpu/pdfcpu/releases/latest); place it on `PATH`, in `scripts/pdfcpu`, or in `~/go/bin/pdfcpu` |
 
 > **Note:** If Ghostscript is not installed and `optimize` is `true`, the script logs a warning and skips optimization rather than failing.
+> The export pipeline can also skip bookmarks if pdfcpu is unavailable; install it for a complete digital-profile export.
 
 ---
 

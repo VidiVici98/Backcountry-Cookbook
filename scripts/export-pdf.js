@@ -222,7 +222,7 @@ const rawOutputDir = cfg("PDF_OUTPUT_DIR", "outputDir", "exports");
 const OUTPUT_DIR = path.isAbsolute(rawOutputDir)
   ? rawOutputDir
   : path.join(process.cwd(), rawOutputDir);
-const CHUNK_SIZE = cfg("PDF_CHUNK_SIZE", "chunkSize", 5, Number);
+const CHUNK_SIZE = cfg("PDF_CHUNK_SIZE", "chunkSize", 10, Number);
 const MAX_STABILIZE_CHECKS = cfg("PDF_MAX_STABILIZE_CHECKS", "maxStabilizeChecks", 120, Number);
 const STABILIZE_INTERVAL_MS = cfg("PDF_STABILIZE_INTERVAL_MS", "stabilizeIntervalMs", 2000, Number);
 const REQUIRED_STABLE_CHECKS = cfg("PDF_REQUIRED_STABLE_CHECKS", "requiredStableChecks", 4, Number);
@@ -315,6 +315,10 @@ if (BAKED_ART) {
   }
 }
 
+if (!Number.isInteger(CHUNK_SIZE) || CHUNK_SIZE < 1) {
+  throw new Error(`Invalid chunk size: ${CHUNK_SIZE}. Set chunkSize to a positive integer.`);
+}
+
 function gsImageArgs(quality) {
   return [
     `-dJPEGQ=${quality}`,
@@ -346,59 +350,14 @@ function mergeWithGhostscript(partFiles, outputFile, optimize, quality) {
 
   if (result.error) {
     if (result.error.code === "ENOENT") return false;
-    throw new Error(`Ghostscript error: ${result.error.message}`);
+    console.warn(`Ghostscript error: ${result.error.message}`);
+    return false;
   }
   if (result.status !== 0) {
     const stderr = result.stderr ? result.stderr.toString().trim() : "";
-    throw new Error(`Ghostscript failed (exit ${result.status})${stderr ? `: ${stderr}` : ""}`);
-  }
-  return true;
-}
-
-function optimizePdfInPlace(inputFile, quality) {
-  const tempFile = inputFile.replace(/\.pdf$/i, ".optimizing.pdf");
-
-  const gsArgs = [
-    "-dBATCH",
-    "-dNOPAUSE",
-    "-dQUIET",
-    "-sDEVICE=pdfwrite",
-    "-dCompatibilityLevel=1.5",
-    ...gsImageArgs(quality),
-    `-sOutputFile=${tempFile}`,
-    inputFile,
-  ];
-
-  const result = spawnSync("gs", gsArgs, { stdio: "pipe" });
-
-  if (result.error) {
-    if (result.error.code === "ENOENT") {
-      console.warn("Ghostscript (gs) not found — skipping PDF optimization.");
-      console.warn("Install Ghostscript to enable optimization: https://www.ghostscript.com/");
-    } else {
-      console.warn(`PDF optimization failed: ${result.error.message}`);
-    }
+    console.warn(`Ghostscript failed (exit ${result.status})${stderr ? `: ${stderr}` : ""}`);
     return false;
   }
-
-  if (result.status !== 0) {
-    const stderr = result.stderr ? result.stderr.toString().trim() : "";
-    console.warn(`Ghostscript exited with code ${result.status}${stderr ? `: ${stderr}` : ""}`);
-    try { fs.unlinkSync(tempFile); } catch (cleanupErr) {
-      console.warn(`Could not remove temp file: ${tempFile}: ${cleanupErr.message}`);
-    }
-    return false;
-  }
-
-  const originalSize = fs.statSync(inputFile).size;
-  const optimizedSize = fs.statSync(tempFile).size;
-
-  fs.renameSync(tempFile, inputFile);
-
-  const saved = (((originalSize - optimizedSize) / originalSize) * 100).toFixed(1);
-  console.log(
-    `Optimized: ${(originalSize / 1024 / 1024).toFixed(2)} MB → ${(optimizedSize / 1024 / 1024).toFixed(2)} MB (${saved}% reduction)`
-  );
   return true;
 }
 
@@ -1343,27 +1302,6 @@ async function getPdfPageCount(file) {
   return pdf.getPageCount();
 }
 
-async function appendPdfToMerged(chunkFile, outputFile) {
-  if (!fs.existsSync(outputFile)) {
-    fs.copyFileSync(chunkFile, outputFile);
-    return;
-  }
-
-  const mergedPdf = await PDFDocument.create();
-
-  for (const file of [outputFile, chunkFile]) {
-    const bytes = fs.readFileSync(file);
-    const pdf = await PDFDocument.load(bytes);
-    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-    copiedPages.forEach((p) => mergedPdf.addPage(p));
-  }
-
-  const tempOutput = outputFile.replace(/\.pdf$/i, ".merging.pdf");
-  const mergedBytes = await mergedPdf.save();
-  fs.writeFileSync(tempOutput, mergedBytes);
-  fs.renameSync(tempOutput, outputFile);
-}
-
 function removeFileIfExists(file) {
   try {
     if (fs.existsSync(file)) fs.unlinkSync(file);
@@ -1372,18 +1310,6 @@ function removeFileIfExists(file) {
   }
 }
 
-function emptyLinuxTrash() {
-  const trashDir = path.join(process.env.HOME || "", ".local", "share", "Trash");
-
-  for (const subdir of ["files", "info"]) {
-    const dir = path.join(trashDir, subdir);
-    if (!fs.existsSync(dir)) continue;
-
-    for (const item of fs.readdirSync(dir)) {
-      fs.rmSync(path.join(dir, item), { recursive: true, force: true });
-    }
-  }
-}
 function formatDuration(ms) {
   const totalSeconds = Math.max(0, Math.round(ms / 1000));
   const minutes = Math.floor(totalSeconds / 60);
@@ -1696,6 +1622,7 @@ let bakeContext = null; // separate high-DPR context for Pass A screenshots
   }
   const partFiles = [];
   let actualLastPage = 0;
+  let expectedMergedPages = 0;
   const exportStartedAt = Date.now();
   const effectiveExportUrl = withExportModeQuery(effectiveUrl);
 
@@ -1875,7 +1802,6 @@ if (bakedArtEnabled) {
 removeFileIfExists(OUTPUT_FILE);
 removeFileIfExists(OUTPUT_FILE.replace(/\.pdf$/i, ".merging.pdf"));
 
-let expectedMergedPages = 0;
 const totalChunks = getChunkCount(computedStart, actualLastPage, CHUNK_SIZE);
 let completedChunks = 0;
 let totalChunkTimeMs = 0;
@@ -2057,37 +1983,11 @@ for (let start = computedStart; start <= actualLastPage; start += CHUNK_SIZE) {
       break;
     }
 if (exported) {
-  if (OPTIMIZE) {
-    setDashboardMode("Optimize Chunk");
-    setDashboardOperation(`Optimizing ${path.basename(partFile)}`);
-    optimizePdfInPlace(partFile, OPTIMIZE_QUALITY);
-    setDashboardOperation(`Optimization complete ${path.basename(partFile)}`);
-  }
-
-  setDashboardMode("Merge Chunk");
-  setDashboardOperation(`Merging ${path.basename(partFile)}`);
-  await appendPdfToMerged(partFile, OUTPUT_FILE);
-  setDashboardOperation(`Merge complete ${path.basename(partFile)}`);
-
   expectedMergedPages += end - start + 1;
-  const actualMergedPages = await getPdfPageCount(OUTPUT_FILE);
-
-  if (actualMergedPages !== expectedMergedPages) {
-    throw new Error(
-      `Merged PDF page count mismatch. Expected ${expectedMergedPages}, got ${actualMergedPages}. Keeping chunk for debugging: ${partFile}`
-    );
-  }
-
   partFiles.push(partFile);
 
   const chunkFileSizeBytes = fs.existsSync(partFile) ? fs.statSync(partFile).size : 0;
 
-  if (DELETE_CHUNKS) {
-    setDashboardMode("Cleanup");
-    setDashboardOperation(`Removing temporary chunk ${path.basename(partFile)}`);
-    removeFileIfExists(partFile);
-    emptyLinuxTrash();
-  }
   const chunkTimeMs = Date.now() - chunkStartedAt;
   completedChunks += 1;
   totalChunkTimeMs += chunkTimeMs;
@@ -2136,9 +2036,39 @@ completeDashboard();
   if (partFiles.length === 0) {
     throw new Error("No pages were exported.");
   }
-if (!fs.existsSync(OUTPUT_FILE)) {
-  throw new Error("No merged PDF was created.");
-}
+
+  setDashboardMode("Final Merge");
+  setDashboardOperation(`Merging ${partFiles.length} chunks`);
+  let mergedWithGhostscript = false;
+  if (OPTIMIZE) {
+    console.log(`Merging ${partFiles.length} chunks and optimizing with Ghostscript...`);
+    mergedWithGhostscript = mergeWithGhostscript(partFiles, OUTPUT_FILE, true, OPTIMIZE_QUALITY);
+    if (!mergedWithGhostscript) {
+      console.warn("Falling back to pdf-lib merge; Ghostscript optimization was skipped.");
+    }
+  }
+  if (!mergedWithGhostscript) {
+    console.log(`Merging ${partFiles.length} chunks with pdf-lib...`);
+    await mergePdfParts(partFiles, OUTPUT_FILE);
+  }
+
+  if (!fs.existsSync(OUTPUT_FILE)) {
+    throw new Error("No merged PDF was created.");
+  }
+
+  const actualMergedPages = await getPdfPageCount(OUTPUT_FILE);
+  if (actualMergedPages !== expectedMergedPages) {
+    throw new Error(
+      `Merged PDF page count mismatch. Expected ${expectedMergedPages}, got ${actualMergedPages}. ` +
+      "Intermediate chunks have been kept for debugging."
+    );
+  }
+
+  if (DELETE_CHUNKS) {
+    for (const partFile of partFiles) {
+      removeFileIfExists(partFile);
+    }
+  }
 
 const finalSize = fs.statSync(OUTPUT_FILE).size;
 console.log(

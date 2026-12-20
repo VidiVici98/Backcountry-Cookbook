@@ -249,7 +249,7 @@ async function readPageCount(pdfPath) {
     },
     exportSettings: {
       url: exportConfig.url || "http://localhost:5500",
-      chunkSize: exportConfig.chunkSize ?? 5,
+      chunkSize: exportConfig.chunkSize ?? 10,
       optimize: exportConfig.optimize !== false,
       optimizeQuality: exportConfig.optimizeQuality ?? null,
       bakedArt: exportConfig.bakedArt === true,
