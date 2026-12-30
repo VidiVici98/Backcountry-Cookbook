@@ -121,6 +121,9 @@ The render appearance is configured separately from the release profile in
 `config/export-pdf.config.json`. Set `renderMode` to `kdp` for a clean manuscript,
 or `standard` to retain the decorative page backgrounds. The equivalent
 environment override for a direct PDF export is `PDF_RENDER_MODE=kdp`.
+The KDP render mode also suppresses CSS shadows, filters, backdrop effects, and
+blend modes within book pages. With baked-art enabled, page artwork and
+transparency are composited onto opaque JPEG plates while text remains live.
 
 ### Override exported pages for a proof run
 

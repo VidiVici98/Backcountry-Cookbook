@@ -19,6 +19,7 @@ The project now supports two export profiles controlled via `config/pdf-metadata
 - **Bookmarks**: Disabled (`applyBookmarks: false`)
 - **Use Case**: Print-on-demand submission via Amazon KDP
 - **Features**: Omits authored metadata, bookmarks, and this repository's invisible attribution text
+- **Rendering**: KDP mode suppresses CSS shadows, filters, backdrop effects, and blend modes; baked artwork is composited to opaque JPEG plates
 
 #### `digital` Profile (Full Featured)
 - **Metadata**: Enabled (`applyMetadata: true`)
