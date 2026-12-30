@@ -102,6 +102,11 @@ function updateManifestAttribution(version, profile, releasesDir, timestamp) {
   const config   = loadReleaseConfig();
   const releasesDir = path.resolve(process.cwd(), config.releasesDir || "releases");
 
+  if (identity.exportProfile === "print") {
+    console.log("Invisible attribution is disabled for the print profile. Skipping.");
+    process.exit(0);
+  }
+
   // Check if this layer is enabled in config
   if (!identity.enabledLayers.invisibleText) {
     console.log("Invisible text attribution layer disabled in config (enabledAttributionLayers.invisibleText). Skipping.");

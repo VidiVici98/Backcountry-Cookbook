@@ -1,5 +1,5 @@
 const { chromium } = require("playwright");
-const { PDFDocument } = require("pdf-lib");
+const { PDFDocument, PDFName } = require("pdf-lib");
 const { spawnSync, spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -239,6 +239,13 @@ const STRICT_SPREAD_SOURCE = cfg("PDF_STRICT_SPREAD_SOURCE", "strictSpreadSource
 const DELETE_CHUNKS = cfg("PDF_DELETE_CHUNKS", "deleteChunks", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE = cfg("PDF_OPTIMIZE", "optimize", true, (v) => v !== "false" && v !== "0");
 const OPTIMIZE_QUALITY = cfg("PDF_OPTIMIZE_QUALITY", "optimizeQuality", 85, Number);
+const OPTIMIZE_IMAGE_RESOLUTION_DPI = cfg(
+  "PDF_OPTIMIZE_IMAGE_RESOLUTION_DPI",
+  "optimizeImageResolutionDpi",
+  300,
+  Number
+);
+const STRIP_PDF_METADATA = process.env.PDF_STRIP_METADATA === "true";
 const OUTPUT_FILE_NAME = cfg("PDF_OUTPUT_FILE", "outputFile", MAX_PAGES ? `book-pages-1-${MAX_PAGES}.pdf` : "book.pdf");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, OUTPUT_FILE_NAME);
 const START_OWN_SERVER = cfg("PDF_START_OWN_SERVER", "startOwnServer", false, (v) => v !== "false" && v !== "0");
@@ -322,8 +329,14 @@ if (BAKED_ART) {
 if (!Number.isInteger(CHUNK_SIZE) || CHUNK_SIZE < 1) {
   throw new Error(`Invalid chunk size: ${CHUNK_SIZE}. Set chunkSize to a positive integer.`);
 }
+if (!Number.isInteger(OPTIMIZE_IMAGE_RESOLUTION_DPI) || OPTIMIZE_IMAGE_RESOLUTION_DPI < 1) {
+  throw new Error(
+    `Invalid optimization image resolution: ${OPTIMIZE_IMAGE_RESOLUTION_DPI}. ` +
+    "Set optimizeImageResolutionDpi to a positive integer."
+  );
+}
 
-function gsImageArgs(quality) {
+function gsImageArgs(quality, imageResolutionDpi) {
   return [
     `-dJPEGQ=${quality}`,
     // Explicitly enable downsampling; resolution/type flags alone are ignored by Ghostscript.
@@ -331,15 +344,15 @@ function gsImageArgs(quality) {
     "-dDownsampleGrayImages=true",
     "-dDownsampleMonoImages=true",
     "-dColorImageDownsampleType=/Bicubic",
-    "-dColorImageResolution=150",
+    `-dColorImageResolution=${imageResolutionDpi}`,
     "-dGrayImageDownsampleType=/Bicubic",
-    "-dGrayImageResolution=150",
+    `-dGrayImageResolution=${imageResolutionDpi}`,
     "-dMonoImageDownsampleType=/Bicubic",
-    "-dMonoImageResolution=150",
+    `-dMonoImageResolution=${imageResolutionDpi}`,
   ];
 }
 
-function mergeWithGhostscript(partFiles, outputFile, optimize, quality) {
+function mergeWithGhostscript(partFiles, outputFile, optimize, quality, imageResolutionDpi) {
   const gsArgs = [
     "-dBATCH",
     "-dNOPAUSE",
@@ -347,7 +360,7 @@ function mergeWithGhostscript(partFiles, outputFile, optimize, quality) {
     "-sDEVICE=pdfwrite",
     "-dCompatibilityLevel=1.5",
   ];
-  if (optimize) gsArgs.push(...gsImageArgs(quality));
+  if (optimize) gsArgs.push(...gsImageArgs(quality, imageResolutionDpi));
   gsArgs.push(`-sOutputFile=${outputFile}`, ...partFiles);
 
   const result = spawnSync("gs", gsArgs, { stdio: "pipe" });
@@ -1354,6 +1367,16 @@ async function mergePdfParts(partFiles, outputFile) {
     fs.closeSync(fd);
   }
 }
+
+async function stripPdfMetadata(pdfPath) {
+  const pdfDoc = await PDFDocument.load(fs.readFileSync(pdfPath), {
+    ignoreEncryption: true,
+    updateMetadata: false,
+  });
+  delete pdfDoc.context.trailerInfo.Info;
+  pdfDoc.catalog.delete(PDFName.of("Metadata"));
+  fs.writeFileSync(pdfPath, await pdfDoc.save({ updateMetadata: false }));
+}
 async function getPdfPageCount(file) {
   const bytes = fs.readFileSync(file);
   const pdf = await PDFDocument.load(bytes);
@@ -2100,7 +2123,13 @@ completeDashboard();
   let mergedWithGhostscript = false;
   if (OPTIMIZE) {
     console.log(`Merging ${partFiles.length} chunks and optimizing with Ghostscript...`);
-    mergedWithGhostscript = mergeWithGhostscript(partFiles, OUTPUT_FILE, true, OPTIMIZE_QUALITY);
+    mergedWithGhostscript = mergeWithGhostscript(
+      partFiles,
+      OUTPUT_FILE,
+      true,
+      OPTIMIZE_QUALITY,
+      OPTIMIZE_IMAGE_RESOLUTION_DPI
+    );
     if (!mergedWithGhostscript) {
       console.warn("Falling back to pdf-lib merge; Ghostscript optimization was skipped.");
     }
@@ -2112,6 +2141,11 @@ completeDashboard();
 
   if (!fs.existsSync(OUTPUT_FILE)) {
     throw new Error("No merged PDF was created.");
+  }
+
+  if (STRIP_PDF_METADATA) {
+    await stripPdfMetadata(OUTPUT_FILE);
+    console.log("Removed PDF Info and XMP metadata for the print profile.");
   }
 
   const actualMergedPages = await getPdfPageCount(OUTPUT_FILE);

@@ -26,7 +26,10 @@
     "print": {
       "label": "Print Edition",
       "outputSubdir": "print",
-      "filenameTag": "print"
+      "filenameTag": "print",
+      "enabledAttributionLayers": {
+        "invisibleText": false
+      }
     },
     "digital": {
       "label": "Digital PDF Edition",

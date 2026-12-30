@@ -87,6 +87,7 @@ Edit `config/export-pdf.config.json` to set project-level defaults:
 | `deleteChunks`         | `PDF_DELETE_CHUNKS`             | `true`           | Delete intermediate chunk PDFs after merging. Set to `false` to keep them for debugging         |
 | `optimize`             | `PDF_OPTIMIZE`                  | `true`           | Merge and optimize chunks with Ghostscript in one pass. Requires Ghostscript to be installed    |
 | `optimizeQuality`      | `PDF_OPTIMIZE_QUALITY`          | `85`             | JPEG compression quality (1–100) used during optimization. Lower values produce smaller files   |
+| `optimizeImageResolutionDpi` | `PDF_OPTIMIZE_IMAGE_RESOLUTION_DPI` | `300` | Maximum image resolution used by Ghostscript optimization; images above this are downsampled |
 | `bakedArt`             | `BAKED_ART`                     | `false`          | Enable two-pass baked-art mode (opaque baked plate + live text in final PDF)                    |
 | `bakeDpi`              | `BAKE_DPI`                      | `300`            | Raster bake DPI used to capture each page art plate                                              |
 | `bakeFormat`           | `BAKE_FORMAT`                   | `png`            | Plate format (`png`, `jpeg`/`jpg`)                                                               |
@@ -280,9 +281,7 @@ Optimization uses Ghostscript's `pdfwrite` device. When `optimize` is enabled, G
 Settings applied during optimization:
 
 - **JPEG quality:** Controlled by `optimizeQuality` (default `85`)
-- **Color image resolution:** 150 DPI (Bicubic downsampling)
-- **Gray image resolution:** 150 DPI (Bicubic downsampling)
-- **Mono image resolution:** 150 DPI (Bicubic downsampling)
+- **Color, gray, and mono image resolution:** Controlled by `optimizeImageResolutionDpi` (default `300 DPI`, Bicubic downsampling)
 - **PDF compatibility level:** 1.5
 
 The script reports the before/after file size and percentage reduction after optimization completes.

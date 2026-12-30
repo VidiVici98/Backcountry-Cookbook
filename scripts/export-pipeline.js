@@ -46,7 +46,7 @@ function loadJSON(filePath, label) {
 
 function parseArgs(argv) {
   const args = {
-    profile: "digital",
+    profile: null,
     pages: null,
     fast: false,
     noOptimize: false,
@@ -73,7 +73,7 @@ function parseArgs(argv) {
           "Usage: npm run export -- [options]",
           "",
           "Options:",
-          "  --profile=<name>    Release profile (default: digital)",
+          "  --profile=<name>    Release profile (default: config profile)",
           "  --pages=<range>     Page range override, e.g. 1-40 or 12",
           "  --fast              Shortcut for --no-optimize --no-bake",
           "  --no-optimize       Disable Ghostscript optimization pass",
@@ -248,7 +248,10 @@ async function runValidationChecks({
     check(!!manifestHash, "Manifest checksum recorded");
     check(actualHash === manifestHash, "Manifest hash matches PDF");
 
-    const pdfDoc = await PDFDocument.load(fs.readFileSync(pdfPath), { ignoreEncryption: true });
+    const pdfDoc = await PDFDocument.load(fs.readFileSync(pdfPath), {
+      ignoreEncryption: true,
+      updateMetadata: false,
+    });
     const pageCount = pdfDoc.getPageCount();
     check(
       manifest.pageCount === null || manifest.pageCount === pageCount,
@@ -258,10 +261,24 @@ async function runValidationChecks({
 
     const title = pdfDoc.getTitle() || "";
     const author = pdfDoc.getAuthor() || "";
-    check(title.trim().length > 0, "PDF title metadata present");
-    check(author.trim().length > 0, "PDF author metadata present");
+    const pdfMetadata = [
+      title,
+      author,
+      pdfDoc.getSubject() || "",
+      pdfDoc.getKeywords() || "",
+      pdfDoc.getCreator() || "",
+      pdfDoc.getProducer() || "",
+    ];
+    if (profile === "print") {
+      check(pdfMetadata.every((value) => !value.trim()), "Print PDF metadata absent");
+    } else {
+      check(title.trim().length > 0, "PDF title metadata present");
+      check(author.trim().length > 0, "PDF author metadata present");
+    }
 
-    if (manifest.attributionEmbeddedAt) {
+    if (profile === "print") {
+      check(!manifest.attributionEmbeddedAt, "Print PDF has no invisible attribution layer");
+    } else if (manifest.attributionEmbeddedAt) {
       check(true, "Attribution embedding recorded in manifest");
     } else {
       checks.push("[WARN] Attribution embedding timestamp missing in manifest (continuing).");
@@ -306,6 +323,7 @@ async function runValidationChecks({
 
   // Resolve active export profile and apply profile-specific build settings
   const exportProfile = cli.profile || exportConfig.profile || "digital";
+  cli.profile = exportProfile;
   const profileBuildSettings = ((metadataConfig.buildProfiles || {})[exportProfile] || {});
   if (Object.keys(profileBuildSettings).length > 0) {
     log("PROFILE", `Using export profile "${exportProfile}" with build settings: ${JSON.stringify(profileBuildSettings)}`);
@@ -334,7 +352,9 @@ async function runValidationChecks({
     Object.assign(metadataConfig, disableBookmarksForRun(metadataConfig, "Disabled bookmarks for this run."));
   }
 
-  const envOverrides = {};
+  const envOverrides = {
+    PDF_STRIP_METADATA: exportProfile === "print" ? "true" : "false",
+  };
   if (pageRangeOverride) {
     // export-pdf.js cfg() resolves env vars ahead of config/export-pdf.config.json values.
     envOverrides.PDF_START_PAGE = String(pageRangeOverride.start);
@@ -408,8 +428,12 @@ async function runValidationChecks({
         log("BOOKMARKS", "Skipped (build.applyBookmarks=false).");
       }
 
-      log("ATTRIBUTION", "Embedding attribution layers...");
-      runNpmScript("release:embed", [`--profile=${cli.profile}`], null, "ATTRIBUTION");
+      if (exportProfile === "print") {
+        log("ATTRIBUTION", "Skipped for print profile (no invisible attribution layer).");
+      } else {
+        log("ATTRIBUTION", "Embedding attribution layers...");
+        runNpmScript("release:embed", [`--profile=${exportProfile}`], null, "ATTRIBUTION");
+      }
 
       log("MANIFEST", "Generating release manifest and checksum...");
       runNpmScript("release:manifest", [`--profile=${cli.profile}`], null, "MANIFEST");

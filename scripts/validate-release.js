@@ -160,7 +160,10 @@ async function cmdVerify(args) {
   console.log(`\nVerifying: ${path.relative(process.cwd(), pdfPath)}`);
 
   const pdfBytes = fs.readFileSync(pdfPath);
-  const pdfDoc   = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const pdfDoc   = await PDFDocument.load(pdfBytes, {
+    ignoreEncryption: true,
+    updateMetadata: false,
+  });
 
   const title    = pdfDoc.getTitle()    || "";
   const author   = pdfDoc.getAuthor()   || "";
@@ -186,6 +189,16 @@ async function cmdVerify(args) {
     console.log(`  Keywords: (blank)`);
   }
   console.log("────────────────────────────────────────────────────────────");
+
+  if (profile === "print") {
+    const metadataFields = [title, author, subject, keywords, creator, producer];
+    if (metadataFields.every((value) => !value.trim())) {
+      console.log("  [PASS] Print profile has no PDF Info metadata\n");
+    } else {
+      console.log("  [FAIL] Print profile contains PDF Info metadata\n");
+    }
+    return;
+  }
 
   let warnings = 0;
 
@@ -352,9 +365,17 @@ async function cmdValidate(args) {
     }
   }
 
-  // 6. Attribution embedded
+  // 6. Attribution embedded (never allowed for print exports)
   if (manifest) {
-    if (manifest.attributionEmbeddedAt) {
+    if (profile === "print" && manifest.attributionEmbeddedAt) {
+      fail(
+        "Print PDF has no invisible attribution",
+        "manifest records an invisible attribution layer",
+        "Re-export with npm run export -- --profile=print"
+      );
+    } else if (profile === "print") {
+      pass("Print PDF has no invisible attribution layer");
+    } else if (manifest.attributionEmbeddedAt) {
       pass(`Attribution embedded (${manifest.attributionEmbeddedAt})`);
     } else {
       warn(
@@ -368,12 +389,29 @@ async function cmdValidate(args) {
   // 7. PDF metadata
   try {
     const pdfBytes = fs.readFileSync(pdfPath);
-    const pdfDoc   = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
-    const author   = pdfDoc.getAuthor() || "";
-    const title    = pdfDoc.getTitle()  || "";
+    const pdfDoc   = await PDFDocument.load(pdfBytes, {
+      ignoreEncryption: true,
+      updateMetadata: false,
+    });
+    const metadata = [
+      pdfDoc.getTitle() || "",
+      pdfDoc.getAuthor() || "",
+      pdfDoc.getSubject() || "",
+      pdfDoc.getKeywords() || "",
+      pdfDoc.getCreator() || "",
+      pdfDoc.getProducer() || "",
+    ];
 
-    if (author) {
-      pass(`PDF author metadata present ("${author}")`);
+    if (profile === "print" && metadata.some((value) => value.trim())) {
+      fail(
+        "Print PDF metadata is absent",
+        "one or more PDF Info fields are populated",
+        "Re-export with npm run export -- --profile=print"
+      );
+    } else if (profile === "print") {
+      pass("Print PDF metadata is absent");
+    } else if (metadata[1]) {
+      pass(`PDF author metadata present ("${metadata[1]}")`);
     } else {
       fail(
         "PDF author metadata present",
@@ -381,7 +419,7 @@ async function cmdValidate(args) {
         `npm run apply:metadata:${profile}`
       );
     }
-    if (title) {
+    if (metadata[0]) {
       pass("PDF title metadata present");
     } else {
       warn(
