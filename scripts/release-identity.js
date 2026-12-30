@@ -163,7 +163,10 @@ function resolveReleaseIdentity(profile, opts = {}) {
   const provenanceSeed = generateProvenanceSeed(releaseId);
 
   const profileConfig  = (config.exportProfiles || {})[profile] || {};
-  const layers         = config.enabledAttributionLayers || {};
+  const layers         = {
+    ...(config.enabledAttributionLayers || {}),
+    ...(profileConfig.enabledAttributionLayers || {}),
+  };
   const visPolicy      = (config.visibilityPolicy || {})[profile]
     || (config.visibilityPolicy || {}).default
     || "invisible-only";

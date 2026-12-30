@@ -1,16 +1,12 @@
-# Amazon KDP PDF Compliance Configuration
+# KDP Print Export Profile
 
 ## Overview
 
-This document describes the PDF export configuration for Amazon Kindle Direct Publishing (KDP) compliance. Amazon KDP has strict requirements for print-on-demand PDF exports to ensure quality and prevent technical issues in production printing.
-
-## KDP Requirements
-
-Amazon KDP requires that print PDFs have **no metadata, no invisible text, no bookmarks, and no other non-visible layers**. These non-visible elements can cause:
-- Print quality issues
-- File corruption during KDP processing
-- Unexpected page breaks or layout problems
-- Failed QA checks during KDP submission
+This document describes the repository's conservative print-export policy. It is
+not a claim that KDP universally rejects PDF metadata, bookmarks, or invisible
+text. Check current KDP requirements and the book's selected trim size when
+diagnosing a rejection; this profile alone cannot identify visual defects in a
+specific exported PDF.
 
 ## Configuration Structure
 
@@ -18,11 +14,11 @@ Amazon KDP requires that print PDFs have **no metadata, no invisible text, no bo
 
 The project now supports two export profiles controlled via `config/pdf-metadata.json` in the `buildProfiles` section:
 
-#### `print` Profile (Amazon KDP Compliant)
+#### `print` Profile (KDP-oriented)
 - **Metadata**: Disabled (`applyMetadata: false`)
 - **Bookmarks**: Disabled (`applyBookmarks: false`)
 - **Use Case**: Print-on-demand submission via Amazon KDP
-- **Features**: Clean, layer-free PDF optimized for commercial printing
+- **Features**: Omits authored metadata, bookmarks, and this repository's invisible attribution text
 
 #### `digital` Profile (Full Featured)
 - **Metadata**: Enabled (`applyMetadata: true`)
@@ -44,17 +40,17 @@ This will:
 1. Render and export pages without metadata or bookmarks
 2. Skip PDF metadata application
 3. Skip PDF bookmark application
-4. Produce a clean PDF ready for KDP submission
+4. Produce a PDF using the repository's conservative print profile
 
-### Default (Digital) Export
+### Default Export
 
 ```bash
 npm run export
-# or explicitly:
-npm run export -- --profile=digital
 ```
 
-This produces a full-featured PDF with metadata and bookmarks.
+This uses the configured default profile (`print` in this repository). Use
+`--profile=digital` to explicitly request a full-featured PDF with metadata and
+bookmarks.
 
 ### Changing the Default Profile
 
@@ -77,8 +73,8 @@ Then subsequent exports will use the `print` profile by default.
 
 ### `config/pdf-metadata.json`
 - **`buildProfiles`**: Profile-specific build settings
-  - **`print.applyMetadata`**: Always `false` for KDP
-  - **`print.applyBookmarks`**: Always `false` for KDP
+  - **`print.applyMetadata`**: `false` for this repository's print policy
+  - **`print.applyBookmarks`**: `false` for this repository's print policy
   - **`digital.applyMetadata`**: Always `true` for features
   - **`digital.applyBookmarks`**: Always `true` for features
 
@@ -91,10 +87,12 @@ The export pipeline respects profile settings at each stage:
 3. **INDEX**: Generates index artifacts (profile-agnostic)
 4. **META**: Applies metadata (skipped if `build.applyMetadata === false`)
 5. **BOOKMARKS**: Applies bookmarks (skipped if `build.applyBookmarks === false`)
-6. **ATTRIBUTION**: Embeds attribution layers (profile-agnostic)
+6. **ATTRIBUTION**: Embeds invisible attribution only for non-print profiles
 7. **MANIFEST**: Generates release manifest (profile-agnostic)
 
-For the `print` profile, stages **META** and **BOOKMARKS** are automatically skipped.
+For the `print` profile, stages **META**, **BOOKMARKS**, and invisible **ATTRIBUTION** are skipped.
+The print profile is also selected by default from `config/export-pdf.config.json`;
+an explicit `--profile` argument still overrides it.
 
 ## Validation
 
@@ -105,15 +103,16 @@ npm run export:validate -- --profile=print
 ```
 
 This checks:
-- PDF metadata is present/absent as expected
+- PDF Info and XMP metadata are absent for the print profile
 - Bookmarks are present/absent as expected
 - File integrity and checksums
 
 ## Technical Details
 
-### What "No Metadata" Means
+### Print Metadata Policy
 
-Metadata removed:
+The print export removes the PDF Info dictionary and catalog XMP metadata after
+the final merge. This removes fields such as:
 - Title
 - Author
 - Subject
@@ -121,7 +120,7 @@ Metadata removed:
 - Creator
 - Producer
 
-These fields are set only for the `digital` profile.
+The digital profile retains PDF metadata.
 
 ### What "No Bookmarks" Means
 
@@ -144,8 +143,8 @@ These would need to be explicitly removed for KDP compliance. The `print` profil
 # Export for Amazon KDP (print profile)
 npm run export -- --profile=print
 
-# Export digital version (default)
-npm run export
+# Export digital version
+npm run export -- --profile=digital
 
 # Export pages 1-50 for print (disables bookmarks automatically)
 npm run export -- --profile=print --pages=1-50
@@ -164,7 +163,7 @@ npm run export -- --profile=print --validate-only
 If metadata appears in the print PDF:
 1. Verify `profile` is set to `print` in config or CLI
 2. Check `config/pdf-metadata.json`: `buildProfiles.print.applyMetadata` should be `false`
-3. Ensure export pipeline log shows "Skipped (build.applyMetadata=false)"
+3. Ensure the pipeline shows the print profile and logs metadata removal.
 
 ### Bookmarks still in PDF
 
