@@ -1,0 +1,110 @@
+{
+  "manifestSchemaVersion": "1.0",
+  "attributionStrategyVersion": "1.0",
+  "releaseId": "UGBC-2026-1.0.0-print-b0001",
+  "semanticVersion": "1.0.0",
+  "buildNumber": "0001",
+  "exportProfile": "print",
+  "releaseChannel": "First Edition",
+  "exportTimestamp": "2026-12-31T10:53:16.725Z",
+  "sourceChecksum": {
+    "sha256": "21ed4cea91f541d48d74b3b1ecf6d615dc2da562da4a719cc4f4bf25656e1e54"
+  },
+  "outputChecksum": {
+    "sha256": "a098f5c2cee2885db6f5282974e3d854b4abb4bc8382baf34198c9dabd120baf"
+  },
+  "outputFile": "Backcountry-Cookbook-First-Edition-KDP.pdf",
+  "outputFileSizeBytes": 136059408,
+  "pageCount": 260,
+  "gitCommitHash": "a68d1e6ef20a086aafc4dfe502bdffaa2feb27f8",
+  "rendererVersion": "1.0.0",
+  "pageRange": {
+    "startPage": 3,
+    "endPage": 262,
+    "maxPages": null
+  },
+  "exportSettings": {
+    "url": "http://localhost:5500",
+    "chunkSize": 10,
+    "optimize": true,
+    "optimizeQuality": 99,
+    "bakedArt": true,
+    "bakeDpi": 300,
+    "bakeFormat": "jpeg",
+    "layoutSizeIn": {
+      "width": 8.5,
+      "height": 11
+    },
+    "trimSizeIn": {
+      "width": 6,
+      "height": 7.7
+    },
+    "trimBleedIn": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "applyTrimScaling": false,
+    "outputDir": "exports",
+    "outputFile": "Backcountry-Cookbook-First-Edition-KDP.pdf"
+  },
+  "attributionLayersConfigured": {
+    "pdfMetadata": true,
+    "invisibleText": false,
+    "manifest": true,
+    "checksums": true
+  },
+  "attributionEmbeddedAt": null,
+  "effectiveMetadata": {
+    "title": "Ultimate Guide To Backcountry Cooking - Print Edition",
+    "author": "Bryan G. Peraino Hickman",
+    "subject": "Print-ready edition of the Ultimate Guide To Backcountry Cooking.",
+    "keywords": [
+      "home dehydration",
+      "backcountry cooking",
+      "backpacking cookbook",
+      "backpacking meals",
+      "trail meals",
+      "campfire cooking",
+      "outdoor cooking",
+      "hiking recipes",
+      "ultralight backpacking food",
+      "dehydrated meals",
+      "cold soak recipes",
+      "stoveless backpacking meals",
+      "camp cooking",
+      "one pot camping meals",
+      "backpacking food",
+      "thru hiking meals",
+      "camping cookbook",
+      "trail recipes",
+      "fuel efficient cooking",
+      "dutch oven camping",
+      "survival cooking",
+      "hiking meal prep",
+      "lightweight camping food"
+    ],
+    "creator": "Custom Typesetting & Rendering Engine",
+    "producer": "Playwright / Chromium PDF Export Pipeline; Merged and Processed with pdfcpu",
+    "language": "en-US",
+    "displayTitle": true
+  },
+  "metadataSnapshot": {
+    "projectCode": "UGBC",
+    "version": "1.0.0",
+    "profile": "print",
+    "channel": "First Edition",
+    "ownerName": "Bryan G. Peraino Hickman",
+    "projectName": "Ultimate Guide To Backcountry Cooking",
+    "copyright": "Copyright © 2026 Bryan G. Peraino Hickman. All rights reserved."
+  },
+  "pipelineToolVersions": {
+    "node": "v20.20.2",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.59.1"
+  },
+  "provenanceSeed": "7a0173da6c23a7b1",
+  "validationStatus": "valid-with-warnings",
+  "lastValidated": "2026-12-31T10:53:17.903Z"
+}

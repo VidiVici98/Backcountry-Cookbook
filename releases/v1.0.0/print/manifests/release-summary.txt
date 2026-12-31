@@ -1,0 +1,45 @@
+══════════════════════════════════════════════════════════════
+  BACKCOUNTRY COOKBOOK — RELEASE SUMMARY
+══════════════════════════════════════════════════════════════
+
+  Release ID:           UGBC-2026-1.0.0-print-b0001
+  Version:              1.0.0
+  Profile:              print
+  Channel:              First Edition
+  Build:                0001
+  Generated:            2026-12-31T10:53:16.725Z
+  Manifest schema:      1.0
+
+──────────────────────────────────────────────────────────────
+  ARTIFACT
+──────────────────────────────────────────────────────────────
+
+  Output file:          Backcountry-Cookbook-First-Edition-KDP.pdf
+  File size:            129.76 MB
+  Page count:           260
+  SHA-256:              a098f5c2cee2885db6f5282974e3d854b4abb4bc8382baf34198c9dabd120baf
+  Source SHA-256:       21ed4cea91f541d48d74b3b1ecf6d615dc2da562da4a719cc4f4bf25656e1e54
+
+──────────────────────────────────────────────────────────────
+  ATTRIBUTION
+──────────────────────────────────────────────────────────────
+
+  Owner:                Bryan G. Peraino Hickman
+  Copyright:            Copyright © 2026 Bryan G. Peraino Hickman. All rights reserved.
+  Provenance:           7a0173da6c23a7b1
+  Embedded at:          (not yet embedded)
+
+  Attribution layers:
+    pdfMetadata: enabled
+    invisibleText: disabled
+    manifest: enabled
+    checksums: enabled
+
+──────────────────────────────────────────────────────────────
+  VALIDATION
+──────────────────────────────────────────────────────────────
+
+  Status:               valid-with-warnings
+  Last checked:         2026-12-31T10:53:17.903Z
+
+══════════════════════════════════════════════════════════════

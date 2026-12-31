@@ -39,7 +39,7 @@
   },
   "applyTrimScaling": false,
   "bakeFormat": "jpeg",
-  "bakeQuality": 98,
+  "bakeQuality": 100,
   "bakeDir": "exports/baked-art",
   "bookLayout": {
     "includeFrontCoverSpacer": true,
