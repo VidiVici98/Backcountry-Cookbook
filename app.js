@@ -72,7 +72,7 @@ function applyCalloutWearVariation() {
       inner.textContent?.trim(),
       index
     ].filter(Boolean).join('|');
-    const rng = _hwSeededRng(_hwHashString(seedText) >>> 0);
+    const rng = seededRng(hashString(seedText) >>> 0);
     const baseShadowX = variant === 'warning' ? 4 : 3;
     const baseShadowY = variant === 'warning' ? 4 : 3;
     const baseShadowBlur = variant === 'warning' ? 6 : 5;
@@ -103,7 +103,7 @@ function applyTopoEdgeVariation(pageEl, index = 0) {
     pageEl.querySelector('.page-title, .hero .title, .field-guide-title')?.textContent?.trim(),
     index
   ].filter(Boolean).join('|');
-  const rng = _hwSeededRng(_hwHashString(seedText || `topo-page-${index}`));
+  const rng = seededRng(hashString(seedText || `topo-page-${index}`));
   const bgX = Math.round(rng() * 100);
   const bgY = Math.round(rng() * 100);
   const size = Math.round(1650 + rng() * 450);
@@ -138,8 +138,8 @@ function sanitizeText(val) {
 }
 function applyDividerVariation(el, seedText) {
   if (!el) return;
-  const seed = _hwHashString(seedText || el.textContent || 'divider');
-  const rng = _hwSeededRng(seed);
+  const seed = hashString(seedText || el.textContent || 'divider');
+  const rng = seededRng(seed);
   const masterWidth = 3622;
   const visibleWidth = 450;
   const maxOffset = masterWidth - visibleWidth;
@@ -190,8 +190,8 @@ function applyHeadingDivider(el, index = 0) {
     el.closest('[data-recipe-slug]')?.dataset.recipeSlug,
     index
   ].filter(Boolean).join('|');
-  const seed = _hwHashString(seedText || `divider-${index}`);
-  const rng = _hwSeededRng(seed);
+  const seed = hashString(seedText || `divider-${index}`);
+  const rng = seededRng(seed);
   const maxCrop = Math.max(0, masterWidth - dividerWidth);
   const cropX = -Math.round(rng() * maxCrop);
   el.style.setProperty('--divider-width', `${dividerWidth || fallbackWidth}px`);
@@ -400,8 +400,6 @@ function renderRecipe(data, template) {
     const note = right.querySelector('.note');
     if (note) setInlineFormattedText(note, data.content.right.note);
   }
-  const quote = el.querySelector('.quote');
-  if (quote) setInlineFormattedText(quote, data?.quote);
   const variation = data?.variation;
   if (variation && (variation.content || variation.changes)) {
     const variationSection = document.createElement('div');
@@ -598,8 +596,7 @@ case 'callout':
 el = renderCallout(block);
 break;
 case 'quote':
-el = renderQuote(block);
-break;
+return null;
 case 'list':
 el = renderList(block);
 break;
@@ -752,12 +749,6 @@ const CALLOUT_LABELS = {
     container.appendChild(inner);
   }
   return container;
-}
-function renderQuote(block) {
-  const el = document.createElement('blockquote');
-  el.className = 'block block-quote';
-  setInlineFormattedText(el, block.text);
-  return el;
 }
 function renderList(block) {
   const variant = block.variant || 'spaced';
@@ -974,7 +965,7 @@ function renderChapterDividerSidebarLayout(data, items) {
     card.appendChild(corner);
     main.appendChild(card);
   }
-  // Optional handwritten-style quote below the notecard
+  // Optional quote below the notecard
   const quoteText = safeString(data.quote);
   if (quoteText) {
     const quoteEl = document.createElement('p');
@@ -1331,50 +1322,62 @@ const pageInsetPx = _positionParseNumber(BLOCK_POSITION_VARIATION_CONFIG.pageIns
     {
       selector: '.variation-section',
       groupKey: 'recipeVariationCard',
-      rotationCssVar: '--variation-random-rotation'
+      rotationCssVar: '--variation-random-rotation',
+      constrainToPrintMargins: true
     }
   ];
 
-  entries.forEach(({ selector, groupKey, rotationCssVar }) => {
+  entries.forEach(({ selector, groupKey, rotationCssVar, constrainToPrintMargins }) => {
     const groupConfig = _positionGroupConfig(groupKey);
     document.querySelectorAll(selector).forEach((el, idx) => {
       // Deterministic seeding keeps each element's jitter stable across renders
       // while still producing unique values per selector group and position.
       const seedSource = `${groupKey}|${idx}`;
-      const rng = _hwSeededRng(_hwHashString(seedSource) >>> 0);
-
-      const hasManualMarginOverride = el.dataset.marginLeftOverride === 'true' || el.dataset.marginRightOverride === 'true';
-      if (!hasManualMarginOverride) {
-        let shift = _positionRandomInRange(rng, groupConfig.marginShiftMin, groupConfig.marginShiftMax);
-        const pageEl = el.closest('.page');
-        const pageRect = pageEl ? pageEl.getBoundingClientRect() : null;
-        const elRect = el.getBoundingClientRect();
-        if (pageRect) {
-          const minShift = (pageRect.left + pageInsetPx) - elRect.left;
-          const maxShift = (pageRect.right - pageInsetPx) - elRect.right;
-          shift = Math.max(minShift, Math.min(maxShift, shift));
-        }
-        const computed = getComputedStyle(el);
-        const baseMarginLeft = _positionToPx(computed.marginLeft);
-        const baseMarginRight = _positionToPx(computed.marginRight);
-        el.style.marginLeft = `${(baseMarginLeft + shift).toFixed(2)}px`;
-        el.style.marginRight = `${(baseMarginRight - shift).toFixed(2)}px`;
-      }
+      const rng = seededRng(hashString(seedSource) >>> 0);
 
       const manualRotation = _positionParseNumber(el.dataset.rotation);
       const rotation = manualRotation !== null
         ? manualRotation
         : _positionRandomInRange(rng, groupConfig.rotationMin, groupConfig.rotationMax);
       el.style.setProperty(rotationCssVar, `${rotation.toFixed(3)}deg`);
+
+      const hasManualMarginOverride = el.dataset.marginLeftOverride === 'true' || el.dataset.marginRightOverride === 'true';
+      if (hasManualMarginOverride && !constrainToPrintMargins) return;
+
+      let shift = hasManualMarginOverride
+        ? 0
+        : _positionRandomInRange(rng, groupConfig.marginShiftMin, groupConfig.marginShiftMax);
+      const pageEl = el.closest('.page');
+      const pageRect = pageEl ? pageEl.getBoundingClientRect() : null;
+      const elRect = el.getBoundingClientRect();
+      if (pageRect) {
+        let leftInsetPx = pageInsetPx;
+        let rightInsetPx = pageInsetPx;
+        if (constrainToPrintMargins) {
+          const isRecto = pageEl.dataset.rectoVerso !== 'verso';
+          const insideInsetPx = 48;
+          const outsideInsetPx = 24;
+          leftInsetPx = isRecto ? insideInsetPx : outsideInsetPx;
+          rightInsetPx = isRecto ? outsideInsetPx : insideInsetPx;
+        }
+        const minShift = (pageRect.left + leftInsetPx) - elRect.left;
+        const maxShift = (pageRect.right - rightInsetPx) - elRect.right;
+        shift = Math.max(minShift, Math.min(maxShift, shift));
+      }
+
+      const computed = getComputedStyle(el);
+      const baseMarginLeft = _positionToPx(computed.marginLeft);
+      const baseMarginRight = _positionToPx(computed.marginRight);
+      el.style.marginLeft = `${(baseMarginLeft + shift).toFixed(2)}px`;
+      el.style.marginRight = `${(baseMarginRight - shift).toFixed(2)}px`;
     });
   });
 }
 // -----------------------------
-// HANDWRITTEN VARIATION
-// -----------------------------
+// Deterministic variation helpers
 // -----------------------------
 // Seeded pseudo-random number generator (mulberry32)
-function _hwSeededRng(seed) {
+function seededRng(seed) {
   return function () {
     seed |= 0;
     seed = (seed + 0x6D2B79F5) | 0;
@@ -1383,498 +1386,13 @@ function _hwSeededRng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-// Simple string hash (djb2 variant) for deterministic seeding
-function _hwHashString(str) {
+// String hash (djb2 variant) for deterministic seeding
+function hashString(str) {
   let hash = 5381;
   for (let i = 0; i < str.length; i++) {
     hash = ((hash * 33) ^ str.charCodeAt(i)) >>> 0;
   }
   return hash;
-}
-// Configuration for the handwriting simulation — tune these to adjust the effect.
-const HW_VARIATION_CONFIG = {
-  // Intensity presets: each value controls the strength of one effect component.
-  presets: {
-    light: {
-      arcStrength:      10.0,   // max px baseline arc influence on y
-      arcTangentFactor: 0.95,  // fraction of arc slope applied as rotation (deg)
-      wordRotation:     5.0,   // max ±deg random rotation per word
-      wordShiftY:       3.5,   // max ±px random y-noise per word
-      wordShiftX:       3.0,   // max ±px random x-noise per word
-      letterSpacing:    0.03, // max ±em letter-spacing variation
-      scaleRange:       0.017, // max ±fraction scale variation
-      bleedOpacity:     0.10,
-      bleedBlur:        '0.20px',
-      bleedOffset:      '0.14px',
-      quoteOffsetRange:   90,  // max ±px horizontal offset for whole quote
-      quoteRotationRange: 2.7, // max ±deg rotation for whole quote (centered at -1.5°)
-      lineOffsetRange:    20,  // max ±px line-start horizontal offset per line
-    },
-    medium: {
-      arcStrength:      2.0,
-      arcTangentFactor: 0.35,
-      wordRotation:     0.8,
-      wordShiftY:       0.8,
-      wordShiftX:       0.4,
-      letterSpacing:    0.020,
-      scaleRange:       0.015,
-      bleedOpacity:     0.14,
-      bleedBlur:        '0.28px',
-      bleedOffset:      '0.20px',
-      quoteOffsetRange:   12,
-      quoteRotationRange: 2.0,
-      lineOffsetRange:    10,
-    },
-    rough: {
-      arcStrength:      3.0,
-      arcTangentFactor: 0.50,
-      wordRotation:     1.2,
-      wordShiftY:       1.2,
-      wordShiftX:       0.6,
-      letterSpacing:    0.025,
-      scaleRange:       0.020,
-      bleedOpacity:     0.18,
-      bleedBlur:        '0.40px',
-      bleedOffset:      '0.28px',
-      quoteOffsetRange:   15,
-      quoteRotationRange: 3.0,
-      lineOffsetRange:    16,
-    },
-  },
-  // Default intensity per selector; override per-element with data-handwriting-intensity
-  defaults: { '.block-quote': 'light', '.quote': 'light' },
-  textureEnabled: true,  // ink/graphite gradient fill via background-clip: text
-  bleedEnabled:   false,  // quote text must render only once across screen and PDF
-  debug:          false, // set true to log processing details to console
-  // Grain debug mode — set true to exaggerate SVG filter texture for visual verification.
-  // Renders a test phrase panel at top of #book with both filters side-by-side.
-  grainDebug:       false,
-  grainDebugPhrase: 'A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.',
-};
-// Knuth multiplicative constant: distributes sequential element indices
-// uniformly across the 32-bit seed space before mixing with the text hash
-const HW_INDEX_MULTIPLIER = 2654435761;
-// Walk all text nodes inside root and replace each word with a .hw-word span.
-// Space tokens become plain text nodes so CSS handles line-wrapping naturally.
-// Collects created word spans into wordSpans (document order).
-function _hwWrapTextNodes(root, wordSpans) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const textNodes = [];
-  let node;
-  while ((node = walker.nextNode())) {
-    if (node.nodeValue && node.nodeValue.trim().length > 0) textNodes.push(node);
-  }
-  textNodes.forEach(function (textNode) {
-    const frag = document.createDocumentFragment();
-    textNode.nodeValue.split(/(\s+)/).forEach(function (token) {
-      if (/^\s+$/.test(token)) {
-        frag.appendChild(document.createTextNode(token));
-      } else if (token.length > 0) {
-        const span = document.createElement('span');
-        span.className = 'hw-word';
-        span.textContent = token;
-        wordSpans.push(span);
-        frag.appendChild(span);
-      }
-    });
-    textNode.parentNode.replaceChild(frag, textNode);
-  });
-}
-// Measure word positions, group into visual lines, then apply the full set of
-// combined arc + per-word CSS custom properties.  RNG calls are consumed in
-// wordSpans (document) order so the sequence is stable regardless of layout.
-//
-// Model hierarchy (outer → inner):
-//   1. Quote-level writer model  — single arc direction, amplitude, peak center,
-//      asymmetry, base slant, and vertical drift; derived once per quote.
-//   2. Line-level variation      — small perturbations within the quote model;
-//      never inverts arc direction; uses a per-line sub-rng.
-//   3. Word position along path  — t normalised against quote container width
-//      so short lines read as part of the same continuous path.
-//   4. Word-level imperfection   — small jitter from main rng (5 calls/word).
-//
-// Collision safety: effective arc amplitude is clamped so no word can shift
-// more than 35% of the smallest line gap, preventing line overlap.
-// Scale variation is disabled in this pass; the scale rng slot is consumed
-// for sequence stability so it can be re-enabled later without drift.
-function _hwApplyTransforms(el, wordSpans, rng, preset, elSeed) {
-  if (!wordSpans.length) return;
-  const elRect     = el.getBoundingClientRect();
-  const quoteWidth = Math.max(elRect.width, 1);
-  const rects      = wordSpans.map(function (s) { return s.getBoundingClientRect(); });
-
-  // ── 1. Quote-level writer model ──────────────────────────────────────────
-  // Uses a separate sub-rng so these draws don't shift the per-word sequence.
-  const qr = _hwSeededRng((elSeed ^ 0x9b2a4c3e) >>> 0);
-  // Arc direction is fixed for every line in this quote — no per-line inversion.
-  // +1 → middle rises above edges (start lower, peak higher, end lower).
-  const quoteArcDir  = qr() > 0.5 ? 1 : +1;
-  const quoteAmpMult = 0.75 + qr() * 0.25;           // amplitude multiplier  [0.75, 1.00]
-  const quoteCenter  = 0.42 + qr() * 0.16;           // peak x-position       [0.42, 0.58]
-  const quoteAsym    = (qr() - 0.5) * 0.28;          // left/right asymmetry  [±0.14]
-  const quoteSlant   = (qr() - 0.5) * preset.wordRotation * 0.25; // base writing tilt
-  const quoteDriftPx = (qr() - 0.5) * 1.2;           // vertical drift/line   [±0.6 px]
-  // Whole-quote horizontal offset and rotation — applied directly to element
-  const quoteOffsetX  = (qr() - 0.5) * 2 * preset.quoteOffsetRange;
-  const quoteRotation = (qr() - 0.5) * 2 * preset.quoteRotationRange - 1.5;
-  // Clamp offset so the quote respects a 20px minimum margin from each page edge.
-  // Skip clamping when marginLeft or marginRight are manually set via inline style.
-  let clampedOffsetX = quoteOffsetX;
-  if (!el.style.marginLeft && !el.style.marginRight) {
-    const pageEl   = el.closest('.page');
-    const pageRect = pageEl ? pageEl.getBoundingClientRect() : null;
-    if (pageRect) {
-      const minOffset = (pageRect.left + 20) - elRect.left;
-      const maxOffset = (pageRect.right - 20) - elRect.right;
-      clampedOffsetX = Math.max(minOffset, Math.min(maxOffset, quoteOffsetX));
-    }
-  }
-  el.style.setProperty('--hw-quote-offset-x', clampedOffsetX.toFixed(2) + 'px');
-  el.style.setProperty('--hw-quote-rotation', quoteRotation.toFixed(3) + 'deg');
-
-  // ── 2a. Group words into visual lines ────────────────────────────────────
-  const lineGroups = [];
-  const wordToLine = []; // parallel to wordSpans
-  rects.forEach(function (rect, i) {
-    const yc = rect.top + rect.height * 0.5;
-    let matched = null;
-    for (let g = 0; g < lineGroups.length; g++) {
-      // 0.6× height: tight enough to distinguish adjacent lines, loose enough
-      // to tolerate sub-pixel baseline jitter within a single line
-      if (Math.abs(lineGroups[g].yCenterRef - yc) < rect.height * 0.6) {
-        matched = lineGroups[g]; break;
-      }
-    }
-    if (!matched) {
-      matched = { yCenterRef: yc, words: [] };
-      lineGroups.push(matched);
-    }
-    matched.words.push({ rect: rect, idx: i });
-    wordToLine.push(matched);
-  });
-  // Sort line groups by vertical position; assign stable lineIndex
-  lineGroups.sort(function (a, b) { return a.yCenterRef - b.yCenterRef; });
-  lineGroups.forEach(function (line, li) { line.lineIndex = li; });
-
-  // ── 2b. Collision safety ─────────────────────────────────────────────────
-  // Arc displacement is clamped to ≤35% of the smallest gap between adjacent
-  // line centres so lines cannot visually overlap even with large debug values.
-  let minLineGap = Infinity;
-  for (let g = 1; g < lineGroups.length; g++) {
-    const gap = lineGroups[g].yCenterRef - lineGroups[g - 1].yCenterRef;
-    if (gap > 0 && gap < minLineGap) minLineGap = gap;
-  }
-  const maxSafeArcY = minLineGap === Infinity
-    ? preset.arcStrength
-    : Math.min(preset.arcStrength * quoteAmpMult, minLineGap * 0.35);
-
-  // ── 2c. Per-line model (inherits quote model) ─────────────────────────────
-  lineGroups.forEach(function (line, lineIdx) {
-    line.words.sort(function (a, b) { return a.rect.left - b.rect.left; });
-    line.lineLeft  = line.words[0].rect.left;
-    line.lineWidth = Math.max(
-      line.words[line.words.length - 1].rect.right - line.lineLeft, 1
-    );
-    const lineSeed = (elSeed ^ (lineIdx * 0x9e3779b9 + 0x6c62272e)) >>> 0;
-    const lr = _hwSeededRng(lineSeed);
-    // Arc direction always inherited — never inverted per line
-    line.arcDir    = quoteArcDir;
-    // Small amplitude variation: ±15% around quote base
-    line.ampMult   = quoteAmpMult * (1 + (lr() - 0.5) * 0.30);
-    // Small peak-center shift: ±8% around quote center, clamped to [0.2, 0.8]
-    line.center    = Math.max(0.2, Math.min(0.8, quoteCenter + (lr() - 0.5) * 0.16));
-    // Small asymmetry variation
-    line.asymmetry = quoteAsym + (lr() - 0.5) * 0.12;
-    // Line tilt: quote base slant + tiny per-line wobble
-    line.lineTilt  = quoteSlant + (lr() - 0.5) * 0.35;
-    // Vertical offset accumulates naturally per line (wrist drift)
-    line.vertOffset  = lineIdx * quoteDriftPx;
-    // Per-line horizontal start offset — breaks typeset alignment
-    line.lineOffsetX = (lr() - 0.5) * 2 * preset.lineOffsetRange;
-  });
-
-  if (HW_VARIATION_CONFIG.debug) {
-    console.log(
-      '[HW] Lines:', lineGroups.length,
-      '| arcDir:', quoteArcDir,
-      '| minGap:', minLineGap === Infinity ? '—' : minLineGap.toFixed(1) + 'px',
-      '| maxSafeArcY:', maxSafeArcY.toFixed(2) + 'px',
-      '| center:', quoteCenter.toFixed(3),
-      '| drift:', quoteDriftPx.toFixed(2) + 'px/line'
-    );
-  }
-
-  // ── 3 & 4. Per-word transforms ───────────────────────────────────────────
-  // Always 5 rng() calls per word to keep the sequence stable across refactors.
-  wordSpans.forEach(function (span, i) {
-    const rect = rects[i];
-    const line = wordToLine[i];
-    // 7 rng() draws per word: 4 position/rotation + 1 scale slot + 2 shading/texture
-    const wordRot     = (rng() - 0.5) * 2 * preset.wordRotation * 0.4; // imperfection only
-    const wordY       = (rng() - 0.5) * 2 * preset.wordShiftY;
-    const wordX       = (rng() - 0.5) * 2 * preset.wordShiftX;
-    const spacing     = (rng() - 0.5) * 2 * preset.letterSpacing;
-    void rng();                                      // scale slot — consumed for stability
-    const wordOpacity   = 0.62 + rng() * 0.38;       // [0.62, 1.00] wide pressure range
-    const gradientAngle = 128 + (rng() - 0.5) * 80;  // [88°, 168°]  wide stroke direction
-    const pressure      = 0.30 + rng() * 0.70;        // [0.30, 1.00] pencil pressure: 0=light touch
-    const grainPos      = 28  + rng() * 38;            // [28%, 66%]   cross-grain streak position
-
-    // Normalised x-position relative to the full quote container, not the
-    // individual line width — ensures coherent arc across all lines including
-    // short continuation lines.
-    const wordCenterX = rect.left + rect.width * 0.5;
-    const t = Math.max(0, Math.min(1, (wordCenterX - elRect.left) / quoteWidth));
-
-    // Asymmetric sine-peak: rises from 0 at left edge, peaks at line.center,
-    // falls back to 0 at right edge.  arcT ∈ [0, 1].
-    const c = line.center;
-    const arcT = t <= c
-      ? Math.sin((t / c)           * (Math.PI * 0.5))
-      : Math.sin(((1 - t) / (1 - c)) * (Math.PI * 0.5));
-
-    // Effective amplitude: clamped by collision-safety limit
-    const effArc = Math.min(preset.arcStrength * line.ampMult, maxSafeArcY);
-
-    // arcY: negative CSS Y = visually UP.
-    // quoteArcDir +1 → peak goes UP → start/end lower, middle higher.
-    const arcY = -effArc * line.arcDir * arcT + line.vertOffset;
-
-    // Derivative of arcT w.r.t. t (normalised), for tangent-based rotation
-    let dArcT_dt;
-    if (t <= c) {
-      dArcT_dt =  (Math.PI * 0.5) / c         * Math.cos((t / c)           * (Math.PI * 0.5));
-    } else {
-      dArcT_dt = -(Math.PI * 0.5) / (1 - c)   * Math.cos(((1 - t) / (1 - c)) * (Math.PI * 0.5));
-    }
-    // Convert to px/px slope then to degrees; negative because arcY is negated
-    const arcSlope_px   = -effArc * line.arcDir * dArcT_dt / quoteWidth;
-    const arcTangentDeg = Math.atan(arcSlope_px) * (180 / Math.PI) * preset.arcTangentFactor;
-
-    // Rotation: path tangent is the primary signal; word imperfection is noise
-    const finalRot = line.lineTilt + arcTangentDeg + wordRot;
-
-    span.style.setProperty('--hw-rotation',     finalRot.toFixed(3)                    + 'deg');
-    span.style.setProperty('--hw-shift-y',      (arcY + wordY).toFixed(2)              + 'px');
-    span.style.setProperty('--hw-shift-x',      (wordX + line.lineOffsetX).toFixed(2)  + 'px');
-    span.style.setProperty('--hw-spacing',      spacing.toFixed(4)                     + 'em');
-    span.style.setProperty('--hw-scale',        '1.0000'); // scale disabled for this pass
-    span.style.setProperty('--hw-word-opacity', wordOpacity.toFixed(3));
-    if (HW_VARIATION_CONFIG.textureEnabled) {
-      // Graphite color: pressure 0=light touch (light grey), 1=heavy press (near-black)
-      // Wide L range so word-to-word variation is unmistakably visible:
-      //   dark stop:  L 10% (heavy) → 28% (light)  — 18 stops
-      //   mid stop:   L 24% (heavy) → 48% (light)  — 24 stops
-      //   light stop: L 50% (heavy) → 70% (light)  — 20 stops
-      const darkL  = Math.round(10 + (1 - pressure) * 18);
-      const midL   = Math.round(24 + (1 - pressure) * 24);
-      const lightL = Math.round(50 + (1 - pressure) * 20);
-      const grainL = Math.round(36 + (1 - pressure) * 20);
-      span.style.setProperty('--hw-ink-dark-c',  'hsla(28, 10%, '  + darkL  + '%, 0.97)');
-      span.style.setProperty('--hw-ink-mid-c',   'hsla(24,  9%, '  + midL   + '%, 0.89)');
-      span.style.setProperty('--hw-ink-light-c', 'hsla(200, 6%, '  + lightL + '%, 0.74)');
-      span.style.setProperty('--hw-ink-grain-c', 'hsla(30, 14%, '  + grainL + '%, 0.60)');
-      span.style.setProperty('--hw-grain-pos',   grainPos.toFixed(1) + '%');
-      span.style.setProperty('--hw-gradient-angle', gradientAngle.toFixed(1) + 'deg');
-      // Main texture: anchored to word position so gradient reads continuous across quote
-      span.style.setProperty('--hw-noise-x', (rect.left - elRect.left).toFixed(1) + 'px');
-      span.style.setProperty('--hw-noise-y', (rect.top  - elRect.top ).toFixed(1) + 'px');
-      // Cross-grain offset: shifted relative to main so streaks hit different spots
-      span.style.setProperty('--hw-grain-x', ((rect.left - elRect.left) * 0.55 + rect.width  * 0.4).toFixed(1) + 'px');
-      span.style.setProperty('--hw-grain-y', ((rect.top  - elRect.top ) * 0.55 + rect.height * 0.5).toFixed(1) + 'px');
-    }
-    if (HW_VARIATION_CONFIG.debug) {
-      span.dataset.hwLine   = line.lineIndex;
-      span.dataset.hwT      = t.toFixed(3);
-      span.dataset.hwArcT   = arcT.toFixed(3);
-      span.dataset.hwArcY   = arcY.toFixed(2);
-      span.dataset.hwAmpEff = effArc.toFixed(3);
-      span.dataset.hwShiftX = (wordX + line.lineOffsetX).toFixed(2);
-      span.dataset.hwShiftY = (arcY + wordY).toFixed(2);
-      span.dataset.hwRot    = finalRot.toFixed(3);
-    }
-  });
-}
-// Apply subtle handwritten visual variation to .block-quote and .quote elements.
-// Idempotent: elements already processed carry the .handwritten-varied class.
-// Preserves accessible text via aria-label so screen readers use the original text.
-// Preserves inline emphasis (em/strong) by cloning children and walking text nodes.
-
-// ─────────────────────────────────────────────────────────────────────────────
-// SVG filter injection — inserts the graphite grain filter defs once per page.
-//
-// The filter uses feTurbulence (fractalNoise, 5 octaves) to generate real pixel-
-// level non-smooth noise.  The noise is:
-//   1. Desaturated to graphite greyscale
-//   2. Clamped to [0.55, 1.0] so it never destroys the glyph (no shredding)
-//   3. Composited IN to the glyph alpha shape
-//   4. Multiply-blended with SourceGraphic — darkens the stroke up to 45%
-//      in the heaviest grain spots, lighter elsewhere
-//
-// Production filter (hw-graphite-grain): slope=0.45, intercept=0.55
-//   → noise always ≥0.55, text loses max 45% brightness → readable, visible grain
-//
-// Debug filter (hw-graphite-grain-debug): slope=2.5, intercept=-0.75
-//   → high-contrast bands from near-black to near-original → obviously non-uniform
-//   → proves texture is real and applied per-glyph
-// ─────────────────────────────────────────────────────────────────────────────
-function _hwInjectSvgFilters() {
-  if (document.getElementById('hw-svg-filter-defs')) return; // already injected
-  const ns  = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.id = 'hw-svg-filter-defs';
-  svg.setAttribute('aria-hidden', 'true');
-  svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
-  const defs = document.createElementNS(ns, 'defs');
-
-  function makeFilter(id, slope, intercept) {
-    const f = document.createElementNS(ns, 'filter');
-    f.id = id;
-    // Expand filter region so the noise tiles don't clip at glyph edges
-    f.setAttribute('x',      '-4%');
-    f.setAttribute('y',      '-10%');
-    f.setAttribute('width',  '108%');
-    f.setAttribute('height', '125%');
-    f.setAttribute('color-interpolation-filters', 'sRGB');
-    // fractalNoise: organic, multi-scale grain.  5 octaves covers:
-    //   base ~22 px (pressure variation), down to ~1.4 px (paper tooth)
-    // seed=4 chosen because it produces clearly visible diagonal streaking
-    // at the SquarePeg 36px size used for quotes.
-    f.innerHTML = [
-      '<feTurbulence type="fractalNoise" baseFrequency="0.045 0.028" numOctaves="5" seed="4" result="noise"/>',
-      '<feColorMatrix type="saturate" values="0" in="noise" result="grey"/>',
-      // Clamp / contrast-boost the noise:
-      //   slope=0.45, intercept=0.55  → noise ∈ [0.55, 1.00]  (production: safe)
-      //   slope=2.50, intercept=-0.75 → noise ∈ [0.00, 1.00]  (debug: obvious)
-      '<feComponentTransfer in="grey" result="shaped">',
-      '  <feFuncR type="linear" slope="' + slope + '" intercept="' + intercept + '"/>',
-      '  <feFuncG type="linear" slope="' + slope + '" intercept="' + intercept + '"/>',
-      '  <feFuncB type="linear" slope="' + slope + '" intercept="' + intercept + '"/>',
-      '</feComponentTransfer>',
-      // Clip grain to where the glyph is painted (respects background-clip:text fill)
-      '<feComposite in="shaped" in2="SourceGraphic" operator="in" result="glyphGrain"/>',
-      // Multiply blend: grain darkens stroke — heavy grain → heavier graphite deposit
-      '<feBlend in="SourceGraphic" in2="glyphGrain" mode="multiply"/>',
-    ].join('');
-    return f;
-  }
-
-  defs.appendChild(makeFilter('hw-graphite-grain',       0.45, 0.55));   // production
-  defs.appendChild(makeFilter('hw-graphite-grain-debug', 2.50, -0.75));  // debug
-  svg.appendChild(defs);
-  document.body.insertBefore(svg, document.body.firstChild);
-}
-
-// Renders a debug panel at the top of #book showing the test phrase at large size
-// with both the production and the exaggerated debug filter applied side-by-side.
-// Disable arc/rotation transforms so the texture is the only visible variable.
-function _hwRenderGrainDebugPhrase() {
-  if (document.getElementById('hw-grain-debug-panel')) return;
-  const phrase = HW_VARIATION_CONFIG.grainDebugPhrase;
-  const panel = document.createElement('div');
-  panel.id = 'hw-grain-debug-panel';
-  panel.className = 'hw-grain-debug-panel';
-
-  const label = document.createElement('div');
-  label.className = 'hw-grain-debug-label';
-  label.textContent = 'GRAIN DEBUG — left: production filter (slope 0.45) | right: exaggerated filter (slope 2.50)';
-  panel.appendChild(label);
-
-  const row = document.createElement('div');
-  row.className = 'hw-grain-debug-row';
-
-  function makeDebugEl(cssClass, filterUrl) {
-    const el = document.createElement('blockquote');
-    el.className = 'block block-quote ' + cssClass;
-    el.setAttribute('aria-label', phrase);
-    el.setAttribute('data-handwriting', 'off'); // skip arc/rotation transforms
-    // The CSS --hw-grain-filter custom property is inherited by .hw-word children
-    el.style.setProperty('--hw-grain-filter', filterUrl);
-    // Build hw-visual > hw-word spans manually (no transforms applied)
-    const visual = document.createElement('span');
-    visual.className = 'hw-visual';
-    visual.setAttribute('aria-hidden', 'true');
-    phrase.split(/\s+/).forEach(function (word) {
-      const span = document.createElement('span');
-      span.className = 'hw-word';
-      span.textContent = word;
-      // Set required custom properties to their neutral/default values
-      span.style.setProperty('--hw-rotation', '0deg');
-      span.style.setProperty('--hw-shift-x', '0px');
-      span.style.setProperty('--hw-shift-y', '0px');
-      span.style.setProperty('--hw-scale', '1');
-      span.style.setProperty('--hw-spacing', '0em');
-      span.style.setProperty('--hw-word-opacity', '1');
-      // Inject per-word graphite color so the gradient fill is visible
-      span.style.setProperty('--hw-ink-dark-c',  'hsla(28, 10%, 14%, 0.97)');
-      span.style.setProperty('--hw-ink-mid-c',   'hsla(24,  9%, 30%, 0.89)');
-      span.style.setProperty('--hw-ink-light-c', 'hsla(200, 6%, 54%, 0.74)');
-      span.style.setProperty('--hw-ink-grain-c', 'hsla(30, 14%, 42%, 0.60)');
-      span.style.setProperty('--hw-grain-pos',   '48%');
-      span.style.setProperty('--hw-gradient-angle', '128deg');
-      span.style.setProperty('--hw-noise-x', '0px');
-      span.style.setProperty('--hw-noise-y', '0px');
-      span.style.setProperty('--hw-grain-x', '0px');
-      span.style.setProperty('--hw-grain-y', '0px');
-      visual.appendChild(span);
-      visual.appendChild(document.createTextNode(' '));
-    });
-    el.replaceChildren(visual);
-    el.classList.add('handwritten-varied');
-    return el;
-  }
-
-  row.appendChild(makeDebugEl('hw-grain-debug-prod', 'url(#hw-graphite-grain)'));
-  row.appendChild(makeDebugEl('hw-grain-debug-exag', 'url(#hw-graphite-grain-debug)'));
-  panel.appendChild(row);
-
-  const book = document.getElementById('book');
-  if (book) book.insertBefore(panel, book.firstChild);
-  else document.body.appendChild(panel);
-}
-
-function applyHandwrittenVariation() {
-  if (HW_VARIATION_CONFIG.grainDebug) {
-    _hwInjectSvgFilters();
-    _hwRenderGrainDebugPhrase();
-  }
-  document.querySelectorAll('.block-quote, .quote').forEach(function (el, elIdx) {
-    if (el.classList.contains('handwritten-varied')) return;
-    // Per-element opt-out: data-handwriting="off" or .no-handwriting-variation
-    if (el.dataset.handwriting === 'off' || el.classList.contains('no-handwriting-variation')) return;
-    const originalText = el.textContent.trim();
-    if (!originalText) return;
-    // Resolve intensity preset; data-handwriting-intensity overrides selector default
-    const intensityKey = el.dataset.handwritingIntensity ||
-      (el.classList.contains('block-quote') ? HW_VARIATION_CONFIG.defaults['.block-quote']
-                                            : HW_VARIATION_CONFIG.defaults['.quote']);
-    const preset = HW_VARIATION_CONFIG.presets[intensityKey] || HW_VARIATION_CONFIG.presets.medium;
-    // Derive stable, content-based seed
-    const elSeed = (_hwHashString(originalText) + elIdx * HW_INDEX_MULTIPLIER) >>> 0;
-    const rng    = _hwSeededRng(elSeed);
-    // Preserve original text for accessibility and debugging
-    el.setAttribute('aria-label',         originalText);
-    el.setAttribute('data-original-text', originalText);
-    // Build the visual wrapper; hidden from assistive tech since aria-label covers it
-    const visual = document.createElement('span');
-    visual.className = 'hw-visual';
-    visual.setAttribute('aria-hidden', 'true');
-    // Clone existing children into visual — preserves inline em/strong markup
-    Array.from(el.childNodes).forEach(function (n) {
-      visual.appendChild(n.cloneNode(true));
-    });
-    // Wrap individual words in .hw-word spans while keeping markup structure intact
-    const wordSpans = [];
-    _hwWrapTextNodes(visual, wordSpans);
-    el.replaceChildren(visual);
-    el.classList.add('handwritten-varied');
-    // Measure layout and apply combined arc + per-word transforms
-    _hwApplyTransforms(el, wordSpans, rng, preset, elSeed);
-    if (HW_VARIATION_CONFIG.debug) {
-      console.log('[HW] Processed quote #' + elIdx + ' (' + intensityKey + '): "' +
-        originalText.slice(0, 50) + (originalText.length > 50 ? '\u2026' : '') + '"');
-    }
-  });
 }
 // -----------------------------
 // MAIN ENGINE
@@ -3078,9 +2596,7 @@ tocPages.forEach(tocPage => book.appendChild(tocPage));
   applyCalloutWearVariation();
   // applyCalloutEdgeWear(); — disabled (PNG mask approach did not render correctly)
   applyTopoEdges(document);
-  // Step 8: Apply deterministic handwritten visual variation to all quote elements
-  applyHandwrittenVariation();
-  // Step 9: Apply divider PNG variation to TOC lists, recipe meta spans, and recipe steps
+  // Step 8: Apply divider PNG variation to TOC lists, recipe meta spans, and recipe steps
   applyInlineDividers();
   // Step 10: Wire spread preview presentation mode (display-only).
   initSpreadPreviewControls(book);
@@ -3173,7 +2689,7 @@ function buildTOC(pageStructure, entryToPageMap, nextPageNum, entryIdMap) {
     const sectionDiv = document.createElement('div');
     sectionDiv.style.breakInside = 'avoid';
     sectionDiv.style.pageBreakInside = 'avoid';
-    const sectionLabel = document.createElement('div');
+    const sectionLabel = document.createElement('h2');
     sectionLabel.className = 'toc-section-label';
     if (chapter.id) {
       const a = document.createElement('a');
@@ -3268,8 +2784,8 @@ function applyInlineDividers() {
       seedExtra,
       index
     ].filter(Boolean).join('|');
-    const seed = _hwHashString(seedText || `item-divider-${index}`);
-    const rng = _hwSeededRng(seed);
+    const seed = hashString(seedText || `item-divider-${index}`);
+    const rng = seededRng(seed);
     const maxCrop = Math.max(0, masterWidth - width);
     const cropX = -Math.round(rng() * maxCrop);
     el.style.setProperty('--divider-width', `${width}px`);

@@ -34,10 +34,6 @@
   src: url(/assets/fonts/DoublePica/IMFellDoublePica-Regular.ttf);
 }
 @font-face {
-  font-family: 'SquarePeg';
-  src: url(/assets/fonts/Square_Peg/SquarePeg-Regular.ttf) format("truetype");
-}
-@font-face {
   font-family: 'EB_Garamond';
   src: url(/assets/fonts/EB_Garamond/EBGaramond-VariableFont_wght.ttf) format("truetype");
   size-adjust: 110%;
@@ -455,7 +451,6 @@ body.spread-preview-enabled #spread-preview-book {
   --recipe-ingredient-gap: var(--space-xs);
   --recipe-step-line-height: 1.35;
   --recipe-step-padding-v: 4px;
-  --recipe-quote-margin-bottom: 10px;
   --recipe-fgl-padding-top: 20px;
   position: relative;
   height:  1056px;
@@ -1196,76 +1191,6 @@ body.spread-preview-enabled #spread-preview-book {
   color: hsl(35, 40%, 15%);
   font-family: Georgia;
 }
-.block-quote,
-.quote {
-  margin: 0 90px var(--recipe-quote-margin-bottom, 10px) 90px;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  font-size: 36px;
-  font-style: italic;
-  line-height: .75;
-  color: hsla(28, 10%, 20%, .60);
-  text-shadow: 0 1px 1px hsl(180, 25%, 12%, .5),
-               1px 2px 3px hsl(180, 25%, 12%, .5);
-  max-width: var(--max-prose-width);
-  break-inside: avoid;
-  page-break-inside: avoid;
-  font-family: 'SquarePeg';
-  transform: rotate(var(--hw-quote-rotation, -2deg)) translateX(var(--hw-quote-offset-x, 0px));
-  position: relative;
-  overflow: hidden;
-  letter-spacing: -0.05em;
-  --hw-streak-spacing: 3.5px; 
-  --hw-streak-alpha:   0.35;
-  --hw-cross-spacing:  6.5px; 
-  --hw-cross-alpha:    0.25; 
-}
-.block-quote .hw-visual,
-.quote .hw-visual {
-  display: inline;
-}
-.block-quote .hw-word,
-.quote .hw-word {
-  background-image:
-    repeating-linear-gradient(
-      calc(var(--hw-gradient-angle, 128deg) + 90deg),
-      transparent 0,
-      transparent calc(var(--hw-streak-spacing, 3.5px) * 0.65),
-      hsla(24, 5%, 6%, var(--hw-streak-alpha, 0.22)) var(--hw-streak-spacing, 3.5px)),
-    repeating-linear-gradient(
-      calc(var(--hw-gradient-angle, 128deg) - 68deg),
-      transparent 0,
-      transparent calc(var(--hw-cross-spacing, 6.5px) * 0.67),
-      hsla(30, 8%, 8%, var(--hw-cross-alpha, 0.13)) var(--hw-cross-spacing, 6.5px)),
-    linear-gradient(
-      var(--hw-gradient-angle, 128deg),
-      var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))   0%,
-      var(--hw-ink-mid-c,   hsla(24, 7%, 28%, 0.92))  35%,
-      var(--hw-ink-light-c, hsla(30, 5%, 60%, 0.88))  62%,
-      var(--hw-ink-dark-c,  hsla(28, 8%, 10%, 1.00))  100%);
-  background-size:
-    var(--hw-texture-tile, 256px) var(--hw-texture-tile, 256px), 
-    auto,   
-    auto,      
-    420px 420px; 
-  background-position:
-    calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px)),  
-    calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px)), 
-    calc(-1 * var(--hw-grain-x, 0px))   calc(-1 * var(--hw-grain-y, 0px)),  
-    calc(-1 * var(--hw-noise-x, 0px))   calc(-1 * var(--hw-noise-y, 0px));  
-  background-blend-mode:
-    multiply,  
-    normal,  
-    normal,  
-    normal;   
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.block-quote.handwritten-varied,
-.quote.handwritten-varied {
-  text-shadow: none;
-}
 .block-list {
   list-style-type: disc;
   padding-left: 90px;
@@ -1503,13 +1428,16 @@ body.spread-preview-enabled #spread-preview-book {
   width: 48px;
   flex-shrink: 0;
 }
+.toc-link,
+.toc-section-label {
+  color: hsl(35, 40%, 10%);
+  font-weight: 500;
+  font-family: 'DoublePica';
+}
 .toc-link {
   flex: 1;
   text-decoration: none;
-  color: hsl(35, 40%, 10%);
-  font-weight: 500;
   transition: color 0.15s ease;
-  font-family: 'DoublePica';
 }
 .toc-anchor {
   color: inherit;
@@ -1525,16 +1453,12 @@ body.spread-preview-enabled #spread-preview-book {
 .toc-section-label {
   margin-top: 10px;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6b7280;
-  text-shadow: 0px 1px 1px hsl(35, 40%, 30%, 0.25);
+  margin-bottom: 0;
+  line-height: 1.5;
   break-after: avoid;
   page-break-after: avoid;
   padding-top: 10px;
   margin-left: 30px;
-  font-family: 'DoublePica';
 }
 .toc-section-label:empty,
 .toc-list:empty {
@@ -2613,7 +2537,6 @@ html[data-export-render-mode="kdp"] #book > .page *::after {
   .page.recipe .content,
   .page.recipe .left,
   .page.recipe .right,
-  .page.recipe .quote,
   .page.recipe .left ul,
   .page.recipe .right ul {
     break-inside: avoid;
