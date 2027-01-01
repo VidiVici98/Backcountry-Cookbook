@@ -450,9 +450,13 @@
     },
     {
       "type": "section",
-      "heading": "DIY Spice Packets",
-      "content": "Cut plastic straws into short tubes, fill each with a small amount of spice, then melt both ends shut. They are light, portionable, waterproof enough for normal pack use, and easy to scatter across a food bag.",
-      "id": "ingredients--diy-spice-packets"
+      "heading": "DIY Seasoning Waterproof Packets",
+      "content": "Nobody want to eat bland food while on the trail, but carrying full containers of your favorite spices gets cumbersome quick. So what's the solution? For some, the answer is making your own pre-portioned seasoning packets at home so you only bring what you need.",
+      "id": "ingredients--diy-spice-packets-intro"
+    },
+    {
+      "type": "paragraph",
+      "text": ""
     },
     {
       "type": "grid",

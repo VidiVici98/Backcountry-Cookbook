@@ -1628,7 +1628,7 @@ body.spread-preview-enabled #spread-preview-book {
   gap: 36px;
   margin-top: 60px;
   margin-left: 48px;
-  margin-right: 64px;
+  margin-right: 45px;
   margin-bottom: 45px;
 }
 #copyright-symbol-column {
@@ -1690,7 +1690,7 @@ filter:
   0 0 1.4px hsla(32, 26%, 18%, 0.12);
 }
 #copyright-meta-year::before {
-  content: '2026';
+  content: '2027';
   position: absolute;
   inset: 0;
   font-family: 'Estonia';
@@ -1714,7 +1714,7 @@ filter:
   height: 100%;
 }
 #copyright-meta-year::after {
-  content: '2026';
+  content: '2027';
   position: absolute;
   inset: 0;
   font-family: 'Estonia';
@@ -1743,12 +1743,13 @@ filter:
   font-family: 'Fredericka';
   color: hsl(35, 40%, 14%);
   text-shadow: 0 1px 1px hsla(28, 10%, 20%, 0.75);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1;
   margin-bottom: 4px;
   margin-top: 0;
   opacity: 0.7;
+  transform: translateX(-30px)
 }
 #copyright-meta-rights {
   font-size: 17px;
@@ -1775,12 +1776,19 @@ filter:
   font-style: italic;
   color: hsl(35, 28%, 28%);
   font-size:  .85rem; 
+  font-weight: bold;
   margin-bottom: 8px;
   margin-top: 15px;
   line-height: 1.5;
 }
 #content--copyright .page-title {
   display: none;
+}
+#copyright-github-subsection img {
+  position: absolute;
+  --divider-width: 70px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 #edition-version-paragraph,
 #isbn-paragraph {
@@ -1804,6 +1812,10 @@ filter:
 #contact-paragraph {
   font-style: italic;
   opacity: .8;
+}
+#contact-paragraph {
+  position: relative;
+  transform: translateY(60px);
 }
 #amazon-paragraph,
 #contact-paragraph,

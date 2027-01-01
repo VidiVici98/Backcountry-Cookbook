@@ -6,19 +6,25 @@
   "blocks": [
     {
       "type": "intro",
-      "text": "Use this book as both a recipe collection and a field reference. The recipes give you meals to make; the supporting sections teach you how to **adjust, troubleshoot, and build better food systems** for your own trips."
+      "text": "This isn't your typical recipe book, and if you try using it like one, you're probably going to miss out on a lot of what it has to offer."
     },
     {
       "type": "section",
-      "heading": "Pick a Cooksystem; Find a Recipe",
-      "content": "If you just need a meal, **start with the recipe**. If you want to understand how to adapt it, **read the follow-up material**. Many recipes are paired with sections on water ratios, fuel savings, shelf stability, calorie density, texture control, substitutions, or field fixes.",
+      "heading": "Come for the Recipes; Stay for the Methodology",
+      "content": "I've always thought of cookbooks as curated recipe collections, and this book certainly started this way, but it has evolved into so much more. At its present state, this book has become a comprehensive guide to outdoor cooking with a strong emphasis on the skills required to cook outdoors with recipes a secondary feature used to illustrate the techniques covered. Moreso, I also was sure to include various camp kitchen projects, such as making a soda can stove, using a windsheild cover to make an insulated simmer bag, or how to properly hang a bear bag which are essential skills for many thru-hikers.",
       "id": "how-to-use--start-with-the-recipe-then-read-the-system"
     },
     {
       "type": "section",
       "heading": "Trial At Home, Not On The Trail",
-      "content": "Write notes, change ingredients, **mark what worked**, and **adjust recipes after each trip**. The best version of any trail meal is the one that fits your gear, appetite, route, water access, weather, and tolerance for cleanup.",
-      "id": "how-to-use--use-the-book-like-a-working-manual"
+      "content": "Don't let your first time trying a new meal or cooking system be when you actually need it. Familiarize yourself with your equipment and the recipes at home so you don't run into any surprises on the trail. Every time I get a new canister stove or build a soda can stove, I give it a quick water-biol test in the backyard to verify that it functions properly and get an idea for its fuel effieciency (especially important for alcohol stoves with different fuel types).",
+      "id": "how-to-use--use-the-book-like-a-working-manual-1"
+    },
+    {
+      "type": "paragraph",
+      "text": "The same is true for new pots, skillets, or other cookware as things that you wouldn'y ordinarily think of as a big deal can be a serious annoyance on the trail. Like pairing a short spork with a tall pot - seems like a good way to cut down on unnessecary weight at first, until you're cleaning gravy off your knuckles while trying to scrape the last remenants of a one-pot-thanksgiving out of your dish.",
+      "id": "how-to-use--use-the-book-like-a-working-manual-2"
+
     },
     {
       "type": "quote",
