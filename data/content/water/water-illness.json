@@ -16,7 +16,8 @@
       "type": "callout",
       "variant": "warning",
       "text": "**Clear water is not proof of safe water.** Cold, fast-moving, clean-looking water can still carry pathogens from wildlife, livestock, upstream hikers, campsites, privies, flooded soil, or runoff.",
-      "id": "waterborne-illness-risks--clear-water-warning"
+      "id": "waterborne-illness-risks--clear-water-warning",
+      "marginTop": "15px"
     },
     {
       "type": "section",
