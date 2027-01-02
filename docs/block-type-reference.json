@@ -25,6 +25,26 @@
     },
 
     {
+      "_comment": "variation — Recipe-style variation card for a content page. Use content for a short description, or changes for ingredient and step edits; note is optional.",
+      "type": "variation",
+      "title": "Skillet-Melt Burrito",
+      "changes": {
+        "ingredients": [
+          {
+            "action": "add",
+            "item": "olive oil",
+            "quantity": 1,
+            "unit": "teaspoon"
+          }
+        ],
+        "steps": [
+          "Toast each rolled burrito in a lightly oiled skillet until crisp."
+        ]
+      },
+      "note": "A warmer option for cold-weather lunches."
+    },
+
+    {
       "_comment": "subsection — h3-level sub-heading that wraps child blocks.",
       "type": "subsection",
       "title": "Subsection Title",

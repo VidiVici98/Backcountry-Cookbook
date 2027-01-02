@@ -1584,6 +1584,13 @@ body.spread-preview-enabled #spread-preview-book {
   z-index: 300;
   box-shadow: 2px 4px 3px hsla(35, 40%, 30%, 0.5);
 }
+.page:not(.recipe) .variation-section {
+  position: relative;
+  bottom: auto;
+  min-width: 0;
+  margin: 8px 60px 12px;
+  z-index: auto;
+}
 .variation-tape {
   display: none;
 }

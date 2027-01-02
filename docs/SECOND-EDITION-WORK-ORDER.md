@@ -1,7 +1,7 @@
 [x] Update Copyright Page Year
     [-] Copyright Page Second Edition ISBN - Update
-[-] About the Author - Revision
-[x] How To Use - (Revision)
+[x] About the Author - Revision
+[-] How To Use (Annotated Recipe Page Section?)
 [-] Add Personal Trail Stories
 [-] Preface Revision (data/content/foundations/preface.json)
 [-] DIY Soda Can Stove Expansion

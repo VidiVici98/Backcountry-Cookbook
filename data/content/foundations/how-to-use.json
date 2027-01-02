@@ -27,9 +27,36 @@
 
     },
     {
-      "type": "quote",
-      "text": "A recipe is the starting point. Your route, weather, water, appetite, and gear decide the final version.",
-      "id": "how-to-use--quote-1"
+      "type": "section",
+      "heading": "How This Guide Is Organized",
+      "content": "As the cook system you decide to use will often dictate which meals work best for you and which methodologies are pertinent, this book is structured as a progression from stoveless systems to backpacking stoves to alternative systems and campfire cooking. Each section starts with the foundations, describing at length what you need to know for the given cooking system before diving into a collection of related recipes to drive these concepts home. If you're unsure where to start, this guide can be read sequencially, or you can direct your attention to the section(s) that apply best to your own preferences.",
+      "id": "how-to-use--how-this-guide-is-organized"
+    },
+    {
+      "type": "section",
+      "heading": "Special Sections",
+      "content": "To make some content types more accessible and better organized, I've created a few special section types, namely: Notes, Trail Tips, and Warning Callouts.",
+      "id": "how-to-use--special-sections"
+    },
+   {
+      "type": "callout",
+      "variant": "note",
+      "text": "Notes are just that - additional information related to the main content.",
+      "id": "how-to-use--sample-callout-warning",
+      "marginBottom": "20px"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "Trail Tips are supplementary, but contain helpful tips, tricks, and techniques to try out on the trail.",
+      "id": "how-to-use--sample-callout-tip",
+      "marginBottom": "30px"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Warning Callouts bring important safety information to your attention, so be sure not to skip past them.",
+      "id": "how-to-use--sample-callout-warning"
     }
   ]
 }

@@ -333,6 +333,70 @@ function renderCover(data, template) {
   }
   return el;
 }
+function renderVariationCard(variation) {
+  const variationSection = document.createElement('div');
+  variationSection.className = 'variation-section';
+  const tapeEl = document.createElement('img');
+  tapeEl.className = 'variation-tape';
+  tapeEl.src = '/assets/images/tape.png';
+  tapeEl.setAttribute('alt', '');
+  tapeEl.setAttribute('aria-hidden', 'true');
+  variationSection.appendChild(tapeEl);
+  const varTitleWrapper = document.createElement('div');
+  varTitleWrapper.className = 'variation-title-wrap';
+  const varTitle = document.createElement('h3');
+  varTitle.className = 'variation-section-title';
+  const varTitleText = document.createElement('span');
+  varTitleText.className = 'variation-title-text';
+  setInlineFormattedText(varTitleText, variation.title || 'Variation');
+  varTitle.appendChild(varTitleText);
+  applyHeadingDivider(varTitle, 0);
+  varTitleWrapper.appendChild(varTitle);
+  variationSection.appendChild(varTitleWrapper);
+  const bodyWrapper = document.createElement('div');
+  bodyWrapper.className = 'variation-card-body';
+  if (variation.content) {
+    const varBody = document.createElement('p');
+    varBody.className = 'variation-section-body';
+    setInlineFormattedText(varBody, variation.content);
+    bodyWrapper.appendChild(varBody);
+  } else if (variation.changes) {
+    const changes = variation.changes;
+    if (Array.isArray(changes.ingredients) && changes.ingredients.length > 0) {
+      const ul = document.createElement('ul');
+      changes.ingredients.forEach(change => {
+        const li = document.createElement('li');
+        const action = safeString(change.action);
+        if (action === 'add') {
+          const parts = [safeString(change.quantity || ''), safeString(change.unit || ''), sanitizeText(change.item || '')].filter(Boolean);
+          setInlineFormattedText(li, `Add: ${parts.join(' ')}`);
+        } else if (action === 'remove') {
+          setInlineFormattedText(li, `Remove: ${sanitizeText(change.item || '')}`);
+        } else {
+          setInlineFormattedText(li, sanitizeText(change.item || '').replace(' -> ', ' → '));
+        }
+        ul.appendChild(li);
+      });
+      bodyWrapper.appendChild(ul);
+    }
+    if (Array.isArray(changes.steps) && changes.steps.length > 0) {
+      changes.steps.forEach(step => {
+        const p = document.createElement('p');
+        p.className = 'variation-section-body';
+        setInlineFormattedText(p, step);
+        bodyWrapper.appendChild(p);
+      });
+    }
+  }
+  if (variation.note) {
+    const noteEl = document.createElement('p');
+    noteEl.className = 'variation-section-body';
+    setInlineFormattedText(noteEl, variation.note);
+    bodyWrapper.appendChild(noteEl);
+  }
+  variationSection.appendChild(bodyWrapper);
+  return variationSection;
+}
 function renderRecipe(data, template) {
   const el = template.cloneNode(true);
   el.removeAttribute('style');
@@ -402,69 +466,7 @@ function renderRecipe(data, template) {
   }
   const variation = data?.variation;
   if (variation && (variation.content || variation.changes)) {
-    const variationSection = document.createElement('div');
-    variationSection.className = 'variation-section';
-    const tapeEl = document.createElement('img');
-    tapeEl.className = 'variation-tape';
-    tapeEl.src = '/assets/images/tape.png';
-    tapeEl.setAttribute('alt', '');
-    tapeEl.setAttribute('aria-hidden', 'true');
-    variationSection.appendChild(tapeEl);
-    const varTitleWrapper = document.createElement('div');
-    varTitleWrapper.className = 'variation-title-wrap';
-    const varTitle = document.createElement('h3');
-    varTitle.className = 'variation-section-title';
-    const varTitleText = document.createElement('span');
-    varTitleText.className = 'variation-title-text';
-setInlineFormattedText(varTitleText, variation.title || 'Variation');
-varTitle.appendChild(varTitleText);
-applyHeadingDivider(varTitle, 0);
-varTitleWrapper.appendChild(varTitle);
-    variationSection.appendChild(varTitleWrapper);
-    // Inner safe writing area: all body content goes inside this wrapper
-    const bodyWrapper = document.createElement('div');
-    bodyWrapper.className = 'variation-card-body';
-    if (variation.content) {
-      const varBody = document.createElement('p');
-      varBody.className = 'variation-section-body';
-      setInlineFormattedText(varBody, variation.content);
-      bodyWrapper.appendChild(varBody);
-    } else if (variation.changes) {
-      const changes = variation.changes;
-      if (Array.isArray(changes.ingredients) && changes.ingredients.length > 0) {
-        const ul = document.createElement('ul');
-        changes.ingredients.forEach(change => {
-          const li = document.createElement('li');
-          const action = safeString(change.action);
-          if (action === 'add') {
-            const parts = [safeString(change.quantity || ''), safeString(change.unit || ''), sanitizeText(change.item || '')].filter(Boolean);
-            setInlineFormattedText(li, `Add: ${parts.join(' ')}`);
-          } else if (action === 'remove') {
-            setInlineFormattedText(li, `Remove: ${sanitizeText(change.item || '')}`);
-          } else {
-            // substitute: item field contains "old -> new"
-            setInlineFormattedText(li, sanitizeText(change.item || '').replace(' -> ', ' → '));
-          }
-          ul.appendChild(li);
-        });
-        bodyWrapper.appendChild(ul);
-      }
-      if (Array.isArray(changes.steps) && changes.steps.length > 0) {
-        changes.steps.forEach(step => {
-          const p = document.createElement('p');
-          p.className = 'variation-section-body';
-          setInlineFormattedText(p, step);
-          bodyWrapper.appendChild(p);
-        });
-      }
-    }
-    if (variation.note) {
-      const noteEl = document.createElement('p');
-      noteEl.className = 'variation-section-body';
-      setInlineFormattedText(noteEl, variation.note);
-      bodyWrapper.appendChild(noteEl);
-    }
-    variationSection.appendChild(bodyWrapper);
+    const variationSection = renderVariationCard(variation);
     applyBlockLayout(variationSection, variation);
     el.appendChild(variationSection);
   }
@@ -592,6 +594,9 @@ break;
 case 'section':
 el = renderSection(block);
 break;
+case 'variation':
+el = renderVariation(block);
+break;
 case 'callout':
 el = renderCallout(block);
 break;
@@ -661,6 +666,10 @@ heading.appendChild(headingText);
     container.appendChild(content);
   }
   return container;
+}
+function renderVariation(block) {
+  if (!block.content && !block.changes) return null;
+  return renderVariationCard(block);
 }
 function renderCallout(block) {
   const container = document.createElement('div');
