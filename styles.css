@@ -2155,6 +2155,42 @@ filter:
   font-weight: bold;
   font-size: 11px;
 }
+#ingredients--diy-seasoning-packets-what-you-need-list-heading {
+  text-align: center;
+  font-size: 18px;
+  color: #505050;
+  font-weight: bold;
+}
+#ingedients--diy-seasoning-packets-what-you-need-list {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  white-space: nowrap;
+  font-style: italic;
+}
+#ingedients--diy-seasoning-packets-what-you-need-list .grid-column {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+}
+#ingedients--diy-seasoning-packets-what-you-need-list .grid-column:not(:first-child)::before {
+  content: "✦";
+  margin: 0 var(--space-sm);
+  color: hsl(65, 50%, 30%);
+  font-size: 11px;
+  line-height: 1;
+}
+#ingedients--diy-seasoning-packets-what-you-need-list .grid-column .block {
+  flex: 0 0 auto;
+  margin: 0;
+  max-width: none;
+  text-align: center;
+  white-space: nowrap;
+}
 /* ============================================================
    CONTINUATION / FIELD GUIDE PAGE
    ============================================================ */

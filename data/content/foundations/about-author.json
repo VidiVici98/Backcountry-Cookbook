@@ -6,7 +6,8 @@
   "blocks": [
   {
     "type": "intro",
-    "text": "When I first took to the trail in 2015, I had no idea I would go from boring tuna mac to writing this book, but here we are. I dont pretend to be a culinary master, but after thousands of miles and countless meals, I have learned a thing or two about cooking outdoors."
+    "text": "When I first took to the trail in 2015, I had no idea I would go from boring tuna mac to writing this book, but here we are. I dont pretend to be a culinary master, but after thousands of miles and countless meals, I have learned a thing or two about cooking outdoors.",
+    "id": "about-author--intro"
   },
   {
     "type": "image",
@@ -18,15 +19,36 @@
   {
     "type": "section",
     "heading": "Meet Flagstaff",
-    "content": "I grew up in southern Virginia on a farm, where I spent a great deal of my free time in the woods honing my bushcraft skills. After I graduated, I took to the trail, first with the new Virginia Capital Trail and a section hike of the Appalachian Trail, then with a thru-hike of the Pinhoti Trail. Along the way, I have learned a lot about what works and what doesn’t when it comes to backcountry food, so much that I felt compelled to write this book so that others could learn from the many mistakes I made along the way."
+    "content": "As a born and raised Virginian who's never even visited the mid-west, Flagstaff must certainly seem an irronic trail-name - that is, until you know the full story.",
+    "id": "about-author--meet-flagstaff-section"
   },
   {
     "type": "paragraph",
-    "text": "As a born and raised Virginian who's never even visited the mid-west, Flagstaff must certainly seem an irronic trail-name - that is, until you know the full story."
+    "text": "Growing up on a seemingly endless expanse of farmland where cows easily outnumbered humans, one couldn't help but develop a unique appreciation for the outdoors, and I was no different. Sure, I loved to sit in my room reading books or jamming to the classic rock station, but when the weather wasn't too ferrocious and boredom struck, I found myself running around the woods of the family farm honing my outdoor skills. By the time I first hit the trail, I was well versed in traditional bushcraft, but the trail comes with its own nuances that took me years to master.",
+    "id": "about-author--meet-flagstaff-paragraph-1"
   },
   {
     "type": "paragraph",
-    "text": "Growing up on a seemingly endless expanse of farmland where cows easily outnumbered humans, one couldn't help but develop a unique appreciation for the outdoors, and I was no different. Sure, I loved to sit in my room reading books or listening to music, but when the weather wasn't too ferrocious and boredom struck, I "
+    "text": "My first backpacking expedition was of the **Virginia Capital Trail** - a cycling trail, not a traditional hiking trail. It was 2015, I had graduated highschool just months prior with dreams of enlisting in the Navy when I turned 18 the following year, and in the meantime, I was getting in shape. David Goggins was a big influence on my training, so it was no surprise that long-distance hiking allured and intrigued me. I knew that a thru-hike, such as the **AT** or **PCT** would take a bit more planning, but I was anxious to get started. When I read about a trail linking Richmond, Virginia with Jamestown, Virginia, a roughly 90 mile stretch, I jumped on Amazon to purchase my first backpacking tent, backpack, sleeping bag, and cooking system.",
+    "marginBottom": "15px",
+    "id": "about-author--meet-flagstaff-paragraph-2"
+  },
+  {
+    "type": "paragraph",
+    "text": "Those 90-something miles quickly taught me that I knew nothing about backpacking. I ran out of water before the end of the first night, my pack was a hefty 60lbs, and I had never even tested the solid fuel burning stove I bought (yeah, one of the ones with the foul smelling fuel cubes). I almost gave up backacking altogether after that experience, but I had already planned another (this time of the 30 mile **High Bridge Trail**, also in Virginia), so I decided to give things another shot with a couple gear changes.",
+    "marginBottom": "15px",
+    "id": "about-author--meet-flagstaff-paragraph-3"
+  },
+  {
+    "type": "paragraph",
+    "text": "On the **High Bridge Trail**, I discovered how meaningful those little adjustments could be. I dropped my pack weight by nearly half, carried food items that were better suited for the trail, and made sure to keep my water topped off at all costs. When I returned home, I dove into research mode, absorbing every useful nugget of information I could on ultralight backpacking, the gear, and optimizing food selection. I tossed aside all my old gear (except the surprisingly awesome budget mummy bag) and ordered a whole new system from top brand manufactures - all in all, thousands of dollars worth of premium outdoors gear. I finally felt ready to take on a longer expedition and took to Alabama to start the Pinhoti Trail as the entry point for a nearly 3,000 mile thru-hike along the **PT --> BMT --> AT** end-to-end, back-to-back.",
+    "id": "about-author--meet-flagstaff-paragraph-4",
+    "marginBottom": "15px"
+  },
+  {
+    "type": "paragraph",
+    "text": "",
+    "id": "about-author--meet-flagstaff-paragraph-5"
   }
 ]
 }

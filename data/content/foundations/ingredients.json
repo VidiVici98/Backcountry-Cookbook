@@ -455,8 +455,47 @@
       "id": "ingredients--diy-spice-packets-intro"
     },
     {
+      "type": "callout",
+      "variant": "tip",
+      "text": "These sealed straws are great for all kinds of things, not just spices. I regularly use them to store hanks of 100lb test fishing line and a sewing needle for making field repairs. The straws protect the needle from damage, protect you from the needle, and can be resealed afterwards if you left yourself some excess length.",
+      "id": "ingredients--diy-seasoning-packets-trail-tip"
+    },
+    {
       "type": "paragraph",
-      "text": ""
+      "text": "What You'll Need",
+      "id": "ingredients--diy-seasoning-packets-what-you-need-list-heading"
+    },
+    {
+      "type": "grid",
+      "columns": "5",
+      "items": [
+        {
+          "type": "paragraph",
+          "text": "Smoothie Straw",
+          "id": "ingedients--diy-seasoning-packets-what-you-need-smoothie-straws"
+        },        
+        {
+          "type": "paragraph",
+          "text": "Scissors",
+          "id": "ingedients--diy-seasoning-packets-what-you-need-scissors"
+        },
+        {
+          "type": "paragraph",
+          "text": "Funnel",
+          "id": "ingedients--diy-seasoning-packets-what-you-need-funnel"
+        },  
+        {
+          "type": "paragraph",
+          "text": "Needle-Nose Pliers",
+          "id": "ingedients--diy-seasoning-packets-what-you-need-pliers"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lighter",
+          "id": "ingedients--diy-seasoning-packets-what-you-need-lighter"
+        }
+      ],
+      "id": "ingedients--diy-seasoning-packets-what-you-need-list"
     },
     {
       "type": "grid",
@@ -468,22 +507,27 @@
           "alt": "DIY spice packets made from cut and sealed plastic straws",
           "height": "200px",
           "width": "",
-          "marginLeft": "50px"
+          "marginLeft": "50px",
+          "id": "ingredients--diy-seasoning-packets-image"
         },
         {
           "type": "checklist",
           "items": [
-            "Cut straw sections 2–4 in / 5–10 cm long",
-            "Fill with dry seasoning only",
-            "Leave a little empty space at both ends",
-            "Melt and pinch one end closed before filling",
-            "Seal the second end after filling",
-            "Label with tape or marker"
+            "Cut straws into sections roughly half an inch longer than the desired final length.",
+            "Crimp one end of the straw with the pliers, leaving a few milimeters of straw protruding past the jaws.",
+            "Melt the crimped end with a lighter to seal it shut.",
+            "Fill before crimping and sealing the open end.",
+            "Use a permenant marker to label the straws, or use a label maker for a more professional finish. "
           ],
           "marginLeft": "-100px",
           "id": "ingredients--checklist-3"
         }
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "These storage straws are incredibly easy to make, are waterproof, and take up little room in your pack. I tend to store mine inside a sandwich bag to keep them from getting lost in the bottom of my pack and prevent a weak seal from dumping taco seasoning everwhere, but you could just aseasiy through them inside your cooking pot or in a small dry sack.",
+      "id": "ingredients--diy-seasoning-packets-remarks"
     },
     {
       "type": "callout",
